@@ -99,7 +99,8 @@
   var DA_MOSTRARE = ".guida, .breve, .blocco, .indice li, .numeri li, .numeri-mini li, .passo, .nel-numero, .quiz-domanda, .intestazione, .circolari li, .impostazioni fieldset, .sezione-modulo";
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (voci) {
-      voci.forEach(function (v) { if (v.isIntersecting) { v.target.classList.add("visto"); io.unobserve(v.target); } });
+      voci.forEach(function (v) { if (v.isIntersecting) { v.target.classList.add("visto"); io.unobserve(v.target);
+        setTimeout(function () { v.target.classList.remove("rivela", "visto"); }, 1200); } });
     }, { rootMargin: "0px 0px -6% 0px" });
     document.querySelectorAll(DA_MOSTRARE).forEach(function (el) {
       var posto = Array.prototype.indexOf.call(el.parentNode.children, el);
@@ -147,8 +148,6 @@
 
   /* ---------- schede che si inclinano verso il mouse (vanilla-tilt, MIT) ---------- */
   if (window.VanillaTilt) {
-    VanillaTilt.init(document.querySelectorAll(".breve, .passo, .numeri li, .numeri-mini li"), {
-      max: 5, speed: 500, scale: 1.015, perspective: 900, glare: true, "max-glare": 0.12, gyroscope: false
-    });
+    VanillaTilt.init(document.querySelectorAll(".breve, .passo"), { max: 3, speed: 600, scale: 1, perspective: 1100, gyroscope: false });
   }
 })();
