@@ -667,3 +667,11 @@ html.cambio-tema, html.cambio-tema *, html.cambio-tema *::before, html.cambio-te
 @media (max-width:72rem) { .decoro { display:none; } }
 .corpo .quiz-domande, .corpo .quiz-opzioni { padding:0; }
 .stretta > .blocco { margin-top:1.75rem; }
+
+/* si stampa sempre in chiaro e senza animazioni a metà */
+@media print {
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+  html.scuro { color-scheme:light; --carta:#FFF; --carta-2:#E8EBE5; --filetto:#CDD3CC; --testo:#1B1D20; --grigio:#596064; --notte:#0F3A42; --notte-2:#0B2F36; --ottone-testo:#7F5B14; --classico:#B0432C; --umane:#3D4C9A; --superficie:#FFF; }
+  html.scuro .occhiello, html.scuro .breve > p:not(.meta) { color:#30363A; }
+  html.scuro img[src*="pegaso-chiaro"] { filter:none; }
+}
