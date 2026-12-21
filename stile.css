@@ -305,7 +305,7 @@ details summary { cursor:pointer; min-height:44px; display:flex; align-items:cen
 .nome-testata { margin:0; font-size:inherit; line-height:1; }
 .nome-testata a { display:flex; align-items:center; gap:clamp(.55rem, 1.6vw, 1.2rem); color:var(--notte); text-decoration:none; }
 .nome-testata img { height:clamp(3.1rem, 8.5vw, 5.6rem); width:auto; transform:translateY(-.04em); }
-.nome-testata span { font:400 clamp(3.5rem, 12.5vw, 6.6rem)/1 var(--gotico); font-synthesis:none; letter-spacing:0; white-space:nowrap; padding-bottom:.06em; }
+.nome-testata .lettere { font:400 clamp(3.5rem, 12.5vw, 6.6rem)/1 var(--gotico); font-synthesis:none; letter-spacing:0; white-space:nowrap; padding-bottom:.06em; }
 .folio { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.4rem 1.5rem; padding:.6rem 0 .55rem; border-top:3px solid var(--testo); border-bottom:1px solid var(--testo); box-shadow:inset 0 2px 0 var(--carta), inset 0 3px 0 var(--testo); font:600 .8125rem/1.3 var(--ui); letter-spacing:.02em; color:var(--testo); font-variant-numeric:lining-nums; }
 .folio > span:first-child { padding-top:3px; }
 .tre-indirizzi { display:flex; gap:1.1rem; flex-wrap:wrap; padding-top:3px; }
@@ -479,7 +479,9 @@ details summary { cursor:pointer; min-height:44px; display:flex; align-items:cen
   .home .menu { border-top:0; }
 }
 @media (max-width:40rem) {
-  .menu { gap:1.1rem; }
+  .barra nav { min-width:0; width:100%; }
+  .menu { gap:.8rem; justify-content:space-between; }
+  .menu a { font-size:.8125rem; }
   .menu .liceo { display:none; }
   .striscia { padding:.2rem 0; }
   .striscia .luogo { display:none; }
@@ -501,7 +503,7 @@ details summary { cursor:pointer; min-height:44px; display:flex; align-items:cen
   a { color:inherit; text-decoration:none; }
   .targa { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important; padding-block:2mm 3mm !important; }
   .orecchio { display:block !important; font-size:9pt; }
-  .nome-testata span { font-size:46pt; }
+  .nome-testata .lettere { font-size:46pt; }
   .nome-testata img { height:40pt; }
   .folio { justify-content:space-between !important; font-size:8.5pt; }
   .folio .tre-indirizzi { order:0 !important; width:auto !important; border:0 !important; padding-top:3px !important; }
@@ -521,3 +523,147 @@ details summary { cursor:pointer; min-height:44px; display:flex; align-items:cen
   .stampa-qr p { font:11pt/1.45 var(--ui); max-width:110mm; }
   .stampa-qr b { display:block; font:400 20pt/1.1 var(--gotico); margin-bottom:1.5mm; }
 }
+
+/* =====================================================================
+   Effetti (sito/effetti.js). Si spengono con «riduci movimento» o con
+   html.calmo (Impostazioni › Effetti: pochi). Icone: Lucide, ISC.
+   ===================================================================== */
+
+/* ---------- puntatore dorato (solo mouse) ---------- */
+@media (pointer:fine) {
+  html { cursor:url("img/cursore.svg") 3 2, auto; }
+  a, button, summary, label, select, .quiz-scelta, [role="button"] { cursor:url("img/cursore-link.svg") 3 2, pointer; }
+  input[type="text"], textarea { cursor:text; }
+}
+
+/* ---------- scia, decorazioni, avvisi ---------- */
+.scia { position:fixed; z-index:60; pointer-events:none; fill:var(--ottone); filter:drop-shadow(0 0 3px rgba(233,190,90,.55)); }
+.scia.linea, .decoro.linea { fill:none; stroke:var(--ottone); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+body { position:relative; }
+.cielo-sfondo { position:absolute; inset:0; z-index:-1; overflow:clip; pointer-events:none; }
+.decoro { position:absolute; pointer-events:none; fill:var(--ottone); opacity:.28; will-change:transform; }
+html.calmo .decoro, html.calmo .scia { display:none; }
+html.calmo :not(.progresso), html.calmo ::before, html.calmo ::after { animation:none !important; transition:none !important; }
+html.calmo :is(.breve, .passo, .numeri li, .numeri-mini li) { transform:none !important; }
+
+.avvisi { position:fixed; right:1rem; bottom:1rem; z-index:70; display:grid; gap:.5rem; justify-items:end; max-width:min(23rem, calc(100vw - 2rem)); }
+.avviso { display:flex; align-items:center; gap:.65rem; margin:0; padding:.8rem 1.05rem; border-radius:10px; border:1px solid rgba(201,160,74,.55);
+  background:#0F3A42; color:#F4F5F1; font:500 .9375rem/1.35 var(--ui); box-shadow:0 14px 34px -14px rgba(5,20,24,.6); animation:avviso-entra .38s cubic-bezier(.2,.8,.3,1) both; }
+.avviso.via { animation:avviso-esce .35s ease-in forwards; }
+.avviso-icona { width:1.05rem; height:1.05rem; flex:none; fill:#E3BC5E; animation:brilla 1.4s ease-in-out infinite; }
+@keyframes avviso-entra { from { opacity:0; transform:translateX(110%) scale(.96); } }
+@keyframes avviso-esce { to { opacity:0; transform:translateX(60%); } }
+@keyframes brilla { 50% { transform:scale(.75) rotate(20deg); opacity:.7; } }
+
+/* ---------- testata: «Il Pegaso» lettera per lettera, poi il pegaso spicca il volo ---------- */
+.nome-testata a { position:relative; }
+.lettere b { display:inline-block; font-weight:inherit; }
+.stelline { position:absolute; inset:-22% -5% -18%; pointer-events:none; }
+.stelline i { position:absolute; left:var(--x); top:var(--y); width:9px; height:9px; background:var(--ottone); opacity:.75;
+  clip-path:polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); transform:rotate(var(--r)); }
+.stelline i.p { width:15px; height:15px; clip-path:none; background:var(--ottone); opacity:.6;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49zM16 8 2 22M17.488 15H9'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49zM16 8 2 22M17.488 15H9'/%3E%3C/svg%3E") center/contain no-repeat; }
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.calmo) .stelline i { animation:galleggia var(--d) ease-in-out infinite alternate, scintilla calc(var(--d) * .6) ease-in-out infinite alternate; }
+  html:not(.calmo) .home .lettere b { animation:lettera .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--n) * 75ms + .15s); }
+  html:not(.calmo) .home .nome-testata img { animation:spicca 1.1s cubic-bezier(.3,.7,.2,1) .75s both; }
+  html:not(.calmo) .home .stelline { animation:appare .8s ease 1.3s both; }
+  /* ferma finché il sipario della schermata d'apertura non si alza (o viene saltato) */
+  html.volo-on:not(.volo-via):not(.volo-sale) .home :is(.lettere b, .nome-testata img, .stelline) { animation-play-state:paused; }
+}
+@keyframes lettera { from { opacity:0; transform:translateY(.28em) rotate(-5deg); filter:blur(5px); } }
+@keyframes spicca { 0% { opacity:0; transform:translate(-40%, 25%) rotate(-14deg) scale(.8); } 60% { opacity:1; transform:translate(4%, -10%) rotate(4deg); } 100% { transform:translateY(-.04em); } }
+@keyframes appare { from { opacity:0; } }
+@keyframes galleggia { from { transform:translate(0, 0) rotate(var(--r)); } to { transform:translate(5px, -8px) rotate(calc(var(--r) + 18deg)); } }
+@keyframes scintilla { from { opacity:.25; } to { opacity:.85; } }
+
+/* ---------- comparsa allo scorrimento ---------- */
+html.js .rivela { opacity:0; transform:translateY(16px); transition:opacity .65s ease var(--ritardo, 0s), transform .65s cubic-bezier(.2,.7,.3,1) var(--ritardo, 0s); }
+html.js .rivela.visto { opacity:1; transform:none; }
+
+/* ---------- menu: filetto che scorre ---------- */
+.menu a { position:relative; border-bottom-color:transparent !important; transition:color .2s; }
+.menu a::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:currentColor; transform:scaleX(0); transform-origin:right; transition:transform .35s cubic-bezier(.2,.8,.3,1); }
+.menu a:hover::after { transform:scaleX(1); transform-origin:left; }
+.menu a[aria-current="page"]::after { transform:scaleX(1); background:var(--notte); }
+.fuori { transition:transform .25s cubic-bezier(.2,.8,.3,1); }
+a:hover > .fuori { transform:translate(2px, -2px); }
+.piede a { transition:color .2s, text-decoration-color .2s; }
+.piede li a:hover { color:#F3E3B5; }
+
+/* ---------- link «continua», frecce, indici ---------- */
+.continua::after { content:""; width:.42em; height:.42em; margin-left:.5em; border:solid currentColor; border-width:2px 2px 0 0; transform:rotate(45deg); transition:transform .3s cubic-bezier(.2,.8,.3,1); }
+.continua:hover::after { transform:translateX(4px) rotate(45deg); }
+.indice a, .numeri-mini a { transition:color .2s, transform .3s cubic-bezier(.2,.8,.3,1); }
+.indice a:hover { color:var(--notte); transform:translateX(4px); }
+.guida h2 a, .breve h3 a { background:linear-gradient(var(--ottone), var(--ottone)) 0 100% / 0 2px no-repeat; transition:background-size .45s cubic-bezier(.2,.8,.3,1); }
+.guida h2 a:hover, .breve h3 a:hover { background-size:100% 2px; text-decoration:none; }
+
+/* ---------- schede 3D: si alzano e prendono ombra ---------- */
+.breve, .passo, .numeri li, .numeri-mini li { transform-style:preserve-3d; transition:box-shadow .35s, background-color .35s; }
+@media (pointer:fine) {
+  html:not(.calmo) .breve:hover, html:not(.calmo) .numeri li:hover, html:not(.calmo) .numeri-mini li:hover {
+    background:var(--superficie); border-radius:8px; border-color:transparent !important; box-shadow:0 0 0 .7rem var(--superficie), 0 26px 44px -18px rgba(10,40,46,.35); position:relative; z-index:2; }
+  html:not(.calmo) .passo:hover { box-shadow:0 22px 40px -18px rgba(10,40,46,.35); }
+}
+
+/* ---------- bottoni lucidi ---------- */
+.bottone, .copia { position:relative; overflow:hidden; isolation:isolate; transition:transform .2s cubic-bezier(.2,.8,.3,1), box-shadow .25s, background-color .25s, border-color .25s; }
+.bottone:not(.chiaro) { background:linear-gradient(180deg, #1C5560 0%, var(--notte) 55%, var(--notte-2) 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 6px 16px -8px rgba(10,40,46,.55); }
+.bottone::before, .copia::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(105deg, transparent 35%, rgba(255,236,180,.38) 50%, transparent 65%); transform:translateX(-120%); }
+.bottone:hover, .copia:hover { transform:translateY(-1px); }
+.bottone:not(.chiaro):hover { box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 12px 24px -10px rgba(10,40,46,.6); }
+.bottone:active, .copia:active { transform:translateY(1px); }
+@media (prefers-reduced-motion:no-preference) { .bottone:hover::before, .copia:hover::before { transition:transform .8s ease; transform:translateX(120%); } }
+.copia { display:inline-flex; align-items:center; gap:.45rem; min-height:40px; margin-top:.9rem; padding:0 1rem; border:1px solid var(--filetto); border-radius:999px; background:transparent; color:var(--notte); font:600 .875rem/1 var(--ui); }
+.copia svg { width:1rem; height:1rem; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; transition:transform .35s cubic-bezier(.2,.8,.3,1); }
+.copia:hover { border-color:var(--ottone); }
+.copia:hover svg { transform:rotate(-45deg); }
+.quiz-scelta { transition:border-color .15s, background-color .15s, transform .2s cubic-bezier(.2,.8,.3,1), box-shadow .2s; }
+.quiz-scelta:hover:not([aria-disabled]) { transform:translateY(-2px); box-shadow:0 10px 20px -14px rgba(10,40,46,.5); }
+
+/* ---------- impostazioni ---------- */
+.impostazioni { display:grid; gap:2rem; margin-top:1.5rem; }
+.impostazioni fieldset { border:0; margin:0; padding:0; display:grid; gap:.6rem; }
+.impostazioni legend { font:700 1.35rem/1.2 var(--display); color:var(--notte); margin-bottom:.6rem; padding:0; }
+.impostazioni label { display:flex; align-items:center; gap:.8rem; min-height:52px; padding:.6rem 1rem; border:1px solid var(--filetto); border-radius:8px; background:var(--superficie); font:500 1rem/1.3 var(--ui); transition:border-color .2s, box-shadow .2s; }
+.impostazioni label:hover { border-color:var(--notte); }
+.impostazioni label:has(input:checked) { border-color:var(--ottone); box-shadow:0 0 0 1px var(--ottone); }
+.impostazioni input { width:1.15rem; height:1.15rem; accent-color:var(--notte); margin:0; }
+.impostazioni label span { display:inline-flex; align-items:center; gap:.55rem; }
+.impostazioni svg { width:1.2rem; height:1.2rem; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+/* ---------- tema scuro ---------- */
+:root { --superficie:#FFFFFF; }
+html.scuro { color-scheme:dark; --carta:#0F1517; --carta-2:#182125; --filetto:#2C383C; --testo:#E8EAE5; --grigio:#A3ADAD; --notte:#A9D3D6; --notte-2:#83B9BD;
+  --ottone-testo:#E2C070; --classico:#EC8B73; --umane:#A3ADEE; --stella:#3B3322; --superficie:#172024; }
+html.scuro .piede { background:#090D0E; }
+html.scuro .piede a, html.scuro .piede-nome, html.scuro .piede .avvertenza b, html.scuro ::selection { color:#F4F5F1; }
+html.scuro .occhiello { color:#C6CCC9; }
+html.scuro .quiz-punti, html.scuro.volo-on .volo { color:#F4F5F1; }
+html.scuro .volo { background:radial-gradient(110% 80% at 50% 38%, #17535D 0%, #0F3A42 48%, #0B2F36 100%); }
+html.scuro .barra { background:color-mix(in srgb, var(--carta) 88%, transparent); }
+html.scuro .breve > p:not(.meta) { color:#C6CCC9; }
+html.scuro img[src*="pegaso-chiaro"] { filter:brightness(0) invert(.9) sepia(.12); }
+html.scuro .bottone:not(.chiaro) { background:linear-gradient(180deg, #2A6E79 0%, #1A4E57 100%); color:#F4F5F1; }
+html.scuro .quiz-scelta, html.scuro .modulo-attesa { background:var(--superficie); }
+html.scuro .quiz-scelta[data-esito="giusta"] { background:#15301F; border-color:#5FAF7D; }
+html.scuro .quiz-scelta[data-esito="giusta"]::after, html.scuro .quiz-domanda[data-esito="giusta"] .quiz-esito { color:#8FD6A8; }
+html.scuro .quiz-scelta[data-esito="sbagliata"] { background:#3A1D16; border-color:#EC8B73; }
+html.scuro .quiz-scelta[data-esito="sbagliata"]::after, html.scuro .quiz-domanda[data-esito="sbagliata"] .quiz-esito { color:#F3A792; }
+html.scuro .quiz-punti { background:#1A4E57; color:#F4F5F1; }
+html.scuro .passo:hover { background:var(--superficie); }
+html.scuro .decoro { opacity:.22; }
+html.cambio-tema, html.cambio-tema *, html.cambio-tema *::before, html.cambio-tema *::after {
+  transition:background-color .55s ease, color .55s ease, border-color .55s ease, fill .55s ease, box-shadow .55s ease !important; }
+
+@media print {
+  html.js .rivela { opacity:1 !important; transform:none !important; }
+  .decoro, .scia, .avvisi, .stelline, .copia { display:none !important; }
+}
+
+/* sotto i 72rem non c'è margine libero: le decorazioni toccherebbero il testo */
+@media (max-width:72rem) { .decoro { display:none; } }
+.corpo .quiz-domande, .corpo .quiz-opzioni { padding:0; }
+.stretta > .blocco { margin-top:1.75rem; }
