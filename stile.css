@@ -334,7 +334,7 @@ details summary { cursor:pointer; min-height:44px; display:flex; align-items:cen
 .guida h2 a:hover { text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:.08em; }
 .occhiello { margin-top:1.1rem; max-width:52ch; font:italic 400 clamp(1.22rem, 2.1vw, 1.55rem)/1.36 var(--serif); color:#30363A; }
 .meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:.25rem 1.1rem; margin-top:1rem; font:500 .8125rem/1.4 var(--ui); color:var(--grigio); }
-.meta span:first-child { font-weight:700; font-size:.75rem; letter-spacing:.07em; text-transform:uppercase; }
+.meta span:first-child { font-weight:700; }
 .attacco { margin-top:1.5rem; columns:2 17rem; column-gap:2.25rem; column-rule:1px solid var(--filetto); font-size:1.0625rem; line-height:1.62; hyphens:auto; }
 .attacco::first-letter { font:700 3.55em/.8 var(--display); float:left; padding:.06em .09em 0 0; color:var(--notte); font-variation-settings:"opsz" 72; }
 .continua { display:inline-flex; align-items:center; min-height:44px; margin-top:.6rem; font:600 .9375rem/1 var(--ui); color:var(--notte); text-underline-offset:.28em; }
@@ -359,19 +359,12 @@ details summary { cursor:pointer; min-height:44px; display:flex; align-items:cen
 
 /* sotto la prima pagina: archivio e canali del Liceo */
 .sotto { display:grid; gap:3rem; padding-block:clamp(2.5rem, 6vw, 4rem) clamp(3rem, 7vw, 5rem); }
-@media (min-width:60rem) { .sotto { grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:4rem; } }
+@media (min-width:60rem) { .sotto { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:4rem; } }
 .numeri-mini { list-style:none; margin:0 0 .5rem; padding:0; }
 .numeri-mini li { display:grid; grid-template-columns:3rem 1fr auto; gap:1rem; align-items:baseline; padding:.85rem 0; border-bottom:1px solid var(--filetto); }
 .numeri-mini .n { font:800 1.9rem/1 var(--display); color:var(--notte); font-variant-numeric:lining-nums; }
 .numeri-mini a { font:600 1.1rem/1.3 var(--serif); text-decoration:none; }
 .numeri-mini a:hover { text-decoration:underline; }
-.nota-rete { margin:.9rem 0 .4rem; max-width:60ch; }
-.rete { list-style:none; margin:0; padding:0; columns:2 16rem; column-gap:2.5rem; }
-.rete li { break-inside:avoid; display:grid; gap:.1rem; padding:.75rem 0; border-bottom:1px solid var(--filetto); }
-.rete a { font:600 1.06rem/1.3 var(--serif); color:var(--notte); text-decoration:none; display:inline-flex; align-items:center; min-height:28px; }
-.rete a b { font-weight:600; }
-.rete a:hover b { text-decoration:underline; text-underline-offset:.2em; }
-.rete span:not(.vh) { font:500 .8125rem/1.4 var(--ui); color:var(--grigio); }
 
 /* piede */
 .piede-marchio { display:grid; gap:.5rem; max-width:17rem; font:500 .875rem/1.5 var(--ui); color:#B9C1BD; }
@@ -414,3 +407,121 @@ details summary { cursor:pointer; min-height:44px; display:flex; align-items:cen
 @keyframes volo-sipario { from { clip-path:inset(0 0 0 0); } to { clip-path:inset(0 0 100% 0); visibility:hidden; } }
 @keyframes volo-svanisci { to { opacity:0; visibility:hidden; } }
 @media (prefers-reduced-motion:reduce) { .volo { display:none !important; } }
+
+/* ---------- indice del numero (home e fine articolo) ---------- */
+.indice { list-style:none; margin:.4rem 0 0; padding:0; }
+.indice li { display:grid; gap:.2rem; padding:.8rem 0; border-bottom:1px solid var(--filetto); }
+.indice a { display:block; padding-block:.15rem; font:600 1.12rem/1.3 var(--serif); color:var(--testo); text-decoration:none; }
+.indice a:hover { text-decoration:underline; }
+.indice a[aria-current="page"] { color:var(--notte); }
+.indice a[aria-current="page"]::after { content:"  stai leggendo"; font:500 .8125rem var(--ui); color:var(--grigio); white-space:pre; }
+.indice-meta { display:flex; flex-wrap:wrap; gap:.2rem 1rem; font:500 .8125rem/1.4 var(--ui); color:var(--grigio); }
+.indice-meta span:first-child { font-weight:700; }
+
+/* ---------- fine articolo ---------- */
+.fine { display:grid; gap:2.25rem; max-width:40rem; margin:0 auto; padding-block:2rem clamp(3rem, 7vw, 4.5rem); border-top:2px solid var(--notte); }
+.passi { display:grid; gap:.75rem; }
+@media (min-width:40rem) { .passi { grid-template-columns:1fr 1fr; } .passo.next { grid-column:2; text-align:right; } }
+.passo { display:grid; gap:.3rem; align-content:start; min-height:44px; padding:1rem 1.1rem; border:1px solid var(--filetto); border-radius:6px; text-decoration:none; transition:border-color .2s, background-color .2s; }
+.passo:hover { border-color:var(--notte); background:#fff; }
+.passo span { font:500 .8125rem/1.3 var(--ui); color:var(--grigio); }
+.passo b { font:600 1.15rem/1.3 var(--serif); color:var(--notte); }
+.nel-numero h2 { font-size:1.45rem; color:var(--notte); }
+.nel-numero > .piccolo { margin-top:.25rem; }
+.torna { justify-self:start; margin-top:0; }
+
+/* ---------- quiz ---------- */
+.quiz-domande { list-style:none; margin:1.75rem 0 0; padding:0; counter-reset:domanda; }
+.quiz-domanda { counter-increment:domanda; padding:1.4rem 0; border-top:1px solid var(--filetto); }
+.quiz-testo { font:600 1.2rem/1.35 var(--serif); }
+.quiz-testo::before { content:counter(domanda) ". "; font-family:var(--display); color:var(--notte); }
+.quiz-opzioni { list-style:none; margin:.85rem 0 0; padding:0; display:grid; gap:.5rem; }
+.quiz-opzioni li { font:500 1rem/1.4 var(--ui); }
+.quiz-lettera { font-weight:700; color:var(--notte); min-width:1.5em; display:inline-block; }
+.quiz-scelta { width:100%; display:flex; align-items:center; gap:.4rem; min-height:48px; padding:.65rem .95rem; text-align:left; font:500 1rem/1.35 var(--ui); color:var(--testo); background:#fff; border:1px solid var(--filetto); border-radius:6px; cursor:pointer; transition:border-color .15s, background-color .15s; }
+.quiz-scelta:hover:not([aria-disabled]) { border-color:var(--notte); }
+.quiz-scelta[aria-disabled] { cursor:default; }
+.quiz-scelta[data-esito="giusta"] { background:#E4EFE7; border-color:#2C6A43; }
+.quiz-scelta[data-esito="giusta"]::after { content:"giusta"; margin-left:auto; font-weight:700; font-size:.8125rem; color:#235937; }
+.quiz-scelta[data-esito="sbagliata"] { background:#F7E5E0; border-color:var(--classico); }
+.quiz-scelta[data-esito="sbagliata"]::after { content:"la tua risposta"; margin-left:auto; font-weight:700; font-size:.8125rem; color:#8E3421; }
+.quiz-esito { min-height:1.4em; margin-top:.6rem; font:600 .98rem/1.4 var(--ui); }
+.quiz-domanda[data-esito="giusta"] .quiz-esito { color:#235937; }
+.quiz-domanda[data-esito="sbagliata"] .quiz-esito { color:#8E3421; }
+.quiz-domanda details { margin-top:.25rem; border-top:0; }
+.quiz-domanda details summary { color:var(--notte); }
+.quiz-domanda details p { font-size:1rem; padding-bottom:.4rem; }
+.quiz-punti { margin-top:1rem; padding:1rem 1.2rem; border-radius:6px; background:var(--notte); color:var(--carta); font:600 1.05rem/1.4 var(--ui); }
+.quiz-soluzioni { margin-top:2.5rem; padding-top:1rem; border-top:2px solid var(--notte); }
+.quiz-soluzioni h2 { margin-top:0; }
+.quiz-soluzioni ol { padding-left:1.2rem; display:grid; gap:.5rem; }
+
+/* ---------- manda uno spunto ---------- */
+.pagina.stretta { max-width:50rem; padding-bottom:clamp(3rem, 7vw, 5rem); }
+.allerta { margin:2rem 0 2.5rem; padding:1.4rem 1.5rem 1.5rem; border:2px solid var(--classico); border-radius:6px; background:#FBF0EC; }
+.allerta h2 { font:700 1.3rem/1.25 var(--ui); letter-spacing:0; color:#7A2C1C; font-variation-settings:normal; }
+.allerta p { margin-top:.6rem; }
+.allerta ul { margin:.9rem 0 0; padding-left:1.15rem; display:grid; gap:.55rem; }
+.allerta a { font-weight:700; color:#7A2C1C; }
+.sezione-modulo h2 { font-size:1.6rem; color:var(--notte); margin-bottom:.6rem; }
+.modulo { display:block; width:100%; height:1500px; margin-top:1.25rem; border:1px solid var(--filetto); border-radius:6px; background:#fff; }
+.modulo-attesa { margin-top:1.25rem; padding:1.4rem 1.5rem; border-radius:6px; background:var(--carta-2); display:grid; gap:.4rem; }
+
+/* ---------- 404 ---------- */
+.non-trovata { display:grid; gap:1.2rem; max-width:40rem; padding-block:clamp(3rem, 10vw, 7rem); }
+.non-trovata h1 { font:700 clamp(2.6rem, 7vw, 4.6rem)/1 var(--display); letter-spacing:-.025em; color:var(--notte); }
+.azioni { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:.5rem; }
+
+/* ---------- piede su quattro colonne ---------- */
+@media (min-width:52rem) { .piede .pagina { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (min-width:72rem) { .piede .pagina { grid-template-columns:minmax(0,15rem) minmax(0,10rem) minmax(0,1fr) minmax(0,20rem); } }
+
+/* ---------- telefono: la testata lascia spazio al titolo ---------- */
+.stampa-qr { display:none; }
+@media (max-width:50rem) {
+  .home .barra .marchio { display:none; }
+  .home .menu { border-top:0; }
+}
+@media (max-width:40rem) {
+  .menu { gap:1.1rem; }
+  .menu .liceo { display:none; }
+  .striscia { padding:.2rem 0; }
+  .striscia .luogo { display:none; }
+  .striscia-link { width:100%; justify-content:space-between; gap:.75rem; }
+  .striscia a { font-size:.75rem; min-height:32px; }
+  .targa { padding-block:.85rem .6rem; }
+  .folio { justify-content:space-between; padding:.45rem 0 .4rem; font-size:.75rem; }
+  .folio .tre-indirizzi { padding-top:.35rem; gap:.9rem; }
+  .prima { padding-top:1.25rem; }
+}
+
+/* ---------- stampa: la prima pagina su un foglio A4 da bacheca ---------- */
+@media print {
+  @page { size:A4; margin:12mm; }
+  html { font-size:11px; }
+  body { background:#fff; color:#000; }
+  .barra, .volo, .piede, .salta, .progresso, .sotto, .continua, .fine, .quiz-punti, .striscia { display:none !important; }
+  .pagina { max-width:none; padding:0; }
+  a { color:inherit; text-decoration:none; }
+  .targa { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important; padding-block:2mm 3mm !important; }
+  .orecchio { display:block !important; font-size:9pt; }
+  .nome-testata span { font-size:46pt; }
+  .nome-testata img { height:40pt; }
+  .folio { justify-content:space-between !important; font-size:8.5pt; }
+  .folio .tre-indirizzi { order:0 !important; width:auto !important; border:0 !important; padding-top:3px !important; }
+  .prima { grid-template-columns:minmax(0,2fr) minmax(0,1fr); padding-block:5mm; break-inside:avoid; }
+  .prima .guida { padding-right:6mm; }
+  .prima .spalla { margin:0; padding:0 0 0 6mm; border-top:0; border-left:1px solid #999; }
+  .guida h2 { font-size:30pt; }
+  .occhiello { font-size:12.5pt; }
+  .attacco { font-size:10pt; columns:2; }
+  .breve h3 { font-size:14pt; }
+  .breve > p:not(.meta) { font-size:9.5pt; }
+  .fascia { grid-template-columns:repeat(2, minmax(0,1fr)); break-inside:avoid; }
+  .fascia .breve { padding:3mm 4mm 3mm 0; }
+  .fascia .breve + .breve { padding-left:4mm; border-top:0; border-left:1px solid #999; }
+  .home .stampa-qr { display:flex; align-items:center; gap:6mm; margin-top:5mm; padding-top:4mm; border-top:2px solid #000; break-inside:avoid; }
+  .stampa-qr img { width:34mm; height:34mm; }
+  .stampa-qr p { font:11pt/1.45 var(--ui); max-width:110mm; }
+  .stampa-qr b { display:block; font:400 20pt/1.1 var(--gotico); margin-bottom:1.5mm; }
+}

@@ -1,0 +1,29 @@
+{
+ "name": "Il Pegaso",
+ "short_name": "Il Pegaso",
+ "description": "Il Pegaso, il giornale degli studenti del Liceo Casardi di Barletta. Esce ogni domenica alle 18.",
+ "lang": "it",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F4F5F1",
+ "theme_color": "#0F3A42",
+ "icons": [
+  {
+   "src": "img/icona-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icona-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icona-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
