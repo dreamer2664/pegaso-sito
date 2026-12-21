@@ -274,11 +274,15 @@ details summary { cursor:pointer; min-height:44px; display:flex; align-items:cen
 .tabella th { text-align:left; border-bottom:2px solid var(--notte); padding:.5rem .75rem .5rem 0; }
 .tabella td { border-bottom:1px solid var(--filetto); padding:.6rem .75rem .6rem 0; vertical-align:top; }
 
+/* ---------- testata gotica (D-2026-005) ---------- */
+@font-face { font-family:"UnifrakturMaguntia"; src:url("font/UnifrakturMaguntia-Book.ttf") format("truetype"); font-weight:400; font-display:block; }
+:root { --gotico:"UnifrakturMaguntia", "Bodoni Moda", Georgia, serif; }
+
 /* ---------- utilità ---------- */
 .vh { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
 .fuori { display:inline-block; width:.68em; height:.68em; margin-left:.3em; vertical-align:.02em; flex:none; opacity:.7; }
-.marchio span { letter-spacing:-.005em; font-variation-settings:"opsz" 48; }
-.marchio span i, .nome-testata i, .piede-nome i, .volo-nome i { font-style:normal; font-weight:500; margin-right:.04em; }
+.marchio span { font:400 1.7rem/1 var(--gotico); letter-spacing:0; font-variation-settings:normal; font-synthesis:none; }
+.marchio span i, .nome-testata i, .piede-nome i, .volo-nome i { font-style:normal; font-weight:400; margin-right:.02em; }
 .home .barra { border-bottom-color:transparent; }
 @supports (animation-timeline: scroll()) {
   /* in prima pagina il marchio piccolo compare solo quando la testata grande esce dallo schermo */
@@ -300,8 +304,8 @@ details summary { cursor:pointer; min-height:44px; display:flex; align-items:cen
 .orecchio.destra { justify-self:end; text-align:right; }
 .nome-testata { margin:0; font-size:inherit; line-height:1; }
 .nome-testata a { display:flex; align-items:center; gap:clamp(.55rem, 1.6vw, 1.2rem); color:var(--notte); text-decoration:none; }
-.nome-testata img { height:clamp(3.1rem, 8.5vw, 5.7rem); width:auto; transform:translateY(-.06em); }
-.nome-testata span { font:800 clamp(3.3rem, 11.5vw, 6rem)/.88 var(--display); font-variation-settings:"opsz" 96; letter-spacing:-.012em; white-space:nowrap; }
+.nome-testata img { height:clamp(3.1rem, 8.5vw, 5.6rem); width:auto; transform:translateY(-.04em); }
+.nome-testata span { font:400 clamp(3.5rem, 12.5vw, 6.6rem)/1 var(--gotico); font-synthesis:none; letter-spacing:0; white-space:nowrap; padding-bottom:.06em; }
 .folio { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.4rem 1.5rem; padding:.6rem 0 .55rem; border-top:3px solid var(--testo); border-bottom:1px solid var(--testo); box-shadow:inset 0 2px 0 var(--carta), inset 0 3px 0 var(--testo); font:600 .8125rem/1.3 var(--ui); letter-spacing:.02em; color:var(--testo); font-variant-numeric:lining-nums; }
 .folio > span:first-child { padding-top:3px; }
 .tre-indirizzi { display:flex; gap:1.1rem; flex-wrap:wrap; padding-top:3px; }
@@ -372,7 +376,7 @@ details summary { cursor:pointer; min-height:44px; display:flex; align-items:cen
 /* piede */
 .piede-marchio { display:grid; gap:.5rem; max-width:17rem; font:500 .875rem/1.5 var(--ui); color:#B9C1BD; }
 .piede-marchio img { height:3.4rem; }
-.piede-nome { font:800 1.7rem/1 var(--display); color:var(--carta); font-variation-settings:"opsz" 48; margin-top:.35rem; }
+.piede-nome { font:400 2.1rem/1 var(--gotico); font-synthesis:none; color:var(--carta); margin-top:.35rem; }
 .piede nav h2 { font:600 .75rem/1 var(--ui); letter-spacing:.12em; text-transform:uppercase; color:#9FB0AA; margin-bottom:.9rem; }
 .piede nav ul { display:block; columns:2 11rem; column-gap:2rem; }
 .piede nav li { break-inside:avoid; padding-block:.3rem; }
@@ -396,13 +400,13 @@ details summary { cursor:pointer; min-height:44px; display:flex; align-items:cen
 .volo-anello { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); overflow:visible; }
 .volo-anello circle { fill:none; stroke:var(--ottone); stroke-width:1.1; stroke-dasharray:1; stroke-dashoffset:1; animation:volo-traccia 1.35s cubic-bezier(.16,1,.3,1) .1s forwards; }
 .volo-pegaso { width:64%; height:auto; clip-path:inset(100% 0 0 0); transform:translateY(16%); filter:blur(8px); animation:volo-sorgi 1.15s cubic-bezier(.16,1,.3,1) .4s forwards; }
-.volo-nome { margin-top:1.5rem; padding-inline:.25em; font:800 clamp(2.5rem, 9vw, 3.8rem)/1.05 var(--display); font-variation-settings:"opsz" 96; letter-spacing:.2em; white-space:nowrap; clip-path:inset(0 100% 0 0); animation:volo-nome 1.05s cubic-bezier(.16,1,.3,1) .95s forwards; }
+.volo-nome { margin-top:1.4rem; padding-inline:.25em; font:400 clamp(3rem, 11vw, 4.6rem)/1.1 var(--gotico); font-synthesis:none; letter-spacing:.2em; white-space:nowrap; clip-path:inset(0 100% 0 0); animation:volo-nome 1.05s cubic-bezier(.16,1,.3,1) .95s forwards; }
 .volo-sotto { position:relative; margin-top:1rem; padding-top:1rem; font:600 .75rem/1 var(--ui); letter-spacing:.24em; text-transform:uppercase; color:#C3CEC9; opacity:0; animation:volo-appari .7s ease-out 1.45s forwards; }
 .volo-sotto::before { content:""; position:absolute; top:0; left:50%; width:3.5rem; height:1px; background:var(--ottone); transform:translateX(-50%) scaleX(0); animation:volo-filo .9s cubic-bezier(.16,1,.3,1) 1.3s forwards; }
 .volo-via .volo { animation:volo-svanisci .3s ease-out forwards; }
 @keyframes volo-traccia { to { stroke-dashoffset:0; } }
 @keyframes volo-sorgi { to { clip-path:inset(0 0 0 0); transform:none; filter:blur(0); } }
-@keyframes volo-nome { to { clip-path:inset(0 0 0 0); letter-spacing:-.01em; } }
+@keyframes volo-nome { to { clip-path:inset(0 0 0 0); letter-spacing:0; } }
 @keyframes volo-appari { to { opacity:1; } }
 @keyframes volo-filo { to { transform:translateX(-50%) scaleX(1); } }
 @keyframes volo-stelle { 0% { opacity:0; } 60% { opacity:.95; } 100% { opacity:.75; } }
