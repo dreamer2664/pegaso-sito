@@ -1,6 +1,6 @@
 # Il Pegaso
 
-Il Pegaso è il giornale digitale degli studenti del Liceo "A. Casardi" di Barletta. Esce ogni domenica.
+Il Pegaso è il giornale digitale degli studenti del Liceo "A. Casardi" di Barletta. Esce ogni domenica alle 18.
 
 **Il sito:** l'indirizzo del sito su Google Sites arriva a breve
 
