@@ -1,7 +1,7 @@
 {
  "name": "Il Pegaso",
  "short_name": "Il Pegaso",
- "description": "Il giornale degli studenti del Liceo Casardi di Barletta. Il Pegaso esce ogni sabato, dalle 18:00 alle 19:00.",
+ "description": "Il giornale degli studenti del Liceo Casardi di Barletta. Il Pegaso esce ogni sabato, dalle 18:00 alle 20:00.",
  "lang": "it",
  "start_url": "./",
  "scope": "./",
