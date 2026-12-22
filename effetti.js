@@ -40,7 +40,14 @@
   /* ---------- copia il link, feed, modulo spunti ---------- */
   document.querySelectorAll("[data-copia]").forEach(function (b) {
     b.hidden = false;
-    b.addEventListener("click", function () { copia(location.href.split("#")[0], "Link copiato: incollalo dove vuoi."); });
+    var link = location.href.split("#")[0], condivide = navigator.share && !mouse;
+    if (condivide) b.querySelector("span").textContent = "Condividi";
+    b.addEventListener("click", function () {
+      if (!condivide) return copia(link, "Link copiato: incollalo dove vuoi.");
+      navigator.share({ title: document.title, url: link }).catch(function (err) {
+        if (err.name !== "AbortError") copia(link, "Link copiato: incollalo dove vuoi.");
+      });
+    });
   });
   document.querySelectorAll("[data-feed]").forEach(function (a) {
     a.addEventListener("click", function (ev) {
@@ -58,15 +65,20 @@
   var scuroTel = matchMedia("(prefers-color-scheme: dark)");
   function leggi(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
   function salva(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  /* la barra del browser prende il colore della carta, anche con un tema scelto a mano */
+  function coloreBarra() {
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = h.classList.contains("scuro") ? "#0F1517" : "#F4F5F1"; });
+  }
   function applicaTema(animato) {
     var t = leggi("pegaso-tema", "auto"), scuro = t === "scuro" || (t === "auto" && scuroTel.matches);
     if (scuro === h.classList.contains("scuro")) return;
-    var cambia = function () { h.classList.toggle("scuro", scuro); };
+    var cambia = function () { h.classList.toggle("scuro", scuro); coloreBarra(); };
     if (animato && !calmo()) {
       h.classList.add("cambio-tema"); cambia();
       setTimeout(function () { h.classList.remove("cambio-tema"); }, 650);
     } else cambia();
   }
+  coloreBarra();
   scuroTel.addEventListener("change", function () { applicaTema(true); });
   var form = document.querySelector("[data-impostazioni]");
   if (form) {
@@ -75,7 +87,7 @@
     form.addEventListener("change", function (ev) {
       if (ev.target.name === "tema") {
         salva("pegaso-tema", ev.target.value); applicaTema(true);
-        avviso({ auto: "Il tema segue il telefono.", chiaro: "Tema chiaro attivo.", scuro: "Tema scuro attivo." }[ev.target.value]);
+        avviso({ auto: "Il tema segue il dispositivo.", chiaro: "Tema chiaro attivo.", scuro: "Tema scuro attivo." }[ev.target.value]);
       } else {
         salva("pegaso-effetti", ev.target.value); h.classList.toggle("calmo", ev.target.value === "no");
         avviso(ev.target.value === "no" ? "Effetti ridotti: niente stelline né movimenti." : "Effetti attivi. Ricarica la pagina per vederli tutti.");
@@ -96,7 +108,7 @@
   if (calmo()) return;
 
   /* ---------- comparsa allo scorrimento ---------- */
-  var DA_MOSTRARE = ".guida, .breve, .blocco, .indice li, .numeri li, .numeri-mini li, .passo, .nel-numero, .quiz-domanda, .intestazione, .circolari li, .impostazioni fieldset, .sezione-modulo";
+  var DA_MOSTRARE = ".breve, .blocco, .agenda-prima, .invito-spunto, .copertina, .numeri-mini li, .passo, .quiz-domanda, .circolari li, .impostazioni fieldset, .sezione-modulo";
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (voci) {
       voci.forEach(function (v) { if (v.isIntersecting) { v.target.classList.add("visto"); io.unobserve(v.target);

@@ -1,9 +1,9 @@
 /* PEGASO – prototipo del sito. Colori e caratteri: DESIGN.md */
-@font-face { font-family:"Bodoni Moda"; src:url("font/BodoniModa.ttf") format("truetype"); font-weight:400 900; font-display:swap; }
-@font-face { font-family:"Bodoni Moda"; src:url("font/BodoniModa-Italic.ttf") format("truetype"); font-style:italic; font-weight:400 900; font-display:swap; }
-@font-face { font-family:"Newsreader"; src:url("font/Newsreader.ttf") format("truetype"); font-weight:200 800; font-display:swap; }
-@font-face { font-family:"Newsreader"; src:url("font/Newsreader-Italic.ttf") format("truetype"); font-style:italic; font-weight:200 800; font-display:swap; }
-@font-face { font-family:"Instrument Sans"; src:url("font/InstrumentSans.ttf") format("truetype"); font-weight:400 700; font-display:swap; }
+@font-face { font-family:"Bodoni Moda"; src:url("font/BodoniModa.woff2") format("woff2"); font-weight:400 900; font-display:swap; }
+@font-face { font-family:"Bodoni Moda"; src:url("font/BodoniModa-Italic.woff2") format("woff2"); font-style:italic; font-weight:400 900; font-display:swap; }
+@font-face { font-family:"Newsreader"; src:url("font/Newsreader.woff2") format("woff2"); font-weight:200 800; font-display:swap; }
+@font-face { font-family:"Newsreader"; src:url("font/Newsreader-Italic.woff2") format("woff2"); font-style:italic; font-weight:200 800; font-display:swap; }
+@font-face { font-family:"Instrument Sans"; src:url("font/InstrumentSans.woff2") format("woff2"); font-weight:400 700; font-display:swap; }
 
 :root {
   --notte:#0F3A42; --notte-2:#0B2F36; --carta:#F4F5F1; --carta-2:#E8EBE5; --filetto:#CDD3CC;
@@ -275,7 +275,7 @@ details summary { cursor:pointer; min-height:44px; display:flex; align-items:cen
 .tabella td { border-bottom:1px solid var(--filetto); padding:.6rem .75rem .6rem 0; vertical-align:top; }
 
 /* ---------- testata gotica (D-2026-005) ---------- */
-@font-face { font-family:"UnifrakturMaguntia"; src:url("font/UnifrakturMaguntia-Book.ttf") format("truetype"); font-weight:400; font-display:block; }
+@font-face { font-family:"UnifrakturMaguntia"; src:url("font/UnifrakturMaguntia-Book.woff2") format("woff2"); font-weight:400; font-display:block; }
 :root { --gotico:"UnifrakturMaguntia", "Bodoni Moda", Georgia, serif; }
 
 /* ---------- utilità ---------- */
@@ -453,10 +453,9 @@ details summary { cursor:pointer; min-height:44px; display:flex; align-items:cen
 .quiz-soluzioni ol { padding-left:1.2rem; display:grid; gap:.5rem; }
 
 /* ---------- manda uno spunto ---------- */
-.pagina.stretta { max-width:50rem; padding-bottom:clamp(3rem, 7vw, 5rem); }
 .sezione-modulo h2 { font-size:1.6rem; color:var(--notte); margin-bottom:.6rem; }
-.modulo { display:block; width:100%; height:2000px; margin-top:1.25rem; border:1px solid var(--filetto); border-radius:6px; background:#fff; }
-@media (min-width:40rem) { .modulo { height:1560px; } }
+.modulo { display:block; width:100%; height:1680px; border:1px solid var(--filetto); border-radius:6px; background:#fff; }
+@media (min-width:40rem) { .modulo { height:1400px; } }
 .modulo-attesa { margin-top:1.25rem; padding:1.4rem 1.5rem; border-radius:6px; background:var(--carta-2); display:grid; gap:.4rem; }
 
 /* ---------- 404 ---------- */
@@ -535,8 +534,8 @@ details summary { cursor:pointer; min-height:44px; display:flex; align-items:cen
   html { cursor:url("img/cursore-freccia.svg") 5 4, url("img/cursore-freccia.png") 5 4, auto; }
   html:active { cursor:url("img/cursore-freccia-premuta.svg") 5 4, url("img/cursore-freccia-premuta.png") 5 4, auto; }
   main :is(p, h1, h2, h3, li, blockquote, td, th, legend, time), .piede p, input[type="text"], textarea { cursor:url("img/cursore-testo.svg") 15 15, url("img/cursore-testo.png") 15 15, text; }
-  :is(a, button, summary, label, .breve, .numeri li, .numeri-mini li), :is(a, button, summary, label, .breve, .numeri li, .numeri-mini li) :is(*, p, h3, time) { cursor:url("img/cursore-mano.svg") 11 4, url("img/cursore-mano.png") 11 4, pointer; }
-  :is(a, button, summary, label, .breve, .numeri li, .numeri-mini li):active, :is(a, button, summary, label, .breve, .numeri li, .numeri-mini li):active :is(*, p, h3, time) { cursor:url("img/cursore-mano-premuta.svg") 11 5, url("img/cursore-mano-premuta.png") 11 5, pointer; }
+  :is(a, button, summary, label, .breve, .numeri-mini li), :is(a, button, summary, label, .breve, .numeri-mini li) :is(*, p, h3, time) { cursor:url("img/cursore-mano.svg") 11 4, url("img/cursore-mano.png") 11 4, pointer; }
+  :is(a, button, summary, label, .breve, .numeri-mini li):active, :is(a, button, summary, label, .breve, .numeri-mini li):active :is(*, p, h3, time) { cursor:url("img/cursore-mano-premuta.svg") 11 5, url("img/cursore-mano-premuta.png") 11 5, pointer; }
   html:root :is([data-copia], [data-feed]), html:root :is([data-copia], [data-feed]) * { cursor:url("img/cursore-copia.svg") 5 4, url("img/cursore-copia.png") 5 4, copy; }
   html:root button.quiz-scelta[aria-disabled], html:root button.quiz-scelta[aria-disabled] * { cursor:url("img/cursore-vietato.svg") 15 15, url("img/cursore-vietato.png") 15 15, not-allowed; }
   html.volo-on .volo, html.volo-on .volo * { cursor:url("img/cursore-attesa.svg") 15 15, url("img/cursore-attesa.png") 15 15, progress; }
@@ -610,7 +609,7 @@ a:hover > .fuori { transform:translate(2px, -2px); }
 @media (hover:hover) {
   .breve:hover, .passo:hover { translate:0 -4px; border-color:var(--ottone); box-shadow:0 18px 30px -20px rgba(10,40,46,.5), 0 4px 10px -6px rgba(10,40,46,.18); }
   .breve:hover .vai { background:var(--notte); border-color:var(--notte); stroke:var(--carta); translate:3px 0; }
-  :is(.numeri, .numeri-mini) li:hover a { background-size:100% 2px; }
+  .numeri-mini li:hover a { background-size:100% 2px; }
   .breve:hover h3 a { color:var(--notte); }
 }
 .breve:active, .passo:active { translate:0 -1px; box-shadow:0 6px 12px -10px rgba(10,40,46,.5); }
@@ -621,9 +620,9 @@ a:hover > .fuori { transform:translate(2px, -2px); }
 .passo.prev:hover span::before { translate:-3px 0; }
 .passo.next:hover span::after { translate:3px 0; }
 /* negli elenchi dei numeri la riga intera è il link */
-.numeri li, .numeri-mini li { position:relative; }
-:is(.numeri, .numeri-mini) a::after { content:""; position:absolute; inset:0; }
-:is(.numeri, .numeri-mini) a { text-decoration:none; background:linear-gradient(var(--ottone), var(--ottone)) 0 100% / 0 2px no-repeat; transition:background-size .45s cubic-bezier(.2,.8,.3,1); }
+.numeri-mini li { position:relative; }
+.numeri-mini a::after { content:""; position:absolute; inset:0; }
+.numeri-mini a { text-decoration:none; background:linear-gradient(var(--ottone), var(--ottone)) 0 100% / 0 2px no-repeat; transition:background-size .45s cubic-bezier(.2,.8,.3,1); }
 
 /* ---------- bottoni lucidi ---------- */
 .bottone, .copia { position:relative; overflow:hidden; isolation:isolate; transition:transform .2s cubic-bezier(.2,.8,.3,1), box-shadow .25s, background-color .25s, border-color .25s; }
@@ -662,7 +661,7 @@ html.scuro .quiz-punti, html.scuro.volo-on .volo { color:#F4F5F1; }
 html.scuro .volo { background:radial-gradient(110% 80% at 50% 38%, #17535D 0%, #0F3A42 48%, #0B2F36 100%); }
 html.scuro .barra { background:color-mix(in srgb, var(--carta) 88%, transparent); }
 html.scuro .breve > p:not(.meta) { color:#C6CCC9; }
-html.scuro img[src*="pegaso-chiaro"] { filter:brightness(0) invert(.9) sepia(.12); }
+html.scuro img[src$="-chiaro.svg"] { filter:brightness(0) invert(.9) sepia(.12); }
 html.scuro .bottone:not(.chiaro) { background:linear-gradient(180deg, #2A6E79 0%, #1A4E57 100%); color:#F4F5F1; }
 html.scuro .quiz-scelta, html.scuro .modulo-attesa { background:var(--superficie); }
 html.scuro .quiz-scelta[data-esito="giusta"] { background:#15301F; border-color:#5FAF7D; }
@@ -682,14 +681,13 @@ html.cambio-tema, html.cambio-tema *, html.cambio-tema *::before, html.cambio-te
 /* sotto i 72rem non c'è margine libero: le decorazioni toccherebbero il testo */
 @media (max-width:72rem) { .decoro { display:none; } }
 .corpo .quiz-domande, .corpo .quiz-opzioni { padding:0; }
-.stretta > .blocco { margin-top:1.75rem; }
 
 /* si stampa sempre in chiaro e senza animazioni a metà */
 @media print {
   *, *::before, *::after { animation:none !important; transition:none !important; }
   html.scuro { color-scheme:light; --carta:#FFF; --carta-2:#E8EBE5; --filetto:#CDD3CC; --testo:#1B1D20; --grigio:#596064; --notte:#0F3A42; --notte-2:#0B2F36; --ottone-testo:#7F5B14; --classico:#B0432C; --umane:#3D4C9A; --superficie:#FFF; }
   html.scuro .occhiello, html.scuro .breve > p:not(.meta) { color:#30363A; }
-  html.scuro img[src*="pegaso-chiaro"] { filter:none; }
+  html.scuro img[src$="-chiaro.svg"] { filter:none; }
 }
 
 /* ---------- foto (scripts/foto.py) ---------- */
@@ -706,12 +704,180 @@ html.cambio-tema, html.cambio-tema *, html.cambio-tema *::before, html.cambio-te
 }
 .scatto { overflow:hidden; background:var(--carta-2); }
 .scatto img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
-.guida .scatto { margin-top:1.25rem; aspect-ratio:4 / 3; border-radius:6px; }
+.guida .scatto { margin-top:1.25rem; aspect-ratio:3 / 2; border-radius:6px; }
 .breve .scatto { aspect-ratio:3 / 2; margin:-1.25rem -1.35rem .5rem; border-radius:5px 5px 0 0; }
 .breve:has(.scatto) { grid-template-rows:auto auto 1fr auto; }
-.spalla .breve .scatto { aspect-ratio:9 / 4; }
-@media (max-width:62rem) { .guida .scatto, .spalla .breve .scatto { aspect-ratio:3 / 2; } }
+@media (max-width:62rem) { .guida .scatto { aspect-ratio:3 / 2; } }
 @media (min-width:46rem) { .fascia:has(> :nth-child(6):last-child) { grid-template-columns:repeat(3, minmax(0,1fr)); } }
 .a-lato li { overflow-wrap:anywhere; }
 html.scuro .foto img, html.scuro .scatto img { filter:brightness(.9); }
 @media print { .breve .scatto { display:none; } .foto, .guida .scatto { break-inside:avoid; } .foto img { max-height:90mm; } }
+
+/* =====================================================================
+   Rifinitura del 22 dicembre 2026 (D-2026-009)
+   ===================================================================== */
+a, button, summary, label { touch-action:manipulation; }
+.pagina > .intestazione { margin-bottom:clamp(1.75rem, 4vw, 2.75rem); }
+main > .pagina { padding-bottom:clamp(2.5rem, 6vw, 4.5rem); }
+.home main > .pagina { padding-bottom:0; }
+.breve h2 { font:700 clamp(1.4rem, 2.1vw, 1.65rem)/1.1 var(--display); letter-spacing:-.014em; }
+
+/* ---------- schede: verticali con la foto sopra, o in riga con la foto a sinistra ---------- */
+.breve.riga { grid-template-columns:clamp(6.5rem, 30%, 9rem) minmax(0,1fr); grid-template-rows:auto 1fr auto; column-gap:1.1rem; padding:0 1.1rem 0 0; overflow:hidden; }
+.breve.riga .scatto { position:relative; grid-row:1 / -1; margin:0; aspect-ratio:auto; min-height:8.5rem; border-radius:5px 0 0 5px; }
+.breve.riga .scatto img { position:absolute; inset:0; }
+.breve.riga > :not(.scatto, .vai) { grid-column:2; }
+.breve.riga :is(h2, h3) { padding-top:1rem; font-size:1.35rem; }
+.breve.riga > p:not(.meta) { font-size:.95rem; line-height:1.4; }
+.breve.riga .meta { margin:0; padding-bottom:.7rem; }
+.breve.riga .vai { bottom:.8rem; }
+
+@media (min-width:62rem) {
+  /* la spalla è alta quanto l'apertura: la foto della prima scheda prende lo spazio che resta */
+  .prima .spalla { grid-template-rows:minmax(0,1fr) auto auto; align-content:stretch; }
+  .prima .spalla > .breve:first-child { grid-template-rows:minmax(11rem,1fr) auto auto auto; }
+  .prima .spalla > .breve:first-child .scatto { position:relative; aspect-ratio:auto; }
+  .prima .spalla > .breve:first-child .scatto img { position:absolute; inset:0; }
+}
+
+/* ---------- sezioni di servizio: agenda, circolari, quiz ---------- */
+.servizio { display:grid; gap:2rem; padding-block:clamp(1.75rem, 4vw, 2.5rem); border-bottom:1px solid var(--testo); }
+.servizio-altri { display:grid; gap:1rem; align-content:start; }
+@media (min-width:62rem) { .servizio.doppio { grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:2.75rem; } .servizio-altri { align-content:stretch; } }
+.agenda-prima h2 { font:700 clamp(1.7rem, 3vw, 2.2rem)/1.05 var(--display); letter-spacing:-.018em; }
+.agenda-prima h2 a { text-decoration:none; display:inline-block; padding-block:.35rem; }
+.agenda-prima h2 a:hover { text-decoration:underline; text-decoration-thickness:2px; }
+.agenda-dentro { display:grid; gap:1rem 1.75rem; margin-top:.75rem; }
+.agenda-dentro .scatto { border-radius:6px; aspect-ratio:2 / 1; }
+@media (min-width:46rem) { .agenda-dentro { grid-template-columns:14rem minmax(0,1fr); } .agenda-dentro .scatto { position:relative; aspect-ratio:auto; } .agenda-dentro .scatto img { position:absolute; inset:0; } }
+.agenda li { grid-template-columns:3rem 1fr; }
+.agenda li:first-child { padding-top:0; } .agenda li:last-child { border-bottom:0; padding-bottom:0; }
+.agenda .giorno { display:grid; justify-items:center; font:600 .75rem/1.2 var(--ui); color:var(--grigio); }
+.agenda .giorno b { font:700 1.9rem/1 var(--display); color:var(--notte); font-variant-numeric:lining-nums; }
+.agenda p { font-size:1rem; } .agenda p b { display:block; font:600 .875rem/1.4 var(--ui); }
+
+/* ---------- invito a mandare uno spunto ---------- */
+.sotto.con-numeri { align-items:start; }
+.sotto:not(.con-numeri) { grid-template-columns:minmax(0,1fr); }
+.invito-spunto { display:grid; gap:1rem; justify-items:start; }
+.invito-spunto h2 { font-size:clamp(1.7rem, 3.4vw, 2.5rem); color:var(--notte); max-width:22ch; }
+.invito-spunto p { max-width:52ch; }
+@media (min-width:52rem) { .sotto:not(.con-numeri) .invito-spunto { grid-template-columns:minmax(0,1fr) auto; column-gap:3rem; align-items:center; } .sotto:not(.con-numeri) .invito-spunto .bottone { grid-column:2; grid-row:1 / span 2; } }
+
+/* ---------- articolo ---------- */
+.articolo header h1 { margin-top:0; }
+.riga-firma { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem 1.5rem; margin-top:1.25rem; padding-top:.75rem; border-top:1px solid var(--filetto); }
+.riga-firma .firma, .riga-firma .copia { margin:0; }
+.riga-firma .firma b { font-weight:700; margin-right:.6rem; }
+.copia { min-height:44px; } .copia:hover svg { transform:translateY(-2px); }
+.articolo header .foto { margin-top:1.25rem; }
+@media (min-width:64rem) {
+  .articolo header .foto { width:54rem; max-width:none; margin-inline:-7rem; }
+  .articolo header .foto figcaption { padding-inline:7rem; }
+}
+.a-lato ul { list-style:none; padding:0; display:grid; gap:.15rem; font:500 .875rem/1.4 var(--ui); color:var(--grigio); }
+.a-lato li { padding:.55rem 0; border-top:1px solid var(--filetto); overflow-wrap:break-word; hyphens:none; }
+.a-lato a { display:inline-block; color:var(--testo); }
+.a-lato h2 { margin-bottom:.5rem; }
+.fine { max-width:54rem; }
+.passo.con-foto { grid-template-columns:5.5rem minmax(0,1fr); column-gap:1rem; grid-template-rows:auto 1fr; }
+.passo .scatto { grid-row:1 / -1; aspect-ratio:1; border-radius:4px; }
+.passo.next.con-foto { text-align:left; }
+@media (min-width:46rem) { .nel-numero .indice { columns:2; column-gap:2.5rem; } .nel-numero .indice li { break-inside:avoid; } }
+
+/* ---------- archivio: ogni numero è una copertina ---------- */
+.copertine { list-style:none; margin:0; padding:0; display:grid; gap:clamp(2rem, 5vw, 3.5rem); }
+.copertina { display:grid; gap:1.25rem 2.5rem; padding-bottom:clamp(2rem, 5vw, 3.5rem); border-bottom:1px solid var(--filetto); }
+.copertina:last-child { border-bottom:0; padding-bottom:0; }
+.copertina .scatto { aspect-ratio:3 / 2; border-radius:6px; }
+@media (min-width:58rem) { .copertina { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); } }
+.copertina-data { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; font:600 .875rem/1.4 var(--ui); color:var(--grigio); }
+.copertina-data span:first-child { color:var(--notte); font-weight:700; }
+.copertina .stato { font:600 .8125rem/1 var(--ui); padding:.4rem .7rem; border-radius:999px; background:var(--notte); color:var(--carta); }
+.copertina h2 { margin-top:.5rem; font-size:clamp(2rem, 4.5vw, 3.2rem); line-height:1; color:var(--notte); }
+.copertina h2 a { text-decoration:none; } .copertina h2 a:hover { text-decoration:underline; text-decoration-thickness:2px; }
+.copertina ul { list-style:none; margin:1rem 0 .5rem; padding:0; }
+.copertina li { border-top:1px solid var(--filetto); }
+.copertina li a { display:block; padding:.65rem 0; font:600 1.05rem/1.35 var(--serif); text-decoration:none; }
+.copertina li a:hover { color:var(--notte); text-decoration:underline; }
+
+/* ---------- pagine con una nota a lato: circolari, spunto ---------- */
+.con-lato { display:grid; gap:2.5rem 4rem; }
+@media (min-width:60rem) { .con-lato { grid-template-columns:minmax(0,1fr) 18rem; align-items:start; } .lato-note { position:sticky; top:5.5rem; } }
+@media (max-width:60rem) { .lato-note { order:-1; } .lato-note[aria-labelledby="t-cerchi"] { order:0; } }
+.lato-note h2 { font:700 1.35rem/1.2 var(--display); color:var(--notte); }
+.lato-note ul { list-style:none; margin:.6rem 0 0; padding:0; font-size:1rem; line-height:1.45; }
+.lato-note li { padding:.75rem 0; border-top:1px solid var(--filetto); }
+.con-lato .circolari li { padding-block:1.1rem; }
+.con-lato details { margin:0; border-top:0; }
+.con-lato details ul { border-top:1px solid var(--filetto); }
+
+/* ---------- impostazioni ---------- */
+.impostazioni { margin-top:0; max-width:46rem; }
+.impostazioni input { flex:none; }
+@media (min-width:40rem) { .impostazioni fieldset:first-of-type { grid-template-columns:repeat(3, minmax(0,1fr)); } .impostazioni fieldset:nth-of-type(2) { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+
+/* ---------- 404 ---------- */
+.non-trovata { max-width:46rem; padding-block:clamp(2rem, 6vw, 4rem); }
+.non-trovata img { height:auto; width:clamp(6.5rem, 20vw, 9.5rem); transform:rotate(-8deg); }
+.non-trovata + .fascia { border-top:1px solid var(--testo); border-bottom:0; }
+.non-trovata + .fascia > h2 { grid-column:1 / -1; font-size:1.6rem; color:var(--notte); }
+@media (min-width:46rem) { .non-trovata + .fascia { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+
+/* ---------- quiz: lo spazio dell'esito si apre solo quando serve ---------- */
+.quiz-esito { min-height:0; } .quiz-esito:empty { margin:0; }
+
+/* ---------- piede: su telefono i link stanno su due colonne ---------- */
+.piede nav h2 { font:600 .9375rem/1.3 var(--ui); letter-spacing:0; text-transform:none; }
+.piede .pagina { padding-bottom:max(3rem, env(safe-area-inset-bottom)); }
+@media (max-width:40rem) {
+  .piede nav ul { columns:2; column-gap:1.25rem; }
+  .piede nav a { display:block; padding-block:.35rem; }
+  .barra .pagina { padding-top:.45rem; }
+}
+@media (hover:hover) { .piede nav a { min-height:24px; } }
+
+@media print {
+  .riga-firma { border:0; padding:0; } .articolo header .foto { width:auto; margin-inline:0; } .articolo header .foto figcaption { padding:0; }
+  .prima .spalla, .prima .spalla > .breve:first-child { grid-template-rows:none; align-content:start; }
+  .breve.riga { display:block; padding:0 0 3mm; } .breve.riga :is(h2, h3) { padding-top:0; font-size:14pt; } .breve.riga .scatto { display:none; }
+}
+
+/* ---------- filetti del Bodoni: sotto i 40 px il disegno passa al taglio per testi piccoli, se no spariscono ---------- */
+:is(.breve, .agenda-prima, .lato-note, .invito-spunto, .nel-numero, .corpo, .blocco) :is(h2, h3), .impostazioni legend, .non-trovata + .fascia > h2 { font-variation-settings:"opsz" 18; }
+.nel-numero > .piccolo { margin-top:.5rem; } .nel-numero .indice { margin-top:.75rem; }
+.copertina h2 { margin-top:.75rem; }
+.riga-firma .firma { flex:1 1 15rem; }
+.nowrap { white-space:nowrap; }
+
+/* ---------- elenchi che si aprono: un segno che dice se sono aperti ---------- */
+details summary { list-style:none; } details summary::-webkit-details-marker { display:none; }
+details summary::after { content:""; width:.45em; height:.45em; margin:-.2em 0 0 .7em; border:solid currentColor; border-width:0 2px 2px 0; rotate:45deg; transition:rotate .25s cubic-bezier(.2,.8,.2,1); }
+details[open] summary::after { rotate:225deg; margin-top:.2em; }
+
+/* cifre e titoli grandi: a questi corpi il taglio più sottile faceva sparire virgole e «4» */
+.guida h2, .articolo header h1, .copertina h2 { font-variation-settings:"opsz" 40; }
+.agenda .giorno b, .numeri-mini .n, .quiz-testo::before { font-variation-settings:"opsz" 14; }
+.striscia a { display:inline-block; line-height:28px; }
+@media (max-width:40rem) { .striscia a { line-height:32px; } }
+
+@media screen and (min-width:46rem) and (max-width:62rem) {
+  .spalla { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .spalla > .breve:first-child { grid-row:span 2; }
+  .servizio-altri { grid-template-columns:repeat(2, minmax(0,1fr)); }
+}
+@media (min-width:64rem) and (max-width:76rem) { .articolo .a-lato { grid-column:2; grid-row:auto; padding-left:0; } }
+
+/* foto alte (locandine, statue): misura loro, senza fasce grigie ai lati */
+.foto.alta img { width:auto; max-width:100%; background:none; }
+@media (min-width:64rem) { .articolo header .foto.alta { width:auto; margin-inline:0; } .articolo header .foto.alta figcaption { padding:0; } }
+@media (max-width:62rem) { .guida h2, .copertina h2, .articolo header h1, .intestazione h1, .non-trovata h1 { font-variation-settings:"opsz" 28; } }
+.salta { color:#1B1D20; }
+@media (max-width:52rem) { .menu a { padding-block:.95rem .85rem; } }
+.copertina li a { padding-block:.7rem; }
+@media print {
+  .prima .spalla { grid-template-columns:1fr; } .fascia { grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .guida .scatto { aspect-ratio:11 / 4; } .prima { padding-block:3mm; }
+  /* foglio da bacheca: una pagina sola, con il codice QR; agenda e servizio si leggono dal telefono */
+  .servizio { display:none; } .home .stampa-qr { margin-top:2mm; padding-top:3mm; border-top:0; } .stampa-qr img { width:27mm; height:27mm; }
+}
