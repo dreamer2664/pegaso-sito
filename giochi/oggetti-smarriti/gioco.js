@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=2b2e8410";
-import { mat, molla, piano, blocco, tubo, tinta } from "../comune/lente.js?v=2b2e8410";
-import { GIRI, richieste, scegli, vaACapo, voto } from "./regole.js?v=2b2e8410";
+import { html, testo, mescola } from "../comune/sala.js?v=3e2fd22e";
+import { mat, molla, piano, blocco, tubo, tinta } from "../comune/lente.js?v=3e2fd22e";
+import { GIRI, richieste, scegli, vaACapo, voto } from "./regole.js?v=3e2fd22e";
 /* Pezzi che ingombrano senza dire niente: cavi, catene, fiamme piatte. */
 const VIA = /cable|connector|schuko|chain|flame/;
 const CARTA = "#dcb982", BRUNO = "#2c1a0c";
@@ -43,6 +43,7 @@ export default {
     k.su(k.sala, "keydown", (ev) => { if (stato === "fine") return; const d = { ArrowRight: 1, ArrowLeft: -1, ArrowUp: -1, ArrowDown: 1 }[ev.key]; if (d) { ev.preventDefault(); if (ev.shiftKey) { if (ev.key.length > 9 || ev.key === "ArrowLeft") giraY.a += d * 0.4; else giraX.a = k.limita(giraX.a + d * 0.25, -0.9, 1.3); } else if (scelto >= 0) { let q = scelto; do q = (q + d + ogg.length) % ogg.length; while (ogg[q].via && q !== scelto); prendi(q); } } else if (ev.key === "Enter" && !ev.target.closest("button")) { ev.preventDefault(); dai(); } else if (ev.key.toLowerCase() === "n") no(); });
     const RIP = [1.6, 12.9, 23.9, 34.2], scat = [[-3, 1, 0.13, 0.1, 1], [-4, 2, 0.21, -0.5], [9, 2, 0.24, 0.15], [20, 2, 0.12, 0, 1], [10, 1, 0.2, 1.4], [19, 1, 0.24, -0.2], [12, 3, 0.13, 0.05, 1], [21, 3, 0.2, 0.7]].map(([x, r, s, g, v]) => ({ x, y: RIP[r], z: 0, s, r: g, v }));
     k.giro((dt, t) => {
+      if (!ogg.length) return; /* finché carica non si disegna: la stanza vuota rubava tempo al caricamento */
       const v = V(), l = [], D = LON * Math.max(1, ((v ? 0.505 : 1.66) * k.sala.clientHeight) / k.sala.clientWidth), buio = k.scuro, by = piano0(); const y = giraY.passo(dt), x = giraX.passo(dt);
       ogg.forEach((o, q) => { const X = o.x.passo(dt), Y = o.y.passo(dt), Z = o.z.passo(dt), g = o.g.passo(dt); if (Z > 34 || o.via && Y > 22) return; const su = q === scelto || o.via, ry = su ? y : 0.45 + (o.o.g || 0) + Math.sin(q * 2.4) * 0.3, rx = su ? x : o.piatto ? 0.75 : 0.05, e = o.u * g, h = Math.max(o.h, o.piatto ? 0.62 : 0) * g / 2 + (su ? Math.abs(rx - (o.piatto ? 0.75 : 0.12)) * g * 0.16 : 0); l.push([o.m, mat.per(mat.va(X, Y + h, Z), mat.rx(rx), mat.ry(ry), mat.sc(e, e, e), mat.va(-o.c[0], -o.c[1], -o.c[2])), {}, (p) => (VIA.test(p.nome) ? null : undefined)]); });
       l.push({ maglia: P.banco, mat: { tx: P.legno.d, r: 0.5, k: 0, q: [buio ? 0.42 : 1, 0, 0, 0], pelle: LEGNO }, M: mat.va(0, by - 2.02, 2) });

@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=2b2e8410";
-import { mat, molla, piano, blocco, sfera, tubo, tinta } from "../comune/lente.js?v=2b2e8410";
-import { TINTE, GIRO, minuta, dipingi, traccia, scegli, sbagliate, valore, voto } from "./regole.js?v=2b2e8410";
+import { html, testo, mescola } from "../comune/sala.js?v=3e2fd22e";
+import { mat, molla, piano, blocco, sfera, tubo, tinta } from "../comune/lente.js?v=3e2fd22e";
+import { TINTE, GIRO, minuta, dipingi, traccia, scegli, sbagliate, valore, voto } from "./regole.js?v=3e2fd22e";
 const HEX = Object.fromEntries(TINTE.map(([a, , c]) => [a, c])), NOMI = Object.fromEntries(TINTE.map(([a, n]) => [a, n]));
 function telo(nx, ny) { const p = [], n = [], u = [], i = []; for (let y = 0; y <= ny; y++) for (let x = 0; x <= nx; x++) { p.push(x / nx - 0.5, 0.5 - y / ny, 0); n.push(0, 0, 1); u.push(x / nx, y / ny); if (x < nx && y < ny) { const a = y * (nx + 1) + x, b = a + nx + 1; i.push(a, b, b + 1, a, b + 1, a + 1); } } return { p, n, u, i }; }
 /* La stoffa si muove nel vertex shader: onde che corrono dall'asta al bordo libero, più ampie lontano dall'asta. */

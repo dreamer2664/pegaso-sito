@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=2b2e8410";
-import { mat, molla, piano } from "../comune/lente.js?v=2b2e8410";
-import { scegli as pescaNuove, POSTI, viaggio, entra } from "./regole.js?v=2b2e8410";
+import { html, testo, ricorda } from "../comune/sala.js?v=3e2fd22e";
+import { mat, molla, piano } from "../comune/lente.js?v=3e2fd22e";
+import { scegli as pescaNuove, POSTI, viaggio, entra } from "./regole.js?v=3e2fd22e";
 /* Misure in centimetri, valigia vista dall'alto. Il coperchio si apre verso il basso e fa da vassoio. */
 const PX = 45.85, CERN = [0, 1.44], FOV = 16, D = 520, Q = Math.PI / 2;
 export default {

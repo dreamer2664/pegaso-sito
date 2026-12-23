@@ -1,5 +1,5 @@
 /* Quindici duelli: ogni coppia di caratteri si incontra una volta sola. Senza schermo. */
-import { pescaGruppi } from "../comune/puri.js?v=2b2e8410";
+import { pescaGruppi } from "../comune/puri.js?v=3e2fd22e";
 /** Un duello per ogni coppia di caratteri. */
 export const scegli = (duelli, visti, caso) => pescaGruppi(duelli, (d) => d.v.join(), 1, visti, caso);
 /** Mette in fila i duelli evitando, finché si può, lo stesso carattere due volte di seguito. */

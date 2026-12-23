@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=2b2e8410";
-import { mat, molla, tornio, tubo, tinta } from "../comune/lente.js?v=2b2e8410";
-import { scegli as pescaNuove, formula, aggiungi } from "./regole.js?v=2b2e8410";
+import { html, testo, ricorda } from "../comune/sala.js?v=3e2fd22e";
+import { mat, molla, tornio, tubo, tinta } from "../comune/lente.js?v=3e2fd22e";
+import { scegli as pescaNuove, formula, aggiungi } from "./regole.js?v=3e2fd22e";
 /* Un cilindro graduato vero, tre boccette, sei essenze. Il liquido lascia passare la luce che sta dietro: più è spesso, più colora. */
 const E = { agrume: "#ff9612", menta: "#12b48a", sale: "#2b7be4", pepe: "#e2203a", rosa: "#ff8fbd", incenso: "#4b2f8f" }, NOMI = Object.keys(E);
 const Y0 = 2.75, Y1 = 28.4, R0 = 1.93, SX = 1.62, SY = 0.78, PIENO = 0.9; /* il cilindro scansionato, un po' più largo e più basso */
