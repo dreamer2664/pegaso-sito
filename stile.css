@@ -881,3 +881,15 @@ details[open] summary::after { rotate:225deg; margin-top:.2em; }
   /* foglio da bacheca: una pagina sola, con il codice QR; agenda e servizio si leggono dal telefono */
   .servizio { display:none; } .home .stampa-qr { margin-top:2mm; padding-top:3mm; border-top:0; } .stampa-qr img { width:27mm; height:27mm; }
 }
+
+/* ---------- il gioco in prima pagina (scripts/giochi.py) ---------- */
+.gioco-prima { position:relative; display:grid; gap:1.25rem 2.75rem; align-items:center; padding-block:clamp(1.75rem, 4vw, 2.5rem); border-bottom:1px solid var(--testo); }
+@media (min-width:46rem) { .gioco-prima { grid-template-columns:minmax(0,20rem) minmax(0,1fr) auto; } }
+.gioco-prima .copertina-gioco { aspect-ratio:3 / 2; }
+.gioco-prima h2 { font-size:clamp(1.7rem, 3vw, 2.2rem); font-variation-settings:"opsz" 18; }
+.gioco-prima p { margin-top:.5rem; max-width:46ch; }
+.gioco-prima .continua { margin-top:.25rem; }
+@media print { .gioco-prima { display:none; } }
+.gioco-prima .copertina-gioco { display:block; overflow:hidden; border-radius:6px; } .gioco-prima .copertina-gioco img { width:100%; height:100%; object-fit:cover; }
+.corto { display:none; }
+@media (max-width:40rem) { .menu .lungo { display:none; } .menu .corto { display:inline; } }

@@ -1,0 +1,3031 @@
+{
+"_nota": "Quadri di dominio pubblico: immagine intera e un particolare ingrandito (q: riquadro, in frazioni). x, v: da dove parte lo sguardo. h, w: centimetri.",
+"quadri": [
+{
+"id": "altalena",
+"t": "L’altalena",
+"a": "Jean-Honoré Fragonard",
+"y": 1767,
+"l": "Londra, Wallace Collection",
+"h": 81.0,
+"w": 64.2,
+"x": 0.225,
+"v": 0.54,
+"n": "La scarpetta è volata via apposta: fra i cespugli c’è un ammiratore nascosto.",
+"f": [
+"en:The Swing (Fragonard)",
+"(?i)shoe|slipper"
+],
+"q": [
+0.0056,
+0.3701,
+0.4388,
+0.3399
+],
+"r": 0.7745,
+"file": "The_Swing_(P430).jpg"
+},
+{
+"id": "ambasciatori",
+"t": "Gli ambasciatori",
+"a": "Hans Holbein il Giovane",
+"y": 1533,
+"l": "Londra, National Gallery",
+"h": 207.0,
+"w": 209.5,
+"x": 0.67,
+"v": 0.585,
+"n": "La macchia grigia ai loro piedi è un teschio: si vede solo mettendosi di lato.",
+"f": [
+"en:The Ambassadors (Holbein)",
+"(?i)skull"
+],
+"q": [
+0.4356,
+0.3472,
+0.4688,
+0.4757
+],
+"r": 1.0148,
+"file": "Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg"
+},
+{
+"id": "anatomia",
+"t": "Lezione di anatomia del dottor Tulp",
+"a": "Rembrandt",
+"y": 1632,
+"l": "L’Aia, Mauritshuis",
+"h": 169.5,
+"w": 216.5,
+"x": 0.61,
+"v": 0.55,
+"n": "Rembrandt aveva venticinque anni, e gli uomini in primo piano pagarono per esserci.",
+"f": [
+"en:The Anatomy Lesson of Dr. Nicolaes Tulp",
+"(?i)paid|25"
+],
+"q": [
+0.4401,
+0.3245,
+0.3398,
+0.4511
+],
+"r": 1.3273,
+"file": "Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg"
+},
+{
+"id": "arnolfini",
+"t": "I coniugi Arnolfini",
+"a": "Jan van Eyck",
+"y": 1434,
+"l": "Londra, National Gallery",
+"h": 82.2,
+"w": 60.0,
+"x": 0.5,
+"v": 0.3,
+"n": "Nello specchio si vedono altre due persone sulla porta. Una potrebbe essere il pittore.",
+"f": [
+"en:Arnolfini Portrait",
+"(?i)mirror"
+],
+"q": [
+0.2674,
+0.13,
+0.4651,
+0.34
+],
+"r": 0.731,
+"file": "The_Arnolfini_portrait_(1434).jpg"
+},
+{
+"id": "babele",
+"t": "La torre di Babele",
+"a": "Pieter Bruegel il Vecchio",
+"y": 1563,
+"l": "Vienna, Kunsthistorisches Museum",
+"h": 114.0,
+"w": 155.0,
+"x": 0.93,
+"v": 0.76,
+"n": "Bruegel l’ha costruita guardando il Colosseo, che aveva visto a Roma.",
+"f": [
+"en:The Tower of Babel (Bruegel)",
+"Colosseum"
+],
+"q": [
+0.6602,
+0.5278,
+0.3398,
+0.4644
+],
+"r": 1.3665,
+"file": "Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg"
+},
+{
+"id": "bacio",
+"t": "Il bacio",
+"a": "Gustav Klimt",
+"y": 1908,
+"l": "Vienna, Belvedere",
+"h": 180.0,
+"w": 180.0,
+"x": 0.555,
+"v": 0.35,
+"n": "L’oro è vero: Klimt incollava foglie d’oro sulla tela.",
+"f": [
+"en:The Kiss (Klimt)",
+"(?i)gold leaf"
+],
+"q": [
+0.3844,
+0.18,
+0.3411,
+0.34
+],
+"r": 0.9966,
+"file": "The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg"
+},
+{
+"id": "cacciatori",
+"t": "Cacciatori nella neve",
+"a": "Pieter Bruegel il Vecchio",
+"y": 1565,
+"l": "Vienna, Kunsthistorisches Museum",
+"h": 117.0,
+"w": 162.0,
+"x": 0.74,
+"v": 0.58,
+"n": "Le montagne non esistono: nelle Fiandre il paesaggio è piatto.",
+"f": [
+"en:The Hunters in the Snow",
+"(?i)flat|mountains"
+],
+"q": [
+0.5701,
+0.3413,
+0.3398,
+0.4775
+],
+"r": 1.405,
+"file": "Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg"
+},
+{
+"id": "camera",
+"t": "La camera di Vincent ad Arles",
+"a": "Vincent van Gogh",
+"y": 1888,
+"l": "Amsterdam, Van Gogh Museum",
+"h": 72.0,
+"w": 90.0,
+"x": 0.24,
+"v": 0.31,
+"n": "Ne dipinse tre versioni. Le pareti erano viola: il rosso è sbiadito e oggi sembrano azzurre.",
+"f": [
+"en:Bedroom in Arles",
+"(?i)three"
+],
+"q": [
+0.0701,
+0.0959,
+0.3398,
+0.4283
+],
+"r": 1.2603,
+"file": "Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg"
+},
+{
+"id": "folies",
+"t": "Il bar delle Folies-Bergère",
+"a": "Édouard Manet",
+"y": 1882,
+"l": "Londra, Courtauld Gallery",
+"h": 96.0,
+"w": 130.0,
+"x": 0.055,
+"v": 0.055,
+"n": "I piedini verdi in alto a sinistra sono di una trapezista. Lo specchio dietro non torna, e gli studiosi ne discutono ancora.",
+"f": [
+"en:A Bar at the Folies-Bergère",
+"(?i)trapeze"
+],
+"q": [
+0.0,
+0.0,
+0.3398,
+0.4552
+],
+"r": 1.3394,
+"file": "Edouard_Manet,_A_Bar_at_the_Folies-Bergère.jpg"
+},
+{
+"id": "fucilazione",
+"t": "Il 3 maggio 1808",
+"a": "Francisco Goya",
+"y": 1814,
+"l": "Madrid, Prado",
+"h": 268.0,
+"w": 347.0,
+"x": 0.6,
+"v": 0.72,
+"n": "La luce viene da una lanterna per terra. I soldati non hanno volto.",
+"f": [
+"en:The Third of May 1808",
+"(?i)lantern"
+],
+"q": [
+0.4301,
+0.5,
+0.3398,
+0.44
+],
+"r": 1.2947,
+"file": "El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_thin_black_margin.jpg"
+},
+{
+"id": "gioconda",
+"t": "La Gioconda",
+"a": "Leonardo da Vinci",
+"y": 1503,
+"l": "Parigi, Louvre",
+"h": 77.0,
+"w": 53.0,
+"x": 0.86,
+"v": 0.46,
+"n": "Nel 1911 la rubò un decoratore italiano, nascondendola sotto il camice. Tornò dopo due anni.",
+"f": [
+"en:Mona Lisa",
+"1911"
+],
+"q": [
+0.4935,
+0.2901,
+0.5065,
+0.3399
+],
+"r": 0.671,
+"file": "Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+"c": 1
+},
+{
+"id": "girasoli",
+"t": "I girasoli",
+"a": "Vincent van Gogh",
+"y": 1888,
+"l": "Londra, National Gallery",
+"h": 92.0,
+"w": 73.0,
+"x": 0.41,
+"v": 0.8,
+"n": "Li dipinse per decorare la stanza di Gauguin, che stava per arrivare ad Arles.",
+"f": [
+"en:Sunflowers (Van Gogh series)",
+"(?i)Gauguin"
+],
+"q": [
+0.1955,
+0.6301,
+0.4289,
+0.3399
+],
+"r": 0.7924,
+"file": "Vincent_Willem_van_Gogh_127.jpg"
+},
+{
+"id": "gotico",
+"t": "American Gothic",
+"a": "Grant Wood",
+"y": 1930,
+"l": "Chicago, Art Institute",
+"h": 78.0,
+"w": 65.3,
+"x": 0.265,
+"v": 0.57,
+"n": "Non sono marito e moglie: posarono la sorella del pittore e il suo dentista.",
+"f": [
+"en:American Gothic",
+"(?i)dentist"
+],
+"q": [
+0.0595,
+0.4,
+0.4109,
+0.3399
+],
+"r": 0.8272,
+"file": "Grant_Wood_-_American_Gothic_(1930).jpg"
+},
+{
+"id": "grande-jatte",
+"t": "Una domenica alla Grande-Jatte",
+"a": "Georges Seurat",
+"y": 1886,
+"l": "Chicago, Art Institute",
+"h": 207.5,
+"w": 308.0,
+"x": 0.685,
+"v": 0.84,
+"n": "Tutto a puntini: i colori si mescolano solo nell’occhio di chi guarda. Al guinzaglio c’è una scimmietta.",
+"f": [
+"en:A Sunday Afternoon on the Island of La Grande Jatte",
+"(?i)monkey"
+],
+"q": [
+0.5151,
+0.4848,
+0.3397,
+0.5152
+],
+"r": 1.5164,
+"file": "A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg"
+},
+{
+"id": "lattaia",
+"t": "La lattaia",
+"a": "Jan Vermeer",
+"y": 1658,
+"l": "Amsterdam, Rijksmuseum",
+"h": 45.5,
+"w": 41.0,
+"x": 0.2,
+"v": 0.67,
+"n": "L’azzurro del grembiule è fatto di lapislazzuli macinati: un colore carissimo, che quasi nessuno usava così in abbondanza.",
+"f": [
+"en:The Milkmaid (Vermeer)",
+"(?i)ultramarine|lapis"
+],
+"q": [
+0.0,
+0.4615,
+0.4688,
+0.4171
+],
+"r": 0.8897,
+"file": "Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.png"
+},
+{
+"id": "liberta",
+"t": "La libertà che guida il popolo",
+"a": "Eugène Delacroix",
+"y": 1830,
+"l": "Parigi, Louvre",
+"h": 260.0,
+"w": 325.0,
+"x": 0.945,
+"v": 0.41,
+"n": "Sullo sfondo, nel fumo, si riconoscono le torri di Notre-Dame.",
+"f": [
+"en:Liberty Leading the People",
+"(?i)Notre-Dame"
+],
+"q": [
+0.6602,
+0.1976,
+0.3398,
+0.4248
+],
+"r": 1.25,
+"file": "La_Liberté_guidant_le_peuple_-_Eugène_Delacroix_-_Musée_du_Louvre_Peintures_RF_129_-_après_restauration_2024.jpg"
+},
+{
+"id": "marat",
+"t": "La morte di Marat",
+"a": "Jacques-Louis David",
+"y": 1793,
+"l": "Bruxelles, Musei reali",
+"h": 165.0,
+"w": 128.0,
+"x": 0.65,
+"v": 0.65,
+"n": "Marat stava nella vasca per curare la pelle: lì lavorava, e lì lo uccise Charlotte Corday.",
+"f": [
+"en:The Death of Marat",
+"(?i)skin"
+],
+"q": [
+0.4313,
+0.4801,
+0.4374,
+0.3399
+],
+"r": 0.777,
+"file": "Death_of_Marat_by_David.jpg"
+},
+{
+"id": "meninas",
+"t": "Las Meninas",
+"a": "Diego Velázquez",
+"y": 1656,
+"l": "Madrid, Prado",
+"h": 318.0,
+"w": 276.0,
+"x": 0.42,
+"v": 0.57,
+"n": "Nello specchio in fondo ci sono il re e la regina: forse sono loro che Velázquez sta dipingendo.",
+"f": [
+"en:Las Meninas",
+"(?i)mirror"
+],
+"q": [
+0.2244,
+0.4001,
+0.3911,
+0.3398
+],
+"r": 0.8688,
+"file": "Las_Meninas,_by_Diego_Velázquez,_from_Prado_in_Google_Earth.jpg"
+},
+{
+"id": "napoleone",
+"t": "Napoleone attraversa le Alpi",
+"a": "Jacques-Louis David",
+"y": 1801,
+"l": "Rueil, Malmaison",
+"h": 261.0,
+"w": 221.0,
+"x": 0.38,
+"v": 0.74,
+"n": "Il passo, in realtà, lo fece a dorso di mulo.",
+"f": [
+"en:Napoleon Crossing the Alps",
+"(?i)mule"
+],
+"q": [
+0.173,
+0.57,
+0.4141,
+0.34
+],
+"r": 0.821,
+"file": "David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg"
+},
+{
+"id": "onda",
+"t": "La grande onda di Kanagawa",
+"a": "Katsushika Hokusai",
+"y": 1831,
+"l": "Stampa, in molti musei",
+"h": 25.7,
+"w": 37.9,
+"x": 0.15,
+"v": 0.66,
+"n": "È una stampa, tirata in migliaia di copie. Il monte piccolo in fondo è il Fuji.",
+"f": [
+"en:The Great Wave off Kanagawa",
+"(?i)Fuji"
+],
+"q": [
+0.0,
+0.4072,
+0.3398,
+0.5056
+],
+"r": 1.4878,
+"file": "Tsunami_by_hokusai_19th_century.jpg"
+},
+{
+"id": "perla",
+"t": "Ragazza con l’orecchino di perla",
+"a": "Jan Vermeer",
+"y": 1665,
+"l": "L’Aia, Mauritshuis",
+"h": 44.5,
+"w": 39.0,
+"x": 0.37,
+"v": 0.52,
+"n": "Non è il ritratto di qualcuno, e la perla potrebbe essere di stagno lucidato.",
+"f": [
+"en:Girl with a Pearl Earring",
+"(?i)tin|tronie"
+],
+"q": [
+0.1687,
+0.35,
+0.4026,
+0.3399
+],
+"r": 0.8443,
+"file": "1665_Girl_with_a_Pearl_Earring.jpg"
+},
+{
+"id": "pioggia",
+"t": "Pioggia, vapore e velocità",
+"a": "William Turner",
+"y": 1844,
+"l": "Londra, National Gallery",
+"h": 91.0,
+"w": 121.8,
+"x": 0.1,
+"v": 0.63,
+"n": "Davanti al treno, quasi invisibile, corre una lepre.",
+"f": [
+"en:Rain, Steam and Speed – The Great Western Railway",
+"(?i)hare"
+],
+"q": [
+0.0,
+0.4024,
+0.3398,
+0.4552
+],
+"r": 1.3394,
+"file": "Rain_Steam_and_Speed_the_Great_Western_Railway.jpg"
+},
+{
+"id": "ronda",
+"t": "La ronda di notte",
+"a": "Rembrandt",
+"y": 1642,
+"l": "Amsterdam, Rijksmuseum",
+"h": 363.0,
+"w": 437.0,
+"x": 0.93,
+"v": 0.71,
+"n": "Non è notte: era la vernice scurita. Nel 1715 tagliarono i bordi perché non entrava fra due porte.",
+"f": [
+"en:The Night Watch",
+"1715"
+],
+"q": [
+0.6602,
+0.5011,
+0.3398,
+0.4177
+],
+"r": 1.2292,
+"file": "La_ronda_de_noche,_por_Rembrandt_van_Rijn.jpg"
+},
+{
+"id": "stellata",
+"t": "Notte stellata",
+"a": "Vincent van Gogh",
+"y": 1889,
+"l": "New York, MoMA",
+"h": 73.7,
+"w": 92.1,
+"x": 0.62,
+"v": 0.77,
+"n": "La vista è quella dalla finestra della clinica. Il paese, però, da lì non si vedeva.",
+"f": [
+"en:The Starry Night",
+"(?i)window"
+],
+"q": [
+0.4501,
+0.5555,
+0.3398,
+0.4291
+],
+"r": 1.2626,
+"file": "Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+},
+{
+"id": "temeraire",
+"t": "La valorosa Téméraire",
+"a": "William Turner",
+"y": 1839,
+"l": "Londra, National Gallery",
+"h": 90.7,
+"w": 121.6,
+"x": 0.44,
+"v": 0.75,
+"n": "Un rimorchiatore a vapore porta a demolire una nave che aveva combattuto a Trafalgar.",
+"f": [
+"en:The Fighting Temeraire",
+"Trafalgar"
+],
+"q": [
+0.2701,
+0.5213,
+0.3398,
+0.4574
+],
+"r": 1.346,
+"file": "The_Fighting_Temeraire,_JMW_Turner,_National_Gallery.jpg"
+},
+{
+"id": "urlo",
+"t": "L’urlo",
+"a": "Edvard Munch",
+"y": 1893,
+"l": "Oslo, Museo nazionale",
+"h": 91.0,
+"w": 73.5,
+"x": 0.075,
+"v": 0.39,
+"n": "Lui non urla: si tappa le orecchie per non sentire l’urlo della natura.",
+"f": [
+"en:The Scream",
+"(?i)scream"
+],
+"q": [
+0.0,
+0.2012,
+0.4688,
+0.3777
+],
+"r": 0.8057,
+"file": "Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg"
+},
+{
+"id": "viandante",
+"t": "Viandante sul mare di nebbia",
+"a": "Caspar David Friedrich",
+"y": 1818,
+"l": "Amburgo, Kunsthalle",
+"h": 94.8,
+"w": 74.8,
+"x": 0.76,
+"v": 0.51,
+"n": "Friedrich disegnò le rocce una per una dal vero, poi le mise insieme nello studio.",
+"f": [
+"en:Wanderer above the Sea of Fog",
+"(?i)studio"
+],
+"q": [
+0.542,
+0.3401,
+0.4359,
+0.3398
+],
+"r": 0.7795,
+"file": "Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg"
+},
+{
+"id": "zattera",
+"t": "La zattera della Medusa",
+"a": "Théodore Géricault",
+"y": 1819,
+"l": "Parigi, Louvre",
+"h": 491.0,
+"w": 716.0,
+"x": 0.72,
+"v": 0.13,
+"n": "È una storia vera: 147 naufraghi abbandonati su una zattera, quindici salvati.",
+"f": [
+"en:The Raft of the Medusa",
+"(?i)146|147"
+],
+"q": [
+0.5501,
+0.0,
+0.3398,
+0.4979
+],
+"r": 1.4651,
+"file": "JEAN_LOUIS_THÉODORE_GÉRICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg"
+},
+{
+"id": "assenzio",
+"t": "L’assenzio",
+"a": "Edgar Degas",
+"y": 1876,
+"l": "Parigi, Musée d’Orsay",
+"h": 92.0,
+"w": 68.5,
+"x": 0.655,
+"v": 0.375,
+"n": "Lei è un’attrice, lui un pittore. Degas dovette dire in pubblico che non erano alcolizzati.",
+"f": [
+"en:L'Absinthe",
+"(?i)actress"
+],
+"q": [
+0.4218,
+0.205,
+0.4664,
+0.34
+],
+"r": 0.7289,
+"file": "Edgar_Degas_-_In_a_Café_-_Google_Art_Project_2.jpg"
+},
+{
+"id": "buoi",
+"t": "I mangiatori di patate",
+"a": "Vincent van Gogh",
+"y": 1885,
+"l": "Amsterdam, Van Gogh Museum",
+"h": 82.0,
+"w": 114.0,
+"x": 0.45,
+"v": 0.25,
+"n": "Voleva che si capisse che avevano scavato la terra con le stesse mani con cui mangiavano.",
+"f": [
+"en:The Potato Eaters",
+"(?i)hands"
+],
+"q": [
+0.2801,
+0.0097,
+0.3398,
+0.4807
+],
+"r": 1.4144,
+"file": "De_aardappeleters_-_s0005V1962_-_Van_Gogh_Museum.jpg"
+},
+{
+"id": "ermellino",
+"t": "Dama con l’ermellino",
+"a": "Leonardo da Vinci",
+"y": 1490,
+"l": "Cracovia, Museo Czartoryski",
+"h": 54.0,
+"w": 39.0,
+"x": 0.6,
+"v": 0.75,
+"n": "Lei è Cecilia Gallerani, della corte di Milano. È uno dei quattro ritratti femminili di Leonardo.",
+"f": [
+"en:Lady with an Ermine",
+"Gallerani"
+],
+"q": [
+0.3656,
+0.5757,
+0.4688,
+0.3486
+],
+"r": 0.7436,
+"file": "Lady_with_an_Ermine_-_Leonardo_da_Vinci_(adjusted_levels).jpg",
+"c": 1
+},
+{
+"id": "giocatori",
+"t": "I giocatori di carte",
+"a": "Paul Cézanne",
+"y": 1895,
+"l": "Parigi, Musée d’Orsay",
+"h": 47.5,
+"w": 57.0,
+"x": 0.5,
+"v": 0.5,
+"n": "Posarono i contadini della sua tenuta. Ne esistono cinque versioni.",
+"f": [
+"en:The Card Players",
+"(?i)five"
+],
+"q": [
+0.3301,
+0.2929,
+0.3398,
+0.4143
+],
+"r": 1.219,
+"file": "Les_Joueurs_de_cartes,_par_Paul_Cézanne.jpg"
+},
+{
+"id": "hayez",
+"t": "Il bacio",
+"a": "Francesco Hayez",
+"y": 1859,
+"l": "Milano, Pinacoteca di Brera",
+"h": 112.0,
+"w": 88.0,
+"x": 0.47,
+"v": 0.23,
+"n": "I colori dei vestiti alludono all’alleanza fra Italia e Francia. Il piede sul gradino dice che lui sta per partire.",
+"f": [
+"en:The Kiss (Hayez)",
+"(?i)France"
+],
+"q": [
+0.2583,
+0.0601,
+0.4234,
+0.3399
+],
+"r": 0.8027,
+"file": "El_Beso_(Pinacoteca_de_Brera,_Milán,_1859).jpg"
+},
+{
+"id": "canestra",
+"t": "Canestra di frutta",
+"a": "Caravaggio",
+"y": 1599,
+"l": "Milano, Pinacoteca Ambrosiana",
+"h": 46.0,
+"w": 64.5,
+"x": 0.5,
+"v": 0.45,
+"n": "La mela è bacata e le foglie sono secche: Caravaggio dipinge la frutta com’è, non come dovrebbe essere.",
+"f": [
+"en:Basket of Fruit (Caravaggio)",
+"(?i)worm"
+],
+"q": [
+0.2656,
+0.1538,
+0.4688,
+0.5925
+],
+"r": 1.264,
+"file": "Canestra_di_frutta_(Caravaggio).jpg"
+},
+{
+"id": "quarto-stato",
+"t": "Il Quarto Stato",
+"a": "Giuseppe Pellizza da Volpedo",
+"y": 1901,
+"l": "Milano, Galleria d’arte moderna",
+"h": 293.0,
+"w": 545.0,
+"x": 0.62,
+"v": 0.8,
+"n": "La donna con il bambino è Teresa, la moglie del pittore. Gli altri sono i contadini di Volpedo.",
+"f": [
+"en:The Fourth Estate (painting)",
+"(?i)Teresa|wife"
+],
+"q": [
+0.3856,
+0.1388,
+0.4688,
+0.8612
+],
+"r": 1.8373,
+"file": "Quarto_Stato.jpg"
+},
+{
+"id": "atene",
+"t": "La scuola di Atene",
+"a": "Raffaello",
+"y": 1511,
+"l": "Città del Vaticano, Musei Vaticani",
+"h": 500.0,
+"w": 770.0,
+"x": 0.36,
+"v": 0.84,
+"n": "Platone ha il volto di Leonardo. L’uomo che scrive da solo sui gradini somiglia a Michelangelo.",
+"f": [
+"en:The School of Athens",
+"Michelangelo"
+],
+"q": [
+0.1256,
+0.396,
+0.4688,
+0.604
+],
+"r": 1.2886,
+"file": "\"The_School_of_Athens\"_by_Raffaello_Sanzio_da_Urbino.jpg"
+},
+{
+"id": "primavera",
+"t": "La Primavera",
+"a": "Sandro Botticelli",
+"y": 1480,
+"l": "Firenze, Uffizi",
+"h": 203.0,
+"w": 314.0,
+"x": 0.72,
+"v": 0.9,
+"n": "I botanici hanno contato circa duecento fiori, quasi tutti riconoscibili.",
+"f": [
+"en:Primavera (Botticelli)",
+"(?i)200|flower"
+],
+"q": [
+0.4856,
+0.2863,
+0.4688,
+0.7137
+],
+"r": 1.5226,
+"file": "Botticelli-primavera.jpg"
+},
+{
+"id": "matteo",
+"t": "Vocazione di san Matteo",
+"a": "Caravaggio",
+"y": 1600,
+"l": "Roma, San Luigi dei Francesi",
+"h": 322.0,
+"w": 340.0,
+"x": 0.24,
+"v": 0.62,
+"n": "La mano di Cristo ricorda quella di Adamo nella Cappella Sistina.",
+"f": [
+"en:The Calling of St Matthew (Caravaggio)",
+"(?i)Adam"
+],
+"q": [
+0.0701,
+0.4401,
+0.3398,
+0.3598
+],
+"r": 1.0587,
+"file": "Caravaggio_—_The_Calling_of_Saint_Matthew.jpg"
+},
+{
+"id": "cardellino",
+"t": "Il cardellino",
+"a": "Carel Fabritius",
+"y": 1654,
+"l": "L’Aia, Mauritshuis",
+"h": 33.5,
+"w": 22.8,
+"x": 0.5,
+"v": 0.75,
+"n": "Fabritius morì lo stesso anno, nell’esplosione di una polveriera.",
+"f": [
+"en:The Goldfinch (painting)",
+"(?i)explosion|gunpowder"
+],
+"q": [
+0.2405,
+0.58,
+0.519,
+0.3399
+],
+"r": 0.655,
+"file": "Fabritius-vink.jpg"
+},
+{
+"id": "impressione",
+"t": "Impressione, levar del sole",
+"a": "Claude Monet",
+"y": 1872,
+"l": "Parigi, Musée Marmottan",
+"h": 48.0,
+"w": 63.0,
+"x": 0.47,
+"v": 0.63,
+"n": "Un critico usò il titolo per prenderli in giro, e il nome rimase: impressionisti.",
+"f": [
+"en:Impression, Sunrise",
+"(?i)critic|Leroy"
+],
+"q": [
+0.3001,
+0.411,
+0.3398,
+0.4381
+],
+"r": 1.289,
+"file": "Monet_-_Impression,_Sunrise.jpg"
+},
+{
+"id": "isola",
+"t": "L’isola dei morti",
+"a": "Arnold Böcklin",
+"y": 1880,
+"l": "Basilea, Kunstmuseum",
+"h": 111.0,
+"w": 155.0,
+"x": 0.42,
+"v": 0.76,
+"n": "Ne fece cinque versioni. Il titolo non è suo: lo scelse un mercante.",
+"f": [
+"en:Isle of the Dead (painting)",
+"(?i)dealer"
+],
+"q": [
+0.2501,
+0.5217,
+0.3398,
+0.4766
+],
+"r": 1.4025,
+"file": "Arnold_Böcklin_-_Die_Toteninsel_I_(Basel,_Kunstmuseum).jpg"
+},
+{
+"id": "lepre",
+"t": "La lepre",
+"a": "Albrecht Dürer",
+"y": 1502,
+"l": "Vienna, Albertina",
+"h": 25.0,
+"w": 22.5,
+"x": 0.68,
+"v": 0.62,
+"n": "È un acquerello, e nell’occhio c’è riflessa una finestra.",
+"f": [
+"en:Young Hare",
+"(?i)window"
+],
+"q": [
+0.4922,
+0.4501,
+0.3755,
+0.3399
+],
+"r": 0.905,
+"file": "Albrecht_Dürer_-_Hare,_1502_-_Google_Art_Project.jpg"
+},
+{
+"id": "madamex",
+"t": "Madame X",
+"a": "John Singer Sargent",
+"y": 1884,
+"l": "New York, Metropolitan",
+"h": 235.0,
+"w": 110.0,
+"x": 0.25,
+"v": 0.545,
+"n": "All’inizio una spallina era caduta sul braccio. Fece scandalo e il pittore la ridipinse.",
+"f": [
+"en:Portrait of Madame X",
+"(?i)strap"
+],
+"q": [
+0.0,
+0.3751,
+0.6599,
+0.3398
+],
+"r": 0.5149,
+"file": "Madame_X_(Madame_Pierre_Gautreau),_John_Singer_Sargent,_1884_(unfree_frame_crop).jpg"
+},
+{
+"id": "madre",
+"t": "La madre di Whistler",
+"a": "James McNeill Whistler",
+"y": 1871,
+"l": "Parigi, Musée d’Orsay",
+"h": 144.0,
+"w": 162.0,
+"x": 0.46,
+"v": 0.13,
+"n": "Il titolo vero è Arrangiamento in grigio e nero n. 1.",
+"f": [
+"en:Whistler's Mother",
+"(?i)Arrangement in Grey"
+],
+"q": [
+0.2256,
+0.0,
+0.4688,
+0.5269
+],
+"r": 1.1241,
+"file": "Whistlers_Mother_high_res.jpg"
+},
+{
+"id": "moulin",
+"t": "Ballo al Moulin de la Galette",
+"a": "Pierre-Auguste Renoir",
+"y": 1876,
+"l": "Parigi, Musée d’Orsay",
+"h": 131.0,
+"w": 175.0,
+"x": 0.9,
+"v": 0.72,
+"n": "La domenica pomeriggio a Montmartre. Le macchie chiare sono il sole che passa fra le foglie.",
+"f": [
+"en:Bal du moulin de la Galette",
+"(?i)Montmartre"
+],
+"q": [
+0.5312,
+0.3693,
+0.4688,
+0.6307
+],
+"r": 1.3455,
+"file": "Renoir,_Pierre-Auguste_-_Dance_at_Le_Moulin_de_la_Galette,_1876.jpg"
+},
+{
+"id": "parigi",
+"t": "Strada di Parigi, giorno di pioggia",
+"a": "Gustave Caillebotte",
+"y": 1877,
+"l": "Chicago, Art Institute",
+"h": 212.0,
+"w": 276.0,
+"x": 0.36,
+"v": 0.55,
+"n": "Quegli ombrelli erano una novità industriale, e quei palazzi pure.",
+"f": [
+"en:Paris Street; Rainy Day",
+"(?i)umbrella"
+],
+"q": [
+0.1901,
+0.3257,
+0.3398,
+0.4486
+],
+"r": 1.32,
+"file": "Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg"
+},
+{
+"id": "piallatori",
+"t": "I piallatori di parquet",
+"a": "Gustave Caillebotte",
+"y": 1875,
+"l": "Parigi, Musée d’Orsay",
+"h": 102.0,
+"w": 146.5,
+"x": 0.945,
+"v": 0.6,
+"n": "Il Salon lo rifiutò: gli operai a torso nudo sembravano un soggetto volgare.",
+"f": [
+"en:Les raboteurs de parquet",
+"(?i)vulgar"
+],
+"q": [
+0.6602,
+0.3582,
+0.3398,
+0.4837
+],
+"r": 1.4233,
+"file": "Gustave_Caillebotte_-_The_Floor_Planers_-_Google_Art_Project.jpg"
+},
+{
+"id": "spigolatrici",
+"t": "Le spigolatrici",
+"a": "Jean-François Millet",
+"y": 1857,
+"l": "Parigi, Musée d’Orsay",
+"h": 83.8,
+"w": 111.8,
+"x": 0.35,
+"v": 0.33,
+"n": "Raccolgono da terra le spighe rimaste dopo il raccolto: era un diritto dei più poveri.",
+"f": [
+"en:The Gleaners",
+"(?i)poor|gleaning"
+],
+"q": [
+0.1801,
+0.1029,
+0.3398,
+0.4542
+],
+"r": 1.3366,
+"file": "Jean-François_Millet_-_Gleaners_-_Google_Art_Project_2.jpg"
+},
+{
+"id": "zingara",
+"t": "La zingara addormentata",
+"a": "Henri Rousseau",
+"y": 1897,
+"l": "New York, MoMA",
+"h": 129.5,
+"w": 200.7,
+"x": 0.73,
+"v": 0.86,
+"n": "Rousseau non aveva studiato pittura: lavorava alla dogana di Parigi.",
+"f": [
+"en:Henri Rousseau",
+"(?i)toll|customs"
+],
+"q": [
+0.5601,
+0.468,
+0.3398,
+0.532
+],
+"r": 1.5654,
+"file": "La_Bohémienne_endormie.jpg"
+},
+{
+"id": "tempesta",
+"t": "La tempesta",
+"a": "Giorgione",
+"y": 1508,
+"l": "Venezia, Gallerie dell’Accademia",
+"h": 83.0,
+"w": 73.0,
+"x": 0.55,
+"v": 0.33,
+"n": "Nessuno sa che storia racconti: le interpretazioni sono decine.",
+"f": [
+"en:The Tempest (Giorgione)",
+"(?i)interpretation|meaning"
+],
+"q": [
+0.3613,
+0.16,
+0.3773,
+0.3399
+],
+"r": 0.9008,
+"file": "Giorgione_-_Das_Gewitter.jpg",
+"c": 1
+},
+{
+"id": "doge",
+"t": "Ritratto del doge Loredan",
+"a": "Giovanni Bellini",
+"y": 1501,
+"l": "Londra, National Gallery",
+"h": 61.6,
+"w": 45.1,
+"x": 0.52,
+"v": 0.86,
+"n": "Il berretto a punta è il corno ducale: a Venezia lo portava soltanto il doge.",
+"f": [
+"en:Portrait of Doge Leonardo Loredan",
+"(?i)corno|hat"
+],
+"q": [
+0.2856,
+0.6601,
+0.4688,
+0.3399
+],
+"r": 0.7252,
+"file": "Giovanni_Bellini,_portrait_of_Doge_Leonardo_Loredan.jpg"
+},
+{
+"id": "mietitori",
+"t": "I mietitori",
+"a": "Pieter Bruegel il Vecchio",
+"y": 1565,
+"l": "New York, Metropolitan Museum",
+"h": 119.0,
+"w": 162.0,
+"n": "Faceva parte di una serie sui mesi dell’anno. Ne restano cinque quadri.",
+"f": [
+"en:The Harvesters (painting)",
+"five of which are still extant"
+],
+"link": "https://www.metmuseum.org/art/collection/search/435809",
+"x": 0.828,
+"v": 0.828,
+"q": [
+0.6582,
+0.5388,
+0.34,
+0.4612
+],
+"r": 1.3568
+},
+{
+"id": "delaware",
+"t": "Washington attraversa il Delaware",
+"a": "Emanuel Leutze",
+"y": 1851,
+"l": "New York, Metropolitan Museum",
+"h": 378.5,
+"w": 647.7,
+"n": "La bandiera è un errore: la notte della traversata non esisteva ancora.",
+"f": [
+"en:Washington Crossing the Delaware (1851 painting)",
+"did not exist at the time"
+],
+"link": "https://www.metmuseum.org/art/collection/search/11417",
+"x": 0.633,
+"v": 0.245,
+"q": [
+0.4232,
+0.0,
+0.42,
+0.7274
+],
+"r": 1.7319
+},
+{
+"id": "socrate",
+"t": "La morte di Socrate",
+"a": "Jacques-Louis David",
+"y": 1787,
+"l": "New York, Metropolitan Museum",
+"h": 129.5,
+"w": 196.2,
+"n": "Il vecchio ai piedi del letto è Platone. In realtà, a quel tempo, era un ragazzo.",
+"f": [
+"en:The Death of Socrates",
+"Plato would have been a young man"
+],
+"link": "https://www.metmuseum.org/art/collection/search/436105",
+"x": 0.275,
+"v": 0.5,
+"q": [
+0.1052,
+0.2432,
+0.3398,
+0.5136
+],
+"r": 1.5112
+},
+{
+"id": "cipressi",
+"t": "Campo di grano con cipressi",
+"a": "Vincent van Gogh",
+"y": 1889,
+"l": "New York, Metropolitan Museum",
+"h": 73.2,
+"w": 93.4,
+"n": "Lo dipinse nell’estate in cui era ricoverato a Saint-Rémy.",
+"f": [
+"en:Wheat Field with Cypresses",
+"(?i)asylum"
+],
+"link": "https://www.metmuseum.org/art/collection/search/436535",
+"x": 0.857,
+"v": 0.172,
+"q": [
+0.6602,
+0.0,
+0.3398,
+0.4323
+],
+"r": 1.2724
+},
+{
+"id": "paglia",
+"t": "Autoritratto con cappello di paglia",
+"a": "Vincent van Gogh",
+"y": 1887,
+"l": "New York, Metropolitan Museum",
+"h": 40.6,
+"w": 31.8,
+"n": "Dietro c’è un altro quadro: una contadina che pela le patate.",
+"f": [
+"https://collectionapi.metmuseum.org/public/collection/v1/objects/436532",
+"Potato Peeler"
+],
+"link": "https://www.metmuseum.org/art/collection/search/436532",
+"x": 0.553,
+"v": 0.138,
+"q": [
+0.3454,
+0.0,
+0.4151,
+0.3397
+],
+"r": 0.8184
+},
+{
+"id": "brocca",
+"t": "Giovane donna con brocca d’acqua",
+"a": "Jan Vermeer",
+"y": 1662,
+"l": "New York, Metropolitan Museum",
+"h": 45.7,
+"w": 40.6,
+"n": "Fu il primo Vermeer ad arrivare in America. Oggi sono più di dieci.",
+"f": [
+"en:Young Woman with a Water Pitcher",
+"(?i)first"
+],
+"link": "https://www.metmuseum.org/art/collection/search/437881",
+"x": 0.656,
+"v": 0.665,
+"q": [
+0.4651,
+0.495,
+0.3813,
+0.3399
+],
+"r": 0.8915,
+"c": 1
+},
+{
+"id": "danza",
+"t": "La lezione di danza",
+"a": "Edgar Degas",
+"y": 1874,
+"l": "New York, Metropolitan Museum",
+"h": 83.5,
+"w": 77.2,
+"n": "Il vecchio con il bastone è Jules Perrot, che era stato un ballerino famoso.",
+"f": [
+"en:The Dance Class (Degas, Metropolitan Museum of Art)",
+"Perrot"
+],
+"link": "https://www.metmuseum.org/art/collection/search/438817",
+"x": 0.875,
+"v": 0.415,
+"q": [
+0.6316,
+0.2446,
+0.3684,
+0.3399
+],
+"r": 0.9225
+},
+{
+"id": "aristotele",
+"t": "Aristotele con il busto di Omero",
+"a": "Rembrandt",
+"y": 1653,
+"l": "New York, Metropolitan Museum",
+"h": 143.5,
+"w": 136.5,
+"n": "Lo ordinò un nobile di Messina, don Antonio Ruffo.",
+"f": [
+"en:Aristotle with a Bust of Homer",
+"Ruffo"
+],
+"link": "https://www.metmuseum.org/art/collection/search/437394",
+"x": 0.22,
+"v": 0.5,
+"q": [
+0.0407,
+0.33,
+0.3586,
+0.34
+],
+"r": 0.948
+},
+{
+"id": "musici",
+"t": "I musici",
+"a": "Caravaggio",
+"y": 1595,
+"l": "New York, Metropolitan Museum",
+"h": 92.1,
+"w": 118.4,
+"n": "Il ragazzo che guarda verso di noi dal fondo sarebbe Caravaggio.",
+"f": [
+"en:The Musicians (Caravaggio)",
+"(?i)self-portrait"
+],
+"link": "https://www.metmuseum.org/art/collection/search/435844",
+"x": 0.604,
+"v": 0.912,
+"q": [
+0.4336,
+0.5594,
+0.3399,
+0.4406
+],
+"r": 1.2964,
+"c": 1
+},
+{
+"id": "indovina",
+"t": "La buona ventura",
+"a": "Georges de La Tour",
+"y": 1630,
+"l": "New York, Metropolitan Museum",
+"h": 101.9,
+"w": 123.5,
+"n": "Mentre la vecchia gli legge la mano, le altre gli svuotano le tasche.",
+"f": [
+"en:The Fortune Teller (de La Tour)",
+"(?i)pocket|rob|steal"
+],
+"link": "https://www.metmuseum.org/art/collection/search/436838",
+"x": 0.198,
+"v": 0.807,
+"q": [
+0.0281,
+0.5891,
+0.3398,
+0.4109
+],
+"r": 1.2093,
+"c": 1
+},
+{
+"id": "toledo",
+"t": "Veduta di Toledo",
+"a": "El Greco",
+"y": 1600,
+"l": "New York, Metropolitan Museum",
+"h": 121.3,
+"w": 108.6,
+"n": "La città vera non è così: El Greco spostò gli edifici dove gli servivano.",
+"f": [
+"en:View of Toledo",
+"not in the correct"
+],
+"link": "https://www.metmuseum.org/art/collection/search/436575",
+"x": 0.807,
+"v": 0.379,
+"q": [
+0.6153,
+0.2089,
+0.3824,
+0.3399
+],
+"r": 0.8889,
+"c": 1
+},
+{
+"id": "osorio",
+"t": "Ritratto di Manuel Osorio",
+"a": "Francisco Goya",
+"y": 1787,
+"l": "New York, Metropolitan Museum",
+"h": 127.0,
+"w": 101.6,
+"n": "La gazza legata al filo tiene nel becco il biglietto da visita di Goya.",
+"f": [
+"en:Manuel Osorio Manrique de Zúñiga",
+"visiting card in its beak"
+],
+"link": "https://www.metmuseum.org/art/collection/search/436545",
+"x": 0.267,
+"v": 0.774,
+"q": [
+0.0363,
+0.6038,
+0.4609,
+0.34
+],
+"r": 0.7376
+},
+{
+"id": "ponte",
+"t": "Il ponte sulle ninfee",
+"a": "Claude Monet",
+"y": 1899,
+"l": "Washington, National Gallery of Art",
+"h": 81.3,
+"w": 101.6,
+"n": "A Giverny Monet si fece scavare uno stagno, ci mise il ponte e poi dipinse tutto per anni.",
+"f": [
+"en:Claude Monet",
+"including a water-lily pond"
+],
+"link": "https://www.nga.gov/artworks/74796",
+"x": 0.35,
+"v": 0.2,
+"q": [
+0.18,
+0.0,
+0.34,
+0.4217
+],
+"r": 1.2403
+},
+{
+"id": "cavalli",
+"t": "Il mercato dei cavalli",
+"a": "Rosa Bonheur",
+"y": 1855,
+"l": "New York, Metropolitan Museum",
+"h": 244.5,
+"w": 506.7,
+"n": "Per disegnare al mercato senza farsi notare, Bonheur ci andava vestita da uomo.",
+"f": [
+"en:The Horse Fair",
+"to dress as a man"
+],
+"link": "https://www.metmuseum.org/art/collection/search/435702",
+"x": 0.532,
+"v": 0.503,
+"q": [
+0.3622,
+0.1472,
+0.3397,
+0.7114
+],
+"r": 2.094
+},
+{
+"id": "mada",
+"t": "Ritratto di Mäda Primavesi",
+"a": "Gustav Klimt",
+"y": 1912,
+"l": "New York, Metropolitan Museum",
+"h": 149.9,
+"w": 110.5,
+"n": "Mäda, qui, ha nove anni. È vissuta fino al 2000.",
+"f": [
+"https://collectionapi.metmuseum.org/public/collection/v1/objects/436819",
+"1903.2000"
+],
+"link": "https://www.metmuseum.org/art/collection/search/436819",
+"x": 0.807,
+"v": 0.736,
+"q": [
+0.5417,
+0.5658,
+0.4583,
+0.34
+],
+"r": 0.7418
+},
+{
+"id": "pareja",
+"t": "Ritratto di Juan de Pareja",
+"a": "Diego Velázquez",
+"y": 1650,
+"l": "New York, Metropolitan Museum",
+"h": 81.3,
+"w": 69.9,
+"n": "Pareja era lo schiavo di Velázquez. Diventò libero, e pittore anche lui.",
+"f": [
+"en:Portrait of Juan de Pareja",
+"(?i)slave"
+],
+"link": "https://www.metmuseum.org/art/collection/search/437869",
+"x": 0.358,
+"v": 0.571,
+"q": [
+0.162,
+0.4015,
+0.3929,
+0.3399
+],
+"r": 0.8653
+},
+{
+"id": "ande",
+"t": "Il cuore delle Ande",
+"a": "Frederic Edwin Church",
+"y": 1859,
+"l": "New York, Metropolitan Museum",
+"h": 168.0,
+"w": 302.9,
+"n": "A New York si pagavano 25 centesimi per vederlo, con il binocolo per i particolari.",
+"f": [
+"en:The Heart of the Andes",
+"Opera glasses"
+],
+"link": "https://www.metmuseum.org/art/collection/search/10481",
+"x": 0.602,
+"v": 0.861,
+"q": [
+0.4316,
+0.3756,
+0.34,
+0.6244
+],
+"r": 1.8364
+},
+{
+"id": "parata",
+"t": "La parata del circo",
+"a": "Georges Seurat",
+"y": 1888,
+"l": "New York, Metropolitan Museum",
+"h": 99.7,
+"w": 149.9,
+"n": "È il suo primo quadro di notte: la luce è quella dei lampioni a gas.",
+"f": [
+"en:Parade de cirque",
+"first depiction of a nocturnal"
+],
+"link": "https://www.metmuseum.org/art/collection/search/437654",
+"x": 0.145,
+"v": 0.09,
+"q": [
+0.0,
+0.0,
+0.3398,
+0.5118
+],
+"r": 1.5063
+},
+{
+"id": "corrente",
+"t": "La corrente del Golfo",
+"a": "Winslow Homer",
+"y": 1899,
+"l": "New York, Metropolitan Museum",
+"h": 71.4,
+"w": 124.8,
+"n": "C’è una nave, lontana, all’orizzonte. A sinistra, quasi invisibile.",
+"f": [
+"en:The Gulf Stream (painting)",
+"ship at the upper left horizon"
+],
+"link": "https://www.metmuseum.org/art/collection/search/11122",
+"x": 0.448,
+"v": 0.755,
+"q": [
+0.278,
+0.4373,
+0.3398,
+0.5627
+],
+"r": 1.6559
+},
+{
+"id": "lavoisier",
+"t": "Lavoisier e sua moglie",
+"a": "Jacques-Louis David",
+"y": 1788,
+"l": "New York, Metropolitan Museum",
+"h": 259.7,
+"w": 194.6,
+"n": "Sotto il colore, i raggi hanno trovato un’altra versione: lei portava un cappello enorme.",
+"f": [
+"en:Portrait of Antoine-Laurent Lavoisier and his wife",
+"(?i)\\bhat\\b"
+],
+"link": "https://www.metmuseum.org/art/collection/search/436106",
+"x": 0.836,
+"v": 0.87,
+"q": [
+0.5465,
+0.6601,
+0.4535,
+0.3399
+],
+"r": 0.7495
+},
+{
+"id": "giovanna",
+"t": "Giovanna d’Arco",
+"a": "Jules Bastien-Lepage",
+"y": 1879,
+"l": "New York, Metropolitan Museum",
+"h": 254.0,
+"w": 279.4,
+"n": "Le voci che sente ci sono davvero: tre santi, fra le foglie, dietro di lei.",
+"f": [
+"en:Joan of Arc (painting)",
+"saints Catherine"
+],
+"link": "https://www.metmuseum.org/art/collection/search/435621",
+"x": 0.311,
+"v": 0.326,
+"q": [
+0.1411,
+0.1393,
+0.34,
+0.3734
+],
+"r": 1.0982
+},
+{
+"id": "temporale",
+"t": "Il temporale",
+"a": "Pierre-Auguste Cot",
+"y": 1880,
+"l": "New York, Metropolitan Museum",
+"h": 234.3,
+"w": 156.8,
+"n": "Nessuno sa chi siano i due: forse Paolo e Virginia, di un romanzo molto letto allora.",
+"f": [
+"en:The Storm (Cot)",
+"(?i)Paul et Virginie|Paul and Virginia"
+],
+"link": "https://www.metmuseum.org/art/collection/search/435997",
+"x": 0.349,
+"v": 0.121,
+"q": [
+0.0939,
+0.0,
+0.5106,
+0.3399
+],
+"r": 0.6657
+},
+{
+"id": "pigmalione",
+"t": "Pigmalione e Galatea",
+"a": "Jean-Léon Gérôme",
+"y": 1890,
+"l": "New York, Metropolitan Museum",
+"h": 88.9,
+"w": 68.6,
+"n": "Gérôme era anche scultore: l’anno dopo ne fece una statua vera, di marmo.",
+"f": [
+"en:Pygmalion and Galatea (Gérôme painting)",
+"marble sculpture of the same subject"
+],
+"link": "https://www.metmuseum.org/art/collection/search/436483",
+"x": 0.837,
+"v": 0.376,
+"q": [
+0.5645,
+0.2063,
+0.4355,
+0.3399
+],
+"r": 0.7807,
+"c": 1
+},
+{
+"id": "barca",
+"t": "In barca",
+"a": "Édouard Manet",
+"y": 1874,
+"l": "New York, Metropolitan Museum",
+"h": 97.2,
+"w": 130.2,
+"n": "L’uomo al timone era probabilmente il cognato di Manet.",
+"f": [
+"en:Boating (Manet)",
+"(?i)brother-in-law|Leenhoff"
+],
+"link": "https://www.metmuseum.org/art/collection/search/436947",
+"x": 0.228,
+"v": 0.426,
+"q": [
+0.0577,
+0.1986,
+0.3398,
+0.4538
+],
+"r": 1.3357
+},
+{
+"id": "edipo",
+"t": "Edipo e la Sfinge",
+"a": "Gustave Moreau",
+"y": 1864,
+"l": "New York, Metropolitan Museum",
+"h": 206.4,
+"w": 104.8,
+"n": "Al Louvre c’è un Edipo di Ingres, più calmo. Qui la Sfinge gli è saltata addosso.",
+"f": [
+"en:Oedipus and the Sphinx",
+"Ingres"
+],
+"link": "https://www.metmuseum.org/art/collection/search/437153",
+"x": 0.447,
+"v": 0.345,
+"q": [
+0.1124,
+0.1754,
+0.6699,
+0.3399
+],
+"r": 0.5075
+},
+{
+"id": "charpentier",
+"t": "Madame Charpentier e i suoi figli",
+"a": "Pierre-Auguste Renoir",
+"y": 1878,
+"l": "New York, Metropolitan Museum",
+"h": 153.7,
+"w": 190.2,
+"n": "I due bambini vestiti uguali sono una femmina e un maschio, come si usava allora.",
+"f": [
+"en:Madame Georges Charpentier and Her Children",
+"Georgette and Paul"
+],
+"link": "https://www.metmuseum.org/art/collection/search/438815",
+"x": 0.412,
+"v": 0.878,
+"q": [
+0.2417,
+0.5739,
+0.3399,
+0.4261
+],
+"r": 1.2537
+},
+{
+"id": "ginevra",
+"t": "Ginevra de’ Benci",
+"a": "Leonardo da Vinci",
+"y": 1474,
+"l": "Washington, National Gallery of Art",
+"h": 38.1,
+"w": 37.0,
+"n": "È l’unico quadro di Leonardo che si può vedere in un museo americano.",
+"f": [
+"en:Ginevra de' Benci",
+"(?i)only painting by Leonardo|only.{0,80}Americas"
+],
+"link": "https://www.nga.gov/artworks/50724",
+"x": 0.87,
+"v": 0.65,
+"q": [
+0.6493,
+0.48,
+0.3507,
+0.34
+],
+"r": 0.9695,
+"c": 1
+},
+{
+"id": "monet-parasole",
+"t": "Donna con il parasole",
+"a": "Claude Monet",
+"y": 1875,
+"l": "Washington, National Gallery of Art",
+"h": 100.0,
+"w": 81.0,
+"n": "Sono Camille, sua moglie, e il figlio Jean. Bastarono poche ore, all’aperto.",
+"f": [
+"en:Woman with a Parasol – Madame Monet and Her Son",
+"(?i)few hours"
+],
+"link": "https://www.nga.gov/artworks/61379",
+"x": 0.28,
+"v": 0.6,
+"q": [
+0.0693,
+0.43,
+0.4214,
+0.34
+],
+"r": 0.8067
+},
+{
+"id": "ferrovia",
+"t": "La ferrovia",
+"a": "Édouard Manet",
+"y": 1873,
+"l": "Washington, National Gallery of Art",
+"h": 93.3,
+"w": 111.5,
+"n": "Il treno non si vede: c’è solo il suo fumo, dietro la cancellata.",
+"f": [
+"en:The Railway",
+"(?i)steam"
+],
+"link": "https://www.nga.gov/artworks/43624",
+"x": 0.18,
+"v": 0.65,
+"q": [
+0.01,
+0.4406,
+0.34,
+0.4188
+],
+"r": 1.2319
+},
+{
+"id": "bilancia",
+"t": "Donna con una bilancia",
+"a": "Jan Vermeer",
+"y": 1664,
+"l": "Washington, National Gallery of Art",
+"h": 39.7,
+"w": 35.5,
+"n": "I piatti della bilancia sono vuoti. Il quadro dietro è un Giudizio universale.",
+"f": [
+"en:Woman Holding a Balance",
+"balance in her hand is empty"
+],
+"link": "https://www.nga.gov/artworks/1236",
+"x": 0.5,
+"v": 0.53,
+"q": [
+0.3076,
+0.36,
+0.3847,
+0.34
+],
+"r": 0.8838,
+"c": 1
+},
+{
+"id": "cappello",
+"t": "Ragazza con il cappello rosso",
+"a": "Jan Vermeer",
+"y": 1665,
+"l": "Washington, National Gallery of Art",
+"h": 22.8,
+"w": 18.0,
+"n": "È dipinto su una tavoletta di legno riciclata, e c’è chi dubita che sia davvero di Vermeer.",
+"f": [
+"en:Girl with a Red Hat",
+"recycled"
+],
+"link": "https://www.nga.gov/artworks/60",
+"x": 0.85,
+"v": 0.85,
+"q": [
+0.5702,
+0.66,
+0.4298,
+0.34
+],
+"r": 0.791,
+"c": 1
+},
+{
+"id": "annaffiatoio",
+"t": "La bambina con l’annaffiatoio",
+"a": "Pierre-Auguste Renoir",
+"y": 1876,
+"l": "Washington, National Gallery of Art",
+"h": 100.0,
+"w": 73.0,
+"n": "Il giardino è forse quello di Monet, ad Argenteuil.",
+"f": [
+"en:A Girl with a Watering Can",
+"(?i)Argenteuil|Monet"
+],
+"link": "https://www.nga.gov/artworks/46681",
+"x": 0.65,
+"v": 0.6,
+"q": [
+0.4142,
+0.43,
+0.4716,
+0.34
+],
+"r": 0.721
+},
+{
+"id": "lettrice",
+"t": "Ragazza che legge",
+"a": "Jean-Honoré Fragonard",
+"y": 1770,
+"l": "Washington, National Gallery of Art",
+"h": 81.1,
+"w": 64.8,
+"n": "I raggi X hanno trovato sotto un’altra versione, in una posa diversa.",
+"f": [
+"en:A Young Girl Reading",
+"X-ray of painting showing original pose"
+],
+"link": "https://www.nga.gov/artworks/46303",
+"x": 0.17,
+"v": 0.53,
+"q": [
+0.0,
+0.36,
+0.4274,
+0.34
+],
+"r": 0.7955,
+"c": 1
+},
+{
+"id": "squalo",
+"t": "Watson e lo squalo",
+"a": "John Singleton Copley",
+"y": 1778,
+"l": "Washington, National Gallery of Art",
+"h": 182.1,
+"w": 229.7,
+"n": "È una storia vera. Watson perse una gamba, e da grande fu sindaco di Londra.",
+"f": [
+"en:Watson and the Shark",
+"(?i)Lord Mayor"
+],
+"link": "https://www.nga.gov/artworks/46471",
+"x": 0.7,
+"v": 0.8,
+"q": [
+0.53,
+0.5712,
+0.34,
+0.4288
+],
+"r": 1.261
+},
+{
+"id": "alba",
+"t": "La Madonna d’Alba",
+"a": "Raffaello",
+"y": 1510,
+"l": "Washington, National Gallery of Art",
+"h": 94.5,
+"w": 94.5,
+"n": "Era dello zar. Nel 1931 l’Unione Sovietica la vendette a un banchiere americano.",
+"f": [
+"en:Alba Madonna",
+"(?i)Mellon|Hermitage"
+],
+"link": "https://www.nga.gov/artworks/26",
+"x": 0.25,
+"v": 0.4,
+"q": [
+0.08,
+0.23,
+0.34,
+0.34
+],
+"r": 1.0,
+"c": 1
+},
+{
+"id": "avaro",
+"t": "La morte e l’avaro",
+"a": "Hieronymus Bosch",
+"y": 1490,
+"l": "Washington, National Gallery of Art",
+"h": 93.0,
+"w": 31.0,
+"n": "Il vecchio vestito di verde mette le monete nel sacco di un demonio.",
+"f": [
+"en:Death and the Miser",
+"sack of a demon"
+],
+"link": "https://www.nga.gov/artworks/41645",
+"x": 0.6,
+"v": 0.55,
+"q": [
+0.0,
+0.3826,
+1.0,
+0.3347
+],
+"r": 0.3347,
+"c": 1
+},
+{
+"id": "festino",
+"t": "Il festino degli dei",
+"a": "Giovanni Bellini e Tiziano",
+"y": 1514,
+"l": "Washington, National Gallery of Art",
+"h": 170.2,
+"w": 188.0,
+"n": "Bellini lo finì a più di ottant’anni. Poi Tiziano gli rifece il paesaggio.",
+"f": [
+"en:The Feast of the Gods (Bellini)",
+"(?i)Titian"
+],
+"link": "https://www.nga.gov/artworks/1138",
+"x": 0.6,
+"v": 0.62,
+"q": [
+0.43,
+0.4344,
+0.34,
+0.3712
+],
+"r": 1.0917
+},
+{
+"id": "laocoonte",
+"t": "Laocoonte",
+"a": "El Greco",
+"y": 1610,
+"l": "Washington, National Gallery of Art",
+"h": 137.5,
+"w": 172.5,
+"n": "Dovrebbe essere Troia, invece la città sullo sfondo è Toledo.",
+"f": [
+"en:Laocoön (El Greco)",
+"Toledo"
+],
+"link": "https://www.nga.gov/artworks/33253",
+"x": 0.32,
+"v": 0.32,
+"q": [
+0.15,
+0.1061,
+0.34,
+0.4278
+],
+"r": 1.2583,
+"c": 1
+},
+{
+"id": "rouen",
+"t": "La cattedrale di Rouen",
+"a": "Claude Monet",
+"y": 1894,
+"l": "Washington, National Gallery of Art",
+"h": 100.1,
+"w": 65.9,
+"n": "La dipinse più di trenta volte, dalla stanza di fronte, cambiando tela quando cambiava la luce.",
+"f": [
+"en:Rouen Cathedral (Monet series)",
+"(?i)thirty|30"
+],
+"link": "https://www.nga.gov/artworks/46524",
+"x": 0.6,
+"v": 0.38,
+"q": [
+0.3371,
+0.21,
+0.5257,
+0.34
+],
+"r": 0.6468
+},
+{
+"id": "poltrona",
+"t": "Bambina sulla poltrona blu",
+"a": "Mary Cassatt",
+"y": 1878,
+"l": "Washington, National Gallery of Art",
+"h": 89.5,
+"w": 129.8,
+"n": "Allo sfondo mise mano anche Degas, amico di Cassatt.",
+"f": [
+"en:Little Girl in a Blue Armchair",
+"Degas"
+],
+"link": "https://www.nga.gov/artworks/61368",
+"x": 0.16,
+"v": 0.46,
+"q": [
+0.0,
+0.2063,
+0.34,
+0.5075
+],
+"r": 1.4925
+},
+{
+"id": "scimmie",
+"t": "Foresta tropicale con scimmie",
+"a": "Henri Rousseau",
+"y": 1910,
+"l": "Washington, National Gallery of Art",
+"h": 129.5,
+"w": 162.5,
+"n": "Rousseau non uscì mai dalla Francia: la giungla la studiava all’orto botanico di Parigi.",
+"f": [
+"en:Henri Rousseau",
+"(?i)never left France"
+],
+"link": "https://www.nga.gov/artworks/61253",
+"x": 0.7,
+"v": 0.4,
+"q": [
+0.53,
+0.1872,
+0.34,
+0.4255
+],
+"r": 1.2516
+},
+{
+"id": "gilet",
+"t": "Il ragazzo con il gilet rosso",
+"a": "Paul Cézanne",
+"y": 1889,
+"l": "Washington, National Gallery of Art",
+"h": 89.5,
+"w": 72.4,
+"n": "Cézanne lo dipinse quattro volte. Una delle altre fu rubata a Zurigo nel 2008.",
+"f": [
+"en:The Boy in the Red Vest",
+"painted four"
+],
+"link": "https://www.nga.gov/artworks/93044",
+"x": 0.32,
+"v": 0.6,
+"q": [
+0.108,
+0.43,
+0.4241,
+0.34
+],
+"r": 0.8017
+},
+{
+"id": "studio",
+"t": "Napoleone nel suo studio",
+"a": "Jacques-Louis David",
+"y": 1812,
+"l": "Washington, National Gallery of Art",
+"h": 203.9,
+"w": 125.1,
+"n": "L’orologio segna le quattro passate e le candele sono consumate: ha lavorato tutta la notte.",
+"f": [
+"en:The Emperor Napoleon in His Study at the Tuileries",
+"(?i)4:13|candle|clock"
+],
+"link": "https://www.nga.gov/artworks/46114",
+"x": 0.78,
+"v": 0.1,
+"q": [
+0.4426,
+0.0,
+0.5574,
+0.34
+],
+"r": 0.61
+},
+{
+"id": "leyster",
+"t": "Autoritratto al cavalletto",
+"a": "Judith Leyster",
+"y": 1630,
+"l": "Washington, National Gallery of Art",
+"h": 74.6,
+"w": 65.1,
+"n": "Fino a fine Ottocento i suoi quadri passavano per opere di Frans Hals.",
+"f": [
+"en:Judith Leyster",
+"Hals"
+],
+"link": "https://www.nga.gov/artworks/37003",
+"x": 0.9,
+"v": 0.35,
+"q": [
+0.6119,
+0.18,
+0.3881,
+0.34
+],
+"r": 0.876,
+"c": 1
+},
+{
+"id": "bianca",
+"t": "La ragazza in bianco",
+"a": "James McNeill Whistler",
+"y": 1862,
+"l": "Washington, National Gallery of Art",
+"h": 213.0,
+"w": 107.9,
+"n": "Rifiutata a Londra e al Salon di Parigi, fece parlare tutti al Salon dei rifiutati.",
+"f": [
+"en:Symphony in White, No. 1: The White Girl",
+"(?i)Salon des Refus"
+],
+"link": "https://www.nga.gov/artworks/12198",
+"x": 0.72,
+"v": 0.91,
+"q": [
+0.3234,
+0.66,
+0.6766,
+0.34
+],
+"r": 0.5025
+},
+{
+"id": "specchio",
+"t": "Venere allo specchio",
+"a": "Tiziano",
+"y": 1555,
+"l": "Washington, National Gallery of Art",
+"h": 124.5,
+"w": 105.5,
+"n": "Tiziano se la tenne in casa fino alla morte.",
+"f": [
+"en:Venus with a Mirror",
+"(?i)(house|studio|possession|until).{0,80}(death|died)"
+],
+"link": "https://www.nga.gov/artworks/41",
+"x": 0.8,
+"v": 0.22,
+"q": [
+0.5972,
+0.05,
+0.4028,
+0.34
+],
+"r": 0.844,
+"c": 1
+},
+{
+"id": "moulin-rouge",
+"t": "Al Moulin Rouge",
+"a": "Henri de Toulouse-Lautrec",
+"y": 1895,
+"l": "Chicago, Art Institute",
+"h": 123.0,
+"w": 141.0,
+"n": "Quello sullo sfondo, di profilo, è il pittore. Accanto ha il cugino medico, molto più alto di lui.",
+"f": [
+"en:At the Moulin Rouge",
+"Tapi"
+],
+"link": "https://www.artic.edu/artworks/61128",
+"x": 0.44,
+"v": 0.17,
+"q": [
+0.23,
+0.0,
+0.4199,
+0.4807
+],
+"r": 1.1446
+},
+{
+"id": "sorelle",
+"t": "Due sorelle",
+"a": "Pierre-Auguste Renoir",
+"y": 1881,
+"l": "Chicago, Art Institute",
+"h": 100.4,
+"w": 80.9,
+"n": "Le due non erano sorelle, nemmeno parenti: erano due modelle.",
+"f": [
+"en:Two Sisters (On the Terrace)",
+"not actually related"
+],
+"link": "https://www.artic.edu/artworks/14655",
+"x": 0.17,
+"v": 0.92,
+"q": [
+0.0,
+0.5803,
+0.5208,
+0.4197
+],
+"r": 0.8059
+},
+{
+"id": "bagnetto",
+"t": "Il bagno del bambino",
+"a": "Mary Cassatt",
+"y": 1893,
+"l": "Chicago, Art Institute",
+"h": 101.3,
+"w": 67.3,
+"n": "La scena è vista dall’alto, come nelle stampe giapponesi che Cassatt aveva appena scoperto.",
+"f": [
+"en:The Child's Bath",
+"(?i)Japanese woodcut"
+],
+"link": "https://www.artic.edu/artworks/111442",
+"x": 0.35,
+"v": 0.77,
+"q": [
+0.0831,
+0.5941,
+0.5338,
+0.3518
+],
+"r": 0.6591
+},
+{
+"id": "covoni",
+"t": "I covoni",
+"a": "Claude Monet",
+"y": 1891,
+"l": "Chicago, Art Institute",
+"h": 60.0,
+"w": 100.5,
+"n": "Stessi covoni, venticinque tele: cambiano solo l’ora e la stagione.",
+"f": [
+"en:Haystacks (Monet series)",
+"(?i)twenty-five|25"
+],
+"link": "https://www.artic.edu/artworks/64818",
+"x": 0.25,
+"v": 0.62,
+"q": [
+0.04,
+0.2646,
+0.4199,
+0.7108
+],
+"r": 1.6928
+},
+{
+"id": "saint-lazare",
+"t": "La stazione Saint-Lazare",
+"a": "Claude Monet",
+"y": 1877,
+"l": "Chicago, Art Institute",
+"h": 60.3,
+"w": 80.2,
+"n": "Monet ottenne il permesso di piazzare il cavalletto fra i binari, e ne fece dodici quadri.",
+"f": [
+"en:Gare Saint-Lazare (Monet series)",
+"gained permission"
+],
+"link": "https://www.artic.edu/artworks/16571",
+"x": 0.62,
+"v": 0.66,
+"q": [
+0.41,
+0.3802,
+0.4199,
+0.5597
+],
+"r": 1.3328
+},
+{
+"id": "mele",
+"t": "Il cesto di mele",
+"a": "Paul Cézanne",
+"y": 1893,
+"l": "Chicago, Art Institute",
+"h": 65.0,
+"w": 80.0,
+"n": "Il tavolo non torna: non ha un angolo retto, e le mele dovrebbero cadere.",
+"f": [
+"en:The Basket of Apples",
+"no right angles"
+],
+"link": "https://www.artic.edu/artworks/111436",
+"x": 0.69,
+"v": 0.35,
+"q": [
+0.48,
+0.087,
+0.4199,
+0.526
+],
+"r": 1.2526,
+"c": 1
+},
+{
+"id": "acrobate",
+"t": "Acrobate al Circo Fernando",
+"a": "Pierre-Auguste Renoir",
+"y": 1879,
+"l": "Chicago, Art Institute",
+"h": 131.2,
+"w": 99.2,
+"n": "Raccolgono le arance che il pubblico lanciava in pista per gli artisti.",
+"f": [
+"en:Acrobats at the Cirque Fernando (Francisca and Angelina Wartenberg)",
+"spectators have thrown"
+],
+"link": "https://www.artic.edu/artworks/81558",
+"x": 0.72,
+"v": 0.39,
+"q": [
+0.4531,
+0.1904,
+0.5338,
+0.3993
+],
+"r": 0.748
+},
+{
+"id": "ninfee",
+"t": "Ninfee",
+"a": "Claude Monet",
+"y": 1906,
+"l": "Chicago, Art Institute",
+"h": 89.9,
+"w": 94.1,
+"n": "Ne dipinse circa duecentocinquanta, molte quando aveva già la cataratta.",
+"f": [
+"en:Water Lilies (Monet series)",
+"(?i)cataract"
+],
+"link": "https://www.artic.edu/artworks/16568",
+"x": 0.55,
+"v": 0.77,
+"q": [
+0.34,
+0.5513,
+0.4199,
+0.4373
+],
+"r": 1.0414
+},
+{
+"id": "vangogh",
+"t": "Autoritratto",
+"a": "Vincent van Gogh",
+"y": 1887,
+"l": "Chicago, Art Institute",
+"h": 41.0,
+"w": 32.5,
+"n": "In due anni, a Parigi, si ritrasse almeno ventiquattro volte.",
+"f": [
+"https://api.artic.edu/api/v1/artworks/80607?fields=description",
+"twenty-four self-portraits"
+],
+"link": "https://www.artic.edu/artworks/80607",
+"x": 0.42,
+"v": 0.56,
+"q": [
+0.1531,
+0.3506,
+0.5338,
+0.4188
+],
+"r": 0.7846
+},
+{
+"id": "stradina",
+"t": "La stradina",
+"a": "Jan Vermeer",
+"y": 1658,
+"l": "Amsterdam, Rijksmuseum",
+"h": 54.3,
+"w": 44.0,
+"n": "Grazie a un registro delle tasse, nel 2015 uno studioso ha detto di aver trovato la via: Vlamingstraat, a Delft.",
+"f": [
+"en:The Little Street",
+"Vlamingstraat"
+],
+"link": "https://www.rijksmuseum.nl/en/collection/SK-A-2860",
+"x": 0.4,
+"v": 0.78,
+"q": [
+0.1919,
+0.61,
+0.4163,
+0.34
+],
+"r": 0.8167
+},
+{
+"id": "sindaci",
+"t": "I sindaci dei drappieri",
+"a": "Rembrandt",
+"y": 1662,
+"l": "Amsterdam, Rijksmuseum",
+"h": 191.5,
+"w": 279.0,
+"n": "Controllavano la qualità della stoffa di Amsterdam. Sembra che tu li abbia appena interrotti.",
+"f": [
+"en:Syndics of the Drapers' Guild",
+"(?i)cloth"
+],
+"link": "https://www.rijksmuseum.nl/en/collection/SK-C-6",
+"x": 0.62,
+"v": 0.66,
+"q": [
+0.45,
+0.4091,
+0.34,
+0.5018
+],
+"r": 1.476
+},
+{
+"id": "cigno",
+"t": "Il cigno minacciato",
+"a": "Jan Asselijn",
+"y": 1650,
+"l": "Amsterdam, Rijksmuseum",
+"h": 144.0,
+"w": 171.0,
+"n": "Difende il nido da un cane. Più tardi ci videro un politico, Johan de Witt, che difende il paese.",
+"f": [
+"https://www.rijksmuseum.nl/en/collection/SK-A-4",
+"Johan de Witt"
+],
+"link": "https://www.rijksmuseum.nl/en/collection/SK-A-4",
+"x": 0.151,
+"v": 0.851,
+"q": [
+0.0,
+0.5886,
+0.34,
+0.4114
+],
+"r": 1.21,
+"c": 1
+},
+{
+"id": "sposa-ebrea",
+"t": "La sposa ebrea",
+"a": "Rembrandt",
+"y": 1665,
+"l": "Amsterdam, Rijksmuseum",
+"h": 121.5,
+"w": 166.5,
+"n": "Sono Isacco e Rebecca, che si fingono fratelli. Credono che nessuno li stia guardando.",
+"f": [
+"https://www.rijksmuseum.nl/en/collection/SK-C-216",
+"pretending they were brother and sister"
+],
+"link": "https://www.rijksmuseum.nl/en/collection/SK-C-216",
+"x": 0.532,
+"v": 0.561,
+"q": [
+0.3616,
+0.3246,
+0.3399,
+0.4736
+],
+"r": 1.3934,
+"c": 1
+},
+{
+"id": "pattinatori",
+"t": "Paesaggio invernale con pattinatori",
+"a": "Hendrick Avercamp",
+"y": 1608,
+"l": "Amsterdam, Rijksmuseum",
+"h": 77.3,
+"w": 131.9,
+"n": "Avercamp non parlava, e forse non sentiva: lo chiamavano «il muto di Kampen».",
+"f": [
+"en:Hendrick Avercamp",
+"mute and probably deaf"
+],
+"link": "https://www.rijksmuseum.nl/en/collection/SK-A-1718",
+"x": 0.755,
+"v": 0.761,
+"q": [
+0.5847,
+0.4044,
+0.3398,
+0.5956
+],
+"r": 1.7529,
+"c": 1
+},
+{
+"id": "bevitore",
+"t": "Il bevitore allegro",
+"a": "Frans Hals",
+"y": 1629,
+"l": "Amsterdam, Rijksmuseum",
+"h": 81.0,
+"w": 66.5,
+"n": "Sta per alzare il bicchiere e brindare. Con chi guarda.",
+"f": [
+"https://www.rijksmuseum.nl/en/collection/SK-A-135",
+"raise his glass"
+],
+"link": "https://www.rijksmuseum.nl/en/collection/SK-A-135",
+"x": 0.84,
+"v": 0.82,
+"q": [
+0.5932,
+0.65,
+0.4068,
+0.34
+],
+"r": 0.8357,
+"c": 1
+},
+{
+"id": "azzurro",
+"t": "Donna in azzurro che legge una lettera",
+"a": "Jan Vermeer",
+"y": 1663,
+"l": "Amsterdam, Rijksmuseum",
+"h": 46.5,
+"w": 39.0,
+"n": "Il blu è lapislazzuli, e tutto il resto gli fa spazio: Vermeer lo mette perfino nelle ombre.",
+"f": [
+"https://www.rijksmuseum.nl/en/collection/SK-C-251",
+"lapis lazuli"
+],
+"link": "https://www.rijksmuseum.nl/en/collection/SK-C-251",
+"x": 0.42,
+"v": 0.4,
+"q": [
+0.2199,
+0.23,
+0.4002,
+0.34
+],
+"r": 0.8495,
+"c": 1
+},
+{
+"id": "san-nicola",
+"t": "La festa di san Nicola",
+"a": "Jan Steen",
+"y": 1665,
+"l": "Amsterdam, Rijksmuseum",
+"h": 82.0,
+"w": 70.5,
+"n": "Chi è stato buono ha avuto i dolci. Il ragazzo che piange, nella scarpa, ha trovato un ramo.",
+"f": [
+"https://www.rijksmuseum.nl/en/collection/SK-A-385",
+"bundle of twigs"
+],
+"link": "https://www.rijksmuseum.nl/en/collection/SK-A-385",
+"x": 0.153,
+"v": 0.45,
+"q": [
+0.0,
+0.2802,
+0.3961,
+0.3399
+],
+"r": 0.8582,
+"c": 1
+},
+{
+"id": "mulino",
+"t": "Il mulino di Wijk",
+"a": "Jacob van Ruisdael",
+"y": 1670,
+"l": "Amsterdam, Rijksmuseum",
+"h": 83.0,
+"w": 101.0,
+"n": "Il mulino non c’è più, ma le sue fondamenta si vedono ancora.",
+"f": [
+"en:Windmill at Wijk bij Duurstede",
+"(?i)foundation|no longer"
+],
+"link": "https://www.rijksmuseum.nl/en/collection/SK-C-211",
+"x": 0.123,
+"v": 0.711,
+"q": [
+0.0,
+0.5027,
+0.34,
+0.4159
+],
+"r": 1.2233,
+"c": 1
+},
+{
+"id": "famiglia",
+"t": "La famiglia allegra",
+"a": "Jan Steen",
+"y": 1668,
+"l": "Amsterdam, Rijksmuseum",
+"h": 110.5,
+"w": 141.0,
+"n": "Il foglio sul camino avverte: come cantano i vecchi, così cinguettano i giovani.",
+"f": [
+"https://www.rijksmuseum.nl/en/collection/SK-C-229",
+"As the old sing"
+],
+"link": "https://www.rijksmuseum.nl/en/collection/SK-C-229",
+"x": 0.834,
+"v": 0.166,
+"q": [
+0.6602,
+0.0,
+0.3398,
+0.4322
+],
+"r": 1.272
+},
+{
+"id": "iris",
+"t": "Iris",
+"a": "Vincent van Gogh",
+"y": 1889,
+"l": "Los Angeles, Getty Museum",
+"h": 74.3,
+"w": 94.3,
+"n": "Li dipinse nel giardino della clinica di Saint-Rémy, dove era appena entrato.",
+"f": [
+"en:Irises (painting)",
+"(?i)asylum"
+],
+"link": "https://www.getty.edu/art/collection/object/103JNH",
+"x": 0.17,
+"v": 0.27,
+"q": [
+0.0,
+0.0547,
+0.34,
+0.4307
+],
+"r": 1.2666
+},
+{
+"id": "incendio",
+"t": "L’incendio del Parlamento",
+"a": "William Turner",
+"y": 1835,
+"l": "Cleveland, Museum of Art",
+"h": 92,
+"w": 123,
+"n": "È successo davvero, a Londra, nel 1834. Turner corse in riva al fiume a fare schizzi.",
+"f": [
+"en:The Burning of the Houses of Lords and Commons",
+"He made sketches"
+],
+"link": "https://clevelandart.org/art/1942.647",
+"x": 0.42,
+"v": 0.55,
+"q": [
+0.25,
+0.3211,
+0.34,
+0.4578
+],
+"r": 1.3465
+},
+{
+"id": "delft",
+"t": "Veduta di Delft",
+"a": "Jan Vermeer",
+"y": 1661,
+"l": "L’Aia, Mauritshuis",
+"h": 96.5,
+"w": 115.7,
+"n": "Per lo scrittore Marcel Proust era il quadro più bello del mondo.",
+"f": [
+"en:View of Delft",
+"(?i)most beautiful painting"
+],
+"link": "https://www.mauritshuis.nl/en/our-collection/artworks/92-view-of-delft",
+"x": 0.28,
+"v": 0.85,
+"q": [
+0.1,
+0.5681,
+0.36,
+0.4319
+],
+"r": 1.1996
+},
+{
+"id": "mousme",
+"t": "La Mousmé",
+"a": "Vincent van Gogh",
+"y": 1888,
+"l": "Washington, National Gallery of Art",
+"h": 73.3,
+"w": 60.3,
+"n": "«Mousmé» vuol dire ragazza: la parola l’aveva letta in un romanzo sul Giappone.",
+"f": [
+"en:La Mousmé",
+"Pierre Loti"
+],
+"link": "https://www.nga.gov/artworks/46626",
+"x": 0.53,
+"v": 0.77,
+"q": [
+0.322,
+0.6,
+0.4159,
+0.34
+],
+"r": 0.8175
+},
+{
+"id": "leoni",
+"t": "Daniele nella fossa dei leoni",
+"a": "Peter Paul Rubens",
+"y": 1615,
+"l": "Washington, National Gallery of Art",
+"h": 224.2,
+"w": 330.5,
+"n": "I leoni li studiò dal vero: a Bruxelles gli arciduchi ne tenevano alcuni nel serraglio.",
+"f": [
+"en:Daniel in the Lions' Den (Rubens)",
+"royal menagerie"
+],
+"link": "https://www.nga.gov/artworks/50298",
+"x": 0.71,
+"v": 0.9,
+"q": [
+0.54,
+0.4972,
+0.34,
+0.5028
+],
+"r": 1.4787,
+"c": 1
+},
+{
+"id": "brezza",
+"t": "Vento in poppa",
+"a": "Winslow Homer",
+"y": 1876,
+"l": "Washington, National Gallery of Art",
+"h": 61.5,
+"w": 97.0,
+"n": "Vicino all’albero c’era un quarto ragazzo. Homer lo cancellò.",
+"f": [
+"en:Breezing Up (A Fair Wind)",
+"removal of a fourth boy"
+],
+"link": "https://www.nga.gov/artworks/30228",
+"x": 0.38,
+"v": 0.52,
+"q": [
+0.21,
+0.2499,
+0.34,
+0.5401
+],
+"r": 1.5886
+},
+{
+"id": "venere",
+"t": "La nascita di Venere",
+"a": "Sandro Botticelli",
+"y": 1485,
+"l": "Firenze, Uffizi",
+"h": 172.5,
+"w": 278.5,
+"n": "Botticelli l’ha dipinta su tela, quando quasi tutti usavano ancora le tavole di legno.",
+"f": [
+"en:The Birth of Venus",
+"(?i)canvas"
+],
+"file": "Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+"x": 0.45,
+"v": 0.8,
+"q": [
+0.2401,
+0.3317,
+0.4198,
+0.6683
+],
+"r": 1.592
+},
+{
+"id": "ultima-cena",
+"t": "L’ultima cena",
+"a": "Leonardo da Vinci",
+"y": 1498,
+"l": "Milano, Santa Maria delle Grazie",
+"h": 460.0,
+"w": 880.0,
+"n": "Leonardo non usò il vero affresco, e il colore cominciò a staccarsi quasi subito.",
+"f": [
+"en:The Last Supper (Leonardo)",
+"(?i)deteriorat"
+],
+"file": "The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+"x": 0.42,
+"v": 0.5,
+"q": [
+0.2501,
+0.1602,
+0.3398,
+0.6797
+],
+"r": 2.0
+},
+{
+"id": "creazione",
+"t": "La creazione di Adamo",
+"a": "Michelangelo",
+"y": 1512,
+"l": "Città del Vaticano, Cappella Sistina",
+"h": 280.0,
+"w": 570.0,
+"n": "Un medico americano ha visto nel mantello di Dio la forma di un cervello umano.",
+"f": [
+"en:The Creation of Adam",
+"(?i)brain"
+],
+"file": "Michelangelo_-_Creation_of_Adam_(cropped).jpg",
+"x": 0.4,
+"v": 0.46,
+"q": [
+0.23,
+0.0854,
+0.34,
+0.7492
+],
+"r": 2.2039
+}
+]
+}

@@ -161,5 +161,8 @@
   /* ---------- schede che si inclinano verso il mouse (vanilla-tilt, MIT) ---------- */
   if (window.VanillaTilt) {
     VanillaTilt.init(document.querySelectorAll(".breve, .passo"), { max: 3, speed: 600, scale: 1, perspective: 1100, gyroscope: false });
+    if (!calmo()) document.querySelectorAll(".copertina-gioco").forEach(function (n) { /* il link copre tutta la voce: è lei che sente il mouse */
+      VanillaTilt.init(n, { max: 11, speed: 500, scale: 1.03, perspective: 800, gyroscope: false, glare: true, "max-glare": 0.35, "mouse-event-element": n.closest(".voce-gioco") || n });
+    });
   }
 })();

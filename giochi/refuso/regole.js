@@ -1,0 +1,9 @@
+/* Dalle frasi alle parole, dalle parole alle righe. Senza schermo. */
+export function apri(f) { const m = f.match(/\{([^|]+)\|([^}]+)\}/); if (!m) return { parole: f.split(" "), male: -1, bene: null, giusta: f }; const prima = f.slice(0, m.index).trim(), dopo = f.slice(m.index + m[0].length), attacca = dopo.match(/^[^\s]*/)[0], a = prima ? prima.split(" ") : [], b = dopo.slice(attacca.length).trim(); return { parole: [...a, m[1] + attacca, ...(b ? b.split(" ") : [])], male: a.length, bene: m[2] + attacca, giusta: f.replace(m[0], m[2]) }; }
+/** Mette le parole in righe: larghezze note, larghezza massima, spazio. Restituisce [{x, r}] e il numero di righe. */
+export function righe(lar, max, spazio) { let x = 0, r = 0; const out = lar.map((w) => { if (x && x + w > max) { r++; x = 0; } const p = { x, r }; x += w + spazio; return p; }); return { posti: out, n: r + 1 }; }
+/** Dodici frasi: nove con l'errore e tre già giuste, mai le prime due di fila giuste. */
+export function scegli(frasi, viste, mescola) { const f = (ok) => { const l = frasi.map((x, i) => i).filter((i) => frasi[i][0].includes("{") !== ok); return [...mescola(l.filter((i) => !viste.includes(i))), ...mescola(l.filter((i) => viste.includes(i)))]; }; const m = f(false).slice(0, 9), g = f(true).slice(0, 3), tutte = [...m.slice(2), ...g]; return [...m.slice(0, 2), ...mescola(tutte)]; }
+export const PENA = 10;
+export const orologio = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+export const voto = (s, e) => (s <= 75 && e <= 1 ? ["In edicola prima degli altri", "Occhio velocissimo, e quasi nessun passo falso."] : s <= 130 ? ["Bozze pulite", "Il giornale esce in orario e nessuno scrive per protestare."] : s <= 210 ? ["Si stampa, con qualche ritardo", "Le trappole erano fatte per farti perdere tempo."] : ["Edizione straordinaria", "Straordinaria perché è uscita domani. Gli errori però li hai visti tutti da vicino."]);

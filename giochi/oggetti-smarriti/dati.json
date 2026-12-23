@@ -1,0 +1,1206 @@
+{
+"_nota": "Scaffali da cinque oggetti: id del modello, nome, richiesta, curiosità, pagina che la conferma. «finto» è la richiesta di una cosa che non c’è. «g», se c’è, è il giro iniziale in radianti; «x», l’inclinazione.",
+"scaffali": [
+{
+"n": "Officina",
+"finto": "È di acciaio, gira in tondo e serve solo a stringere le viti degli occhiali.",
+"cosa": "un cacciavite da orologiaio",
+"o": [
+{
+"id": "hand_plane_no4",
+"n": "Pialla",
+"r": "Mangia legno e lascia riccioli.",
+"f": "Ne sono state trovate a Pompei, già molto simili a questa.",
+"p": [
+"en:Plane (tool)",
+"Pompeii"
+]
+},
+{
+"id": "bench_vice_01",
+"n": "Morsa da banco",
+"r": "Tiene fermo il lavoro meglio di me, e non si stanca mai.",
+"f": "In inglese è «vise», dal latino «vitis»: la pianta dell’uva, che si avvita.",
+"p": [
+"https://en.wiktionary.org/wiki/vise",
+"v[iī]tis"
+]
+},
+{
+"id": "vintage_hand_drill",
+"n": "Trapano a mano",
+"r": "Fa buchi in tutto, e la corrente non l’ha mai vista.",
+"f": "A Mehrgarh, in Pakistan, si trapanavano i denti già nel Neolitico.",
+"p": [
+"en:Mehrgarh",
+"(?i)drilling of human teeth"
+]
+},
+{
+"id": "small_oil_can_01",
+"n": "Oliatore",
+"r": "Due gocce, e la porta smette di lamentarsi.",
+"f": "Nel «Mago di Oz» il Boscaiolo di latta ne ha bisogno per muoversi.",
+"p": [
+"en:Tin Woodman",
+"(?i)oil[- ]?can"
+]
+},
+{
+"id": "pipe_wrench",
+"n": "Giratubi",
+"r": "Più lo tiri, più stringe.",
+"f": "Lo brevettò Daniel Stillson intorno al 1870, e in inglese porta ancora il suo nome.",
+"p": [
+"en:Pipe wrench",
+"Stillson"
+]
+}
+]
+},
+{
+"n": "Fuochi e luci",
+"finto": "Fa luce soltanto se qualcuno pedala.",
+"cosa": "la dinamo di una bici",
+"o": [
+{
+"id": "brass_blowtorch",
+"n": "Lampada per saldare",
+"r": "Ruggisce e fa una fiamma blu. Ci saldavo i tubi.",
+"f": "Lo svedese Carl Nyberg, che la produceva, provò a costruire anche un aereo.",
+"p": [
+"en:Carl Richard Nyberg",
+"Flugan"
+]
+},
+{
+"id": "vintage_oil_lamp",
+"n": "Lume a petrolio",
+"r": "Ha lo stoppino e un vetro lungo. Senza vetro, fuma tutta la casa.",
+"f": "Nel 1853 ne costruì uno il farmacista polacco Ignacy Łukasiewicz.",
+"p": [
+"en:Kerosene lamp",
+"1853"
+]
+},
+{
+"id": "brass_diya_lantern",
+"n": "Lanterna da appendere",
+"r": "Pende da una catena, con la fiammella chiusa dietro i vetri.",
+"f": "A Diwali, la festa indiana delle luci, si accendono lumini a olio.",
+"p": [
+"en:Diwali",
+"(?i)oil lamps"
+]
+},
+{
+"id": "bunsen_burner",
+"n": "Becco Bunsen",
+"r": "Sta sotto, e quello che sta sopra bolle.",
+"f": "Robert Bunsen non lo brevettò: per principio non brevettava niente.",
+"p": [
+"en:Robert Bunsen",
+"(?i)never took out a patent"
+]
+},
+{
+"id": "signal_flashlight",
+"n": "Torcia da segnalazione",
+"r": "Ha due levette: con una la luce cambia colore, e chi la vede capisce.",
+"f": "Con i lampi le navi si parlano in codice Morse, anche quando la radio deve tacere.",
+"p": [
+"en:Signal lamp",
+"(?i)radio silence"
+]
+}
+]
+},
+{
+"n": "Per vedere meglio",
+"finto": "Avvicina soltanto quello che sta in alto. Ci conto i crateri.",
+"cosa": "un telescopio",
+"o": [
+{
+"id": "vintage_microscope",
+"n": "Microscopio",
+"r": "Ci metto una goccia di stagno e scopro che è affollata.",
+"f": "Nel Seicento Antonie van Leeuwenhoek trovò animaletti dappertutto, anche sui propri denti.",
+"p": [
+"en:Antonie van Leeuwenhoek",
+"on his own teeth"
+]
+},
+{
+"id": "round_spectacles",
+"n": "Occhiali",
+"r": "Li cerco da un’ora, ma per trovarli mi servirebbero loro.",
+"f": "I primi nacquero in Italia, verso la fine del Duecento.",
+"p": [
+"en:Glasses",
+"(?i)Italy"
+]
+},
+{
+"id": "vintage_binocular",
+"n": "Binocolo",
+"r": "Avvicina i gabbiani. Girato al contrario li caccia via.",
+"f": "I prismi che raddrizzano l’immagine li ideò un italiano, Ignazio Porro.",
+"p": [
+"en:Porro prism",
+"Ignazio Porro"
+]
+},
+{
+"id": "filmstrip_projector_8mm",
+"n": "Proiettore 8 mm",
+"r": "Ci riguardo le vacanze del 1971. Gli serve un muro bianco.",
+"f": "La pellicola da 8 mm uscì nel 1932, in piena crisi, perché costasse meno.",
+"p": [
+"en:8 mm film",
+"1932"
+]
+},
+{
+"id": "vintage_video_camera",
+"n": "Cinepresa",
+"r": "Ha tre occhi, ma ne apre uno alla volta.",
+"f": "Al cinema bastano 24 fotografie al secondo per vedere un movimento.",
+"p": [
+"en:Frame rate",
+"24 (fps|FPS|frames)"
+]
+}
+]
+},
+{
+"n": "In viaggio",
+"finto": "Lo apro quando piove e lo dimentico quando smette.",
+"cosa": "un ombrello",
+"o": [
+{
+"id": "seadogs_compass",
+"n": "Bussola",
+"r": "Guarda sempre dalla stessa parte, qualunque cosa io faccia.",
+"f": "Il polo Nord magnetico non sta fermo: si sposta di decine di chilometri l’anno.",
+"p": [
+"en:North magnetic pole",
+"(?i)km[^.]{0,30}(per year|a year|/a)"
+]
+},
+{
+"id": "lateral_sea_marker",
+"n": "Boa",
+"r": "Vive a mollo e dice alle navi da che parte passare.",
+"f": "Chi entra in porto da noi tiene la rossa a sinistra. In America, a destra.",
+"p": [
+"en:Lateral mark",
+"(?i)region B"
+]
+},
+{
+"id": "vintage_radio_transceiver",
+"n": "Ricetrasmittente",
+"r": "Per usarla si parla uno alla volta.",
+"f": "«Passo e chiudo» è un controsenso: «passo» vuol dire che aspetti risposta.",
+"p": [
+"en:Procedure word",
+"a response is necessary"
+]
+},
+{
+"id": "metal_detector",
+"n": "Metal detector",
+"r": "Fischia per ogni tappo di bottiglia. L’oro, per ora, niente.",
+"f": "Nel 1881 Graham Bell ne costruì uno per il presidente Garfield.",
+"p": [
+"en:Metal detector",
+"Garfield"
+]
+},
+{
+"id": "modified_thermos",
+"n": "Thermos",
+"r": "Non sa se è caldo o freddo. Lo lascia com’è.",
+"f": "Lo inventò lo scozzese James Dewar nel 1892. Il marchio, però, lo registrarono altri.",
+"p": [
+"en:Vacuum flask",
+"1892"
+]
+}
+]
+},
+{
+"n": "Cose di casa",
+"finto": "Ogni mattina suona alle sette, e ogni mattina la tratto male.",
+"cosa": "una sveglia",
+"o": [
+{
+"id": "spinning_wheel_01",
+"n": "Filatoio",
+"r": "La lana entra nuvola ed esce filo.",
+"f": "Nella fiaba, la Bella addormentata si punge con il suo fuso.",
+"p": [
+"en:Sleeping Beauty",
+"(?i)spindle"
+]
+},
+{
+"id": "sungka_board",
+"n": "Sungka",
+"r": "Si semina e si raccoglie, ma la terra non serve.",
+"f": "È un gioco delle Filippine: in due, si spostano conchiglie da una buca all’altra.",
+"p": [
+"en:Southeast Asian mancala",
+"(?i)shells"
+]
+},
+{
+"id": "mantel_clock_01",
+"n": "Orologio da camino",
+"r": "Sta sul camino e dice a tutti che è tardi.",
+"f": "La melodia di Westminster, che molti suonano, nacque in una chiesa di Cambridge.",
+"p": [
+"en:Westminster Quarters",
+"Cambridge"
+]
+},
+{
+"id": "CashRegister_01",
+"n": "Registratore di cassa",
+"r": "Se fa «din», qualcuno ha pagato.",
+"f": "Lo inventò nel 1879 il padrone di un saloon, stufo dei furti dei baristi.",
+"p": [
+"en:Cash register",
+"1879"
+]
+},
+{
+"id": "mousetrap",
+"n": "Trappola per topi",
+"r": "Ci va il formaggio, ma non è una merenda.",
+"f": "«Trappola per topi» di Agatha Christie è in scena a Londra dal 1952.",
+"p": [
+"en:The Mousetrap",
+"1952"
+]
+}
+]
+},
+{
+"n": "Quello che resta",
+"finto": "Toglie i punti dai fogli e pizzica le dita.",
+"cosa": "un levapunti",
+"o": [
+{
+"id": "garden_sprinkler_01",
+"n": "Irrigatore",
+"r": "Gira da solo in mezzo al prato e bagna chi passa.",
+"f": "Se invece di spruzzare aspirasse, da che parte girerebbe? Feynman ci fece esplodere un pallone di vetro.",
+"p": [
+"en:Feynman sprinkler",
+"(?i)explo"
+]
+},
+{
+"id": "tire_pump",
+"n": "Pompa da bici",
+"r": "Su e giù, finché la ruota non torna dura.",
+"f": "John Dunlop fece la sua prima gomma ad aria per il triciclo del figlio.",
+"p": [
+"en:John Boyd Dunlop",
+"(?i)tricycle"
+]
+},
+{
+"id": "old_gas_mask",
+"n": "Maschera antigas",
+"r": "Con quella in faccia non si sente nessun odore. È il suo mestiere.",
+"f": "Nel 1916 l’inventore Garrett Morgan entrò con un suo cappuccio in un tunnel pieno di gas e salvò due operai.",
+"p": [
+"en:Garrett Morgan",
+"(?i)tunnel"
+]
+},
+{
+"id": "Megaphone_01",
+"n": "Megafono",
+"r": "Io parlo piano, e mi sentono in fondo al campo.",
+"f": "Nel Seicento ci lavoravano già Samuel Morland e Athanasius Kircher.",
+"p": [
+"en:Megaphone",
+"Morland"
+]
+},
+{
+"id": "vintage_stapler",
+"n": "Cucitrice",
+"r": "Morde due fogli e non li lascia più.",
+"f": "Dal 1910 ne esistono senza punti: ritagliano una linguetta di carta e la infilano in un taglio.",
+"p": [
+"en:Stapler",
+"Stapleless staplers, invented in 1910"
+]
+}
+]
+},
+{
+"n": "In cucina",
+"finto": "Gira su sé stessa finché l’insalata è asciutta.",
+"cosa": "una centrifuga",
+"o": [
+{
+"id": "wooden_spoon",
+"n": "Cucchiaio di legno",
+"r": "Gira il sugo e non si scotta mai il manico.",
+"f": "Il legno conduce poco il calore: per questo non ti bruci e non graffi la pentola.",
+"p": [
+"en:Wooden spoon",
+"(?i)heat|scratch"
+]
+},
+{
+"id": "brass_pan_01",
+"n": "Casseruola",
+"r": "Sta sul fuoco e luccica più del fuoco.",
+"f": "È di ottone, che è una lega: rame più zinco.",
+"p": [
+"en:Brass",
+"(?i)alloy of copper"
+]
+},
+{
+"id": "wooden_cutting_board",
+"n": "Tagliere",
+"r": "Prende coltellate tutti i giorni e non si lamenta.",
+"f": "Quelli di legno duro sono gentili con le lame. Quelli di vetro le rovinano.",
+"p": [
+"en:Cutting board",
+"(?i)glass"
+]
+},
+{
+"id": "vintage_electric_kettle",
+"n": "Bollitore elettrico",
+"r": "Quando è pronto fischia, e intanto non mi serve il gas.",
+"f": "L’acqua bolle a 100 gradi al mare, ma in cima all’Everest ne bastano una settantina.",
+"p": [
+"en:Boiling point",
+"(?i)Everest"
+]
+},
+{
+"id": "vintage_microwave",
+"n": "Forno a microonde",
+"r": "Scalda la pasta di ieri in due minuti, e fa «ding».",
+"f": "Percy Spencer lo inventò dopo che un radar gli aveva sciolto la cioccolata in tasca.",
+"p": [
+"en:Percy Spencer",
+"(?i)pocket"
+]
+}
+]
+},
+{
+"n": "Merenda",
+"finto": "Si sbuccia senza coltello ed è già diviso a spicchi.",
+"cosa": "un mandarino",
+"o": [
+{
+"id": "croissant",
+"n": "Cornetto",
+"r": "Ha la forma della luna, ma di sfoglie.",
+"f": "Il suo antenato non è francese: è il kipferl austriaco.",
+"p": [
+"en:Croissant",
+"(?i)kipferl"
+]
+},
+{
+"id": "carrot_cake",
+"n": "Torta di carote",
+"r": "Dentro c’è una verdura, sopra c’è la glassa.",
+"f": "In guerra lo zucchero era razionato, e in Inghilterra si dolciva con le carote.",
+"p": [
+"en:Carrot cake",
+"(?i)ration"
+]
+},
+{
+"id": "lemon",
+"n": "Limone",
+"r": "Lo assaggio e chiudo un occhio.",
+"f": "Guarì i marinai dallo scorbuto: lo dimostrò un medico di bordo, James Lind, nel 1747.",
+"p": [
+"en:James Lind",
+"1747"
+]
+},
+{
+"id": "yellow_onion",
+"n": "Cipolla",
+"r": "La taglio e piango, eppure non le voglio così bene.",
+"f": "Tagliandola si libera un gas che, con le lacrime, diventa un acido leggero.",
+"p": [
+"en:Onion",
+"(?i)syn-propanethial|tear"
+]
+},
+{
+"id": "wicker_basket_01",
+"n": "Cesto di vimini",
+"r": "Ci metto i panini, la tovaglia e il coltello che poi dimentico.",
+"f": "Le mongolfiere usano ancora ceste così: il vimini è leggero e, all’atterraggio, si piega senza rompersi.",
+"p": [
+"en:Hot air balloon",
+"(?i)wicker"
+]
+}
+]
+},
+{
+"n": "Tempo libero",
+"finto": "Sale se corro e cade se mi fermo. Vuole vento.",
+"cosa": "un aquilone",
+"o": [
+{
+"id": "gamepad",
+"n": "Gamepad",
+"r": "Ha una croce e quattro bottoni, e un filo sempre troppo corto.",
+"f": "La croce per i pollici la disegnò Gunpei Yokoi per la Nintendo.",
+"p": [
+"en:D-pad",
+"Yokoi"
+]
+},
+{
+"id": "chess_set",
+"n": "Scacchi",
+"r": "Un cavallo, due torri, e la regina fa tutto lei.",
+"f": "Dopo le prime quattro mosse a testa le partite possibili sono più di 84 miliardi.",
+"p": [
+"en:Shannon number",
+"(?i)84,998,978,956"
+]
+},
+{
+"id": "dartboard",
+"n": "Bersaglio per freccette",
+"r": "Il centro vale tanto, ma io prendo sempre il muro.",
+"f": "Il punteggio più alto con una freccia sola non è il centro: è il triplo venti, 60 punti.",
+"p": [
+"en:Darts",
+"(?i)triple 20|treble 20"
+]
+},
+{
+"id": "rubber_duck_toy",
+"n": "Papera di gomma",
+"r": "Galleggia nella vasca e non dice mai «qua».",
+"f": "Nel 1992 un cargo perse in mare 28.800 animaletti da bagno. Hanno aiutato a studiare le correnti.",
+"p": [
+"en:Friendly Floatees spill",
+"28,800"
+]
+},
+{
+"id": "american_football",
+"n": "Pallone da football",
+"r": "È una palla, ma rimbalza dove vuole lei.",
+"f": "In America lo chiamano «pelle di maiale», ma è di cuoio di mucca.",
+"p": [
+"en:Ball (gridiron football)",
+"(?i)pigskin"
+]
+}
+]
+},
+{
+"n": "Musica e immagini",
+"finto": "Gira a trentatré giri e gracchia un po’ prima di cominciare.",
+"cosa": "un giradischi",
+"o": [
+{
+"id": "boombox",
+"n": "Stereo portatile",
+"r": "Pesa come una valigia, ma la musica la sente tutta la strada.",
+"f": "Negli anni Ottanta girava sulle spalle dei ragazzi di New York, insieme al primo hip hop.",
+"p": [
+"en:Boombox",
+"(?i)hip.hop"
+]
+},
+{
+"id": "portable_cassette_player",
+"n": "Walkman",
+"r": "Sta in tasca, ha le cuffie e mangia nastro.",
+"f": "Il primo della Sony uscì in Giappone il 1º luglio 1979.",
+"p": [
+"en:Walkman",
+"July 1, 1979|1 July 1979"
+]
+},
+{
+"id": "Ukulele_01",
+"n": "Ukulele",
+"r": "Sembra una chitarra rimpicciolita. Ha quattro corde.",
+"f": "È nato alle Hawaii, da chitarrine portate da emigranti portoghesi.",
+"p": [
+"en:Ukulele",
+"(?i)Portuguese"
+]
+},
+{
+"id": "Television_01",
+"n": "Televisore",
+"r": "È profondo quanto largo, e per cambiare canale mi alzo.",
+"f": "John Logie Baird mostrò le prime immagini in movimento nel 1926, a Londra.",
+"p": [
+"en:John Logie Baird",
+"1926"
+]
+},
+{
+"id": "Camera_01",
+"n": "Macchina fotografica",
+"r": "Fa clic trentasei volte e poi vuole un altro rullino.",
+"f": "La pellicola da 35 mm nacque per il cinema: la Leica la portò nelle macchine piccole.",
+"p": [
+"en:Leica Camera",
+"(?i)35 ?mm"
+]
+}
+]
+},
+{
+"n": "Scrivania",
+"finto": "Mangia le matite, e più le mangia più scrivono bene.",
+"cosa": "un temperamatite",
+"o": [
+{
+"id": "classic_laptop",
+"n": "Computer portatile",
+"r": "Si chiude come un libro e pesa come dieci.",
+"f": "L’Osborne 1, del 1981, era «portatile»: pesava undici chili.",
+"p": [
+"en:Osborne 1",
+"1981"
+]
+},
+{
+"id": "korean_public_payphone_01",
+"n": "Telefono pubblico",
+"r": "Voleva gettoni e monete, e bisognava fare la fila.",
+"f": "Il primo a monete lo brevettò William Gray, nel Connecticut, a fine Ottocento.",
+"p": [
+"en:Payphone",
+"William Gray"
+]
+},
+{
+"id": "desk_lamp_arm_01",
+"n": "Lampada a braccio",
+"r": "Ha le molle, il gomito e la testa bassa. Studia con me.",
+"f": "Una lampada così salta sulla «i» nel logo della Pixar: si chiama Luxo Jr.",
+"p": [
+"en:Luxo Jr.",
+"(?i)logo"
+]
+},
+{
+"id": "clipboard",
+"n": "Portablocco",
+"r": "Tiene fermi i fogli anche se scrivo in piedi.",
+"f": "Chi va in giro con uno di questi sembra sempre che stia lavorando. Fu brevettato fra il 1870 e il 1871.",
+"p": [
+"en:Clipboard",
+"187[01]"
+]
+},
+{
+"id": "book_encyclopedia_set_01",
+"n": "Enciclopedia",
+"r": "Venti volumi: sapeva tutto, ma si consultava a braccia.",
+"f": "Quella di Diderot e d’Alembert uscì dal 1751, e fu messa all’Indice.",
+"p": [
+"en:Encyclopédie",
+"(?i)1751"
+]
+}
+]
+},
+{
+"n": "Giardino",
+"finto": "Ha una ruota sola e porta la terra al posto mio.",
+"cosa": "una carriola",
+"o": [
+{
+"id": "watering_can_metal_01",
+"n": "Annaffiatoio",
+"r": "Fa piovere dove dico io.",
+"f": "I buchini in fondo al becco si chiamano «rosa», in inglese «rose».",
+"p": [
+"en:Watering can",
+"(?i)rose"
+]
+},
+{
+"id": "garden_gnome",
+"n": "Nano da giardino",
+"r": "Sta fermo fra i fiori con la barba e il cappello rosso.",
+"f": "Nel film Il favoloso mondo di Amélie uno gira il mondo, e manda le foto a casa.",
+"p": [
+"en:Amélie",
+"(?i)gnome"
+]
+},
+{
+"id": "rusted_spade_01",
+"n": "Vanga",
+"r": "Le salgo su con un piede e lei entra nella terra.",
+"f": "Le prime erano di legno, oppure scapole di grossi animali.",
+"p": [
+"en:Spade",
+"(?i)bone"
+]
+},
+{
+"id": "trowel_01",
+"n": "Paletta da giardino",
+"r": "Fa le buche piccole, quelle per una pianta sola.",
+"f": "Una paletta a punta è anche l’attrezzo preferito dagli archeologi.",
+"p": [
+"en:Trowel",
+"(?i)archaeolog"
+]
+},
+{
+"id": "rubber_boots",
+"n": "Stivali di gomma",
+"r": "Con loro le pozzanghere sono mie.",
+"f": "In inglese portano il nome del duca di Wellington, quello di Waterloo.",
+"p": [
+"en:Wellington boot",
+"(?i)Duke of Wellington"
+]
+}
+]
+},
+{
+"n": "Cassetta degli attrezzi",
+"finto": "Liscia il legno, ma si consuma foglio dopo foglio.",
+"cosa": "la carta vetrata",
+"o": [
+{
+"id": "measuring_tape_01",
+"n": "Metro a nastro",
+"r": "È lungo tre metri e sta tutto in una mano.",
+"f": "Quello a molla fu brevettato in America da Alvin Fellows nel 1868.",
+"p": [
+"en:Tape measure",
+"Fellows"
+]
+},
+{
+"id": "flathead_screwdriver",
+"n": "Cacciavite a taglio",
+"r": "Gira a destra e chiude, gira a sinistra e apre.",
+"f": "Il primo disegno che si conosca è in un manoscritto tedesco del Quattrocento.",
+"p": [
+"en:Screwdriver",
+"(?i)Housebook"
+]
+},
+{
+"id": "handsaw_wood",
+"n": "Sega",
+"r": "Va avanti e indietro finché uno diventa due.",
+"f": "Un attrezzo ben suonato: con un archetto di violino, canta.",
+"p": [
+"en:Musical saw",
+"(?i)bow"
+],
+"g": 1.2,
+"x": -0.35
+},
+{
+"id": "cross_pein_hammer",
+"n": "Martello",
+"r": "Colpisce il chiodo. Quasi sempre.",
+"f": "I martelli di pietra più vecchi hanno 3,3 milioni di anni, più della nostra specie.",
+"p": [
+"en:Hammer",
+"3\\.3.million"
+]
+},
+{
+"id": "pliers",
+"n": "Pinza",
+"r": "Ha due becchi e due manici gommati, e stringe.",
+"f": "Nacquero per tenere il ferro rovente nelle fucine.",
+"p": [
+"en:Pliers",
+"(?i)hot (metal|coals|iron)|fire"
+]
+}
+]
+},
+{
+"n": "Lavori pesanti",
+"finto": "Buca l’asfalto e sveglia tutto il quartiere.",
+"cosa": "un martello pneumatico",
+"o": [
+{
+"id": "bolt_cutters_01",
+"n": "Tronchese",
+"r": "Ho perso la chiave del lucchetto. Mi serve lui.",
+"f": "I manici lunghi moltiplicano la forza: è una leva doppia, come diceva Archimede.",
+"p": [
+"en:Bolt cutter",
+"(?i)leverage|lever"
+]
+},
+{
+"id": "crowbar_01",
+"n": "Piede di porco",
+"r": "Fa leva e apre la cassa, senza chiedere permesso.",
+"f": "Si chiama così per la punta divisa in due, come la zampa di un maiale.",
+"p": [
+"it:Piede di porco",
+"zampa di un maiale"
+]
+},
+{
+"id": "wooden_ladder",
+"n": "Scala",
+"r": "Mi fa diventare alto due metri e mezzo.",
+"f": "In una grotta spagnola una pittura del Mesolitico ne mostra già una, per arrivare al miele.",
+"p": [
+"en:Ladder",
+"(?i)honey"
+]
+},
+{
+"id": "wooden_axe",
+"n": "Ascia",
+"r": "Spacca la legna in due, con un colpo solo se sei bravo.",
+"f": "I primi manici arrivarono verso il 6000 a.C.: prima si teneva la pietra in mano.",
+"p": [
+"en:Axe",
+"(?i)6,?000 BC"
+]
+},
+{
+"id": "picke_dirty_01",
+"n": "Piccone",
+"r": "Ha due punte e si pianta nella roccia.",
+"f": "In inglese «pickaxe» sembra un’ascia, ma viene da una parola francese, «picois».",
+"p": [
+"https://en.wiktionary.org/wiki/pickaxe",
+"(?i)pico(i|y)s"
+]
+}
+]
+},
+{
+"n": "Che ore sono",
+"finto": "Dice l’ora solo se c’è il sole.",
+"cosa": "una meridiana",
+"o": [
+{
+"id": "pocket_watch",
+"n": "Orologio da taschino",
+"r": "Vive in tasca, attaccato alla catena.",
+"f": "Il ritardatario più famoso ne ha uno: il Bianconiglio di Alice.",
+"p": [
+"en:White Rabbit",
+"(?i)watch"
+]
+},
+{
+"id": "digital_wrist_watch",
+"n": "Orologio digitale",
+"r": "Sta al polso e non ha lancette.",
+"f": "Il primo, del 1972, costava 2.100 dollari: come un’automobile piccola.",
+"p": [
+"en:Pulsar (watch)",
+"2,100"
+]
+},
+{
+"id": "vintage_grandfather_clock_01",
+"n": "Orologio a pendolo",
+"r": "È più alto di me e suona anche di notte.",
+"f": "Il pendolo lo mise negli orologi Christiaan Huygens, nel 1656, partendo da Galileo.",
+"p": [
+"en:Pendulum clock",
+"1656"
+]
+},
+{
+"id": "alarm_clock_01",
+"n": "Sveglia",
+"r": "Ha due campanelle in testa, e io la odio.",
+"f": "Prima di averla, in Inghilterra si pagava qualcuno che bussasse alla finestra.",
+"p": [
+"en:Knocker-up",
+"(?i)window"
+]
+},
+{
+"id": "wall_clock",
+"n": "Orologio da parete",
+"r": "Bianco, tondo, appeso: lo guarda tutta la classe.",
+"f": "Le lancette girano così perché così gira l’ombra di una meridiana, da noi al Nord.",
+"p": [
+"en:Clockwise",
+"(?i)sundial"
+]
+}
+]
+},
+{
+"n": "Per mare",
+"finto": "La butti in acqua per restare fermo.",
+"cosa": "un’ancora",
+"o": [
+{
+"id": "dutch_ship_medium",
+"n": "Veliero",
+"r": "Ha gli alberi, ma non le foglie.",
+"f": "Il Vasa, orgoglio della flotta svedese, affondò nel 1628 dopo poco più di un chilometro.",
+"p": [
+"en:Vasa (ship)",
+"1628"
+]
+},
+{
+"id": "treasure_chest",
+"n": "Forziere",
+"r": "Pesa, è chiuso, e sulla mappa c’è una X.",
+"f": "Le mappe del tesoro con la X le ha inventate un romanzo: L’isola del tesoro.",
+"p": [
+"en:Treasure Island",
+"(?i)\"X\"|X marks"
+]
+},
+{
+"id": "cannon_01",
+"n": "Cannone",
+"r": "Ha le ruote di legno e un mucchio di palle accanto.",
+"f": "Per puntarli meglio, nel Cinquecento, il bresciano Tartaglia studiò la forma della traiettoria.",
+"p": [
+"en:Niccolò Fontana Tartaglia",
+"(?i)cannonball|ballistic"
+]
+},
+{
+"id": "life_jacket",
+"n": "Giubbotto di salvataggio",
+"r": "È arancione, e me lo allaccio prima di partire.",
+"f": "I piloti alleati lo chiamavano «Mae West», come l’attrice.",
+"p": [
+"en:Personal flotation device",
+"Mae West"
+]
+},
+{
+"id": "lifebuoy",
+"n": "Salvagente",
+"r": "Ha un buco in mezzo, ed è il posto migliore.",
+"f": "È anche una caramella: le Life Savers, del 1912, sono fatte così.",
+"p": [
+"en:Life Savers",
+"1912"
+]
+}
+]
+},
+{
+"n": "Grandi pulizie",
+"finto": "Beve la polvere e fa un gran rumore.",
+"cosa": "un aspirapolvere",
+"o": [
+{
+"id": "plunger",
+"n": "Sturalavandini",
+"r": "Ventosa e manico: quando arriva, il lavandino è un disastro.",
+"f": "Funziona con la pressione, non con la forza. I Dalek di Doctor Who ce l’hanno al posto di un braccio.",
+"p": [
+"en:Dalek",
+"(?i)plunger"
+]
+},
+{
+"id": "dustpan",
+"n": "Paletta per la polvere",
+"r": "Sta per terra e aspetta la scopa.",
+"f": "Lloyd Ray, inventore afroamericano, ne brevettò una migliore nel 1897.",
+"p": [
+"en:Dustpan",
+"1897"
+]
+},
+{
+"id": "wooden_broom",
+"n": "Scopa",
+"r": "Pulisce, balla e, in certe storie, vola.",
+"f": "Nell’Apprendista stregone Topolino ne incanta una, e la casa si allaga.",
+"p": [
+"en:The Sorcerer's Apprentice (Dukas)",
+"(?i)Mickey"
+]
+},
+{
+"id": "WetFloorSign_01",
+"n": "Cartello «pavimento bagnato»",
+"r": "È giallo, sta in piedi da solo, e qualcuno ci inciampa lo stesso.",
+"f": "Serve anche agli avvocati: se c’è, chi scivola non può dire che nessuno l’aveva avvisato.",
+"p": [
+"en:Wet floor sign",
+"(?i)legal liability"
+]
+},
+{
+"id": "metal_trash_can",
+"n": "Bidoni della spazzatura",
+"r": "Hanno il coperchio e li conoscono tutti i gatti.",
+"f": "In francese il bidone è una «poubelle», dal prefetto Poubelle che li rese obbligatori nel 1884.",
+"p": [
+"en:Eugène Poubelle",
+"7 March 1884"
+]
+}
+]
+},
+{
+"n": "Accendi la luce",
+"finto": "Gira in cima a una torre e parla con le navi.",
+"cosa": "la lampada di un faro",
+"o": [
+{
+"id": "lightbulb_01",
+"n": "Lampadina",
+"r": "Se si fulmina, la scuoto vicino all’orecchio.",
+"f": "In una caserma dei pompieri, in California, ce n’è una accesa dal 1901.",
+"p": [
+"en:Centennial Light",
+"1901"
+]
+},
+{
+"id": "Chandelier_01",
+"n": "Lampadario",
+"r": "Pende dal soffitto con sei cappellini.",
+"f": "Nel Fantasma dell’Opera ne cade uno in platea. A Parigi, nel 1896, un contrappeso cadde davvero.",
+"p": [
+"en:The Phantom of the Opera (novel)",
+"(?i)counterweight|chandelier"
+]
+},
+{
+"id": "brass_candleholders",
+"n": "Candelabri",
+"r": "Tengono le candele, e la cera cola dove non deve.",
+"f": "Nella Bella e la Bestia uno di loro parla e canta: si chiama Lumière.",
+"p": [
+"en:Beauty and the Beast (1991 film)",
+"Lumi[eè]re"
+]
+},
+{
+"id": "street_lamp_01",
+"n": "Lampione",
+"r": "Sta in strada tutta la notte e non ha freddo.",
+"f": "Il primo a gas pubblico illuminò Pall Mall, a Londra, nel 1807.",
+"p": [
+"en:Street light",
+"1807"
+]
+},
+{
+"id": "vintage_flashlight",
+"n": "Torcia da campeggio",
+"r": "Rossa, con il manico: la porto in tenda.",
+"f": "In inglese è «flashlight», lampo di luce: le prime si potevano accendere solo per pochi attimi.",
+"p": [
+"en:Flashlight",
+"(?i)only in brief flashes"
+]
+}
+]
+},
+{
+"n": "Si accomodi",
+"finto": "La lego a due alberi e ci dormo.",
+"cosa": "un’amaca",
+"o": [
+{
+"id": "Rockingchair_01",
+"n": "Sedia a dondolo",
+"r": "Va avanti e indietro, ma non arriva da nessuna parte.",
+"f": "C’è chi dice che l’abbia inventata Benjamin Franklin. Ma quando nacque la prima, lui era un bambino.",
+"p": [
+"en:Rocking chair",
+"when Franklin was a child"
+]
+},
+{
+"id": "BarberShopChair_01",
+"n": "Poltrona da barbiere",
+"r": "Si alza, si abbassa e gira. E intanto ti fanno la barba.",
+"f": "Il palo a strisce rosse e bianche fuori ricorda che i barbieri facevano anche i salassi.",
+"p": [
+"en:Barber's pole",
+"(?i)bloodletting"
+]
+},
+{
+"id": "SchoolDesk_01",
+"n": "Banco di scuola",
+"r": "Ci hanno scritto sopra tutti, prima di me.",
+"f": "In inglese è «desk», dal latino «discus»: lo stesso disco che si lancia.",
+"p": [
+"https://en.wiktionary.org/wiki/desk",
+"(?i)discus"
+]
+},
+{
+"id": "wheelchair_01",
+"n": "Sedia a rotelle",
+"r": "Due ruote grandi, due piccole, e va dove voglio io.",
+"f": "Alle Paralimpiadi ci si gioca anche a rugby, e gli scontri sono veri.",
+"p": [
+"en:Wheelchair rugby",
+"(?i)Paralympic"
+]
+},
+{
+"id": "plastic_monobloc_chair_01",
+"n": "Sedia di plastica",
+"r": "Bianca, leggera, impilabile. L’hai vista al bar, al mare e dal nonno.",
+"f": "È forse la sedia più usata del mondo: solo in Europa se n’è venduto un miliardo.",
+"p": [
+"en:Monobloc (chair)",
+"(?i)one billion Monoblocs"
+]
+}
+]
+},
+{
+"n": "Museo",
+"finto": "È appeso al muro, racconta una battaglia ed è tutto di lana.",
+"cosa": "un arazzo",
+"o": [
+{
+"id": "marble_bust_01",
+"n": "Busto di marmo",
+"r": "Ha la testa e le spalle, e nient’altro.",
+"f": "Le statue antiche erano colorate: il bianco è solo quello che è rimasto.",
+"p": [
+"en:Ancient Greek sculpture",
+"(?i)polychrom"
+]
+},
+{
+"id": "carved_wooden_elephant",
+"n": "Elefante di legno",
+"r": "Ha la proboscide e sta su una mensola.",
+"f": "Annibale ne portò alcune decine oltre le Alpi. Di carne e ossa.",
+"p": [
+"en:War elephant",
+"(?i)crossing of the Alps"
+]
+},
+{
+"id": "kite_shield",
+"n": "Scudo",
+"r": "Ha preso tutti i colpi al posto mio.",
+"f": "Quello a goccia, lungo, protegge anche le gambe: si vede bene nell’arazzo di Bayeux.",
+"p": [
+"en:Kite shield",
+"Bayeux"
+],
+"g": -1.4
+},
+{
+"id": "antique_ceramic_vase_01",
+"n": "Vaso di ceramica",
+"r": "Tondo, bianco e blu. Se cade, piango.",
+"f": "In Giappone i vasi rotti si riparano con l’oro, e valgono di più: si chiama kintsugi.",
+"p": [
+"en:Kintsugi",
+"(?i)gold"
+]
+},
+{
+"id": "ornate_mirror_01",
+"n": "Specchio",
+"r": "Fa tutto quello che faccio io, ma con l’altra mano.",
+"f": "Quelli di Murano erano così preziosi che i vetrai non potevano lasciare l’isola.",
+"p": [
+"en:Murano glass",
+"(?i)not (allowed|permitted)|forbidden|leave"
+]
+}
+]
+},
+{
+"n": "Pronto intervento",
+"finto": "Mi stringe il braccio e mi dice quanto sono agitato.",
+"cosa": "un misuratore di pressione",
+"o": [
+{
+"id": "fire_alarm",
+"n": "Allarme antincendio",
+"r": "È rosso, e si tira una volta sola. Per un motivo vero.",
+"f": "Il primo telegrafo per gli incendi partì a Boston nel 1852.",
+"p": [
+"en:Fire alarm box",
+"1852"
+]
+},
+{
+"id": "korean_fire_extinguisher_01",
+"n": "Estintore",
+"r": "Sta appeso anni senza far niente, e speriamo che continui.",
+"f": "Ambrose Godfrey, nel 1723, ne costruì uno con una carica di polvere da sparo.",
+"p": [
+"en:Fire extinguisher",
+"Godfrey"
+]
+},
+{
+"id": "security_camera_01",
+"n": "Telecamera di sorveglianza",
+"r": "Mi guarda, e non mi saluta mai.",
+"f": "La prima webcam del mondo sorvegliava una caffettiera, all’università di Cambridge.",
+"p": [
+"en:Trojan Room coffee pot",
+"(?i)Cambridge"
+]
+},
+{
+"id": "medical_box",
+"n": "Cassetta del pronto soccorso",
+"r": "Verde, con dentro i cerotti che non bastano mai.",
+"f": "I cerotti pronti li inventò Earle Dickson nel 1920, per la moglie che si tagliava in cucina.",
+"p": [
+"en:Band-Aid",
+"1920"
+]
+},
+{
+"id": "vintage_crutches_01",
+"n": "Stampelle",
+"r": "Ho messo male il piede, e adesso cammino con loro.",
+"f": "Sono fra gli aiuti più antichi che abbiamo: si usavano già in Egitto, ai tempi dei faraoni.",
+"p": [
+"en:Crutch",
+"(?i)ancient Egypt"
+],
+"g": 2.3
+}
+]
+}
+]
+}
