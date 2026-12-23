@@ -1,0 +1,33 @@
+{"vasi": {
+"cratere": ["Un cratere", "È il vaso grande delle feste: ci si mescolava il vino con l’acqua per tutti. Sei così: dove ti metti, si forma la tavolata.", [1, 0, 0.1, 0.9]],
+"anfora": ["Un’anfora", "Fatta per viaggiare e arrivare intera. Hai la testa sulle spalle e la valigia pronta: chi parte con te non resta senza niente.", [0.4, 0.9, -0.9, 0]],
+"lekythos": ["Una lekythos", "Sottile, precisa, con il collo stretto: teneva l’olio e lo dava goccia a goccia. Anche tu dosi le parole, e per questo si ascoltano.", [-0.9, 0, -0.6, -0.7]],
+"kylix": ["Una kylix", "La coppa larga dei banchetti, con cui i Greci giocavano a lanciare le ultime gocce di vino. Se c’è una regola, tu hai già trovato il gioco.", [0.4, 0.7, 1, -0.2]],
+"pithos": ["Un pithos", "La giara enorme della dispensa. Tieni tutto: ricordi, segreti, merende. Ci vuole tempo a riempirti e nessuno ti sposta.", [-0.2, -1, 0, 0.8]],
+"trozzella": ["Una trozzella", "Vaso dei Messapi, che stavano nel Salento, con le rotelle sui manici. Nessun altro l’aveva pensato così. Nemmeno te.", [-0.6, 0.2, 0.8, 0.2]]
+}, "domande": [
+["a", "Entri a una festa dove conosci una persona", "Mi attacco a lei", "Dopo un’ora conosco tutti"],
+["a", "Il pranzo ideale", "In due", "In venti"],
+["a", "Un vocale ricevuto", "Rispondo scrivendo", "Rispondo con un vocale più lungo"],
+["a", "Interrogazione a sorpresa", "Spero nel cognome degli altri", "Mi offro io"],
+["a", "La domenica pomeriggio", "Camera mia", "Piazza"],
+["a", "Un dolore", "Lo tengo per me", "Lo racconto"],
+["e", "La mattina presto", "Non parlatemi", "Ho già corso"],
+["e", "In vacanza", "Asciugamano", "Programma fino a mezzanotte"],
+["e", "Le scale", "Cerco l’ascensore", "Due gradini alla volta"],
+["e", "Un pomeriggio vuoto", "Finalmente", "Aiuto"],
+["e", "Il tuo ritmo", "Lento e continuo", "Scatti e pause"],
+["e", "Se si balla", "Reggo le giacche", "Sono già al centro"],
+["o", "L’armadio", "Per colore", "Per strati geologici"],
+["o", "Le regole di un gioco nuovo", "Le leggo tutte", "Si capiscono giocando"],
+["o", "La scadenza è venerdì", "Finito martedì", "Comincio giovedì notte"],
+["o", "Le schede aperte sul telefono", "Tre", "Ottantasei"],
+["o", "Un viaggio", "Orari, biglietti, piano B", "Si vede quando arriviamo"],
+["o", "Una ricetta", "Alla lettera, con la bilancia", "A occhio, e poi si vede"],
+["t", "Prima di scegliere", "Faccio due conti", "Sento lo stomaco"],
+["t", "Un film triste", "Noto gli errori", "Finisco i fazzoletti"],
+["t", "Un amico sbaglia", "Gli spiego dove", "Lo abbraccio, poi si vede"],
+["t", "Il regalo che fai", "Utile", "Scelto piangendo un po’"],
+["t", "Una discussione", "Vince chi ha ragione", "Vince chi fa pace"],
+["t", "I vecchi messaggi", "Cancellati", "Li rileggo ogni tanto"]
+]}

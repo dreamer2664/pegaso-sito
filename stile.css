@@ -366,6 +366,7 @@ details summary { cursor:pointer; min-height:44px; display:flex; align-items:cen
 /* piede */
 .piede-marchio { display:grid; gap:.5rem; max-width:17rem; font:500 .875rem/1.5 var(--ui); color:#B9C1BD; }
 .piede-marchio img { height:3.4rem; }
+.piede-firma b { color:var(--carta); font-weight:600; }
 .piede-nome { font:400 2.1rem/1 var(--gotico); font-synthesis:none; color:var(--carta); margin-top:.35rem; }
 .piede nav h2 { font:600 .75rem/1 var(--ui); letter-spacing:.12em; text-transform:uppercase; color:#9FB0AA; margin-bottom:.9rem; }
 .piede nav ul { display:block; columns:2 11rem; column-gap:2rem; }
@@ -655,7 +656,7 @@ a:hover > .fuori { transform:translate(2px, -2px); }
 html.scuro { color-scheme:dark; --carta:#0F1517; --carta-2:#182125; --filetto:#2C383C; --testo:#E8EAE5; --grigio:#A3ADAD; --notte:#A9D3D6; --notte-2:#83B9BD;
   --ottone-testo:#E2C070; --classico:#EC8B73; --umane:#A3ADEE; --stella:#3B3322; --superficie:#172024; --scheda:#151D20; }
 html.scuro .piede { background:#090D0E; }
-html.scuro .piede a, html.scuro .piede-nome, html.scuro .piede .avvertenza b, html.scuro ::selection { color:#F4F5F1; }
+html.scuro .piede a, html.scuro .piede-nome, html.scuro .piede-firma b, html.scuro .piede .avvertenza b, html.scuro ::selection { color:#F4F5F1; }
 html.scuro .occhiello { color:#C6CCC9; }
 html.scuro .quiz-punti, html.scuro.volo-on .volo { color:#F4F5F1; }
 html.scuro .volo { background:radial-gradient(110% 80% at 50% 38%, #17535D 0%, #0F3A42 48%, #0B2F36 100%); }

@@ -27,3 +27,7 @@ export function pescaPari(l, etichette, n, visti = [], caso = Math.random) {
 }
 /** Ricorda le ultime voci uscite, così la partita dopo ne porta di nuove. */
 export const ricorda = (visti, nuovi, quante) => [...visti.filter((i) => !nuovi.includes(i)), ...nuovi].slice(-quante);
+/** n indici a caso da una lista lunga `quanti`, prima quelli non ancora usciti. */
+export const pesca = (quanti, n, visti = [], caso = Math.random) => { const l = mescola(Array.from({ length: quanti }, (_, i) => i), caso); return [...l.filter((i) => !visti.includes(i)), ...l.filter((i) => visti.includes(i))].slice(0, n); };
+/** Conta i voti di un test e torna gli esiti dal primo all'ultimo: [[id, punti], …]. voti: [[id, peso], …] in ordine. A pari punti vince chi è stato votato per ultimo. */
+export function conta(ids, voti, peso = {}) { const p = Object.fromEntries(ids.map((n) => [n, peso[n] || 0])), u = Object.fromEntries(ids.map((n) => [n, -1])); voti.forEach(([n, q], i) => { p[n] += q; u[n] = i; }); return ids.slice().sort((a, b) => p[b] - p[a] || u[b] - u[a]).map((n) => [n, p[n]]); }

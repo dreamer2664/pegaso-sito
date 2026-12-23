@@ -57,6 +57,14 @@ export function tubo(pt, r, seg = 10) {
   return { p, n, u, i };
 }
 
+/** Più forme in una maglia sola: [[forma, matrice], …]. Cento lingotti, un solo disegno. */
+export function unisci(l) {
+  const p = [], n = [], u = [], i = []; for (const [f, M] of l) { const b = p.length / 3, m = M || mat.id(); for (let k = 0; k < f.p.length; k += 3) { p.push(...mat.punto(m, [f.p[k], f.p[k + 1], f.p[k + 2]])); const [x, y, z] = [f.n[k], f.n[k + 1], f.n[k + 2]]; n.push(...nor3([m[0] * x + m[4] * y + m[8] * z, m[1] * x + m[5] * y + m[9] * z, m[2] * x + m[6] * y + m[10] * z])); } for (const v of f.u) u.push(v); for (const v of f.i) i.push(v + b); }
+  return { p, n, u, i };
+}
+/** Quanto deve stare lontana la camera perché un rettangolo largo w e alto h entri nello schermo. */
+export const distanza = (w, h, fov, asp) => Math.max(h, w / asp) / 2 / Math.tan((fov * PI) / 360);
+
 /* ---------- ombreggiatori ---------- */
 const TESTA = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2D;
@@ -93,6 +101,7 @@ void main() {
   s.c = lin(d.rgb) * uC; s.r = t.g * uR; s.k = t.b * uK; s.ao = uHa.y > .5 ? t.r : 1.; s.a = d.a * uA; s.em = uEm; s.lacca = 0.; vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n; s.n = n;
   if (uHa.z > .5) { vec3 b = texture(uBt, vU).rgb * 2. - 1.; s.n = normalize(trama(n) * b); }
   pelle(s); if (uTipo > .5 && uTipo < 1.5 && s.a < .5) discard;
+  if (uTipo > 1.5 && uTipo < 2.5 && s.a < 0.) { o = vec4(min(s.em, vec3(48.)), 0.); return; } /* sola luce: si somma e non copre */
   if (uTipo > 2.5) { float l = ombra(vec3(0, 1, 0)), c = cielo(vec3(0, 1, 0)); float b = 1. - mix(1., l, uSoleC.r) * mix(1., c, uAO); float q = smoothstep(1., .55, length(vL.xz) / (uTaglia * .98)); o = vec4(uC * 0., b * uA * q); return; }
   vec3 V = normalize(uOcchio - vP), N = s.n; float nv = clamp(dot(N, V), .001, 1.), r = clamp(s.r, .045, 1.); vec3 g1 = dFdx(N), g2 = dFdy(N); r = sqrt(min(1., r * r + min(.18, .5 * (dot(g1, g1) + dot(g2, g2))))); /* niente luccichii che tremano */
   vec3 F0 = mix(vec3(.04), s.c, s.k), A = s.c * (1. - s.k), L = uSole, H = normalize(L + V); float nl = clamp(dot(N, L), 0., 1.), nh = clamp(dot(N, H), 0., 1.), vh = clamp(dot(V, H), 0., 1.);
@@ -102,7 +111,7 @@ void main() {
   vec3 amb = diffusa(N) * A * multi * uAmb, spe = env(Rf, r) * Fe * so * uAmb; float al = r * r, dd = nh * nh * (al * al - 1.) + 1., Dg = al * al / (3.14159 * dd * dd), k = al * .5 + .0001, G = .25 / mix(mix(1., nl, 1. - k) * mix(1., nv, 1. - k), 1., .0); vec3 F = F0 + (1. - F0) * pow(1. - vh, 5.);
   vec3 dir = (A / 3.14159 * (1. - F) + min(Dg, 40.) * G * F * 1.) * nl * om * uSoleC; vec3 c = amb + spe + dir + s.em;
   if (s.lacca > 0.) { float f = (.04 + .96 * pow(1. - clamp(dot(n, V), 0., 1.), 5.)) * s.lacca; vec3 Rl = reflect(-V, n); float lh = clamp(dot(n, H), 0., 1.); c = c * (1. - f) + f * (env(Rl, .04) * uAmb * so + pow(lh, 900.) * 40. * om * uSoleC * step(.001, nl)); }
-  if (uTipo > 1.5) { float f = clamp(.04 + .96 * pow(1. - nv, 5.), 0., 1.), a = clamp(s.a + f, 0., 1.); o = vec4((amb + dir) * s.a + spe + s.em, a); } else o = vec4(c, 1.); }`;
+  if (uTipo > 1.5) { float f = clamp(.04 + .96 * pow(1. - nv, 5.), 0., 1.), a = clamp(s.a + f, 0., 1.); o = vec4((amb + dir) * s.a + spe + s.em, a); } else o = vec4(min(c, vec3(48.)), 1.); }`;
 const PIENO = TESTA + `out vec2 u; void main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); u = p; gl_Position = vec4(p * 2. - 1., 0., 1.); }`;
 const CIELO = TESTA + COMUNE + `in vec2 u; out vec4 o; uniform mat4 uInv; uniform vec3 uOcchio; uniform float uSfoca, uLuceC; void main() { vec4 p = uInv * vec4(u * 2. - 1., 1., 1.); o = vec4(env(normalize(p.xyz / p.w - uOcchio), uSfoca) * uLuceC, 1.); }`;
 const SCENDI = TESTA + `in vec2 u; out vec4 o; uniform sampler2D uA; uniform vec2 uPx; void main() { vec4 s = vec4(0); for (int i = 0; i < 4; i++) s += min(texture(uA, u + uPx * (vec2(i & 1, i >> 1) * 2. - 1.)), vec4(24.)); s += min(texture(uA, u), vec4(24.)) * 4.; o = s / 8.; }`;

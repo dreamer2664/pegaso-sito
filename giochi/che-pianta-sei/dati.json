@@ -1,0 +1,33 @@
+{"esiti": {
+"cactus": ["Un cactus", "Ti basta poco e non lo fai pesare. Chi ti conosce sa che le spine sono scena: una volta all’anno fai un fiore enorme, e lo vedono solo i pazienti.", "Acqua: ogni tanto. Abbracci: con preavviso."],
+"girasole": ["Un girasole", "Ti giri verso chi porta luce e ti trascini dietro tutta la stanza. Quando sei giù si vede da un chilometro, perché di solito sei la persona più alta del campo.", "Sole pieno, compagnia anche."],
+"ulivo": ["Un ulivo", "Cresci piano e non ti sposta nessuno. Fra cent’anni sarai ancora lì, con le stesse amicizie e lo stesso posto preferito. Da queste parti è un complimento serio.", "Vento, sale, pazienza. Poi l’olio."],
+"edera": ["Un’edera", "Trovi sempre un appiglio. Dove gli altri vedono un muro tu vedi una strada, e intanto tieni insieme tutto il gruppo senza che nessuno se ne accorga.", "Ombra va bene, solitudine no."],
+"monstera": ["Una monstera", "Occupi spazio, e fai bene. Hai idee grandi, foglie grandi e qualche buco, che poi è la parte che ricordano tutti.", "Luce morbida e un angolo tutto tuo."],
+"lavanda": ["Una lavanda", "Porti calma dove passi. Parli poco, ascolti molto, e quando te ne vai la stanza sa ancora di te.", "Sole, api e nessuna fretta."]
+}, "domande": [
+["Sabato pomeriggio, piove. Che fai?", [["Chiamo tutti a casa mia", "girasole", "edera"], ["Divano, e il telefono in un’altra stanza", "cactus", "lavanda"], ["Comincio un progetto assurdo", "monstera", "ulivo"]]],
+["La tua scrivania, adesso", [["Un solo quaderno, dritto", "cactus", "ulivo"], ["Sepolta, ma io trovo tutto", "monstera", "edera"], ["Una candela e una tazza", "lavanda", "girasole"]]],
+["In un gruppo nuovo", [["Dopo dieci minuti so tutti i nomi", "girasole", "monstera"], ["Trovo una persona e resto con quella", "edera", "cactus"], ["Ascolto, poi si vedrà", "lavanda", "ulivo"]]],
+["Hai perso il pullman", [["Aspetto il prossimo", "ulivo", "lavanda"], ["Faccio amicizia con chi l’ha perso", "girasole", "edera"], ["Vado a piedi", "cactus", "monstera"]]],
+["La vacanza che scegli", [["Sempre lo stesso mare", "ulivo", "edera"], ["Una città enorme, senza piano", "monstera", "girasole"], ["Un posto dove non prende il telefono", "lavanda", "cactus"]]],
+["Ti fanno un complimento", [["Ringrazio e cambio argomento", "cactus", "ulivo"], ["Lo racconto a tutti", "girasole", "monstera"], ["Lo restituisco subito", "lavanda", "edera"]]],
+["Un amico è triste", [["Lo faccio ridere", "girasole", "monstera"], ["Mi siedo lì e basta", "lavanda", "cactus"], ["Gli scrivo ogni giorno per una settimana", "edera", "ulivo"]]],
+["Quando litighi", [["Mi chiudo, poi passa", "cactus", "lavanda"], ["Dico tutto e subito", "monstera", "girasole"], ["Cerco il modo di fare pace", "edera", "lavanda"]]],
+["Il tuo messaggio tipico", [["«ok»", "cactus", "ulivo"], ["Un vocale da quattro minuti", "monstera", "girasole"], ["Dodici messaggi di una parola", "edera", "girasole"]]],
+["A una festa ti trovano", [["In mezzo a ballare", "girasole", "edera"], ["In cucina, a parlare con uno solo", "lavanda", "ulivo"], ["A casa", "cactus", "lavanda"]]],
+["Il compito di gruppo", [["Lo organizzo io, in grande", "monstera", "girasole"], ["Tengo insieme chi litiga", "edera", "lavanda"], ["Faccio la mia parte, puntuale", "ulivo", "cactus"]]],
+["Il tuo superpotere", [["Non mi stanco mai di aspettare", "ulivo", "lavanda"], ["Entro ovunque", "edera", "monstera"], ["Non mi serve niente", "cactus", "ulivo"]]],
+["Che profumo ti piace?", [["Bucato pulito", "lavanda", "cactus"], ["Terra dopo la pioggia", "ulivo", "monstera"], ["Crema solare", "girasole", "edera"]]],
+["Regalo ideale", [["Qualcosa fatto a mano", "ulivo", "lavanda"], ["Una sorpresa con tutti dentro", "girasole", "edera"], ["Qualcosa che nessuno ha", "monstera", "cactus"]]],
+["La sveglia suona", [["Mi alzo e apro la finestra", "girasole", "ulivo"], ["Altri nove minuti, cinque volte", "monstera", "edera"], ["Ero già in piedi", "lavanda", "cactus"]]],
+["Un posto a tavola", [["Capotavola", "monstera", "girasole"], ["Nell’angolo", "cactus", "lavanda"], ["In mezzo, vicino a tutti", "edera", "girasole"]]],
+["Cambiare idea", [["Quasi mai", "ulivo", "cactus"], ["Tre volte al giorno", "monstera", "edera"], ["Se me lo spieghi con calma", "lavanda", "edera"]]],
+["La foto che pubblichi", [["Un tramonto, come tutti", "girasole", "lavanda"], ["Nessuna", "cactus", "ulivo"], ["Una cosa strana, senza spiegare", "monstera", "edera"]]],
+["La parola che dici di più", [["«Tranquillo»", "lavanda", "ulivo"], ["«Andiamo?»", "girasole", "edera"], ["«Ho un’idea»", "monstera", "girasole"]]],
+["Se vinci cento euro", [["Li metto via", "ulivo", "cactus"], ["Offro io", "girasole", "edera"], ["Compro una cosa enorme e inutile", "monstera", "lavanda"]]],
+["Un segreto", [["Non lo sa nessuno, nemmeno tu", "cactus", "ulivo"], ["Lo so tenere", "lavanda", "ulivo"], ["Lo dico solo a te. E a lei. E a lui.", "edera", "girasole"]]],
+["Fra dieci anni", [["Qui, e contento", "ulivo", "lavanda"], ["Chissà, ma in grande", "monstera", "girasole"], ["Con le stesse persone", "edera", "ulivo"]]],
+["Ti annoi in classe", [["Disegno su ogni margine", "monstera", "lavanda"], ["Guardo fuori", "lavanda", "cactus"], ["Scrivo al compagno di banco", "edera", "girasole"]]],
+["Il tuo passo", [["Lento e regolare", "ulivo", "cactus"], ["Mi fermo a salutare", "girasole", "edera"], ["Tre gradini alla volta", "monstera", "girasole"]]]
+]}

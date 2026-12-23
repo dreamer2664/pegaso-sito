@@ -1,0 +1,33 @@
+{"esiti": {
+"pistacchio": ["Pistacchio", "Hai standard precisi e si vede. Se una cosa è finta te ne accorgi dal colore, e lo dici."],
+"limone": ["Limone", "Fresco, diretto, un po’ aspro. Dopo di te gli altri si sentono più svegli."],
+"cioccolato": ["Cioccolato fondente", "Intenso e senza mezze misure. Non piaci a tutti: a chi piaci, piaci moltissimo."],
+"fragola": ["Fragola", "Allegria senza vergogna. Hai otto anni in un cassetto e lo apri quando serve."],
+"stracciatella": ["Stracciatella", "Sembri tranquillo, poi ogni tanto arriva il pezzo di cioccolato. Nessuno sa mai quando."],
+"puffo": ["Puffo", "Nessuno ha capito di che cosa sai, e a te va benissimo così. Il cono blu lo guardano tutti."]
+}, "domande": [
+["Come ordini al bar?", [["Il solito", "stracciatella", "pistacchio"], ["Quello che non ho mai provato", "puffo", "limone"], ["Il più grande che c’è", "cioccolato", "fragola"]]],
+["Il film di stasera", [["Uno che fa piangere", "cioccolato", "pistacchio"], ["Un cartone, e non mi vergogno", "fragola", "puffo"], ["Una commedia, durata massima 90 minuti", "limone", "stracciatella"]]],
+["La tua playlist", [["Tutta in ordine, con le copertine", "pistacchio", "cioccolato"], ["Sigle e canzoni dell’estate", "fragola", "limone"], ["Dal metal al valzer, a caso", "puffo", "stracciatella"]]],
+["Arrivi a un appuntamento", [["Dieci minuti prima", "pistacchio", "limone"], ["In orario, per miracolo", "stracciatella", "fragola"], ["Quando finisce il film", "puffo", "cioccolato"]]],
+["Ti chiedono «come va?»", [["«Bene», e basta", "stracciatella", "pistacchio"], ["Rispondo sul serio", "cioccolato", "limone"], ["«Benissimooo»", "fragola", "puffo"]]],
+["Un compito difficile", [["Lo smonto pezzo per pezzo", "pistacchio", "stracciatella"], ["Lo attacco di petto", "cioccolato", "limone"], ["Faccio una battuta e poi lo faccio", "fragola", "stracciatella"]]],
+["Il tuo zaino", [["Pesa come me", "cioccolato", "puffo"], ["Mezzo vuoto", "limone", "stracciatella"], ["Pieno di spille", "fragola", "puffo"]]],
+["Al mare", [["Mi tuffo subito", "limone", "fragola"], ["Arrivo alle sette, posto perfetto", "pistacchio", "stracciatella"], ["Costruisco qualcosa di enorme", "puffo", "cioccolato"]]],
+["Un difetto che ammetti", [["Dico troppo quello che penso", "limone", "cioccolato"], ["Correggo gli altri", "pistacchio", "limone"], ["Ho la testa altrove", "stracciatella", "puffo"]]],
+["In foto", [["Faccio sempre la stessa faccia", "stracciatella", "pistacchio"], ["Salto", "fragola", "limone"], ["Una smorfia terribile", "puffo", "fragola"]]],
+["Qualcuno ti taglia la fila", [["Glielo dico", "limone", "pistacchio"], ["Lo guardo. A lungo.", "cioccolato", "stracciatella"], ["Attacco bottone", "fragola", "puffo"]]],
+["Il tuo colore", [["Nero", "cioccolato", "pistacchio"], ["Tutti", "puffo", "fragola"], ["Bianco, con qualcosa sopra", "stracciatella", "limone"]]],
+["Colazione", [["Niente, solo aria fresca", "limone", "stracciatella"], ["Avanzi della cena", "puffo", "cioccolato"], ["Dolce, dolcissima", "fragola", "cioccolato"]]],
+["Un pomeriggio libero", [["Museo o libreria", "pistacchio", "cioccolato"], ["Bici, senza meta", "limone", "stracciatella"], ["Parco giochi, con la scusa dei cugini", "fragola", "puffo"]]],
+["Quando hai ragione", [["Ho le prove", "pistacchio", "limone"], ["Lascio perdere, tanto lo so", "stracciatella", "cioccolato"], ["Ballo", "fragola", "puffo"]]],
+["Il messaggio che non mandi", [["Lo rileggo venti volte", "cioccolato", "stracciatella"], ["Lo mando e basta", "limone", "fragola"], ["È pieno di errori e lo correggo", "pistacchio", "stracciatella"]]],
+["Il tuo umore", [["Stabile, con sorprese", "stracciatella", "puffo"], ["O tutto o niente", "cioccolato", "fragola"], ["Cambia col vento", "puffo", "limone"]]],
+["A Carnevale", [["Un costume studiato da mesi", "pistacchio", "cioccolato"], ["Un lenzuolo", "stracciatella", "limone"], ["Dinosauro", "puffo", "fragola"]]],
+["Un consiglio agli amici", [["Corto e sincero", "limone", "pistacchio"], ["Lungo, a mezzanotte", "cioccolato", "pistacchio"], ["Un abbraccio", "fragola", "stracciatella"]]],
+["Che cosa collezioni?", [["Niente", "stracciatella", "limone"], ["Cose belle, poche", "pistacchio", "cioccolato"], ["Cose inutili, tante", "puffo", "fragola"]]],
+["La tua risata", [["Si sente dal corridoio", "fragola", "limone"], ["Silenziosa, ma scuoto tutto", "stracciatella", "cioccolato"], ["Fa ridere più della battuta", "puffo", "fragola"]]],
+["Piano saltato", [["Meglio così", "limone", "puffo"], ["Avevo già il piano B", "pistacchio", "stracciatella"], ["Ci resto male fino a domani", "cioccolato", "fragola"]]],
+["Il voto che ti rende fiero", [["Quello più sudato", "cioccolato", "limone"], ["Quello preso senza capire come", "puffo", "stracciatella"], ["Quello perfetto", "pistacchio", "cioccolato"]]],
+["Sul pullman", [["Finestrino e cuffie", "stracciatella", "cioccolato"], ["In piedi, così scendo prima", "limone", "pistacchio"], ["Canto", "puffo", "fragola"]]]
+]}

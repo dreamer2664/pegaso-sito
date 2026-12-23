@@ -1,5 +1,5 @@
 /* Otto cose in valigia, una da lasciare. Senza schermo. */
-import { pescaPari } from "../comune/puri.js?v=3e2fd22e";
+import { pescaPari } from "../comune/puri.js?v=50b2a98b";
 export const POSTI = 8;
 /** Otto momenti in cui ogni viaggio compare quattro volte. */
 export const scegli = (momenti, visti, caso) => pescaPari(momenti, (m) => m.slice(1).map((o) => o[2]), POSTI, visti, caso);

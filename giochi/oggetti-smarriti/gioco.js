@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=3e2fd22e";
-import { mat, molla, piano, blocco, tubo, tinta } from "../comune/lente.js?v=3e2fd22e";
-import { GIRI, richieste, scegli, vaACapo, voto } from "./regole.js?v=3e2fd22e";
+import { html, testo, mescola } from "../comune/sala.js?v=50b2a98b";
+import { mat, molla, piano, blocco, tubo, tinta } from "../comune/lente.js?v=50b2a98b";
+import { GIRI, richieste, scegli, vaACapo, voto } from "./regole.js?v=50b2a98b";
 /* Pezzi che ingombrano senza dire niente: cavi, catene, fiamme piatte. */
 const VIA = /cable|connector|schuko|chain|flame/;
 const CARTA = "#dcb982", BRUNO = "#2c1a0c";
@@ -25,7 +25,7 @@ export default {
     const V = () => k.sala.clientWidth < k.sala.clientHeight * 0.9, T = () => (stato === "fine" ? (V() ? [9.6, 11.2] : [14, 12.4]) : V() ? [9.5, 4.7] : [13.4, 7]);
     const piano0 = () => (V() ? -3 : -5);
     const posto = () => { const v = V(), n = ogg.filter((o) => !o.via).length - 1; let j = 0; ogg.forEach((o, q) => { if (o.via) return; const py = piano0(), z = (sy) => (py * CE - sy) / SE; o.y.a = py; if (q === scelto) { o.x.a = v ? 0 : 7.6; o.z.a = z(v ? -3.6 : -4.3); o.g.a = v ? 5.9 : 11.4; } else { const d = v ? 2.3 : 3.7; o.x.a = (v ? 0 : 7.6) + (j - (n - 1) / 2) * d; o.z.a = z(v ? -6 : -7.9); o.g.a = v ? 1.8 : 2.5; j++; } }); };
-    const prendi = (q, zitto) => { if (q < 0 || ogg[q]?.via) return; if (q !== scelto) { scelto = q; const g0 = ogg[q].o.g || 0; giraY.ferma(g0 - 0.9); giraY.a = g0 + 0.45; giraX.a = ogg[q].o.x ?? (ogg[q].piatto ? 0.75 : 0.12); if (!zitto) k.suona("prendi"); k.di(ogg[q].o.n); } posto(); };
+    const prendi = (q, zitto) => { if (!ogg[q] || ogg[q].via) return; if (q !== scelto) { scelto = q; const g0 = ogg[q].o.g || 0; giraY.ferma(g0 - 0.9); giraY.a = g0 + 0.45; giraX.a = ogg[q].o.x ?? (ogg[q].piatto ? 0.75 : 0.12); if (!zitto) k.suona("prendi"); k.di(ogg[q].o.n); } posto(); };
     const cartello = (a, b) => { const [w, h] = T(), W = Math.round(w * 36), H = Math.round(h * 36); if (a) { lato(cF, W, H, a); tF ? L.ritrama(tF, cF) : (tF = L.trama(cF)); } if (b) { lato(cR, W, H, b); tR ? L.ritrama(tR, cR) : (tR = L.trama(cR)); } dim = [w, h]; };
     const fronte = (t) => (x) => { const [w, h] = T(); blocca(x, t, w * 36, 38, h * 36 - 52, V() ? 25 : 38); };
     const retro = (n, t, ok) => (x) => { const [w, h] = T(), W = w * 36, H = h * 36, v = V(), f = v ? 27 : 44; x.fillStyle = ok ? "#14532d" : "#9c1c12"; x.font = `${f}px Insegna`; x.fillText(n, 24, v ? 62 : 84); x.fillStyle = BRUNO; blocca(x, t, W, v ? 70 : 98, H - (v ? 82 : 116), v ? 19 : 27); };

@@ -1,10 +1,10 @@
 /* La sala: tutto quello che i giochi hanno in comune e che non si vede. L'aspetto lo decide ogni gioco (gioco.js e tema.css).
    Un gioco esporta: { suoni: { nome: (S, o) => … }, stanza, ambiente(S), musica, record(leggi), avvia: async (k) => {} }. Guida: sito/giochi/LEGGIMI.md */
-import S, { EFFETTI, midi } from "./suono.js?v=3e2fd22e";
-import { limita, mescola, casoDa, numero } from "./puri.js?v=3e2fd22e";
-import { lente } from "./lente.js?v=3e2fd22e";
+import S, { EFFETTI, midi } from "./suono.js?v=50b2a98b";
+import { limita, mescola, casoDa, numero } from "./puri.js?v=50b2a98b";
+import { lente } from "./lente.js?v=50b2a98b";
 export { midi, S };
-export * from "./puri.js?v=3e2fd22e";
+export * from "./puri.js?v=50b2a98b";
 const radice = document.documentElement, V = import.meta.url.match(/\?.*$/)?.[0] || "";
 const ICONE = { esci: "M6 6l12 12M18 6 6 18", suono: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11", muto: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5" };
 const icona = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONE[n]}"/></svg>`;
@@ -46,7 +46,7 @@ function monta(gioco, { slug, nome, dati, bottone, record }) {
     async condividi(t) { const s = t + "\n" + location.href.split(/[?#]/)[0]; try { if (navigator.share && matchMedia("(pointer: coarse)").matches) return await navigator.share({ text: s }); await navigator.clipboard.writeText(s); k.avviso("Copiato: incollalo dove vuoi."); } catch (e) { if (e.name !== "AbortError") k.avviso("Non riesco a copiare il risultato."); } },
     avviso(t) { const m = html(`<p class="sala-avviso" role="status">${testo(t)}</p>`); sala.append(m); setTimeout(() => m.remove(), 2600); },
     /** I bottoni di fine partita, uguali per funzione e diversi per aspetto. */
-    azioni({ ancora = "Gioca ancora", condividi, altri = [] }) { const d = html(`<div class="mosse"></div>`), b = (t, fn, c = "") => { const x = html(`<button type="button" class="${c}">${testo(t)}</button>`); x.addEventListener("click", () => { k.suona("tic"); fn(); }); d.append(x); }; b(ancora, () => k.ricomincia(), "primo"); altri.forEach(([t, fn]) => b(t, fn)); if (condividi) b("Condividi", () => k.condividi(condividi)); b("Esci", () => history.back()); return d; },
+    azioni({ ancora = "Gioca ancora", condividi, altri = [] }) { const d = html(`<div class="mosse"></div>`), b = (t, fn, c = "") => { const x = html(`<button type="button" class="${c}">${testo(t)}</button>`); x.addEventListener("click", () => { k.suona("tic"); fn(); }); d.append(x); }; b(ancora, () => k.ricomincia(), "primo"); altri.forEach(([t, fn]) => b(t, fn)); if (condividi) b("Condividi", () => k.condividi(condividi)); b("Esci", () => history.back()); if (!sala.querySelector(".firma-sala")) { const f = html(`<p class="firma-sala">Ideazione e creazione: Carlo Rella</p>`); sala.append(f); pulizie.push(() => f.remove()); } return d; },
     ricomincia(x) { smonta(true); avvia(x); }, esci: () => history.back(), alTermine: (fn) => pulizie.push(fn),
   };
   function costruisci() {
