@@ -1,5 +1,5 @@
 /* Il controllo passaporti, senza schermo. Un paese: [nome, capitale, città famosa, moneta, [lingue], codice] */
-import { mescola } from "../comune/puri.js?v=50b2a98b";
+import { mescola } from "../comune/puri.js?v=018b69fe";
 export const RIGHE = ["capitale", "moneta", "lingua"];
 /** Dieci passaporti: quattro in regola e sei con una riga falsa, due per tipo. */
 export const turni = (caso) => mescola([-1, -1, -1, -1, 0, 0, 1, 1, 2, 2], caso);

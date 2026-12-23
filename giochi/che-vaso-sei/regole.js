@@ -1,5 +1,5 @@
 /* Dal tornio al vaso, senza schermo. Una domanda: [asse, testo, verso l'interno, verso l'esterno]. */
-import { pescaGruppi, mescola } from "../comune/puri.js?v=50b2a98b";
+import { pescaGruppi, mescola } from "../comune/puri.js?v=018b69fe";
 export const ASSI = ["a", "e", "o", "t"], QUANTE = 8;
 /** Due domande per asse, in ordine sparso. */
 export const scegli = (domande, visti, caso = Math.random) => mescola(pescaGruppi(domande, (d) => d[0], 2, visti, caso), caso);

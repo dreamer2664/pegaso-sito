@@ -1,10 +1,10 @@
 /* La sala: tutto quello che i giochi hanno in comune e che non si vede. L'aspetto lo decide ogni gioco (gioco.js e tema.css).
    Un gioco esporta: { suoni: { nome: (S, o) => … }, stanza, ambiente(S), musica, record(leggi), avvia: async (k) => {} }. Guida: sito/giochi/LEGGIMI.md */
-import S, { EFFETTI, midi } from "./suono.js?v=50b2a98b";
-import { limita, mescola, casoDa, numero } from "./puri.js?v=50b2a98b";
-import { lente } from "./lente.js?v=50b2a98b";
+import S, { EFFETTI, midi } from "./suono.js?v=018b69fe";
+import { limita, mescola, casoDa, numero } from "./puri.js?v=018b69fe";
+import { lente } from "./lente.js?v=018b69fe";
 export { midi, S };
-export * from "./puri.js?v=50b2a98b";
+export * from "./puri.js?v=018b69fe";
 const radice = document.documentElement, V = import.meta.url.match(/\?.*$/)?.[0] || "";
 const ICONE = { esci: "M6 6l12 12M18 6 6 18", suono: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11", muto: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5" };
 const icona = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONE[n]}"/></svg>`;

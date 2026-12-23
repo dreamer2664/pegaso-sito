@@ -1,6 +1,6 @@
-import { html, testo, pesca, numero } from "../comune/sala.js?v=50b2a98b";
-import { mat, molla, tornio, tubo, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=50b2a98b";
-import { PROVE, punti, aiuto, segna, lingotti, verdetto } from "./regole.js?v=50b2a98b";
+import { html, testo, pesca, numero } from "../comune/sala.js?v=018b69fe";
+import { mat, molla, tornio, tubo, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=018b69fe";
+import { PROVE, punti, aiuto, segna, lingotti, verdetto } from "./regole.js?v=018b69fe";
 /* Una porta da caveau vista di fronte. L'asse della porta è z; tutto è acciaio tornito, tranne il quadrante. */
 const N = 6, TAU = Math.PI * 2, GIU = mat.rx(Math.PI / 2), anello = (R, r, n = 72) => tubo(Array.from({ length: n + 1 }, (_, i) => [Math.cos((i / n) * TAU) * R, Math.sin((i / n) * TAU) * R, 0]), r, 14);
 function quadrante() {
@@ -9,7 +9,7 @@ function quadrante() {
 }
 const MURO = `void pelle(inout Pelle s) { vec2 q = vP.xy * .0085; s.c = lin(texture(uDt, q).rgb) * uC; vec3 t = texture(uSt, q).rgb; s.r = t.g; s.k = 0.; s.ao = t.r; vec3 b = texture(uBt, q).rgb * 2. - 1.; s.n = normalize(vec3(b.xy * .8, 1.)); }`;
 /* acciaio tornito: cerchi finissimi, ognuno riflette un po' diverso */
-const TORNITO = `float ca(float x) { return fract(sin(x * 91.7) * 43758.5); } void pelle(inout Pelle s) { vec3 l = vL; float r = length(l.xz), f = ca(floor(r * 26.)), a = atan(l.z, l.x); s.k = 1.; s.r = uR + .16 * f; s.c = uC * (.9 + .14 * f); float sp = smoothstep(.6, 1., abs(sin(a * 1.))) * .1; s.c *= 1. - sp * .4; s.n = normalize(s.n + normalize(vec3(vP.xy, 0.) + 1e-4) * (f - .5) * .09); }`;
+const TORNITO = `float ca(float x) { return fract(sin(x * 91.7) * 43758.5); } void pelle(inout Pelle s) { vec3 l = vL; float r = length(l.xz), q = r * 5., w = clamp(1.2 - fwidth(q) * 1.6, 0., 1.), z = fract(q), f = mix(.5, mix(ca(floor(q)), ca(floor(q) + 1.), z * z * (3. - 2. * z)), w), a = atan(l.z, l.x); s.k = 1.; s.r = uR + .12 * f; s.c = uC * (.9 + .12 * f); float sp = smoothstep(.6, 1., abs(sin(a * 1.))) * .1; s.c *= 1. - sp * .4; s.n = normalize(s.n + normalize(vec3(vP.xy, 0.) + 1e-4) * (f - .5) * .05); }`;
 export default {
   stanza: { t: 1.9, buio: 0.5 }, tieni: true,
   ambiente(S) { S.letto({ vol: 0.09, taglio: 120, onda: [11, 0.3] }); S.ognitanto(9, 18, () => S.colpo("masso", { f: 60, vol: 0.05, eco: 0.9 })); },
@@ -61,7 +61,7 @@ export default {
     const ACC = { c: [0.62, 0.64, 0.67], r: 0.24, k: 1, pelle: TORNITO }, SCURO = { c: [0.3, 0.32, 0.35], r: 0.3, k: 1, pelle: TORNITO }, OTTONE = { c: [0.86, 0.6, 0.26], r: 0.2, k: 1 }, CROMO = { c: [0.86, 0.87, 0.88], r: 0.13, k: 1 };
     k.giro((dt, t) => {
       const W = k.sala.clientWidth, H = k.sala.clientHeight, asp = W / H, v0 = asp < 0.9, fov = 26, g = man.passo(dt), vo = vol.passo(dt), c = chiav.passo(dt), po = porta.passo(dt), de = dentro.passo(dt), sc = k.calmo ? 0 : scossa.passo(dt) * 0.02;
-      const D = v0 ? distanza(80, 100, fov, asp) : distanza(100, 98, fov, asp), s = v0 ? [0, 0.16 * (1 - de) + (-0.42) * de] : [-0.4 * (1 - de) - 0.44 * de, 0], z = D * (1 - de) + (v0 ? 86 : 78) * de, lum = Math.min(1, po * 1.6), buio = k.scuro ? 0.62 : 1;
+      const D = v0 ? distanza(94, 100, fov, asp) : distanza(100, 98, fov, asp), s = v0 ? [0, 0.16 * (1 - de) + (-0.42) * de] : [-0.4 * (1 - de) - 0.44 * de, 0], z = D * (1 - de) + (v0 ? 86 : 78) * de, lum = Math.min(1, po * 1.6), buio = k.scuro ? 0.62 : 1;
       const T = mat.per(mat.va(-41, 0, -1), mat.ry(-po * 1.95), mat.va(41, 0, 1)), l = [
         { maglia: P.muro, mat: { d: P.d, s: P.s, b: P.b, c: [0.78 * buio, 0.8 * buio, 0.84 * buio], pelle: MURO } }, { maglia: P.cornice, mat: ACC, M: GIU }, { maglia: P.rivetti, mat: CROMO }, { maglia: P.cardine, mat: SCURO },
         { maglia: P.porta, mat: ACC, M: mat.per(T, GIU) }, { maglia: P.perni, mat: OTTONE, M: mat.per(T, mat.va(0, 0, 0)) }, { maglia: P.volano, mat: OTTONE, M: mat.per(T, mat.va(0, 0, 5.4), mat.rz(-vo * TAU + 0.31)) },
@@ -71,7 +71,7 @@ export default {
       ];
       if (po > 0.01) { for (let n = 0; n < 12; n++) { /* chiavistelli attorno al bordo */ const a = ((n + 0.5) / 12) * TAU; l.push({ maglia: P.spia, mat: CROMO, M: mat.per(T, mat.rz(a), mat.va(29 + 3 * (1 - c), 0, -12), mat.ry(Math.PI / 2), mat.sc(1.1, 1.1, 3), GIU) }); }
         l.push({ maglia: P.stanza, mat: { d: P.d, s: P.s, b: null, senzaOmbra: true, c: [1, 0.8, 0.55], em: [0.05 * lum, 0.03 * lum, 0.012 * lum], r: 0.9, k: 0, pelle: "void pelle(inout Pelle s) { if (vN.z > .5) discard; vec2 q = (abs(vN.y) > .5 ? vP.xz : abs(vN.x) > .5 ? vP.zy : vP.xy) * .012; s.c = lin(texture(uDt, q).rgb) * uC; s.em += s.c * .5 * exp(-length(vP - vec3(0., 24., -70.)) * .022); }" }, M: mat.va(0, 14, -112) }, { maglia: P.ripiano, mat: { c: [0.1, 0.09, 0.08], r: 0.5, k: 0.6 }, M: mat.va(0, -22, -74) });
-        if (oro) l.push({ maglia: oro, mat: { c: [1, 0.72, 0.27], r: 0.2, k: 1, em: [0.42 * lum, 0.22 * lum, 0.035 * lum] }, M: mat.va(2, -19.1, -58) }); if (tot > 5) l.push([P.calici, mat.posa(-36, -21, -62, 0.4, 0, 0, 0.62)]); if (tot > 11) l.push([P.forziere, mat.posa(38, -21, -78, -0.5, 0, 0, 0.42), { treasure_chest_lid: mat.rx(-1.1) }]); }
+        if (!oro) l.push([P.forziere, mat.posa(0, -21, -66, -0.45, 0, 0, 0.36), { treasure_chest_lid: mat.rx(-1.25) }]); if (oro) l.push({ maglia: oro, mat: { c: [1, 0.72, 0.27], r: 0.2, k: 1, em: [0.42 * lum, 0.22 * lum, 0.035 * lum] }, M: mat.va(2, -19.1, -58) }); if (tot > 5) l.push([P.calici, mat.posa(-36, -21, -62, 0.4, 0, 0, 0.62)]); if (tot > 11) l.push([P.forziere, mat.posa(38, -21, -78, -0.5, 0, 0, 0.42), { treasure_chest_lid: mat.rx(-1.1) }]); }
       L.disegna(l, { t, cam: { da: [Math.sin(t * 0.25) * (k.calmo ? 0 : 1.2) + sc * 6, 3 - 1 * de, z], a: [0, -4 * de, 0 - 60 * de], sposta: s, fov, vicino: 6, lontano: 900, fisso: true }, centro: [0, 0, -30 * de], taglia: 60, luce: { forza: (k.scuro ? 1.7 : 2.5) + lum * 0.8, amb: k.scuro ? 0.75 : 1.05, sole: [-0.45, 0.62, 0.75], larga: 0.02, colore: [1, 0.96, 0.9] }, pellicola: { film: true, esp: 0.92, vig: 0.32, alone: 0.07, con: 0.08 }, fuoco: { d: z + 60 * de, f: de > 0.5 ? 0.6 : 0.25 } });
     });
     domanda(); mostra(); setTimeout(() => $(".presa")?.focus({ preventScroll: true }), 50);

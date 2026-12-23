@@ -1,12 +1,15 @@
-import { html, testo, pesca, ricorda, mescola, numero } from "../comune/sala.js?v=50b2a98b";
-import { mat, molla, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=50b2a98b";
-import { valore, alternative, righe, verdetto } from "./regole.js?v=50b2a98b";
+import { html, testo, pesca, ricorda, mescola, numero } from "../comune/sala.js?v=018b69fe";
+import { mat, molla, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=018b69fe";
+import { valore, alternative, righe, verdetto } from "./regole.js?v=018b69fe";
 /* Una sala di velluto rosso, buia. L'unica luce vera è lo schermo: la trama è proiettata lì. */
 const N = 10, TINTE = { a: ["#14566b", "#0a2a3d"], f: ["#3a2a6b", "#160f33"], d: ["#5a3a1c", "#26150b"], c: ["#7a2450", "#340c26"], p: ["#26352e", "#0c1411"], z: ["#7a3413", "#2b0f08"] };
 /* tende: pieghe vere, che ondeggiano appena */
 const TENDA = `void piega(inout vec3 p, inout vec3 n, vec2 uv) { p.z += sin(uT * .7 + p.x * .35) * .18 * (1. - uv.y); }`;
-const VELLUTO = `void pelle(inout Pelle s) { vec3 V = normalize(uOcchio - vP); float f = pow(1. - abs(dot(s.n, V)), 2.); s.c = uC * (.5 + 1.6 * f); s.r = .85; }`;
-const PROIETTA = `void pelle(inout Pelle s) { vec3 c = s.c; float g = fract(sin(dot(floor(vU * 420.) + floor(uT * 14.), vec2(12.9, 78.2))) * 43758.5); float riga = smoothstep(.0012, .0, abs(vU.x - fract(sin(floor(uT * 3.)) * 91.) )) * step(.7, fract(sin(floor(uT * 3.) * 7.) * 17.)); s.em = c * uQ.x * (.93 + .1 * g + .02 * sin(uT * 60.)) + riga * .25 * uQ.x; s.c = vec3(.02); s.k = 0.; s.r = 1.; }`;
+const RU = `float h3(vec3 p) { return fract(sin(dot(p, vec3(12.9, 78.2, 37.7))) * 43758.5); } float ru(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(mix(h3(i), h3(i + vec3(1., 0., 0.)), f.x), mix(h3(i + vec3(0., 1., 0.)), h3(i + vec3(1., 1., 0.)), f.x), f.y), mix(mix(h3(i + vec3(0., 0., 1.)), h3(i + vec3(1., 0., 1.)), f.x), mix(h3(i + vec3(0., 1., 1.)), h3(i + 1.), f.x), f.y), f.z); }`;
+/* il velluto: chiaro dove il pelo si vede di taglio, buio in fondo alle pieghe */
+const VELLUTO = `${RU} void pelle(inout Pelle s) { vec3 V = normalize(uOcchio - vP); float f = pow(1. - abs(dot(s.n, V)), 2.4), buio = smoothstep(-1.7, 1.2, vL.z); float pelo = ru(vP * vec3(1.1, .18, 1.1)) * .6 + ru(vP * 5.) * .4; s.c = uC * (.10 + 1.15 * buio * buio) * (.72 + .56 * pelo) + uC * f * 1.1 * buio; s.r = .95; s.ao = .25 + .75 * buio; }`;
+const POLTRONA = `${RU} void pelle(inout Pelle s) { vec3 V = normalize(uOcchio - vP); float f = pow(1. - abs(dot(s.n, V)), 3.), pelo = ru(vP * 1.3) * .65 + ru(vP * 6.) * .35, su = smoothstep(-5., 5.6, vL.y); float x = mod(vL.x + 5.1 * uQ.x, 10.2) - 5.1, orlo = abs(max(abs(x) - 2.9, abs(vL.y) - 4.1)); if (abs(x) > 4.5 && vL.y < 0.) { s.c = vec3(.05, .02, .012) * (.7 + .6 * ru(vP * vec3(3., 3., .6))); s.r = .4; } else { s.c = uC * (.55 + .7 * pelo) * mix(.22, 1., su) + uC * f * 2.2 * su; s.c *= mix(.35, 1., smoothstep(.0, .22, orlo)); s.r = .92; } }`;
+const PROIETTA = `void pelle(inout Pelle s) { vec3 c = s.c; float g = fract(sin(dot(floor(vU * 420.) + floor(uT * 14.), vec2(12.9, 78.2))) * 43758.5); s.em = c * uQ.x * (.93 + .1 * g + .02 * sin(uT * 60.)); s.c = vec3(.02); s.k = 0.; s.r = 1.; }`;
 export default {
   stanza: { t: 0.7, buio: 0.75 }, tieni: true,
   ambiente(S) { S.letto({ vol: 0.07, taglio: 260 }); const f = () => { S.colpo("tasto", { f: 1500, vol: 0.022, eco: 0.05, varia: 0.12 }); S.dopo(82, f); }; f(); },
@@ -14,9 +17,9 @@ export default {
   record: (l) => (l("migliore") === null ? [] : [["Miglior incasso", `${numero(l("migliore"))} punti`], ["Film visti", numero((l("visti") || []).length)]]),
   async avvia(k) {
     const L = k.L || (await k.lente({ luce: "cinema" })); if (!L.pronto) {
-      await document.fonts.load("20px Insegna", "Aà"); const M = (g) => L.maglia(g), pieghe = (w, h, n, z) => griglia(n * 10, 6, (u, t) => { const x = (u - 0.5) * w; return [x + Math.sin(u * n * 12.566) * 0.35, (t - 0.5) * h, Math.sin(u * n * 6.283) * z + Math.sin(u * n * 14.1) * z * 0.22]; });
-      const schienale = blocco(8.6, 11, 2.4, 1.15, 6), bracciolo = blocco(1.1, 1.2, 7, 0.4), fila = (n) => { const l = []; for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 10.2; l.push([schienale, mat.per(mat.va(x, 0, 0), mat.rx(0.13))], [bracciolo, mat.va(x + 5.1, -1.5, -2.5)]); } return unisci(l); };
-      L.pronto = { tela: document.createElement("canvas"), schermo: M(piano(1, 1)), tenda: M(pieghe(26, 74, 9, 1.5)), mant: M(pieghe(150, 13, 34, 1.1)), fila: M(fila(13)), muro: M(piano(260, 130)), palco: M(blocco(150, 7, 12, 0.5)), fascio: M(griglia(1, 1, (u, t) => [(u - 0.5) * (1 + t * 0), t, 0])) };
+      await document.fonts.load("20px Insegna", "Aà"); const M = (g) => L.maglia(g), pieghe = (w, h, n, z) => griglia(n * 18, 8, (u, t) => { const x = (u - 0.5) * w; const a = u * n * 6.283 + Math.sin(u * n * 1.7) * 0.9, sv = 0.75 + 0.35 * t; return [x + Math.sin(a * 2) * 0.42 * sv, (t - 0.5) * h, (Math.sin(a) * z + Math.sin(a * 2.3 + 1) * z * 0.25) * sv]; });
+      const schienale = blocco(8.8, 11.6, 3, 1.45, 8), bracciolo = blocco(1.1, 1.2, 7, 0.4), fila = (n) => { const l = []; for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 10.2; l.push([schienale, mat.per(mat.va(x, 0, 0), mat.rx(0.13))], [bracciolo, mat.va(x + 5.1, -1.5, -2.5)]); } return unisci(l); };
+      L.pronto = { tela: document.createElement("canvas"), schermo: M(piano(1, 1)), tenda: M(pieghe(26, 74, 11, 1.6)), mant: M(pieghe(150, 13, 44, 1.3)), fila: M(fila(13)), muro: M(piano(260, 130)), palco: M(blocco(150, 7, 12, 0.5)), fascio: M(griglia(1, 1, (u, t) => [(u - 0.5) * (1 + t * 0), t, 0])) };
     } const P = L.pronto, F = k.dati.film, visti = k.leggi("visti") || [], giro = pesca(F.length, N, visti); k.salva("visti", ricorda(visti, giro, F.length - N)); const vert = () => k.sala.clientWidth < k.sala.clientHeight * 0.9;
     let tr = L.trastela, i = 0, tot = 0, indovinati = 0, stato = "conto", t0 = 0, scelte = [], ultima = ""; const luci = molla(0.25, 14, 7), lampo = molla(1, 60, 14), sala = molla(0, 10, 6), misure = () => (vert() ? [38, 36] : [70, 36]);
     const ui = html(`<div class="platea"><h2 class="sr" aria-live="polite"></h2><div class="pellicola" aria-hidden="true"><i></i></div><div class="biglietti"></div><p class="esito-f" aria-live="polite"></p><button type="button" class="segue" hidden>Prossimo film</button></div>`); k.campo.append(ui); const $ = (s) => ui.querySelector(s);
@@ -39,7 +42,7 @@ export default {
     };
     const avanti = () => { if (stato !== "detto") return; k.suona("tic"); if (++i < N) film(); else fine(); };
     const fine = () => {
-      stato = "fine"; const [a, b] = verdetto(tot, N), pr = k.primato("migliore", tot); dipingi("trama", `${numero(tot)} punti`, ["#5a1a1c", "#1d0708"], "Fine"); luci.a = 1.5; sala.a = 1; k.suona("luci"); ui.remove();
+      stato = "fine"; const [a, b] = verdetto(tot, N), pr = k.primato("migliore", tot); dipingi("trama", `${numero(tot)} punti`, ["#5a1a1c", "#1d0708"], "Fine"); luci.a = 0.75; sala.a = 0.6; k.suona("luci"); ui.remove();
       const f = html(`<div class="uscita-s"><h2 tabindex="-1">${testo(a)}</h2><p>${indovinati} film su ${N}. ${testo(b)}</p><p>${pr.nuovo ? "È il tuo incasso migliore." : `Il tuo migliore: ${numero(pr.migliore)}.`}</p></div>`); f.append(k.azioni({ ancora: "Un altro spettacolo", condividi: `Spiegato male, sul Pegaso: ${indovinati} film su ${N}, ${numero(tot)} punti.` })); k.campo.append(f); f.querySelector("h2").focus({ preventScroll: true });
     };
     $(".segue").addEventListener("click", avanti); k.su(k.sala, "keydown", (ev) => { const n = +ev.key; if (n >= 1 && n <= 4) strappa(n - 1); }); k.su(window, "resize", () => ultima && dipingi(...ultima));
@@ -49,8 +52,8 @@ export default {
       const D = v ? distanza(w + 3, 0.1, fov, asp) : distanza(w + 30, 74, fov, asp), y0 = 9, rosso = [0.42, 0.014, 0.018], tn = { c: rosso, r: 0.8, k: 0, piega: k.calmo ? "" : TENDA, pelle: VELLUTO }, l = [];
       if (tr) l.push({ maglia: P.schermo, mat: { ...TEL, d: tr, q: [1.25 * la, 0, 0, 0] }, M: mat.per(mat.va(0, y0, 0), mat.sc(w, h, 1)) });
       l.push({ maglia: P.muro, mat: { c: [0.02, 0.006, 0.008], r: 0.9, k: 0 }, M: mat.va(0, 10, -3) }, { maglia: P.mant, mat: tn, M: mat.va(0, y0 + h / 2 + 5.2, 4) }, { maglia: P.palco, mat: { c: [0.05, 0.02, 0.014], r: 0.35, k: 0 }, M: mat.va(0, y0 - h / 2 - 5, 3) }, { maglia: P.tenda, mat: tn, M: mat.va(-w / 2 - 12, 8, 3) }, { maglia: P.tenda, mat: tn, M: mat.va(w / 2 + 12, 8, 3) });
-      for (let n = 0; n < 3; n++) l.push({ maglia: P.fila, mat: { c: [0.3, 0.012, 0.016], r: 0.75, k: 0, pelle: VELLUTO }, M: mat.per(mat.va(n % 2 ? 5.1 : 0, y0 - h / 2 - (v ? 8.5 : 12) - n * (v ? 7 : 6), 26 + n * 15), mat.ry(Math.PI)) });
-      const lu2 = lu + sa * 0.6 + (k.scuro ? 0 : 0.12); L.disegna(l, { t, cam: { da: [k.calmo ? 0 : Math.sin(t * 0.2) * 0.8, y0 - (v ? 2 : 6), D], a: [0, y0 - (v ? 13 : 7), 0], sposta: [0, v ? -0.02 : -0.02], fov, vicino: 10, lontano: 400, fisso: true }, centro: [0, 0, 18], taglia: 62, luce: { forza: 0.5 * lu2 + 0.25 * la, amb: 0.35 + lu2 * 0.9, sole: [0.1, 0.45, -0.88 + 1.5 * sa], larga: 0.05, colore: [1, 0.85, 0.66] }, sfondo: ["#120305", "#050102"], pellicola: { film: true, esp: 1, alone: 0.16, vig: 0.4, grana: 0.03 }, fuoco: { d: D, f: 0.35 } });
+      for (let n = 0; n < 3; n++) l.push({ maglia: P.fila, mat: { c: [0.3, 0.012, 0.016], r: 0.75, k: 0, q: [1, 0, 0, 0], pelle: POLTRONA }, M: mat.per(mat.va(n % 2 ? 5.1 : 0, y0 - h / 2 - (v ? 8.5 : 12) - n * (v ? 7 : 6), 26 + n * 15), mat.ry(Math.PI)) });
+      const lu2 = lu + sa * 0.6 + (k.scuro ? 0 : 0.12); L.disegna(l, { t, cam: { da: [k.calmo ? 0 : Math.sin(t * 0.2) * 0.8, y0 - (v ? 2 : 6), D], a: [0, y0 - (v ? 13 : 7), 0], sposta: [0, v ? -0.02 : -0.02], fov, vicino: 10, lontano: 400, fisso: true }, centro: [0, 0, 18], taglia: 62, luce: { forza: 0.75 * lu2 + 0.3 * la, amb: 0.3 + lu2 * 0.6, sole: [0.1, 0.45, -0.88 + 1.5 * sa], larga: 0.05, colore: [1, 0.85, 0.66] }, sfondo: ["#120305", "#050102"], pellicola: { film: true, esp: 1, alone: 0.16, vig: 0.4, grana: 0.03 }, fuoco: { d: D, f: 0.35 } });
     });
     dipingi("conto", 3, 0); film();
   },
