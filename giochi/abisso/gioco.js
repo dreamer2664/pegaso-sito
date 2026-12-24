@@ -1,6 +1,6 @@
-import { html, testo, ricorda, casoDa } from "../comune/sala.js?v=5e3c44ca";
-import { mat, molla, griglia, tornio, sfera, unisci, distanza } from "../comune/lente.js?v=5e3c44ca";
-import { DOMANDE, ARIA, zona, fondo, bolle, rotta, rientro } from "./regole.js?v=5e3c44ca";
+import { html, testo, ricorda, casoDa } from "../comune/sala.js?v=82140393";
+import { mat, molla, griglia, tornio, sfera, unisci, distanza } from "../comune/lente.js?v=82140393";
+import { DOMANDE, ARIA, zona, fondo, bolle, rotta, rientro } from "./regole.js?v=82140393";
 /* Un batiscafo giallo e tutto il mare sopra. L'acqua sta in ogni ombreggiatore: mangia prima il rosso, poi il verde, poi tutto. */
 const MASSIMO = 11000;
 const ACQUA = (extra = "", luce = 1) => `
@@ -25,6 +25,8 @@ export default {
   ambiente(S) { S.letto({ vol: 0.16, taglio: 190, onda: [10, 0.5] }); S.ognitanto(5, 10, () => S.nota(1050, 1.4, { tipo: "sine", vol: 0.05, eco: 1 })); S.ognitanto(1, 4, () => S.colpo("goccia", { f: 300 + Math.random() * 500, vol: 0.06, eco: 0.6, pan: Math.random() - 0.5 })); S.ognitanto(14, 26, () => { S.nota(180, 2.6, { tipo: "sine", vol: 0.07, a: 110, attacco: 0.6, eco: 1 }); S.nota(110, 2.2, { tipo: "sine", vol: 0.06, a: 210, attacco: 0.5, eco: 1, dopo: 2.7 }); }); },
   suoni: { scoppia: (S, o) => { S.colpo("goccia", { f: o.ok ? 900 : 380, vol: 0.5, eco: 0.5 }); S.colpo("schizzo", { vol: 0.16, eco: 0.4 }); }, scendi: (S) => { S.nota(74, 3, { tipo: "sine", vol: 0.32, a: 44, attacco: 0.5, eco: 0.4 }); S.soffio(2.6, { vol: 0.13, taglio: 500, a: 170, attacco: 0.5 }); S.nota(1320, 0.16, { tipo: "sine", vol: 0.12, eco: 1 }); }, allarme: (S) => { for (const d of [0, 0.32]) S.nota(620, 0.2, { tipo: "square", vol: 0.07, dopo: d, taglio: 1300, eco: 0.3 }); S.colpo("schizzo", { vol: 0.4, vel: 0.7 }); } },
   record: (l) => (l("migliore") === null ? [] : [["Profondità massima", `${l("migliore").toLocaleString("it-IT", { useGrouping: "always" })} metri`]]),
+  sfida: (v) => `${v.toLocaleString("it-IT")} metri`,
+  traguardi: [["Zona di mezzanotte", "Scendi oltre i 1.000 metri.", (p) => p.punti > 1000], ["Senza bollicine", "Cinque risposte giuste di fila.", (p) => p.fila >= 5], ["Challenger", "Tocca il fondo della fossa delle Marianne.", (p) => p.punti >= 10900]],
   async avvia(k) {
     const L = k.L || (await k.lente({ luce: "cielo" })); if (!L.pronto) {
       const M = (g) => L.maglia(g), F = (n) => L.foto(k.file(n + ".webp"), { rip: true }); const [balena, squalo, manta, relitto, bati, sd, sb] = await Promise.all([...["balena", "squalo", "manta", "relitto", "batiscafo"].map((n) => L.modello(k.file(n + ".bin"))), F("sabbia-d"), F("sabbia-b"), document.fonts.load("20px Insegna", "Aà")]);
@@ -38,12 +40,13 @@ cupolino: M(tornio(Array.from({ length: 17 }, (_, i) => { const a = Math.PI / 2 
     const mostraAria = () => { const e = $(".aria-a"); [...e.children].forEach((x, n) => x.classList.toggle("vuota", n >= aria)); e.setAttribute("aria-label", `Aria: ${aria} bombole su ${ARIA}`); };
     const chiedi = () => { const d = A[giro[i]]; D = bolle(d); stato = "chiedi"; ui.dataset.stato = "chiedi"; scelta = -1; $(".chi-a").textContent = d[0]; $(".spiega-a").textContent = ""; $(".giu-a").hidden = true; BB.forEach((b, n) => { b.disabled = false; b.className = "bolla-a"; b.firstElementChild.textContent = D[n][0]; vive[n].v = 0; k.dopo(k.calmo ? 0 : n * 90, () => stato === "chiedi" && (vive[n].a = 1)); }); mostraAria(); k.di(d[0]); k.tensione(i / DOMANDE); };
     const tocca = (n) => {
-      if (stato !== "chiedi") return; stato = "detto"; const d = A[giro[i]], ok = D[n][1]; k.annota(ok, d[0], d[1], d[4]); scelta = n; BB.forEach((b, q) => { b.disabled = true; b.classList.add(D[q][1] ? "buona-a" : q === n ? "scoppiata" : "svanita"); vive[q].a = D[q][1] ? 1 : 0; }); k.suona("scoppia", { ok }); ui.dataset.stato = ok ? "si" : "no";
+      if (stato !== "chiedi" || BB[n].disabled) return; stato = "detto"; const d = A[giro[i]], ok = D[n][1]; k.annota(ok, d[0], d[1], d[4]); scelta = n; BB.forEach((b, q) => { b.disabled = true; b.classList.add(D[q][1] ? "buona-a" : q === n ? "scoppiata" : "svanita"); vive[q].a = D[q][1] ? 1 : 0; }); k.suona("scoppia", { ok }); ui.dataset.stato = ok ? "si" : "no";
       if (ok) { const da = fondo(giuste); giuste++; prof.a = fondo(giuste); { const e = html(`<p class="tuffo-a" aria-hidden="true">+${k.numero(prof.a - da)} m</p>`); ui.append(e); k.dopo(1900, () => e.remove()); } dond.u = 0.5; k.dopo(200, () => k.suona("scendi")); k.vibra(14); } else { aria--; dond.u = 1.6; mostraAria(); k.suona("allarme"); k.vibra([30, 40, 30]); }
       $(".spiega-a").textContent = d[4]; const g = $(".giu-a"); g.hidden = false; g.textContent = aria <= 0 || i + 1 >= DOMANDE ? "Risali" : "Prossima domanda"; g.focus({ preventScroll: true });
     };
     const avanti = () => { if (stato !== "detto") return; k.suona("tic"); if (aria <= 0 || ++i >= DOMANDE) fine(); else chiedi(); };
     const fine = () => { stato = "fine"; const m = fondo(giuste), [a, b] = rientro(m, giuste), pr = k.primato("migliore", m); vive.forEach((v) => (v.a = 0)); ui.remove(); const f = html(`<div class="riemerso"><p class="metri-a">${k.numero(m)}<small> metri</small></p><h2 tabindex="-1">${testo(a)}</h2><p>${testo(b)}</p><p>${pr.nuovo ? "È la tua immersione più profonda." : `La tua più profonda: ${k.numero(pr.migliore)} metri.`}</p></div>`); f.append(k.azioni({ ancora: "Nuova immersione", condividi: `Abisso, sul Pegaso: sono sceso a ${k.numero(m)} metri. ${a}.` })); k.campo.append(f); f.querySelector("h2").focus({ preventScroll: true }); k.suona(giuste > 5 ? "vinto" : "perso"); };
+    k.aiuto("Sonar", "M12 12l6-6M12 21a9 9 0 1 1 9-9M12 16.500a4.5 4.5 0 1 1 4.5-4.5", "Fa scoppiare una bolla sbagliata.", () => { if (stato !== "chiedi") return; const l = [0, 1, 2].filter((n) => !D[n][1] && !BB[n].disabled), n = l[Math.floor(Math.random() * l.length)]; BB[n].disabled = true; BB[n].classList.add("svanita"); vive[n].a = 0; k.suona("scoppia", { ok: false }); return `${D[n][0]}: no. Restano due bolle.`; });
     BB.forEach((b, n) => b.addEventListener("click", () => tocca(n))); $(".giu-a").addEventListener("click", avanti); k.su(k.sala, "keydown", (ev) => { const n = +ev.key; if (n >= 1 && n <= 3) tocca(n - 1); });
     const posti = (n) => -n * 95; /* le creature stanno alla loro profondità: si passa accanto */
     k.giro((dt, t) => {

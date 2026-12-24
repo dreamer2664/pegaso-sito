@@ -1,6 +1,6 @@
-import { html, testo, pesca, numero } from "../comune/sala.js?v=5e3c44ca";
-import { mat, molla, tornio, tubo, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=5e3c44ca";
-import { PROVE, punti, aiuto, segna, lingotti, verdetto } from "./regole.js?v=5e3c44ca";
+import { html, testo, pesca, numero } from "../comune/sala.js?v=82140393";
+import { mat, molla, tornio, tubo, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=82140393";
+import { PROVE, punti, aiuto, segna, lingotti, verdetto } from "./regole.js?v=82140393";
 /* Una porta da caveau vista di fronte. L'asse della porta è z; tutto è acciaio tornito, tranne il quadrante. */
 const N = 6, TAU = Math.PI * 2, GIU = mat.rx(Math.PI / 2), anello = (R, r, n = 72) => tubo(Array.from({ length: n + 1 }, (_, i) => [Math.cos((i / n) * TAU) * R, Math.sin((i / n) * TAU) * R, 0]), r, 14);
 function quadrante() {
@@ -21,6 +21,8 @@ export default {
     porta: (S) => { S.colpo("scoppio", { vol: 0.35, eco: 0.9 }); S.nota(62, 2.4, { tipo: "sawtooth", vol: 0.16, taglio: 260, a: 48, attacco: 0.3 }); S.soffio(2.2, { vol: 0.14, taglio: 240, a: 700, attacco: 0.5 }); }, oro: (S) => S.fila("metallo", [84, 88, 91, 96], 0.09, { vol: 0.14, eco: 0.8 }),
   },
   record: (l) => (l("migliore") === null ? [] : [["Bottino migliore", `${numero(l("migliore"))} lingotti`]]),
+  sfida: (v) => `${v} ${v === 1 ? "lingotto" : "lingotti"}`,
+  traguardi: [["Primo oro", "Porta via almeno 15 lingotti.", (p) => p.punti >= 15], ["Mano leggera", "Apri quattro numeri di fila.", (p) => p.fila >= 4], ["Colpo grosso", "Porta via almeno 40 lingotti.", (p) => p.punti >= 40]],
   async avvia(k) {
     const L = k.L || (await k.lente({ luce: "caveau" })); if (!L.pronto) {
       await document.fonts.load("20px Insegna", "0"); const F = (n, o) => L.foto(k.file(n), o), [d, s, b, calici, forziere] = await Promise.all([F("muro-d.webp", { rip: true }), F("muro-s.webp", { rip: true }), F("muro-b.webp", { rip: true }), L.modello(k.file("calici.bin")), L.modello(k.file("forziere.bin"))]);
@@ -59,6 +61,7 @@ export default {
     $(".prova").addEventListener("click", premi); $(".meno").addEventListener("click", () => metti(Math.round(giri * 100 - 1) / 100)); $(".piu").addEventListener("click", () => metti(Math.round(giri * 100 + 1) / 100));
     let a0 = 0; const ang = (p) => { const c = L.proietta([0, 0, 6]); return Math.atan2(p.y - c[1], p.x - c[0]); };
     k.trascina(ui, { giu: (p) => { if (stato !== "gira") return false; a0 = ang(p); }, muovi: (p) => { const a = ang(p); let d = a - a0; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; a0 = a; metti(giri - d / TAU); }, su: () => { if (stato === "gira") metti(Math.round(giri * 100) / 100); } });
+    k.aiuto("Stetoscopio", "M6 4v5a4 4 0 0 0 8 0V4M10 13v2a5 5 0 0 0 10 0v-1M20 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4", "Restringe la zona della manopola a pochi numeri.", () => { if (stato !== "gira") return; const n = A[scelti[i]][1], da = Math.max(0, Math.min(82, n - 3 - Math.floor(Math.random() * 12))); lim = [Math.max(lim[0], da), Math.min(lim[1], da + 17)]; return `Scatta qualcosa fra ${lim[0]} e ${lim[1]}.`; });
     k.su(k.sala, "keydown", (ev) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[ev.key]; if (d && stato !== "fine") { ev.preventDefault(); metti(Math.round(giri * 100 + d * (ev.shiftKey ? 10 : 1)) / 100); } else if (ev.key === "Enter" && !ev.target.closest("button") && stato !== "fine") { ev.preventDefault(); premi(); } });
     const ACC = { c: [0.62, 0.64, 0.67], r: 0.24, k: 1, pelle: TORNITO }, SCURO = { c: [0.3, 0.32, 0.35], r: 0.3, k: 1, pelle: TORNITO }, OTTONE = { c: [0.86, 0.6, 0.26], r: 0.2, k: 1 }, CROMO = { c: [0.86, 0.87, 0.88], r: 0.13, k: 1 };
     k.giro((dt, t) => {

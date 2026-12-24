@@ -1,6 +1,6 @@
-import { html, testo, pesca, ricorda, casoDa } from "../comune/sala.js?v=5e3c44ca";
-import { mat, molla, blocco, griglia, tornio, tinta, sfera, distanza } from "../comune/lente.js?v=5e3c44ca";
-import { turni, compila, correzione, grado } from "./regole.js?v=5e3c44ca";
+import { html, testo, pesca, ricorda, casoDa } from "../comune/sala.js?v=82140393";
+import { mat, molla, blocco, griglia, tornio, tinta, sfera, distanza } from "../comune/lente.js?v=82140393";
+import { turni, compila, correzione, grado } from "./regole.js?v=82140393";
 /* Un banco di legno visto dall'alto. Il passaporto è un libretto vero, aperto in verticale: sopra la foto, sotto i dati. Millimetri. */
 const N = 10, PW = 125, PH = 88, CW = 1024, CH = Math.round((CW * PH * 2) / PW), NOMI = ["Capitale", "Moneta", "Lingua principale"], RY = [0.585, 0.7, 0.815], RH = 0.105;
 const COPERTE = ["#7a1022", "#123a6b", "#0c5a3c", "#1a1f2b", "#7c4a0d", "#4b1f63", "#0d5966", "#8c2f12"];
@@ -12,6 +12,8 @@ export default {
   ambiente(S) { S.letto({ vol: 0.1, taglio: 420, onda: [11, 0.35] }); S.ognitanto(9, 17, () => { S.fila("campana", [76, 72, 79], 0.32, { vol: 0.05, eco: 1 }); }); S.ognitanto(4, 9, () => S.colpo("aria", { f: 300, vol: 0.05, vel: 0.5, eco: 0.6, pan: Math.random() * 1.4 - 0.7 })); },
   suoni: { arriva: (S) => { S.colpo("carta", { vol: 0.35, vel: 0.8 }); S.colpo("cassa", { f: 210, vol: 0.2, dopo: 0.22 }); }, timbro: (S) => { S.colpo("cassa", { f: 120, vol: 0.9 }); S.colpo("legno", { f: 260, vol: 0.5 }); S.colpo("carta", { vol: 0.14, dopo: 0.02, vel: 1.4 }); }, penna: (S) => S.soffio(0.42, { vol: 0.1, taglio: 3200, a: 1700, tipo: "bandpass", q: 1.6 }), riga: (S) => S.colpo("carta", { vol: 0.14, vel: 1.5 }), bene: (S) => S.fila("campana", [79, 84], 0.09, { vol: 0.13, eco: 0.4 }), male: (S) => { S.nota(233, 0.16, { tipo: "square", vol: 0.09, taglio: 1400 }); S.nota(196, 0.3, { tipo: "square", vol: 0.09, taglio: 1200, dopo: 0.17 }); } },
   record: (l) => (l("migliore") === null ? [] : [["Controlli giusti, al meglio", `${l("migliore")} su ${N}`]]),
+  sfida: (v) => `${v} su 10`,
+  traguardi: [["Primo turno", "Finisci un turno con almeno 5 controlli giusti.", (p) => p.giuste >= 5], ["Naso fino", "Cinque controlli giusti di fila.", (p) => p.fila >= 5], ["Frontiera chiusa", "Dieci su dieci.", (p) => p.punti === 10]],
   async avvia(k) {
     k.conCopertina = true;
     const L = k.L || (await k.lente({ luce: "mono" })); if (!L.pronto) {
@@ -50,6 +52,7 @@ export default {
     const avanti = async () => { if (stato !== "detto") return; stato = "via"; k.suona("riga"); ruota.a = -0.35; await k.anima(330, (e) => (off = -e), (x) => x * x); if (++i < N) arriva(); else fine(); };
     const fine = () => { stato = "fine"; spazio = 0; const [a, b] = grado(giusti), pr = k.primato("migliore", giusti); ui.remove(); const f = html(`<div class="turno"><p class="tot-d">${giusti}<small> ${giusti === 1 ? "controllo giusto" : "controlli giusti"} su ${N}</small></p><h2 tabindex="-1">${testo(a)}</h2><p>${testo(b)}</p>${pr.nuovo ? "<p>È il tuo turno migliore.</p>" : `<p>Il tuo migliore: ${pr.migliore}.</p>`}<ol class="timbri-d">${esiti.map(([s, n, ok], q) => `<li class="${ok ? "bene-d" : "male-d"}" style="--g:${((q * 37) % 13) - 6}deg;--n:${q}"><b>${testo(s)}</b><span class="sr">${testo(n)}: ${ok ? "giusto" : "sbagliato"}</span></li>`).join("")}</ol></div>`); f.append(k.azioni({ ancora: "Un altro turno", condividi: `Dogana, sul Pegaso: ${giusti} ${giusti === 1 ? "controllo giusto" : "controlli giusti"} su ${N}. ${a}.` })); k.campo.append(f); f.querySelector("h2").focus({ preventScroll: true }); k.suona(giusti > 5 ? "vinto" : "perso"); };
     R.forEach((b, r) => b.addEventListener("click", () => decidi(r))); $(".timbra").addEventListener("click", () => decidi(-1)); $(".chiama").addEventListener("click", avanti);
+    k.aiuto("Ambasciata", "M5 4h4l2 5-2.5 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1.5 1.5 0 0 1-1.6 1.500A15.5 15.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z", "Ti dice se sul passaporto c’è qualcosa di falso, ma non dove.", () => (stato !== "guarda" ? 0 : T[i] < 0 ? "Dall’ambasciata: tutto vero, fallo passare." : "Dall’ambasciata: una riga è falsa."));
     k.su(k.sala, "keydown", (ev) => { if (ev.key === "t" || ev.key === "T") { ev.preventDefault(); return decidi(-1); } const d = { ArrowDown: 1, ArrowUp: -1 }[ev.key]; if (d && stato === "guarda") { ev.preventDefault(); const l = [...R, $(".timbra")], q = l.indexOf(document.activeElement); l[(q + d + l.length) % l.length].focus({ preventScroll: true }); } });
     const pel = { d: P.pd, s: P.ps, b: P.pb };
     k.giro((dt, t) => {

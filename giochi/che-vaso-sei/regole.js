@@ -1,8 +1,8 @@
 /* Dal tornio al vaso, senza schermo. Una domanda: [asse, testo, verso l'interno, verso l'esterno]. */
-import { pescaGruppi, mescola } from "../comune/puri.js?v=5e3c44ca";
+import { dado, pescaGruppi, mescola } from "../comune/puri.js?v=82140393";
 export const ASSI = ["a", "e", "o", "t"], QUANTE = 8;
 /** Due domande per asse, in ordine sparso. */
-export const scegli = (domande, visti, caso = Math.random) => mescola(pescaGruppi(domande, (d) => d[0], 2, visti, caso), caso);
+export const scegli = (domande, visti, caso = dado) => mescola(pescaGruppi(domande, (d) => d[0], 2, visti, caso), caso);
 /** Media delle risposte (-1 dentro, 1 fuori) per asse. */
 export const profilo = (domande, r) => ASSI.map((a) => { const l = r.filter((_, i) => domande[i][0] === a); return l.length ? l.reduce((s, v) => s + v, 0) / l.length : 0; });
 /* Piccole correzioni, scelte con risposte simulate: ogni vaso esce circa una volta su sei. */

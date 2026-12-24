@@ -139,6 +139,7 @@ export default S;
 /* gli effetti di base: un gioco li sostituisce con i suoi in suoni.js */
 export const EFFETTI = {
   fila: (s) => { s.fila("celesta", [79, 84, 88], 0.07, { vol: 0.3, eco: 0.4 }); s.colpo("aria", { f: 1200, vol: 0.18 }); }, festa: (s) => { s.colpo("aria", { f: 700, vol: 0.4, eco: 0.4 }); s.fila("celesta", [84, 88, 91, 96, [91, 96, 100]], 0.08, { vol: 0.26, eco: 0.6 }); },
+  aiuto: (s) => s.fila("celesta", [79, 84, 88], 0.07, { vol: 0.24, eco: 0.5 }),
   tic: (s) => s.colpo("legno", { f: 900, vol: 0.16 }), si: (s) => s.fila("celesta", [76, 83], 0.09, { vol: 0.32 }), no: (s) => { s.colpo("cassa", { f: 130, vol: 0.45 }); s.colpo("cassa", { f: 104, vol: 0.4, dopo: 0.11 }); },
   salto: (s) => s.colpo("aria", { f: 900, vol: 0.3 }), preso: (s) => s.fila("celesta", [84, 91], 0.06, { vol: 0.3 }), colpo: (s) => s.colpo("masso", { vol: 0.6 }), posa: (s) => s.colpo("legno", { f: 420, vol: 0.4 }),
   scelta: (s) => { s.colpo("legno", { f: 640, vol: 0.22 }); s.colpo("celesta", { f: midi(79), vol: 0.14, varia: 0, eco: 0.4 }); }, foglio: (s) => s.colpo("carta", { vol: 0.12 }), arrivo: (s) => { s.colpo("aria", { f: 420, vol: 0.3, vel: 0.5, eco: 0.5 }); },

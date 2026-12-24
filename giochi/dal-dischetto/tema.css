@@ -17,3 +17,4 @@
 @media (min-aspect-ratio:9/10) { [data-gioco="dal-dischetto"] .che-tiro { max-width:40ch; margin-top:.5rem; } [data-gioco="dal-dischetto"] .angolo { background:rgba(6,14,26,.5); } }
 [data-gioco="dal-dischetto"] .tabellone { background:linear-gradient(rgba(4,8,16,.9) 40%, rgba(4,8,16,.55) 72%, transparent); }
 [data-gioco="dal-dischetto"] :is([data-stato="si"], [data-stato="no"]) .grido { animation:grido-d .5s cubic-bezier(.2,1.7,.4,1) both; } @keyframes grido-d { from { scale:.3; rotate:-12deg; opacity:0; } } [data-gioco="dal-dischetto"] [data-stato="no"] .grido { color:#fff; text-shadow:0 4px 0 #2b3a55, 0 10px 26px #000; }
+/* l’aiuto */ .sala[data-gioco="dal-dischetto"] { --aiuto-su:calc(100% - 4.4rem); --aiuto-dx:.9rem; --aiuto-fondo:#fff; --aiuto-testo:#111; }

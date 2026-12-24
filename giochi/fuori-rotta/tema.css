@@ -18,3 +18,5 @@
   [data-gioco="fuori-rotta"] .arrivo { background:none; align-items:center; padding:3.5rem 0 1.5rem clamp(1.5rem, 5vw, 5rem); justify-items:start; } [data-gioco="fuori-rotta"] .arrivo > div { width:min(38vw, 30rem); }
 }
 [data-gioco="fuori-rotta"] .tratte-r { display:flex; gap:4px; margin:.35rem 0 .3rem !important; } [data-gioco="fuori-rotta"] .tratte-r li { flex:1; max-width:2.4rem; height:5px; padding:0; border:0; background:rgba(255,255,255,.24); } [data-gioco="fuori-rotta"] .tratte-r .fatto-r { background:var(--k); }
+/* l’aiuto */ .sala[data-gioco="fuori-rotta"] { --aiuto-su:calc(100% - 9.2rem); --aiuto-sx:1.1rem; --aiuto-dx:auto; --aiuto-fondo:#fff; --aiuto-testo:#0a0f1c; }
+@media (min-aspect-ratio:9/10) { .sala[data-gioco="fuori-rotta"] { --aiuto-su:5.4rem; --aiuto-sx:4rem; } }

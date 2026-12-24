@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=5e3c44ca";
-import { mat, piano, tornio, molla, tinta } from "../comune/lente.js?v=5e3c44ca";
-import { mira, valore, nome, punto, prova, resto, libero, ANELLI } from "./regole.js?v=5e3c44ca";
+import { html, testo, mescola } from "../comune/sala.js?v=82140393";
+import { mat, piano, tornio, molla, tinta } from "../comune/lente.js?v=82140393";
+import { mira, valore, nome, punto, prova, resto, libero, ANELLI } from "./regole.js?v=82140393";
 const PALETTA = ["#c8102e", "#f2c230", "#e9e4d4"];
 export default {
   stanza: { t: 1.1, buio: 0.6 }, tieni: true,
@@ -10,6 +10,8 @@ export default {
     mira: (S, o) => S.colpo("legno", { f: 1100, vol: 0.08, pan: o.pan || 0, eco: 0.05 }), gesso: (S) => { for (let i = 0; i < 3; i++) S.soffio(0.07, { vol: 0.13, taglio: 3800, tipo: "bandpass", q: 2.5, dopo: i * 0.1 }); }, fretta: (S) => S.colpo("legno", { f: 1500, vol: 0.12 }), chiuso: (S) => { S.fila("campana", [67, 72, 76, 79], 0.13, { vol: 0.3 }); for (let i = 0; i < 14; i++) S.soffio(0.12, { vol: 0.07, taglio: 1500, tipo: "bandpass", dopo: 0.3 + Math.random() * 1.5, eco: 0.5 }); },
   },
   record: (l) => (l("migliore") === null ? [] : [["Chiuso con meno freccette", l("migliore")]]),
+  sfida: (v) => `${v} tiri`,
+  traguardi: [["Si chiude", "Arriva a zero in quindici tiri.", (p) => p.punti <= 15], ["Centottanta", "Tre risposte giuste di fila.", (p) => p.fila >= 3], ["Campione del pub", "Chiudi in sette tiri o meno.", (p) => p.punti <= 7]],
   async avvia(k) {
     const L = k.L || (await k.lente({ luce: "pub" }));
     if (!L.pronto) { const [b, d, s, n] = await Promise.all([L.modello(k.file("bersaglio.bin")), L.foto(k.file("assi-d.webp"), { rip: true }), L.foto(k.file("assi-s.webp"), { rip: true }), L.foto(k.file("assi-b.webp"), { rip: true })]); const mu = piano(360, 360); mu.u = mu.u.map((v) => v * 3);
@@ -28,7 +30,7 @@ export default {
     };
     const rispondi = async (b, ok, giusta) => {
       if (stato !== "quesito") return; stato = "volo"; k.annota(ok, $(".domanda").textContent, giusta); [...$(".risposte").children].forEach((x) => { x.disabled = true; if (x.textContent === giusta) x.classList.add("giusta"); }); if (b && !ok) b.classList.add("errata"); if (ok) giuste++;
-      const [x, y] = punto(t), s = (n) => (Math.random() - 0.5) * n, va = ok ? [x + s(0.25), y + s(0.25)] : [...mescola([[23.5, -6], [-24, 4], [19, 17]])[0]]; k.suona("lancio"); volo = { t: 0, da: [2, -13, 95], a: [...va, ok ? 2.6 : 0], ok, rz: s(1.5), rx: s(0.12) - 0.06, ry: s(0.14) }; await k.aspetta(k.calmo ? 60 : 330);
+      const [x, y] = punto(t), s = (n) => (Math.random() - 0.5) * n, va = ok ? [x + s(0.25), y + s(0.25)] : [[23.5, -6], [-24, 4], [19, 17]][Math.floor(Math.random() * 3)]; k.suona("lancio"); volo = { t: 0, da: [2, -13, 95], a: [...va, ok ? 2.6 : 0], ok, rz: s(1.5), rx: s(0.12) - 0.06, ry: s(0.14) }; await k.aspetta(k.calmo ? 60 : 330);
       const v = valore(t); if (ok) { L.colpo(true, 0.9); k.suona("pianta"); scossa = 1; piantate.push(volo); if (piantate.length > 9) piantate.shift(); volo = null; resta = resto(resta, v); presi.add(chiave(t)); if (!libero(presi, resta)) { presi.clear(); piantate.splice(0, piantate.length - 1); } k.suona("si"); scrivi(v); } else { k.suona("rimbalza"); volo.cade = 0; scrivi(0); }
       k.di(ok ? `Giusto. Restano ${resta}` : `Sbagliato: era ${giusta}. Restano ${resta}`); await k.aspetta(ok ? 900 : 1900); if (resta === 0) return fine(); stato = "mira"; zo.a = 0; $(".mirino").hidden = false; $(".quesito").hidden = true; ui.classList.remove("chiede"); t = libero(presi, resta, ANELLI[t.a].m) || t; mostra(); $(".tocca").focus({ preventScroll: true }); k.tensione(1 - resta / 301);
     };
@@ -39,6 +41,7 @@ export default {
     };
     const tocco = (p) => { const r = L.raggio(p.x, p.y), q = (4 - r.o[2]) / r.d[2]; punta_(mira(r.o[0] + r.d[0] * q, r.o[1] + r.d[1] * q)); };
     k.trascina(ui, { giu: (p) => { if (stato !== "mira") return false; tocco(p); }, muovi: (p) => tocco(p.ev.pointerType === "touch" ? { x: p.x, y: p.y - 34 } : p) }); $(".tira").addEventListener("click", tira);
+    k.aiuto("Calma", "M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M9 2.500h6", "Otto secondi in più e una risposta in meno.", () => { if (stato !== "quesito") return; const R = [...$(".risposte").children], l = R.filter((b) => b.textContent !== $(".quesito").dataset.giusta); scade += 8; durata = Math.max(durata, scade); if (R.length > 2) { const b = l[Math.floor(Math.random() * l.length)]; b.disabled = true; b.style.opacity = 0.25; } return "Respira: otto secondi in più."; });
     k.su(k.sala, "keydown", (ev) => { if (stato === "mira") { const s = { ArrowRight: 1, ArrowLeft: -1 }[ev.key], a = { ArrowUp: 1, ArrowDown: -1 }[ev.key]; if (s || a) { ev.preventDefault(); punta_({ s: (t.s + (s || 0) + 20) % 20, a: k.limita(t.a + (a || 0), 0, 5) }); } else if (ev.key === "Enter" && !ev.target.closest("button")) { ev.preventDefault(); tira(); } } else if (stato === "quesito" && /^[1-4]$/.test(ev.key)) $(".risposte").children[ev.key - 1]?.click(); });
     const M = { acc: { c: [0.75, 0.75, 0.78], r: 0.22, k: 1 }, ott: { c: tinta("#d8a441"), r: 0.28, k: 1 }, nero: { c: [0.02, 0.02, 0.025], r: 0.35, k: 0 } }, freccia = (P, n) => { const c = tinta(PALETTA[n % 3]); return [{ maglia: punta, mat: M.acc, M: P }, { maglia: canna, mat: M.ott, M: P }, { maglia: asta, mat: M.nero, M: P }, { maglia: ali, mat: { c, r: 0.5, k: 0 }, M: P }]; }; let n0 = 0;
     k.giro((dt, T) => {

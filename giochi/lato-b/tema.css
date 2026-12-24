@@ -19,3 +19,5 @@
   [data-gioco="lato-b"] .gara { left:clamp(1.5rem, 5vw, 5rem); right:auto; width:min(36vw, 33rem); top:0; display:grid; align-content:center; padding:0; } [data-gioco="lato-b"] .vale { font-size:4.5rem; } [data-gioco="lato-b"] .dorsi button { min-height:80px; } [data-gioco="lato-b"] .dorsi b { font-size:1.3rem; } [data-gioco="lato-b"] .dorsi span { font-size:1.08rem; } [data-gioco="lato-b"] .titolo-b { font-size:1.9rem; } [data-gioco="lato-b"] .esegue-b { font:500 .98rem/1.3 var(--ui); } [data-gioco="lato-b"] .nota-b { font-size:1.25rem; }
   [data-gioco="lato-b"] .copertina-b { padding:3.4rem 1rem 1.6rem clamp(1.5rem, 5vw, 5rem); } [data-gioco="lato-b"] .cartoncino { margin:auto auto auto 0; }
 }
+/* l’aiuto */ .sala[data-gioco="lato-b"] { --aiuto-su:3.5rem; --aiuto-dx:.8rem; --aiuto-fondo:#141414; --aiuto-testo:#fff; }
+.sala[data-gioco="lato-b"]:has(.inizio:not([hidden])) > [title] { visibility:hidden; }

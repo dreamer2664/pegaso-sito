@@ -1,7 +1,7 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=5e3c44ca";
-import { mat, molla, griglia, distanza } from "../comune/lente.js?v=5e3c44ca";
-import { QUANTE, scegli, esito } from "./regole.js?v=5e3c44ca";
-import { erbario } from "./erbario.js?v=5e3c44ca";
+import { html, testo, ricorda } from "../comune/sala.js?v=82140393";
+import { mat, molla, griglia, distanza } from "../comune/lente.js?v=82140393";
+import { QUANTE, scegli, esito } from "./regole.js?v=82140393";
+import { erbario } from "./erbario.js?v=82140393";
 /* Ogni risposta fa spuntare un pezzo di pianta diverso nello stesso vaso. Alla fine l'innesto si scuote e resta una pianta sola. */
 const LEGNO = `void pelle(inout Pelle s) { vec2 q = vP.xz * .012; s.c = lin(texture(uDt, q).rgb) * uC; vec3 t = texture(uSt, q).rgb, b = texture(uBt, q).rgb * 2. - 1.; s.r = t.g; s.n = normalize(vec3(b.x, b.z, -b.y)); }`;
 /* in fondo: i vetri della serra e le piante degli altri, fuori fuoco */
@@ -13,6 +13,7 @@ export default {
   ambiente(S) { S.letto({ vol: 0.05, taglio: 900, onda: [7, 0.3] }); S.ognitanto(2.5, 7, () => { const f = 2600 + Math.random() * 1500, p = Math.random() * 1.6 - 0.8; for (let i = 0; i < 3 + Math.random() * 3; i++) S.nota(f, 0.07, { tipo: "sine", vol: 0.03, a: f * (0.8 + Math.random() * 0.5), dopo: i * 0.11, pan: p, eco: 0.5 }); }); },
   suoni: { spunta: (S, o) => { S.soffio(0.3, { vol: 0.16, taglio: 1800, a: 4200 }); S.colpo("ghiaia", { f: 700, vol: 0.2 }); [0, 4, 7].forEach((n, i) => S.colpo("kalimba", { f: 330 * 2 ** ((n + (o.n || 0)) / 12), vol: 0.24, dopo: 0.06 + i * 0.07, eco: 0.5 })); }, scuoti: (S) => { for (let i = 0; i < 9; i++) S.soffio(0.12, { vol: 0.2, taglio: 2600 + Math.random() * 2000, dopo: i * 0.11 }); }, fiorisce: (S) => { S.fila("kalimba", [60, 64, 67, 72, 76, 79, 84], 0.09, { vol: 0.24, eco: 0.7 }); S.soffio(1.4, { vol: 0.12, taglio: 900, a: 4500, eco: 0.5 }); } },
   record: (l) => (l("ultima") ? [["L’ultima volta eri", l("ultima")]] : []),
+  album: (d) => Object.entries(d.esiti).map(([id, x]) => [id, x[0]]),
   async avvia(k) {
     const L = k.L || (await k.lente({ luce: "serra" })); if (!L.pronto) { const F = (n) => L.foto(k.file(n + ".webp"), { rip: true }), [vaso, verde, ld, ls, lb] = await Promise.all([L.modello(k.file("vaso.bin")), F("verde"), F("legno-d"), F("legno-s"), F("legno-b")]); L.pronto = { vaso, verde, ombra: L.maglia(griglia(24, 4, (u, t) => [Math.sin(u * 6.2832) * t, 0, Math.cos(u * 6.2832) * t])), ld, ls, lb, E: erbario(L), fondo: L.maglia(griglia(1, 1, (u, t) => [(u - 0.5) * 420, (1 - t) * 290 - 95, -130])), piano: L.maglia(griglia(1, 1, (u, t) => [(u - 0.5) * 700, 0, -128 + t * 400])), terra: L.maglia(griglia(40, 6, (u, t) => [Math.sin(u * 6.2832) * 11.2 * t, 0.9 * (1 - t * t), Math.cos(u * 6.2832) * 11.2 * t])) }; }
     const P = L.pronto, { metti, INTERE } = P.E, D = k.dati, ids = Object.keys(D.esiti), visti = k.leggi("visti") || [], giro = scegli(D.domande, visti); k.salva("visti", ricorda(visti, giro, D.domande.length - 8));
@@ -26,7 +27,7 @@ export default {
       await k.aspetta(k.calmo ? 300 : 1050); if (++i < QUANTE) { chiedi(); $(".etichetta").focus({ preventScroll: true }); } else fine();
     };
     const fine = async () => {
-      const id = esito(ids, D.domande, voti)[0][0]; fase = 1; $(".cartellone").classList.add("via-c"); $(".etichette").replaceChildren(); k.suona("scuoti"); if (!k.calmo) for (let q = 0; q < 6; q++) { scossa.u += q % 2 ? -26 : 26; await k.aspetta(140); } pezzi.forEach((p) => { p.m.a = 0; p.f.a = 0; }); await k.aspetta(k.calmo ? 0 : 420);
+      const cl_ = esito(ids, D.domande, voti), id = cl_[0][0]; k.trovato(id, cl_[1][0], cl_[cl_.length - 1][0]); fase = 1; $(".cartellone").classList.add("via-c"); $(".etichette").replaceChildren(); k.suona("scuoti"); if (!k.calmo) for (let q = 0; q < 6; q++) { scossa.u += q % 2 ? -26 : 26; await k.aspetta(140); } pezzi.forEach((p) => { p.m.a = 0; p.f.a = 0; }); await k.aspetta(k.calmo ? 0 : 420);
       intera = INTERE[id].map(([o, B, s], n) => ({ id: o, B: mat.per(B, s), m: molla(0, 26, 6), f: molla(0, 40, 6), fase: n * 1.3, n })); for (const p of intera) k.dopo(k.calmo ? 0 : p.n * 70, () => { p.m.a = 1; k.dopo(k.calmo ? 0 : 700, () => (p.f.a = 1)); }); alto.a = { cactus: 24, edera: 14, lavanda: 32, monstera: 32, ulivo: 36, girasole: 42 }[id]; zoom.a = 1; k.suona("fiorisce"); await k.aspetta(k.calmo ? 0 : 1300);
       const [nome, t, cura] = D.esiti[id]; k.salva("ultima", nome.toLowerCase()); ui.remove(); const f = html(`<div class="bustina${k.scuro ? " notturna" : ""}"><h2 tabindex="-1">${testo(nome)}</h2><p>${testo(t)}</p><p class="cura">${testo(cura)}</p></div>`); f.append(k.azioni({ ancora: "Un altro seme", condividi: `Che pianta sei, sul Pegaso: ${nome.toLowerCase()}.` })); k.campo.append(f); f.querySelector("h2").focus({ preventScroll: true });
     };

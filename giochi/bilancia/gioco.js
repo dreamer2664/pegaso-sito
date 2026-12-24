@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=5e3c44ca";
-import { mat, molla, blocco, griglia, tornio, tubo, sfera, piano, unisci, distanza } from "../comune/lente.js?v=5e3c44ca";
-import { ERRORI, coppia, pesi, sentenza } from "./regole.js?v=5e3c44ca";
+import { html, testo, ricorda } from "../comune/sala.js?v=82140393";
+import { mat, molla, blocco, griglia, tornio, tubo, sfera, piano, unisci, distanza } from "../comune/lente.js?v=82140393";
+import { ERRORI, coppia, pesi, sentenza } from "./regole.js?v=82140393";
 /* Una bilancia da farmacista, d'ottone, su un banco di mogano. Il giogo è un pendolo vero: oscilla e si ferma da solo. */
 const B = 46, YG = 74, CAT = 47, OTTONE = [0.92, 0.6, 0.24], VERDE = [0.02, 0.055, 0.045];
 const PIATTI = [-1, 1], MIS = [2.2, 2.8, 3.4, 4, 4.7, 5.5];
@@ -11,6 +11,9 @@ export default {
   ambiente(S) { S.letto({ vol: 0.05, taglio: 240 }); let n = 0; const f = () => { S.colpo("legno", { f: n++ % 2 ? 1900 : 2300, vol: 0.03, eco: 0.25, varia: 0.01 }); S.dopo(1000, f); }; f(); },
   suoni: { peso: (S, o) => { S.colpo("metallo", { f: 1500 - o.n * 130, vol: 0.2, pan: o.p * 0.4, eco: 0.4 }); S.colpo("latta", { f: 900 - o.n * 60, vol: 0.12, pan: o.p * 0.4 }); }, sigillo: (S) => { S.colpo("cassa", { f: 170, vol: 0.5 }); S.colpo("carta", { vol: 0.1, vel: 1.5 }); }, ago: (S, o) => S.colpo("campana", { f: o.ok ? 1174 : 440, vol: 0.2, eco: 0.7 }), cartellino: (S) => S.colpo("carta", { vol: 0.22 }) },
   record: (l) => (l("migliore") === null ? [] : [["Risposte giuste, al meglio", String(l("migliore"))]]),
+  chiavi: (d) => (d.categorie || d).flatMap((c, i) => c.voci.map((_, j) => i + "-" + j)),
+  sfida: (v) => `${v} ${v === 1 ? "giusta" : "giuste"}`,
+  traguardi: [["In equilibrio", "Dieci risposte giuste in una partita.", (p) => p.punti >= 10], ["Peso netto", "Otto di fila senza sbagliare.", (p) => p.fila >= 8], ["Farmacista", "Arriva a venticinque.", (p) => p.punti >= 25]],
   async avvia(k) {
     const L = k.L || (await k.lente({ luce: "museo" })); if (!L.pronto) {
       await document.fonts.load("20px Insegna", "Aà"); const F = (n) => L.foto(k.file(n + ".webp"), { rip: true }), [ld, ls, lb] = await Promise.all(["legno-d", "legno-s", "legno-b"].map(F)), M = (g) => L.maglia(g);
@@ -30,6 +33,7 @@ export default {
     };
     const avanti = () => { if (stato !== "detto") return; k.suona("tic"); errori >= ERRORI ? fine() : nuova(); };
     const fine = () => { stato = "fine"; cadono = [giusti, errori].map((n) => Array.from({ length: Math.min(6, n) }, (_, g) => ({ m: [3, 1, 4, 0, 5, 2][g], y: k.calmo ? 0 : 50 + g * 14, u: 0, giu: k.calmo, g }))); giogo.a = Math.max(-0.24, Math.min(0.24, (giusti - errori) * 0.06)); const [a, b] = sentenza(giusti), pr = k.primato("migliore", giusti); ui.remove(); const f = html(`<div class="referto"><p class="tot-b">${giusti}<small> ${giusti === 1 ? "risposta giusta" : "risposte giuste"}</small></p><h2 tabindex="-1">${testo(a)}</h2><p>${testo(b)}</p><p>${pr.nuovo ? "È il tuo risultato migliore." : `Il tuo migliore: ${pr.migliore}.`}</p></div>`); f.append(k.azioni({ ancora: "Ricomincia", condividi: `Bilancia, sul Pegaso: ${giusti} ${giusti === 1 ? "risposta giusta" : "risposte giuste"} prima del terzo errore. ${a}.` })); k.campo.append(f); f.querySelector("h2").focus({ preventScroll: true }); k.suona(giusti > 8 ? "vinto" : "perso"); };
+    k.aiuto("Cambio", "M4 8h13l-3.5-3.500M20 16H7l3.5 3.5", "Cambia la coppia senza perdere pesi.", () => { if (stato !== "pesa") return; nuova(); return "Coppia cambiata."; });
     M2.forEach((b, i) => b.addEventListener("click", () => scegli(i))); $(".altra").addEventListener("click", avanti); k.su(k.sala, "keydown", (ev) => { const p = { ArrowLeft: 0, ArrowRight: 1 }[ev.key]; if (p !== undefined) { ev.preventDefault(); scegli(p); } });
     const OTT = { c: OTTONE, r: 0.25, k: 1, pelle: OT }, LE = (c, la = 0.6, sc = 0.012) => ({ d: P.ld, s: P.ls, b: P.lb, c, r: 0.8, k: 0, pelle: `void pelle(inout Pelle s) { vec2 q = abs(vN.y) > .5 ? vP.xz : vP.xy; q *= ${sc.toFixed(4)}; s.c = lin(texture(uDt, q).rgb) * uC; s.r = texture(uSt, q).g * .7; s.n = normalize(vN); s.lacca = abs(vN.y) > .5 ? .03 : ${la.toFixed(2)}; if (abs(vN.y) > .5) { s.r = .92; s.c *= .55; } }` });
     const posa = (g) => { if (!g) return [0, 0]; const a = g * 2.51 + 0.6; return [Math.sin(a) * 10.5, Math.cos(a) * 10.5]; };

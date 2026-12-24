@@ -1,6 +1,6 @@
-import { html, testo, pesca, ricorda, mescola, numero } from "../comune/sala.js?v=5e3c44ca";
-import { mat, molla, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=5e3c44ca";
-import { valore, alternative, righe, verdetto } from "./regole.js?v=5e3c44ca";
+import { html, testo, pesca, ricorda, mescola, numero } from "../comune/sala.js?v=82140393";
+import { mat, molla, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=82140393";
+import { valore, alternative, righe, verdetto } from "./regole.js?v=82140393";
 /* Una sala di velluto rosso, buia. L'unica luce vera è lo schermo: la trama è proiettata lì. */
 const N = 10, TINTE = { a: ["#14566b", "#0a2a3d"], f: ["#3a2a6b", "#160f33"], d: ["#5a3a1c", "#26150b"], c: ["#7a2450", "#340c26"], p: ["#26352e", "#0c1411"], z: ["#7a3413", "#2b0f08"] };
 /* tende: pieghe vere, che ondeggiano appena */
@@ -15,6 +15,8 @@ export default {
   ambiente(S) { S.letto({ vol: 0.07, taglio: 260 }); const f = () => { S.colpo("tasto", { f: 1500, vol: 0.022, eco: 0.05, varia: 0.12 }); S.dopo(82, f); }; f(); },
   suoni: { bip: (S, o) => S.nota(o.ultimo ? 1400 : 1000, 0.09, { tipo: "sine", vol: 0.14, eco: 0.3 }), strappa: (S) => { S.colpo("carta", { vol: 0.6, vel: 1.7 }); S.soffio(0.13, { vol: 0.2, taglio: 5200, a: 1900, tipo: "bandpass" }); }, bene: (S) => S.fila("celesta", [67, 71, 74, 79], 0.07, { vol: 0.24, eco: 0.5 }), male: (S) => { S.nota(196, 0.3, { tipo: "sawtooth", vol: 0.12, taglio: 900 }); S.nota(185, 0.7, { tipo: "sawtooth", vol: 0.12, taglio: 700, dopo: 0.28, a: 170 }); }, luci: (S) => S.fila("marimba", [55, 62, 67, 71, 74], 0.12, { vol: 0.3 }) },
   record: (l) => (l("migliore") === null ? [] : [["Miglior incasso", `${numero(l("migliore"))} punti`], ["Film visti", numero((l("visti") || []).length)]]),
+  sfida: (v) => `${v} punti`,
+  traguardi: [["Spettatore attento", "Riconosci cinque film.", (p) => p.giuste >= 5], ["Maratona", "Quattro film di fila.", (p) => p.fila >= 4], ["Cinefilo", "Dieci su dieci.", (p) => p.giuste === 10]],
   async avvia(k) {
     const L = k.L || (await k.lente({ luce: "cinema" })); if (!L.pronto) {
       await document.fonts.load("20px Insegna", "Aà"); const M = (g) => L.maglia(g), pieghe = (w, h, n, z) => griglia(n * 18, 8, (u, t) => { const x = (u - 0.5) * w; const a = u * n * 6.283 + Math.sin(u * n * 1.7) * 0.9, sv = 0.75 + 0.35 * t; return [x + Math.sin(a * 2) * 0.42 * sv, (t - 0.5) * h, (Math.sin(a) * z + Math.sin(a * 2.3 + 1) * z * 0.25) * sv]; });
@@ -38,7 +40,7 @@ export default {
       scelte.forEach((n, q) => { const b = html(`<button type="button" class="biglietto"><span class="matrice" aria-hidden="true">${q + 1}</span><span class="titolo-b">${testo(n)}</span></button>`); b.style.setProperty("--q", q); b.addEventListener("click", () => strappa(q)); $(".biglietti").append(b); }); t0 = performance.now(); stato = "scegli"; ui.dataset.stato = "scegli"; if (document.activeElement === document.body || k.sala === document.activeElement || i) $(".biglietto").focus({ preventScroll: true });
     };
     const strappa = (q) => {
-      if (stato !== "scegli") return; stato = "detto"; ui.dataset.stato = "detto"; const d = F[giro[i]], ok = scelte[q] === d[1], p = ok ? valore((performance.now() - t0) / 1000) : 0, B = [...ui.querySelectorAll(".biglietto")]; tot += p; indovinati += ok; B.forEach((b, n) => { b.disabled = true; b.classList.add(n === q ? "strappato" : "resta"); if (scelte[n] === d[1]) b.classList.add("vero"); else if (n === q) b.classList.add("falso"); });
+      if (stato !== "scegli" || ui.querySelectorAll(".biglietto")[q]?.disabled) return; stato = "detto"; ui.dataset.stato = "detto"; const d = F[giro[i]], ok = scelte[q] === d[1], p = ok ? valore((performance.now() - t0) / 1000) : 0, B = [...ui.querySelectorAll(".biglietto")]; tot += p; indovinati += ok; B.forEach((b, n) => { b.disabled = true; b.classList.add(n === q ? "strappato" : "resta"); if (scelte[n] === d[1]) b.classList.add("vero"); else if (n === q) b.classList.add("falso"); });
       k.annota(ok, d[0], `${d[1]} (${d[2]})`); k.suona("strappa"); k.S.dopo(170, () => k.suona(ok ? "bene" : "male")); luci.a = ok ? 0.6 : 0.2; lampo.v = ok ? 1.7 : 0.4; { const CT = ok ? ["#1f8a5b", "#0f5a3b", "#ffe27a"] : ["#a3281d", "#6d1410", "#ff9a5e"]; dipingi("titolo", d[1], CT, String(d[2]), 0); if (!k.calmo) { let g0 = 0, ul = 0; const via = k.giro((dt) => { g0 += dt; if (stato !== "detto" || g0 > 6) return via(); if (g0 - ul > 0.066) { ul = g0; dipingi("titolo", d[1], CT, String(d[2]), g0 * 0.12); } }); } } $(".esito-f").textContent = ok ? `Più ${p} punti` : `Era «${d[1]}»`; const s = $(".segue"); s.hidden = false; s.textContent = i + 1 < N ? "Prossimo film" : "Accendi le luci"; s.focus({ preventScroll: true });
     };
     const avanti = () => { if (stato !== "detto") return; k.suona("tic"); if (++i < N) film(); else fine(); };
@@ -46,6 +48,7 @@ export default {
       stato = "fine"; const [a, b] = verdetto(tot, N), pr = k.primato("migliore", tot); dipingi("titolo", `${numero(tot)} punti`, ["#8c2326", "#5a1214", "#ffc94a"], "Fine", 0); luci.a = 0.75; sala.a = 0.6; k.suona("luci"); ui.remove();
       const f = html(`<div class="uscita-s"><h2 tabindex="-1">${testo(a)}</h2><p>${indovinati} film su ${N}. ${testo(b)}</p><p>${pr.nuovo ? "È il tuo incasso migliore." : `Il tuo migliore: ${numero(pr.migliore)}.`}</p></div>`); f.append(k.azioni({ ancora: "Un altro spettacolo", condividi: `Spiegato male, sul Pegaso: ${indovinati} film su ${N}, ${numero(tot)} punti.` })); k.campo.append(f); f.querySelector("h2").focus({ preventScroll: true });
     };
+    k.aiuto("Maschera", "M9 18a3 3 0 1 0 6 0M12 3a6 6 0 0 1 6 6c0 3 1 5 2 6H4c1-1 2-3 2-6a6 6 0 0 1 6-6z", "Dice l’anno del film e strappa un biglietto falso.", () => { if (stato !== "scegli") return; const d = F[giro[i]], l = scelte.map((_, q) => q).filter((q) => scelte[q] !== d[1]), q = l[Math.floor(Math.random() * l.length)], b = ui.querySelectorAll(".biglietto")[q]; b.disabled = true; b.style.opacity = 0.25; return `È uscito nel ${d[2]}. E non è «${scelte[q]}».`; });
     $(".segue").addEventListener("click", avanti); k.su(k.sala, "keydown", (ev) => { const n = +ev.key; if (n >= 1 && n <= 4) strappa(n - 1); }); k.su(window, "resize", () => ultima && dipingi(...ultima));
     const TEL = { get d() { return tr; }, r: 1, k: 0, pelle: PROIETTA, senzaOmbra: true };
     k.giro((dt, t) => {

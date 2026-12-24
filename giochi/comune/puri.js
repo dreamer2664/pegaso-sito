@@ -1,6 +1,10 @@
 /* Attrezzi senza schermo: li usano i giochi e le prove in Node. */
+/* Il dado delle domande: con un seme la partita si può rifare uguale (le sfide fra amici). Gli effetti usano Math.random. */
+let fonte = Math.random;
+export const dado = () => fonte();
+export const semina = (s) => { fonte = s === null || s === undefined ? Math.random : casoDa(s); };
 export const limita = (v, a, b) => (v < a ? a : v > b ? b : v);
-export const mescola = (l, caso = Math.random) => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(caso() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+export const mescola = (l, caso = dado) => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(caso() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 /** Numeri a caso ripetibili: stesso seme, stessa partita per tutti. */
 export function casoDa(seme) {
   let a = typeof seme === "number" ? seme >>> 0 : [...String(seme)].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
@@ -14,9 +18,9 @@ export function oggi(d = new Date()) {
 export const tempo = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 export const numero = (n) => Math.round(n).toLocaleString("it-IT", { useGrouping: "always" });
 /** Un numero fisso di voci per ogni gruppo, prima quelle non ancora viste. Torna gli indici, gruppo per gruppo. */
-export const pescaGruppi = (l, gruppo, quante, visti = [], caso = Math.random) => { const g = new Map(); for (const i of [...mescola(l.map((_, i) => i), caso)].sort((a, b) => visti.includes(a) - visti.includes(b))) { const c = gruppo(l[i]); if (!g.has(c)) g.set(c, []); if (g.get(c).length < quante) g.get(c).push(i); } return [...g.values()].flat(); };
+export const pescaGruppi = (l, gruppo, quante, visti = [], caso = dado) => { const g = new Map(); for (const i of [...mescola(l.map((_, i) => i), caso)].sort((a, b) => visti.includes(a) - visti.includes(b))) { const c = gruppo(l[i]); if (!g.has(c)) g.set(c, []); if (g.get(c).length < quante) g.get(c).push(i); } return [...g.values()].flat(); };
 /** Pesca n voci in modo che ogni etichetta esca lo stesso numero di volte. Prima quelle non viste, poi le altre. */
-export function pescaPari(l, etichette, n, visti = [], caso = Math.random) {
+export function pescaPari(l, etichette, n, visti = [], caso = dado) {
   const tutte = [...new Set(l.flatMap(etichette))], tetto = (n * etichette(l[0]).length) / tutte.length;
   for (let giro = 0; giro < 40; giro++) {
     const o = mescola(l.map((_, i) => i), caso).sort((a, b) => visti.includes(a) - visti.includes(b)), c = Object.fromEntries(tutte.map((t) => [t, 0])), presi = []; let passi = 0;
@@ -28,6 +32,6 @@ export function pescaPari(l, etichette, n, visti = [], caso = Math.random) {
 /** Ricorda le ultime voci uscite, così la partita dopo ne porta di nuove. */
 export const ricorda = (visti, nuovi, quante) => [...visti.filter((i) => !nuovi.includes(i)), ...nuovi].slice(-quante);
 /** n indici a caso da una lista lunga `quanti`, prima quelli non ancora usciti. */
-export const pesca = (quanti, n, visti = [], caso = Math.random) => { const l = mescola(Array.from({ length: quanti }, (_, i) => i), caso); return [...l.filter((i) => !visti.includes(i)), ...l.filter((i) => visti.includes(i))].slice(0, n); };
+export const pesca = (quanti, n, visti = [], caso = dado) => { const l = mescola(Array.from({ length: quanti }, (_, i) => i), caso); return [...l.filter((i) => !visti.includes(i)), ...l.filter((i) => visti.includes(i))].slice(0, n); };
 /** Conta i voti di un test e torna gli esiti dal primo all'ultimo: [[id, punti], …]. voti: [[id, peso], …] in ordine. A pari punti vince chi è stato votato per ultimo. */
 export function conta(ids, voti, peso = {}) { const p = Object.fromEntries(ids.map((n) => [n, peso[n] || 0])), u = Object.fromEntries(ids.map((n) => [n, -1])); voti.forEach(([n, q], i) => { p[n] += q; u[n] = i; }); return ids.slice().sort((a, b) => p[b] - p[a] || u[b] - u[a]).map((n) => [n, p[n]]); }

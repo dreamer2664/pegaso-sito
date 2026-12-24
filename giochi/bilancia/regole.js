@@ -1,7 +1,8 @@
 /* La bilancia, senza schermo. Una categoria: { domanda, unita, distacco, piccolo, voci: [[nome, valore, testo, …fonte]] } */
+import { dado } from "../comune/puri.js?v=82140393";
 export const ERRORI = 3;
 /** Una coppia della stessa categoria, più stretta man mano che la serie si allunga. Evita le voci appena viste. */
-export function coppia(categorie, serie, viste, caso = Math.random) {
+export function coppia(categorie, serie, viste, caso = dado) {
   for (let giro = 0; giro < 400; giro++) {
     const c = Math.floor(caso() * categorie.length), C = categorie[c], n = C.voci.length, a = Math.floor(caso() * n), b = Math.floor(caso() * n); if (a === b) continue;
     const x = C.voci[a][1], y = C.voci[b][1], d = C.data ? Math.abs(x - y) : Math.max(x, y) / Math.min(x, y); if (d < C.distacco) continue;

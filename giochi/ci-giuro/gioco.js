@@ -1,6 +1,6 @@
-import { html, testo, mescola, numero } from "../comune/sala.js?v=5e3c44ca";
-import { mat, piano, OMBRE, molla } from "../comune/lente.js?v=5e3c44ca";
-import { punti, bilancio } from "./regole.js?v=5e3c44ca";
+import { html, testo, mescola, numero } from "../comune/sala.js?v=82140393";
+import { mat, piano, OMBRE, molla } from "../comune/lente.js?v=82140393";
+import { punti, bilancio } from "./regole.js?v=82140393";
 const N = 10, MAX = 0.98;
 /* la scala dipinta: falso a sinistra, vero a destra, «boh» in mezzo */
 function scala() {
@@ -19,17 +19,19 @@ export default {
     giusto: (S) => { S.nota(660, 0.5, { tipo: "sine", vol: 0.2, dopo: 0.12, eco: 0.4 }); S.nota(990, 0.6, { tipo: "sine", vol: 0.12, dopo: 0.2, eco: 0.4 }); }, sbagliato: (S) => { S.colpo("latta", { f: 210, vol: 0.5, dopo: 0.1 }); S.nota(110, 0.35, { tipo: "sawtooth", vol: 0.16, taglio: 500, dopo: 0.1 }); }, foglio: (S) => S.colpo("carta", { vol: 0.3 }),
   },
   record: (l) => (l("migliore") === null ? [] : [["Miglior punteggio", numero(l("migliore"))], ["Frasi viste", numero((l("viste") || []).length)]]),
+  sfida: (v) => `${v} punti`,
+  traguardi: [["Tarato", "Supera i 100 punti.", (p) => p.punti > 100], ["Mi fido di me", "Cinque frasi giuste di fila.", (p) => p.fila >= 5], ["Strumento di precisione", "Supera i 200 punti.", (p) => p.punti > 200]],
   async avvia(k) {
     const L = k.L || (await k.lente({ luce: "laboratorio" })); if (!k.L.pronto) { const [m] = await Promise.all([L.modello(k.file("multimetro.bin"))]); L.pronto = { m, quadrante: L.trama(scala()), f: L.maglia(piano(11.6, 5.6)), pav: L.maglia(piano(300, 300)) }; } const { m, quadrante, f, pav } = L.pronto;
-    const viste = k.leggi("viste") || [], tutte = k.dati.frasi, nuove = mescola(tutte.map((_, i) => i).filter((i) => !viste.includes(i))), scelte = [...nuove, ...mescola(viste.filter((i) => i < tutte.length))].slice(0, N * 3), vere = scelte.filter((i) => tutte[i][1]), false_ = scelte.filter((i) => !tutte[i][1]), q = 4 + Math.floor(Math.random() * 3), partita = mescola([...vere.slice(0, q), ...false_.slice(0, N - q)]);
+    const viste = k.leggi("viste") || [], tutte = k.dati.frasi, nuove = mescola(tutte.map((_, i) => i).filter((i) => !viste.includes(i))), scelte = [...nuove, ...mescola(viste.filter((i) => i < tutte.length).sort())].slice(0, N * 3), vere = scelte.filter((i) => tutte[i][1]), false_ = scelte.filter((i) => !tutte[i][1]), q = 4 + Math.floor(k.dado() * 3), partita = mescola([...vere.slice(0, q), ...false_.slice(0, N - q)]);
     const ui = html(`<div class="banco"><div class="testo"><p class="conto"></p><ol class="lampade-g" aria-hidden="true">${"<li></li>".repeat(N)}</ol><h2 class="frase"></h2><div class="esito" aria-live="polite" hidden><p class="verdetto"></p><p class="spiega"></p></div></div>
       <div class="ago" role="slider" tabindex="0" aria-label="Quanto sei sicuro" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"></div><div class="fondo"><p class="lettura"></p><button type="button" class="premi">Ci giuro</button></div></div>`); k.campo.append(ui); const $ = (s) => ui.querySelector(s);
-    let i = 0, x = 0, tacca = 0, stato = "scegli", tot = 0; const storia = [], ago = molla(-1, 90, 9), botta = molla(0, 260, 14), spia = molla(0, 60, 9), zoom = molla(1, 40, 13), mano = molla(0, 60, 12);
+    let doppio = 1, i = 0, x = 0, tacca = 0, stato = "scegli", tot = 0; const storia = [], ago = molla(-1, 90, 9), botta = molla(0, 260, 14), spia = molla(0, 60, 9), zoom = molla(1, 40, 13), mano = molla(0, 60, 12);
     const leggi = () => { const p = Math.round(50 + Math.abs(x) * 50); return Math.abs(x) < 0.04 ? "Boh, 50 e 50" : `${x < 0 ? "Falso" : "Vero"}, sicuro al ${p}%`; };
     const metti = (v) => { if (stato !== "scegli") return; x = k.limita(v, -1, 1); ago.a = x; const t = Math.round(x * 10); if (t !== tacca) { tacca = t; k.suona("tacca", { pan: x * 0.5 }); k.vibra(4); } $(".lettura").textContent = leggi(); $(".ago").setAttribute("aria-valuenow", Math.round(x * 100)); $(".ago").setAttribute("aria-valuetext", leggi()); $(".premi").disabled = false; mano.a = 0; };
     const domanda = () => { const d = tutte[partita[i]]; stato = "scegli"; x = tacca = 0; ago.a = 0; spia.a = 0; $(".conto").textContent = `Frase ${i + 1} di ${N}. Punti ${numero(tot)}`; $(".frase").textContent = d[0]; $(".frase").classList.toggle("corta-g", d[0].length < 44); $(".esito").hidden = true; ui.classList.remove("detto", "bene", "male"); $(".premi").textContent = "Ci giuro"; $(".lettura").textContent = i ? leggi() : "Trascina l’ago"; $(".premi").disabled = true; k.di(d[0]); if (!k.calmo && i === 0) mano.u = 9; k.tensione(i / N); };
     const premi = () => {
-      if (stato === "scegli") { if ($(".premi").disabled) return; const d = tutte[partita[i]], vero = !!d[1], p = 0.5 + Math.abs(x) / 2, neutro = Math.abs(x) < 0.02, bene = neutro ? null : x > 0 === vero, dp = punti(x, vero); tot += dp; storia.push([p, bene]); { const e = $(".lampade-g").children[i]; e.className = bene === false ? "male-g" : bene ? "bene-g" : "boh-g"; e.style.setProperty("--s", (0.35 + 0.65 * Math.abs(x)).toFixed(2)); } k.annota(bene === true, d[0], vero ? "Vero" : "Falso", d[2]); stato = "detto"; spia.a = vero ? 1 : -1; ago.a = vero ? 1 : -1; ago.u = (vero ? 1 : -1) * 6; botta.u = 14; k.suona("scatto"); k.suona(bene === false ? "sbagliato" : "giusto");
+      if (stato === "scegli") { if ($(".premi").disabled) return; const d = tutte[partita[i]], vero = !!d[1], p = 0.5 + Math.abs(x) / 2, neutro = Math.abs(x) < 0.02, bene = neutro ? null : x > 0 === vero, dp = punti(x, vero) * doppio; doppio = 1; tot += dp; storia.push([p, bene]); { const e = $(".lampade-g").children[i]; e.className = bene === false ? "male-g" : bene ? "bene-g" : "boh-g"; e.style.setProperty("--s", (0.35 + 0.65 * Math.abs(x)).toFixed(2)); } k.annota(bene === true, d[0], vero ? "Vero" : "Falso", d[2]); stato = "detto"; spia.a = vero ? 1 : -1; ago.a = vero ? 1 : -1; ago.u = (vero ? 1 : -1) * 6; botta.u = 14; k.suona("scatto"); k.suona(bene === false ? "sbagliato" : "giusto");
         ui.classList.add("detto", bene === false ? "male" : "bene"); $(".verdetto").textContent = `${vero ? "È vero." : "È falso."} ${dp > 0 ? "+" : dp < 0 ? "−" : ""}${Math.abs(dp)}`; $(".spiega").textContent = d[2]; $(".esito").hidden = false; $(".conto").textContent = `Frase ${i + 1} di ${N}. Punti ${numero(tot).replace("-", "−")}`; $(".premi").textContent = i + 1 < N ? "Avanti" : "Il referto"; $(".lettura").textContent = ""; const s = k.leggi("viste") || []; if (!s.includes(partita[i])) k.salva("viste", [...s, partita[i]].length >= tutte.length - 5 ? [] : [...s, partita[i]]); }
       else if (stato === "detto") { k.suona("foglio"); if (++i < N) domanda(); else fine(); }
     };
@@ -41,6 +43,7 @@ export default {
     };
     $(".premi").addEventListener("click", premi);
     k.trascina(ui, { giu: () => stato === "scegli", muovi: (p, dx) => metti(x + dx / Math.min(300, k.sala.clientWidth * 0.42)) });
+    k.aiuto("Doppio", "M7 7l10 10M17 7L7 17M4 4h16v16H4z", "La frase di adesso vale doppio, nel bene e nel male.", () => { if (stato !== "scegli") return; doppio = 2; return "Questa frase vale doppio, nel bene e nel male."; });
     k.su(k.sala, "keydown", (ev) => { const d = { ArrowLeft: -0.1, ArrowRight: 0.1, ArrowDown: -0.02, ArrowUp: 0.02 }[ev.key]; if (d) { ev.preventDefault(); metti(Math.round((x + d) * 50) / 50); } else if (ev.key === "Enter" && !ev.target.closest("button")) { ev.preventDefault(); premi(); } });
     const rosso = { d: null, s: null, b: null, c: [0.55, 0.02, 0.01], r: 0.35, k: 0, em: [0.12, 0, 0] };
     k.giro((dt, t) => {

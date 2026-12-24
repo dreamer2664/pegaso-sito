@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=5e3c44ca";
-import { mat, molla, piano, tinta, OMBRE } from "../comune/lente.js?v=5e3c44ca";
-import { scegli as pescaNuove, assi, ora, orario, quando } from "./regole.js?v=5e3c44ca";
+import { html, testo, ricorda } from "../comune/sala.js?v=82140393";
+import { mat, molla, piano, tinta, OMBRE } from "../comune/lente.js?v=82140393";
+import { scegli as pescaNuove, assi, ora, orario, quando } from "./regole.js?v=82140393";
 /* Cinque orologi veri. c: centro del quadrante; m: metà di quello che si inquadra (x, y e altezza); o/i/s: nome della lancetta delle ore, dei minuti, dei secondi e angolo in cui è stata scansionata, in gradi dalle dodici. */
 const O = {
   sveglia: { c: [0, 6.46, 2.5], m: [0, 8.2, 10.4], o: ["houd_hand", 157], i: ["minute_hand", -60.8], s: ["second_hand", 24], piedi: 0 },
@@ -19,6 +19,7 @@ export default {
   ambiente(S) { let p = 0; S.ognitanto(1, 1, () => S.colpo("tasto", { f: p++ % 2 ? 1250 : 1500, vol: 0.05 })); S.letto({ vol: 0.02, taglio: 300 }); },
   suoni: { scatto: (S) => S.colpo("tasto", { f: 2100, vol: 0.16, varia: 0.05 }), mezza: (S) => S.colpo("metallo", { f: 1900, vol: 0.07 }), corona: (S) => { S.colpo("tasto", { f: 800, vol: 0.4 }); S.colpo("campana", { f: 784, vol: 0.12, eco: 0.5, dopo: 0.05 }); }, rintocco: (S) => { for (let i = 0; i < 3; i++) S.colpo("campana", { f: 196, vol: 0.34, eco: 0.8, dopo: i * 1.05 }); } },
   record: (l) => (l("ultimo") ? [["L’ultima volta", l("ultimo")]] : []),
+  album: (d) => d.fasce.map((f) => [f.id, f.n]),
   async avvia(k) {
     const L = k.L || (await k.lente({ luce: "studio" })); if (!L.pronto) { const n = Object.keys(O), m = await Promise.all(n.map((x) => L.modello(k.file(x + ".bin")))); L.pronto = { muro: L.maglia(piano(40, 40)), ...Object.fromEntries(n.map((x, i) => [x, m[i]])) }; }
     const TUTTE = k.dati.domande, pesca = pescaNuove(TUTTE, k.leggi("visti") || []); k.salva("visti", ricorda(k.leggi("visti") || [], pesca, TUTTE.length - 10)); const P = L.pronto, D = pesca.map((i) => TUTTE[i]), r = []; let i = 0, T = 0, v = 9, finito = null, mosso = false, tacca = 0, chi = D[0][2], prec = null; const H = molla(9, 60, 14), entra = molla(k.calmo ? 0 : 1, 26, 9), dond = molla(0, 22, 1.6), punta = [0, 0]; entra.a = 0;
@@ -31,7 +32,7 @@ export default {
     k.su(R, "pointermove", (e) => { if (ang === null) return; const s = k.sala.getBoundingClientRect(), a = misura({ x: e.clientX - s.left, y: e.clientY - s.top }); let d = a - ang; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; ang = a; const q = D[i]; grezzo = k.limita(grezzo + (d / (2 * Math.PI)) * (q[7] ? 1 : 12), q[3] - 0.05, q[4] + 0.05); const pa = q[7] ? 60 : 12; vai(Math.round(grezzo * pa) / pa); }); for (const n of ["pointerup", "pointercancel"]) k.su(R, n, () => { ang = null; });
     k.su(R, "keydown", (e) => { const q = D[i], p = q[7] ? 1 / 60 : 0.25, m = { ArrowRight: p, ArrowUp: p, ArrowLeft: -p, ArrowDown: -p, PageUp: p * 5, PageDown: -p * 5 }[e.key]; if (m) { e.preventDefault(); vai(v + m); } else if (e.key === "Enter" && mosso) { e.preventDefault(); F.click(); } });
     F.addEventListener("click", () => { r[i] = v; k.vibra(5); k.suona("corona"); dond.u = 2.4; if (++i < D.length) { mostra(); R.focus({ preventScroll: true }); } else fine(); }); k.su(k.sala, "pointermove", (e) => { punta[0] = e.clientX / innerWidth - 0.5; punta[1] = e.clientY / innerHeight - 0.5; });
-    const fine = () => { const { fascia: f, minuti: m } = ora(k.dati.fasce, assi(D, r)), h = m / 60, s = orario(h); finito = f; k.salva("ultimo", s); ui.remove(); chi = f.o; if (!k.calmo) { entra.ferma(1); entra.a = 0; } H.a = h; k.vibra(12); k.suona("rintocco");
+    const fine = () => { const { fascia: f, minuti: m } = ora(k.dati.fasce, assi(D, r)), h = m / 60, s = orario(h); finito = f; k.salva("ultimo", s); k.trovato(f.id); ui.remove(); chi = f.o; if (!k.calmo) { entra.ferma(1); entra.a = 0; } H.a = h; k.vibra(12); k.suona("rintocco");
       const e = html(`<div class="scocca"><p>Sei le</p><h2 tabindex="-1">${s}</h2><h3>${testo(f.n)}</h3><p>${testo(f.t)}</p><p class="gioco-o">È un gioco, non un test psicologico. L’ora esatta viene dalle tue dieci risposte.</p></div>`); e.append(k.azioni({ ancora: "Rimetti a zero", condividi: `Sul Pegaso sono le ${s}: ${f.n}. E tu, che ora sei?` })); k.campo.append(e); e.querySelector("h2").focus({ preventScroll: true }); };
     k.giro((dt, t) => { T += dt; const w = k.sala.clientWidth, h = k.sala.clientHeight, largo = w > h * 1.05, As = w / h, o = O[chi], m = P[chi], hh = k.calmo ? (H.ferma(H.a), H.a) : H.passo(dt), en = entra.passo(dt), dn = k.calmo ? 0 : dond.passo(dt), C = cielo(hh);
       const [px, py, al] = largo ? [0.71, 0.5, Math.min(0.84, 0.5 * As)] : finito ? [0.5, 0.25, Math.min(0.42, 0.8 * As)] : [0.5, 0.485, Math.min(0.52, 0.94 * As)], s = (al * AL) / (o.m[2] * 2), x = (px - 0.5) * AL * As + en * AL * As * (largo ? 0.7 : 1.1), y = (0.5 - py) * AL;

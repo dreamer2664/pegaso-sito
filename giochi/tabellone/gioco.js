@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=5e3c44ca";
-import { tornio, mat, blocco, piano, molla, tinta } from "../comune/lente.js?v=5e3c44ca";
-import { COL, RIGHE, VITE, ALFABETO, riga, testata, giusta, posto, prossimo, voto } from "./regole.js?v=5e3c44ca";
+import { html, testo, mescola } from "../comune/sala.js?v=82140393";
+import { tornio, mat, blocco, piano, molla, tinta } from "../comune/lente.js?v=82140393";
+import { COL, RIGHE, VITE, ALFABETO, riga, testata, giusta, posto, prossimo, voto } from "./regole.js?v=82140393";
 const CW = 3.2, CH = 6.6, NR = RIGHE + 1, TINTE = ["#f4f1e6", "#ffc21a", "#6fe08a", "#ff6a55"], PW = 64, PH = 112, PER = 32;
 /** Tutte le palette in una trama sola: 4 tinte, una casella per segno. */
 function palette() {
@@ -14,6 +14,8 @@ export default {
   ambiente(S) { S.letto({ vol: 0.1, taglio: 260, onda: [9, 0.5] }); S.letto({ vol: 0.035, taglio: 1100, tipo: "bandpass", onda: [6, 0.8], pan: -0.4 }); S.ognitanto(5, 14, () => S.soffio(1.6, { vol: 0.05, taglio: 500, a: 180, eco: 0.8, attacco: 0.5, pan: Math.random() * 1.4 - 0.7 })); },
   suoni: { paletta: (S, o) => { S.colpo("tasto", { f: 620 + Math.random() * 700, vol: 0.05 + 0.1 * (o.v || 0.5), eco: 0.16, pan: o.pan || 0 }); }, annuncio: (S) => S.fila("campana", [76, 72, 67], 0.42, { vol: 0.22, eco: 0.8 }), parte: (S) => { S.fila("campana", [72, 79], 0.12, { vol: 0.2 }); }, ritardo: (S) => { S.nota(196, 0.5, { tipo: "square", vol: 0.05, taglio: 900, eco: 0.5 }); S.nota(185, 0.5, { tipo: "square", vol: 0.05, taglio: 900, eco: 0.5 }); } },
   record: (l) => (l("migliore") === null ? [] : [["Eventi in orario", l("migliore")]]),
+  sfida: (v) => `${v} in orario`,
+  traguardi: [["In carrozza", "Cinque eventi al posto giusto.", (p) => p.punti >= 5], ["Alta velocità", "Sette di fila senza ritardi.", (p) => p.fila >= 7], ["Capostazione", "Venti eventi in una partita.", (p) => p.punti >= 20]],
   async avvia(k) {
     const L = k.L || (await k.lente({ luce: "stazione" })); if (!L.pronto) { await document.fonts.load("600 92px Insegna", "AÀ1"); L.pronto = { t: L.trama(palette()), cassa: L.maglia(blocco(COL * CW + 5, NR * CH + 5.4, 9, 1.1)), fondo: L.maglia(piano(COL * CW + 1.4, NR * CH + 1.6)), riga: L.maglia(blocco(COL * CW + 1.4, 0.5, 0.5, 0.1)), palo: L.maglia(blocco(2.6, 90, 2.6, 0.5)), orlo: L.maglia(tornio([[0, -2.6], [13.2, -2.6], [14.2, -1.6], [14.2, 1.6], [13.4, 2.4], [12.6, 1.6], [12.6, 1.2], [0, 1.2]], 72)), lancetta: L.maglia(blocco(1, 1, 0.35, 0.05)), secondi: L.maglia(tornio([[0, -0.3], [1.7, -0.3], [1.7, 0.3], [0, 0.3]], 28)), gambo: L.maglia(blocco(1.8, 8, 1.8, 0.3)) }; } const P = L.pronto; let rete = P.rete || null;
     const ui = html(`<div class="atrio"><div class="binario" tabindex="0" role="group" aria-label="Tabellone: frecce su e giù per spostare, Invio per confermare"></div><section class="cartello"><p class="chiede">Dove va?</p><p class="detto"></p><div class="leve"><button type="button" class="piuprima"><i></i>Prima</button><button type="button" class="dopo"><i></i>Dopo</button><button type="button" class="ok">Conferma</button></div></section></div>`); k.campo.append(ui); const $ = (s) => ui.querySelector(s);
@@ -33,6 +35,7 @@ export default {
       const f = html(`<div class="cartello arrivo"><h2 tabindex="-1">${v[0]}</h2><p>${punti === 1 ? "Un evento" : punti + " eventi"} al posto giusto. ${v[1]}</p></div>`); f.append(k.azioni({ ancora: "Altro tabellone", condividi: `Tabellone, sul Pegaso: ${punti} ${punti === 1 ? "evento storico" : "eventi storici"} in ordine. ${v[0]}.` })); k.campo.append(html(`<div class="atrio"></div>`)); k.campo.lastChild.append(f); f.querySelector("h2").focus({ preventScroll: true }); };
     const tocco = (p) => { const r = L.raggio(p.x, p.y), q = (2 - r.o[2]) / r.d[2], y = r.o[1] + r.d[1] * q; sposta(Math.floor((NR * CH) / 2 / CH - y / CH - 1)); };
     k.trascina($(".binario"), { giu: tocco, muovi: tocco }); $(".piuprima").addEventListener("click", () => sposta(pos - 1)); $(".dopo").addEventListener("click", () => sposta(pos + 1)); $(".ok").addEventListener("click", conferma);
+    k.aiuto("Annuncio", "M4 10v4h3l7 4.500v-13L7 10zM17.5 9a4 4 0 0 1 0 6", "L’altoparlante dice in che secolo siamo.", () => { if (stato !== "scegli" || !e) return; let n = Math.ceil(Math.abs(e[0]) / 100), r = ""; for (const [v, s] of [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]]) while (n >= v) { r += s; n -= v; } return `L’altoparlante: secolo ${r}${e[0] < 0 ? " avanti Cristo" : ""}.`; });
     k.su(k.sala, "keydown", (ev) => { const d = { ArrowUp: -1, ArrowDown: 1 }[ev.key]; if (d) { ev.preventDefault(); sposta(pos + d); } else if (ev.key === "Enter" && !ev.target.closest("button") && stato !== "fine") { ev.preventDefault(); conferma(); } });
     /* geometria: due mezze palette ferme e una che cade */
     const N = NR * COL, p = new Float32Array(N * 36), n = new Float32Array(N * 36), u = new Float32Array(N * 24), idx = []; for (let i = 0; i < N * 3; i++) { const o = i * 4; idx.push(o, o + 1, o + 2, o, o + 2, o + 3); }
