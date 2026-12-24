@@ -1,10 +1,10 @@
 /* La sala: tutto quello che i giochi hanno in comune e che non si vede. L'aspetto lo decide ogni gioco (gioco.js e tema.css).
    Un gioco esporta: { suoni: { nome: (S, o) => … }, stanza, ambiente(S), musica, record(leggi), avvia: async (k) => {} }. Guida: sito/giochi/LEGGIMI.md */
-import S, { EFFETTI, midi } from "./suono.js?v=82140393";
-import { limita, mescola, casoDa, numero, dado, semina } from "./puri.js?v=82140393";
-import { lente } from "./lente.js?v=82140393";
+import S, { EFFETTI, midi } from "./suono.js?v=fd4523ab";
+import { limita, mescola, casoDa, numero, dado, semina } from "./puri.js?v=fd4523ab";
+import { lente } from "./lente.js?v=fd4523ab";
 export { midi, S };
-export * from "./puri.js?v=82140393";
+export * from "./puri.js?v=fd4523ab";
 const radice = document.documentElement, V = import.meta.url.match(/\?.*$/)?.[0] || "";
 const ICONE = { esci: "M6 6l12 12M18 6 6 18", suono: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11", muto: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5", coppa: "M7 4h10v5a5 5 0 0 1-10 0zM7 5.5H4c0 3 1 4.5 3.3 4.8M17 5.5h3c0 3-1 4.5-3.3 4.8M12 14v4M8.5 20h7" };
 const PI2 = Math.PI * 2;
@@ -61,12 +61,14 @@ function monta(gioco, { slug, nome, dati, bottone, record }) {
     esito(ok) { L?.colpo(!!ok); k.vibra(ok ? 14 : [30, 40, 30]); fila = ok ? fila + 1 : 0; filaMax = Math.max(fila, filaMax); const t = { 3: "Tre di fila!", 5: "Cinque di fila!", 8: "Otto di fila!", 10: "Dieci di fila!", 15: "Quindici di fila!", 20: "Venti di fila!" }[fila]; if (!t || calmo()) return; k.dopo(420, () => { const e = html(`<p class="fila-sala" aria-hidden="true">${t}</p>`); sala.append(e); k.suona("fila"); setTimeout(() => e.remove(), 1500); }); },
     /** L'aiuto del gioco, uno per partita. usa() fa quello che deve e torna la frase da mostrare, o niente se adesso non serve. */
     aiuto(nome, disegno, cosa, usa) { tasto_ = html(`<button type="button" class="aiuto-sala" aria-label="${testo(`${nome}. ${cosa} Una volta a partita.`)}" title="${testo(cosa)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${disegno}"/></svg><span>${testo(nome)}</span></button>`); const via = () => { if (!tasto_ || tasto_.disabled || foglio) return; const t = usa(); if (!t) return k.suona("no"); tasto_.disabled = true; aiutato = true; k.vibra([10, 30, 10]); k.suona("aiuto"); if (t !== true) { const T = tasto_; T.classList.add("parla"); T.lastChild.textContent = t; k.di(t); setTimeout(() => T.classList.add("zitto"), 4200 + t.length * 30); } else tasto_.classList.add("zitto"); }; tasto_.addEventListener("click", via); sala.append(tasto_); const T = tasto_; pulizie.push(() => T.remove()); k.su(k.sala, "keydown", (ev) => { if (ev.key === "?") { ev.preventDefault(); via(); } }); },
+    /** Il pannello di fine partita, uguale nell'ossatura e diverso nei colori (--chiusa-…, --tasto-… in tema.css). record: la riga sul proprio meglio. dentro: un elemento in più, prima dei tasti. */
+    chiusa({ numero: n, coda = "", sopra = "", titolo, testo: t, record: r = "", ancora, condividi, dentro }) { const e = html(`<div class="chiusa-sala">${sopra ? `<p class="sopra-c">${testo(sopra)}</p>` : ""}${n === undefined ? "" : `<p class="numero-c"><b>${testo(String(n))}</b> <small>${testo(coda)}</small></p>`}<h2 tabindex="-1">${testo(titolo)}</h2><p>${testo(t)}</p>${r ? `<p class="meglio-c">${testo(r)}</p>` : ""}</div>`); if (dentro) e.append(dentro); e.append(k.azioni({ ancora, condividi })); campo.append(e); e.querySelector("h2").focus({ preventScroll: true }); return e; },
     /** Il risultato di un test: entra nell'album. secondo e ultimo: gli esiti più vicino e più lontano, secondo le risposte. */
     trovato(id, secondo, ultimo) { const n = (x) => album.find((y) => y[0] === x)?.[1], A = mem.leggi("album") || [], nuovo = !A.includes(id); if (nuovo) mem.salva("album", [...A, id]); trovato = { id, nuovo, quanti: A.length + nuovo, secondo: n(secondo), ultimo: n(ultimo) }; mostraRecord(); },
     /* l'indirizzo da mandare: con la sfida dentro, o con il proprio risultato */
     get link() { const u = location.href.split(/[?#]/)[0]; if (trovato) return u + "?amico=" + trovato.id; if (!gioco.sfida || punti === null) return u; const v = chiavi ? visti0.map((x) => chiavi.indexOf(x)) : visti0; return `${u}?sfida=${seme.toString(36)}.${punti}.${inBit(v)}`; },
     /* i traguardi appena raggiunti */
-    mete() { const T = gioco.traguardi; if (!T) return []; const F = mem.leggi("traguardi") || [], giuste = note.filter((x) => x[0]).length, p = { punti, giuste, tot: note.length, fila: filaMax, aiuto: aiutato }, n = T.map((_, i) => i).filter((i) => !F.includes(i) && T[i][2](p)); if (n.length) { mem.salva("traguardi", [...F, ...n]); mostraMete(); } return n.map((i) => T[i]); },
+    mete() { const T = gioco.traguardi; if (!T) return []; const F = mem.leggi("traguardi") || [], giuste = note.filter((x) => x[0]).length, p = { punti, giuste, tot: note.length, fila: filaMax, aiuto: aiutato, leggi: mem.leggi }, n = T.map((_, i) => i).filter((i) => !F.includes(i) && T[i][2](p)); if (n.length) { mem.salva("traguardi", [...F, ...n]); mostraMete(); } return n.map((i) => T[i]); },
     /** Coriandoli sopra alla scena, nei colori del gioco. */
     coriandoli(colori, n = 110) {
       if (calmo()) return; const c = document.createElement("canvas"), g = c.getContext("2d"), q = Math.min(2, devicePixelRatio || 1), w = sala.clientWidth, h = sala.clientHeight; c.className = "coriandoli-sala"; c.setAttribute("aria-hidden", "true"); c.width = w * q; c.height = h * q; g.scale(q, q); sala.append(c);

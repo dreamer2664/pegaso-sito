@@ -1,6 +1,6 @@
-import { html, testo, pesca, ricorda, mescola, numero } from "../comune/sala.js?v=82140393";
-import { mat, molla, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=82140393";
-import { valore, alternative, righe, verdetto } from "./regole.js?v=82140393";
+import { html, testo, pesca, ricorda, mescola, numero } from "../comune/sala.js?v=fd4523ab";
+import { mat, molla, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=fd4523ab";
+import { valore, alternative, righe, verdetto } from "./regole.js?v=fd4523ab";
 /* Una sala di velluto rosso, buia. L'unica luce vera è lo schermo: la trama è proiettata lì. */
 const N = 10, TINTE = { a: ["#14566b", "#0a2a3d"], f: ["#3a2a6b", "#160f33"], d: ["#5a3a1c", "#26150b"], c: ["#7a2450", "#340c26"], p: ["#26352e", "#0c1411"], z: ["#7a3413", "#2b0f08"] };
 /* tende: pieghe vere, che ondeggiano appena */
