@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=d761a29d";
-import { mat, molla, griglia, sfera, tubo, blocco, unisci, tornio, tinta } from "../comune/lente.js?v=d761a29d";
-import { QUANTI, scaletta, papere, voto } from "./regole.js?v=d761a29d";
+import { html, testo, ricorda } from "../comune/sala.js?v=76146364";
+import { mat, molla, griglia, sfera, tubo, blocco, unisci, tornio, tinta } from "../comune/lente.js?v=76146364";
+import { QUANTI, scaletta, papere, voto } from "./regole.js?v=76146364";
 /* Una vasca piena, quattro papere di gomma. Tre stanno insieme, una no: quella si tuffa. */
 const SP = 0.5, GOMME = ["#ffc400", "#ff6fae", "#35c4e8", "#7ed957"].map(tinta);
 const GOMMA = `void pelle(inout Pelle s) { vec3 c = s.c / max(uC, vec3(.004)); float g = clamp((min(c.r, c.g) - c.b * 1.2) / max(.04, max(c.r, c.g)), 0., 1.); float m = smoothstep(.16, .28, g); s.c = mix(c, uC * (.35 + .75 * max(c.r, c.g)), m); s.r = min(s.r, .34); s.lacca = .8; vec3 V = normalize(uOcchio - vP); float fr = pow(1. - max(dot(s.n, V), 0.), 2.); s.em = uC * (.05 + .22 * fr) * m; if (vP.y < uQ.x) s.c *= .55; }`;

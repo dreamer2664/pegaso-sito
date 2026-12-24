@@ -1,5 +1,5 @@
 /* Domande e punti, senza schermo. Una domanda: [testo, [[risposta, prima, seconda] × 3]]: due punti alla prima, uno alla seconda. */
-import { pesca, conta } from "../comune/puri.js?v=d761a29d";
+import { pesca, conta } from "../comune/puri.js?v=76146364";
 export const QUANTE = 8;
 export const scegli = (domande, visti, caso) => pesca(domande.length, QUANTE, visti, caso);
 /* Piccole correzioni, scelte con risposte simulate: ogni esito esce circa una volta su sei. */

@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=d761a29d";
-import { mat, molla, blocco, griglia, tornio, tubo, sfera, piano, unisci, distanza } from "../comune/lente.js?v=d761a29d";
-import { ERRORI, coppia, pesi, sentenza } from "./regole.js?v=d761a29d";
+import { html, testo, ricorda } from "../comune/sala.js?v=76146364";
+import { mat, molla, blocco, griglia, tornio, tubo, sfera, piano, unisci, distanza } from "../comune/lente.js?v=76146364";
+import { ERRORI, coppia, pesi, sentenza } from "./regole.js?v=76146364";
 /* Una bilancia da farmacista, d'ottone, su un banco di mogano. Il giogo è un pendolo vero: oscilla e si ferma da solo. */
 const B = 46, YG = 74, CAT = 47, OTTONE = [0.92, 0.6, 0.24], VERDE = [0.02, 0.055, 0.045];
 const PIATTI = [-1, 1], MIS = [2.2, 2.8, 3.4, 4, 4.7, 5.5];
@@ -44,7 +44,7 @@ export default {
         l.push({ maglia: P.catena, mat: { ...OTT, pelle: "" }, M: MP }, { maglia: P.piatto, mat: OTT, M: PP });
         for (const c of cadono[i]) { if (!c.giu) { c.u -= 420 * dt; c.y += c.u * dt; if (c.y <= 0) { c.y = 0; c.giu = true; k.suona("peso", { n: c.m, p: s }); giogo.u += -s * 0.05 * (c.m + 2) * 0.25; } } const [x, zz] = posa(c.g); l.push({ maglia: P.pesi[c.m], mat: OTT, M: mat.per(PP, mat.va(x, -3.2 + (c.g ? 1.1 : 0) + c.y, zz - 2)) }); } });
       if (!v) { l.push({ maglia: P.libro[0], mat: { c: [0.16, 0.012, 0.018], r: 0.5, k: 0 }, M: mat.per(mat.va(-92, 3, -12), mat.ry(0.25)) }, { maglia: P.libro[0], mat: { c: [0.03, 0.08, 0.16], r: 0.5, k: 0 }, M: mat.per(mat.va(-91, 9, -13), mat.ry(-0.1)) }, { maglia: P.libro[0], mat: { c: [0.25, 0.14, 0.03], r: 0.5, k: 0 }, M: mat.per(mat.va(-93, 15, -12), mat.ry(0.16)) }); for (const [x, z, c, h] of [[86, -16, [0.5, 0.16, 0.02], 1.15], [104, -10, [0.02, 0.2, 0.22], 0.9], [70, -28, [0.25, 0.03, 0.12], 0.95]]) l.push({ maglia: P.ampolla, mat: { c, r: 0.06, k: 0, pelle: `void pelle(inout Pelle s) { s.lacca = 1.; float l = smoothstep(12.2, 12., vL.y); s.c = mix(vec3(.5, .55, .5), uC, l) ; s.em = uC * .12 * l; }` }, M: mat.per(mat.va(x, 0, z), mat.sc(h, h, h)) }, { maglia: P.tappo, mat: { c: [0.6, 0.62, 0.6], r: 0.06, k: 0, pelle: `void pelle(inout Pelle s) { s.lacca = 1.; }` }, M: mat.per(mat.va(x, 25 * h, z), mat.sc(h, h, h)) }); }
-      const am = k.scuro ? 0.34 : 0.5, az = (v ? 0.5 : 0.34) + (k.calmo ? 0 : Math.sin(t * 0.22) * 0.05); L.disegna(l, { t, cam: { da: [Math.sin(az) * D, 78, Math.cos(az) * D], a: [0, v ? 40 : 45, 0], sposta: [stato === "fine" && !v ? -0.2 : 0, stato === "fine" ? (v ? -0.42 : 0.02) : v ? 0.02 : -0.03], fov, vicino: 40, lontano: 1400, fisso: true }, centro: [0, 40, 0], taglia: 95, luce: { forza: 4.4 * am, amb: 0.8 * am, sole: [-0.55, 0.75, 0.6], larga: 0.045, colore: [1, 0.82, 0.58] }, sfondo: ["#0c1a16", "#050a08"], pellicola: { film: true, esp: 1.5, alone: 0.1, vig: 0.26, con: 0.08, grana: 0.025 }, fuoco: { d: D - 12, f: 0.5 } });
+      const am = k.scuro ? 0.34 : 0.5, az = (v ? 0.5 : 0.34) + (k.calmo ? 0 : Math.sin(t * 0.22) * 0.05); L.disegna(l, { t, cam: { da: [Math.sin(az) * D, 78, Math.cos(az) * D], a: [0, v ? 40 : 45, 0], sposta: [stato === "fine" && !v ? -0.2 : 0, stato === "fine" ? (v ? -0.42 : 0.02) : v ? 0.02 : -0.03], fov, vicino: 40, lontano: 1400, fisso: true }, centro: [0, 40, 0], taglia: 95, luce: { forza: 4.4 * am, amb: 0.8 * am, sole: [-0.55, 0.75, 0.6], larga: 0.045, colore: [1, 0.82, 0.58], sagoma: { tipo: "finestra", n: 3, lato: 0.8, x: -0.02, morbida: 0.03, buio: 0.3 } }, raggi: { f: 0.22, c: [1, 0.74, 0.42] }, sfondo: ["#0c1a16", "#050a08"], pellicola: { film: true, esp: 1.5, alone: 0.1, vig: 0.26, con: 0.08, grana: 0.025 }, fuoco: { d: D - 12, f: 0.5 } });
     });
     nuova(); M2[0].focus({ preventScroll: true });
   },

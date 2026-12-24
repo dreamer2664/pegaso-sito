@@ -1,6 +1,6 @@
-import { html, testo } from "../comune/sala.js?v=d761a29d";
-import { mat, molla, griglia, blocco, unisci } from "../comune/lente.js?v=d761a29d";
-import { nuovo, corri, passi, giudica, spinta, scia, luogo, scrivi, voto, TUTTO, RETTO, CURVA, RAGGIO, ANG, MENNEA, BUONO } from "./regole.js?v=d761a29d";
+import { html, testo } from "../comune/sala.js?v=76146364";
+import { mat, molla, griglia, blocco, unisci } from "../comune/lente.js?v=76146364";
+import { nuovo, corri, passi, giudica, spinta, scia, luogo, scrivi, voto, TUTTO, RETTO, CURVA, RAGGIO, ANG, MENNEA, BUONO } from "./regole.js?v=76146364";
 /* Duecento metri in soggettiva. La pista, le righe, il prato e i cordoli li disegna lo shader dalla distanza vera: così sono nitidi a ogni velocità. */
 const N2 = `float hr(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); } float nr(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(hr(i), hr(i + vec2(1, 0)), f.x), mix(hr(i + vec2(0, 1)), hr(i + 1.), f.x), f.y); }`;
 const PISTA = `${N2} float riga(float d, float w) { float a = fwidth(d) * .75; return 1. - smoothstep(w - a, w + a, abs(d)); }

@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=d761a29d";
-import { tornio, mat, blocco, piano, molla, tinta } from "../comune/lente.js?v=d761a29d";
-import { COL, RIGHE, VITE, ALFABETO, riga, testata, giusta, posto, prossimo, voto } from "./regole.js?v=d761a29d";
+import { html, testo, mescola } from "../comune/sala.js?v=76146364";
+import { tornio, mat, blocco, piano, molla, tinta } from "../comune/lente.js?v=76146364";
+import { COL, RIGHE, VITE, ALFABETO, riga, testata, giusta, posto, prossimo, voto } from "./regole.js?v=76146364";
 const CW = 3.2, CH = 6.6, NR = RIGHE + 1, TINTE = ["#f4f1e6", "#ffc21a", "#6fe08a", "#ff6a55"], PW = 64, PH = 112, PER = 32;
 /** Tutte le palette in una trama sola: 4 tinte, una casella per segno. */
 function palette() {
@@ -51,7 +51,7 @@ export default {
       { const o = new Date(), s = o.getSeconds() + (k.calmo ? 0 : o.getMilliseconds() / 1000), m = o.getMinutes() + s / 60, h = (o.getHours() % 12) + m / 60, cy = NR * CH / 2 + 21, C = mat.va(0, cy, -2), G = mat.rx(Math.PI / 2), la = (a, w, lu, z, c) => l.push({ maglia: P.lancetta, mat: { c, r: 0.4, k: 0, senzaOmbra: true }, M: mat.per(C, mat.va(0, 0, z), mat.rz(-a), mat.va(0, lu * 0.36, 0), mat.sc(w, lu, 1)) }), NE = [0.012, 0.012, 0.014], RO = [0.42, 0.004, 0.002];
         l.push({ maglia: P.orlo, mat: { c: [0.03, 0.032, 0.036], r: 0.3, k: 0.4, pelle: "void pelle(inout Pelle s) { float d = length(vL.xz); if (d < 12.55 && vL.y > 0.) { float a = atan(vL.x, -vL.z) / 6.28318 * 60., f = abs(fract(a + .5) - .5), g = abs(fract(a / 5. + .5) - .5) * 5.; float t = max(smoothstep(.13, .08, f) * step(11., d), smoothstep(.36, .3, g) * step(9.2, d)) * step(d, 12.); s.c = mix(vec3(.93, .93, .88), vec3(.01), t); s.em = s.c * vec3(1., .96, .84) * .45; s.k = 0.; s.r = .5; } }" }, M: mat.per(C, G) }, { maglia: P.gambo, mat: M.met, M: mat.va(0, NR * CH / 2 + 5, -4) });
         la((h / 12) * 2 * Math.PI, 1.5, 8.6, 2, NE); la((m / 60) * 2 * Math.PI, 1.1, 12.6, 2.5, NE); const as = Math.min(1, s / 58.5) * 2 * Math.PI; la(as, 0.35, 11, 3, RO); l.push({ maglia: P.secondi, mat: { c: RO, r: 0.4, k: 0, senzaOmbra: true }, M: mat.per(C, mat.va(Math.sin(as) * 7.6, Math.cos(as) * 7.6, 3.2), G) }); }
-      L.disegna(l, { t, cam: { da: [(v ? 2 : -34) + x, v ? -16 : -26, 200], a: [0, 0, 0], fov: v ? 23.6 : 27, sposta: v ? [0, -0.19] : [-0.34, 0.17], vicino: 60, lontano: 600, minimo: 0.5 }, centro: [0, 0, 0], taglia: 62, luce: { forza: 3.4, amb: 1.1, sole: [-0.35, 0.75, 0.7], colore: [1, 0.95, 0.86], larga: 0.02 }, cielo: { sfoca: 0.1, f: k.scuro ? 0.5 : 1.25 }, sfondo: ["#30343a", "#15171a"], pellicola: { film: true, esp: 1.2, sat: 1.25, vig: 0.2, con: 0.1, alone: 0.1 } });
+      L.disegna(l, { t, cam: { da: [(v ? 2 : -34) + x, v ? -16 : -26, 200], a: [0, 0, 0], fov: v ? 23.6 : 27, sposta: v ? [0, -0.19] : [-0.34, 0.17], vicino: 60, lontano: 600, minimo: 0.5 }, centro: [0, 0, 0], taglia: 62, luce: { forza: 3.4, amb: 1.1, sole: [-0.35, 0.75, 0.7], colore: [1, 0.95, 0.86], larga: 0.02 }, aria: [{ n: 34, c: [1.3, 1.2, 1], s: 0.22, su: [1, 0.6, 0], area: [150, 100, 60], da: [0, 0, 40] }], cielo: { sfoca: 0.1, f: k.scuro ? 0.5 : 1.25 }, sfondo: ["#30343a", "#15171a"], pellicola: { film: true, esp: 1.2, sat: 1.25, vig: 0.2, con: 0.1, alone: 0.1 } });
     });
     lista = [prendi(mazzo.find((x) => x[0] > 1400 && x[0] < 1900))]; k.suona("annuncio"); chiedi();
   },

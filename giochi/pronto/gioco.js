@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=d761a29d";
-import { mat, molla, griglia, blocco, sfera, tornio, tubo, unisci, steso, superficie } from "../comune/lente.js?v=d761a29d";
-import { QUANTE, MASSIMO, scaletta, punti, esiste, corsa, distanza, voto } from "./regole.js?v=d761a29d";
+import { html, testo, ricorda } from "../comune/sala.js?v=76146364";
+import { mat, molla, griglia, blocco, sfera, tornio, tubo, unisci, steso, superficie } from "../comune/lente.js?v=76146364";
+import { QUANTE, MASSIMO, scaletta, punti, esiste, corsa, distanza, voto } from "./regole.js?v=76146364";
 /* Un telefono a disco su un tavolo degli anni Settanta. Il disco gira davvero: più alta la cifra, più lungo il giro. */
 const INCL = 0.577, RD = 7, RB = 5.05, FORO = 1.2, ANG = (c) => ((45 + 30 * ((c || 10) - 1)) * Math.PI) / 180, CENTRO = [0, 8.2, 5];
 const PLASTICA = `void pelle(inout Pelle s) { s.lacca = .9; s.r = .32; }`;

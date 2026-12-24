@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=d761a29d";
-import { mat, molla, piano, blocco, sfera, tubo, tinta } from "../comune/lente.js?v=d761a29d";
-import { TINTE, GIRO, minuta, dipingi, traccia, scegli, sbagliate, valore, voto } from "./regole.js?v=d761a29d";
+import { html, testo, mescola } from "../comune/sala.js?v=76146364";
+import { mat, molla, piano, blocco, sfera, tubo, tinta } from "../comune/lente.js?v=76146364";
+import { TINTE, GIRO, minuta, dipingi, traccia, scegli, sbagliate, valore, voto } from "./regole.js?v=76146364";
 const HEX = Object.fromEntries(TINTE.map(([a, , c]) => [a, c])), NOMI = Object.fromEntries(TINTE.map(([a, n]) => [a, n]));
 function telo(nx, ny) { const p = [], n = [], u = [], i = []; for (let y = 0; y <= ny; y++) for (let x = 0; x <= nx; x++) { p.push(x / nx - 0.5, 0.5 - y / ny, 0); n.push(0, 0, 1); u.push(x / nx, y / ny); if (x < nx && y < ny) { const a = y * (nx + 1) + x, b = a + nx + 1; i.push(a, b, b + 1, a, b + 1, a + 1); } } return { p, n, u, i }; }
 /* La stoffa si muove nel vertex shader: onde che corrono dall'asta al bordo libero, più ampie lontano dall'asta. */
@@ -53,7 +53,7 @@ export default {
         const via = stato === "letta" ? 1 : 0; for (const c of v ? [-2.9, -5.1] : [-5.3]) l.push({ maglia: P.corda, mat: { c: tinta("#f4efe2"), r: 0.9, k: 0 }, M: mat.va(0, c, 0.5) });
         pezze.forEach((p, n) => { const [x, yy] = pos[n]; p.y.a = n === col ? -0.16 : 0; p.g.a = n === col ? 1.1 : 0.94; const dy = p.y.passo(dt), g = p.g.passo(dt); l.push({ maglia: P.pezza, mat: { tx: p.t, piega: APPESO, pelle: STOFFA, q: [n * 0.37, (sera ? 0.35 : 0.45) + (n === col ? 0.3 : 0), 0, 0] }, M: mat.per(mat.va(x, yy + dy, 0.55 + (g - 0.94) * 3), mat.sc(pw * g, ph * g, pw), mat.va(0, -0.5, 0)) }); for (const s of [-0.36, 0.36]) l.push({ maglia: P.molletta, mat: { c: tinta("#d8a765"), r: 0.7, k: 0 }, M: mat.va(x + s * pw * g, yy + dy * 0.4, 0.68 + (g - 0.94) * 3) }); }); }
       if (festa) { const n = v ? 5 : 10, pw = v ? 1.75 : 2.7; for (const c of v ? [6.9, 4.7] : [6.6]) l.push({ maglia: P.corda, mat: { c: tinta("#f4efe2"), r: 0.9, k: 0 }, M: mat.va(0, c, 0) }); festa.forEach((f) => { const x = ((f.j % n) - (n - 1) / 2) * (pw + (v ? 0.2 : 0.35)), yy = v ? (f.j < 5 ? 6.9 : 4.7) : 6.6; const ph = Math.min(pw / f.r, pw * 0.85), w = ph * f.r; l.push({ maglia: P.pezza, mat: { tx: f.t, piega: APPESO, pelle: STOFFA, q: [f.j * 0.31, sera ? 0.1 : 0.4, 0, 0] }, M: mat.per(mat.va(x, yy, 0.05), mat.sc(w, ph, w), mat.va(0, -0.5, 0)) }); for (const s of [-0.38, 0.38]) l.push({ maglia: P.molletta, mat: { c: tinta("#d8a765"), r: 0.7, k: 0 }, M: mat.va(x + s * w, yy, 0.16) }); }); }
-      L.disegna(l, { t: T, cam: { da: [0, 0, D], a: [0, 0, 0], fov: 22, fisso: true, vicino: 10, lontano: 160, minimo: 1 }, centro: [0, 0, 0], taglia: 16, luce: { forza: sera ? 2.2 : 2.6, amb: sera ? 0.6 : 0.62, sole: [0.55, 0.65, 0.5], larga: 0.02 }, sfondo: sera ? ["#5a5f92", "#c08a90"] : ["#2b4a9a", "#c9dcf2"], pellicola: { esp: sera ? 1.08 : 1.12, vig: 0.08, con: 0.08, sat: 1.1, alone: 0.07 } }); pronta = true;
+      L.disegna(l, { t: T, cam: { da: [0, 0, D], a: [0, 0, 0], fov: 22, fisso: true, vicino: 10, lontano: 160, minimo: 1 }, centro: [0, 0, 0], taglia: 16, aria: k.calmo ? [] : [{ n: 22, c: [1.5, 1.5, 1.45], s: 0.07, su: [1.6, 0.35, 0], area: [22, 26, 8], da: [0, 0, 4] }], luce: { forza: sera ? 2.2 : 2.6, amb: sera ? 0.6 : 0.62, sole: [0.55, 0.65, 0.5], larga: 0.02 }, sfondo: sera ? ["#5a5f92", "#c08a90"] : ["#2b4a9a", "#c9dcf2"], pellicola: { esp: sera ? 1.08 : 1.12, vig: 0.12, con: 0.13, sat: 1.18, alone: 0.07 } }); pronta = true;
     });
     scegliCol(0, true); prossima();
   },

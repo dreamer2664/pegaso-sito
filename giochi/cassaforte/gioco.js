@@ -1,6 +1,6 @@
-import { html, testo, pesca, numero } from "../comune/sala.js?v=d761a29d";
-import { mat, molla, tornio, tubo, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=d761a29d";
-import { PROVE, punti, aiuto, segna, lingotti, verdetto } from "./regole.js?v=d761a29d";
+import { html, testo, pesca, numero } from "../comune/sala.js?v=76146364";
+import { mat, molla, tornio, tubo, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=76146364";
+import { PROVE, punti, aiuto, segna, lingotti, verdetto } from "./regole.js?v=76146364";
 /* Una porta da caveau vista di fronte. L'asse della porta è z; tutto è acciaio tornito, tranne il quadrante. */
 const N = 6, TAU = Math.PI * 2, GIU = mat.rx(Math.PI / 2), anello = (R, r, n = 72) => tubo(Array.from({ length: n + 1 }, (_, i) => [Math.cos((i / n) * TAU) * R, Math.sin((i / n) * TAU) * R, 0]), r, 14);
 function quadrante() {
@@ -77,7 +77,7 @@ export default {
       if (po > 0.01) { for (let n = 0; n < 12; n++) { /* chiavistelli attorno al bordo */ const a = ((n + 0.5) / 12) * TAU; l.push({ maglia: P.spia, mat: CROMO, M: mat.per(T, mat.rz(a), mat.va(29 + 3 * (1 - c), 0, -12), mat.ry(Math.PI / 2), mat.sc(1.1, 1.1, 3), GIU) }); }
         l.push({ maglia: P.stanza, mat: { d: P.d, s: P.s, b: null, senzaOmbra: true, c: [1, 0.8, 0.55], em: [0.05 * lum, 0.03 * lum, 0.012 * lum], r: 0.9, k: 0, pelle: "void pelle(inout Pelle s) { if (vN.z > .5) discard; vec2 q = (abs(vN.y) > .5 ? vP.xz : abs(vN.x) > .5 ? vP.zy : vP.xy) * .012; s.c = lin(texture(uDt, q).rgb) * uC; s.em += s.c * .5 * exp(-length(vP - vec3(0., 24., -70.)) * .022); }" }, M: mat.va(0, 14, -112) }, { maglia: P.ripiano, mat: { c: [0.1, 0.09, 0.08], r: 0.5, k: 0.6 }, M: mat.va(0, -22, -74) });
         if (!oro) l.push([P.forziere, mat.posa(0, -21, -66, -0.45, 0, 0, 0.36), { treasure_chest_lid: mat.rx(-1.25) }, () => ({ pelle: LEGNO_SCURO })]); if (oro) l.push({ maglia: oro, mat: { c: [1, 0.72, 0.27], r: 0.2, k: 1, em: [0.42 * lum, 0.22 * lum, 0.035 * lum] }, M: mat.va(2, -19.1, -58) }); if (tot > 5) l.push([P.calici, mat.posa(-36, -21, -62, 0.4, 0, 0, 0.62)]); if (tot > 11) l.push([P.forziere, mat.posa(38, -21, -78, -0.5, 0, 0, 0.42), { treasure_chest_lid: mat.rx(-1.1) }, () => ({ pelle: LEGNO_SCURO })]); }
-      L.disegna(l, { t, cam: { da: [Math.sin(t * 0.25) * (k.calmo ? 0 : 1.2) + sc * 6, 3 - 1 * de, z], a: [0, -4 * de, 0 - 60 * de], sposta: s, fov, vicino: 6, lontano: 900, fisso: true }, centro: [0, 0, -30 * de], taglia: 60, luce: { forza: (k.scuro ? 1.7 : 2.5) + lum * 0.8, amb: k.scuro ? 0.75 : 1.05, sole: [-0.45, 0.62, 0.75], larga: 0.02, colore: [1, 0.96, 0.9] }, pellicola: { film: true, esp: 1.12, vig: 0.24, sat: 1.1, alone: 0.07, con: 0.08 }, fuoco: { d: z + 60 * de, f: de > 0.5 ? 0.6 : 0.25 } });
+      L.disegna(l, { t, cam: { da: [Math.sin(t * 0.25) * (k.calmo ? 0 : 1.2) + sc * 6, 3 - 1 * de, z], a: [0, -4 * de, 0 - 60 * de], sposta: s, fov, vicino: 6, lontano: 900, fisso: true }, centro: [0, 0, -30 * de], taglia: 60, luce: { forza: (k.scuro ? 1.7 : 2.5) + lum * 0.8, amb: k.scuro ? 0.75 : 1.05, sole: [-0.45, 0.62, 0.75], larga: 0.02, colore: [1, 0.96, 0.9], sagoma: { tipo: "persiana", n: 5, lato: 1, morbida: 0.05, buio: 0.55 } }, aria: [{ n: 36, c: [1.3, 1.2, 1], s: 0.09, su: [0.4, 0.5, 0], area: [70, 60, 24], da: [0, 0, 24] }], pellicola: { film: true, esp: 1.12, vig: 0.24, sat: 1.1, alone: 0.07, con: 0.08 }, fuoco: { d: z + 60 * de, f: de > 0.5 ? 0.6 : 0.25 } });
     });
     domanda(); mostra(); setTimeout(() => $(".presa")?.focus({ preventScroll: true }), 50);
   },

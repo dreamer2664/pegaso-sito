@@ -13,3 +13,4 @@
 /* dieci tacche in cima: un minuto per domanda */
 [data-gioco="che-ora-sei"] .polso::before { content:""; position:absolute; left:0; right:0; top:0; height:7px; background:linear-gradient(90deg, #ffe9b8 calc(var(--fatto, 0) * 100%), #ffffff3d 0); -webkit-mask:repeating-linear-gradient(90deg, #000 0 calc(10% - 3px), #0000 0 10%); mask:repeating-linear-gradient(90deg, #000 0 calc(10% - 3px), #0000 0 10%); }
 @media (min-aspect-ratio:105/100) { [data-gioco="che-ora-sei"] .legge b { font-size:clamp(5rem, 11vw, 11rem); } }
+[data-gioco="che-ora-sei"] :is(.conta-o, .chiede-o, .legge) { text-shadow:0 1px 3px #0009, 0 0 20px #0007; }

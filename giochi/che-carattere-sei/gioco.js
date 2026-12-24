@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=d761a29d";
-import { mat, molla, tinta, piano, OMBRE } from "../comune/lente.js?v=d761a29d";
-import { scegli as pescaNuove, fila, classifica } from "./regole.js?v=d761a29d"; import { lettera } from "./lettere.js?v=d761a29d";
+import { html, testo, ricorda } from "../comune/sala.js?v=76146364";
+import { mat, molla, tinta, piano, OMBRE } from "../comune/lente.js?v=76146364";
+import { scegli as pescaNuove, fila, classifica } from "./regole.js?v=76146364"; import { lettera } from "./lettere.js?v=76146364";
 /* Sei caratteri, sei materiali, sei pareti. */
 const C = {
   bodoni: { file: "bodoni.woff2", muro: "#0c4a34", su: "#ffffff", corpo: 1, stile: { forma: "scalpello", raggio: 0.13, spesso: 0.09 }, mat: { c: tinta("#e2b04e"), r: 0.2, k: 1 } },
@@ -11,7 +11,7 @@ const C = {
   jost: { file: "jost.woff2", muro: "#17181c", su: "#ffffff", corpo: 1, stile: { forma: "smusso", raggio: 0.045, spesso: 0.16 }, mat: { c: [0.92, 0.94, 0.97], r: 0.07, k: 1 } },
 };
 /* La parete è piatta: due colori e un confine. q = (confine, 1 se verticale) */
-const PARETE = `vec3 fondo(vec2 p) { return (uQ.y > .5 ? p.x < uQ.x : 1. - p.y < uQ.x) ? uF1 : uF2; }`;
+const PARETE = `float hp(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); } float np(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(hp(i), hp(i + vec2(1, 0)), f.x), mix(hp(i + vec2(0, 1)), hp(i + 1.), f.x), f.y); } vec3 fondo(vec2 p) { float lato = uQ.y > .5 ? uQ.x - p.x : uQ.x - (1. - p.y); vec2 q = vec2(p.x * uAsp, p.y); float bo = (np(q * 26.) - .5) * .006 + (np(q * 90.) - .5) * .003; vec3 c = lato + bo > 0. ? uF1 : uF2; float ru = np(q * vec2(7., 60.)) * .5 + np(q * vec2(160., 19.)) * .3 + np(q * 340.) * .3; c *= .93 + .13 * ru; c *= 1. - .16 * smoothstep(.02, .0, abs(lato)); vec2 w = q * mat2(.94, .34, -.34, .94); float fa = fract(w.x * 1.15 + uT * .004 + .1), lu = smoothstep(0., .035, fa) * smoothstep(.62, .585, fa), tr = fract(w.x * 1.15 + uT * .004 + .1) / .3; lu *= smoothstep(.0, .03, abs(fract(tr) - .5) * .3); float tl = fract(w.y * 1.4); lu *= smoothstep(.0, .035, min(tl, 1. - tl)); return c * mix(.86, 1.12, lu); }`;
 const FOV = 22, TAN = Math.tan((FOV * Math.PI) / 360), Z = 10, AL = 2 * Z * TAN;
 export default {
   stanza: { t: 0.6, buio: 0.2 }, tieni: true,

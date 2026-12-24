@@ -10,3 +10,4 @@
 /* dieci bandierine: una per giro */
 [data-gioco="al-vento"] .fila-b { display:flex; gap:6px; margin:.4rem 0 .5rem; list-style:none; } [data-gioco="al-vento"] .fila-b li { width:17px; height:13px; background:#ffffff59; clip-path:polygon(0 0, 100% 0, 74% 50%, 100% 100%, 0 100%); } [data-gioco="al-vento"] .fila-b .ora-b { background:#fff; } [data-gioco="al-vento"] .fila-b .bene-b { background:#38d977; } [data-gioco="al-vento"] .fila-b .mezza-b { background:#fcd62e; } [data-gioco="al-vento"] .fila-b .male-b { background:#ff5b45; }
 /* l’aiuto */ .sala[data-gioco="al-vento"] { --aiuto-su:25.6rem; --aiuto-dx:.8rem; --aiuto-fondo:#fff; --aiuto-testo:#12307a; }
+@media (max-height:660px) and (max-aspect-ratio:9/10) { .sala[data-gioco="al-vento"] { --aiuto-su:3.6rem; --aiuto-dx:.8rem; --aiuto-sx:auto; } }

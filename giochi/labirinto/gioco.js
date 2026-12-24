@@ -1,6 +1,6 @@
-import { html, testo, pesca, ricorda } from "../comune/sala.js?v=d761a29d";
-import { mat, molla, griglia, piano, tornio, tubo, blocco, unisci } from "../comune/lente.js?v=d761a29d";
-import { BIVI, VITE, porte, passi, finale } from "./regole.js?v=d761a29d";
+import { html, testo, pesca, ricorda } from "../comune/sala.js?v=76146364";
+import { mat, molla, griglia, piano, tornio, tubo, blocco, unisci } from "../comune/lente.js?v=76146364";
+import { BIVI, VITE, porte, passi, finale } from "./regole.js?v=76146364";
 /* Una stanza di pietra con tre corridoi a volta. La luce è quella delle fiaccole, calcolata una per una. Centimetri. */
 const X = [-215, 0, 215], RA = 66, HA = 172, FIAC = [[-322, 218, 26], [-107.5, 218, 26], [107.5, 218, 26], [322, 218, 26]];
 const FUOCO = `vec3 fuoco(vec3 p, vec3 n) { vec3 t = vec3(0.); ${FIAC.map(([x, y, z], i) => `{ vec3 l = vec3(${x.toFixed(1)}, ${(y + 24).toFixed(1)}, ${(z + 14).toFixed(1)}) - p; float d = length(l), f = .84 + .1 * sin(uT * ${(9 + i * 2.3).toFixed(1)} + ${i}.) + .07 * sin(uT * ${(23 - i * 3).toFixed(1)}); t += vec3(1., .46, .15) * f * (max(dot(n, l / d), 0.) + .1) * 14000. / (d * d + 2600.); }`).join(" ")} { vec3 l = uOcchio + vec3(26., -10., -30.) - p; float d = length(l); t += vec3(1., .5, .2) * (max(dot(n, l / d), 0.) + .06) * uQ.y * 13000. / (d * d + 9000.); } return t; }`;
@@ -72,7 +72,7 @@ export default {
       /* nel buio in fondo a un corridoio: due occhi, più vicini a ogni errore */
       if (!mostro && !sole && errori > 0) { const cr = X[(giro[i] + errori) % 3], ap = k.calmo ? 1 : Math.sin(t * 0.9 + i) > -0.86 ? 1 : 0.05, ez = [-900, -620, -390, -230][Math.min(3, errori)], ex = cr + (k.calmo ? 0 : Math.sin(t * 0.5) * 9); for (const s of [-1, 1]) l.push({ maglia: P.fiato, mat: { tipo: 2, c: [0, 0, 0], q: [b, ap, 0, 0], pelle: `void pelle(inout Pelle s) { vec2 p = (vU * 2. - 1.) * vec2(1., 1. / max(.06, uQ.y)); float d = length(p); s.a = -1.; s.em = (vec3(3.4, 1.05, .12) * smoothstep(.34, .2, d) + vec3(.9, .16, .02) * pow(max(0., 1. - d), 3.)) * uQ.x; s.c = vec3(0.); s.r = 1.; }` }, M: mat.per(mat.va(ex + s * 13, 172, ez), mat.sc(24, 24, 1)) }); }
       if (sole) l.push({ maglia: P.fiamma, mat: { tipo: 2, c: [0, 0, 0], q: [b, 0, 0, 0], pelle: `void pelle(inout Pelle s) { vec2 p = vU * 2. - 1.; float d = length(p * vec2(1., 1.)); s.em = vec3(5., 4.2, 3.) * smoothstep(1., .05, d) * uQ.x; s.a = smoothstep(1., .3, d); s.c = vec3(0.); s.r = 1.; }` }, M: mat.per(mat.va(0, -120, z - 420), mat.sc(8, 7, 1)) });
-      L.disegna(l, { t, senzaOmbre: true, cam: { da, a: [x - Math.sin(a) * 100, y + (v ? -2 : -4), z - Math.cos(a) * 100], sposta: [0, v ? (mostro ? -0.1 * Math.min(1, mostro) : posZ < -50 ? 0.12 : -0.14) : 0.02], fov, vicino: 12, lontano: 2600, fisso: true }, centro: [0, 100, 0], taglia: 500, luce: { forza: 0, amb: 0, sole: [0, 1, 0] }, sfondo: ["#000000", "#000000"], pellicola: { film: true, esp: 1.55, alone: 0.14, vig: 0.3, con: 0.1, grana: 0.03 } });
+      L.disegna(l, { t, senzaOmbre: true, cam: { da, a: [x - Math.sin(a) * 100, y + (v ? -2 : -4), z - Math.cos(a) * 100], sposta: [0, v ? (mostro ? -0.1 * Math.min(1, mostro) : posZ < -50 ? 0.12 : -0.14) : 0.02], fov, vicino: 12, lontano: 2600, fisso: true }, centro: [0, 100, 0], taglia: 500, luce: { forza: 0, amb: 0, sole: [0, 1, 0] }, aria: k.calmo ? [] : [{ n: 46, c: [3.2, 1.3, 0.3], s: 0.5, su: [0.6, 7, 0.4], area: [150, 120, 150], da: [x - Math.sin(a) * 110, y, z - Math.cos(a) * 110] }], sfondo: ["#000000", "#000000"], pellicola: { film: true, esp: 1.55, alone: 0.14, vig: 0.3, con: 0.1, grana: 0.03 } });
     });
     apri();
   },

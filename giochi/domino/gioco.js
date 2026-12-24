@@ -1,6 +1,6 @@
-import { html, testo, pescaGruppi, mescola, ricorda } from "../comune/sala.js?v=d761a29d";
-import { mat, molla, blocco, griglia, sfera, distanza } from "../comune/lente.js?v=d761a29d";
-import { TESSERE, mano, strada, spinte, fila, commento } from "./regole.js?v=d761a29d";
+import { html, testo, pescaGruppi, mescola, ricorda } from "../comune/sala.js?v=76146364";
+import { mat, molla, blocco, griglia, sfera, distanza } from "../comune/lente.js?v=76146364";
+import { TESSERE, mano, strada, spinte, fila, commento } from "./regole.js?v=76146364";
 /* Tessere vere, in fila su un tavolo rosso. L'ultima guarda chi gioca: sopra ha la risposta, sotto il richiamo per la prossima. */
 const TW = 20, TH = 38, TD = 4.6, DOM = { libro: "Chi l’ha scritto?", quadro: "Chi è l’artista?", idea: "Chi c’è dietro?", luogo: "In quale città?", musica: "Di chi è?" }, TINTE = { libro: "#0f6b5c", quadro: "#b3261e", idea: "#1f4aa8", luogo: "#c46a00", musica: "#7a2a86" };
 const OSSO = (c) => `void pelle(inout Pelle s) { s.lacca = .55; { float g = sin(vL.y * 1.4 + sin(vL.x * .7) * 1.3) * .03; s.c *= 1. + g; } if (vL.z < ${(-TD / 2 + 1.5).toFixed(2)}) { s.c = vec3(${c}); } }`;
@@ -49,7 +49,7 @@ export default {
       if (dita) { const [x, z, a] = posti[dita[0]], e = dita[1]; l.push({ maglia: P.biglia, mat: { c: [0.9, 0.62, 0.25], r: 0.12, k: 1 }, M: mat.per(mat.va(x, 6, z), mat.ry(a), mat.va(0, 0, -TD - 6 - (1 - e) * 90), mat.rx(-(1 - e) * 15)) }); }
       const D = v ? distanza(TW + 9, 80, fov, asp) : distanza(1, 62, fov, asp), a = c[2];
       /* mentre si gioca la camera sta davanti all'ultima tessera; alla spinta si alza di lato */ const g0 = [c[0] + Math.sin(a + 0.16) * D, v ? 44 : 38, c[1] + Math.cos(a + 0.16) * D], m0 = [c[0], 19, c[1]], DD = af ? raggio / 0.268 / Math.min(1, v ? asp : 0.62 * asp) : v ? 270 : 170, g1 = [c[0] + DD * (af ? 0.6 : 0.72) + (k.calmo ? 0 : Math.sin(t * 0.2) * 6), af ? DD * 0.55 : 62, c[1] + DD * (af ? 0.6 : 0.72)], m1 = [c[0], 8, c[1] + 6], e = vf * vf * (3 - 2 * vf), mi = (p, q) => p.map((y, j) => y + (q[j] - y) * e);
-      const am = k.scuro ? 0.6 : 1; L.disegna(l, { t, cam: { da: mi(g0, g1), a: mi(m0, m1), sposta: [0, finale === 2 ? (v ? -0.42 : -0.3) : (v ? -0.3 : -0.12) * (1 - e) + (v ? -0.1 : 0.05) * e], fov, vicino: 8, lontano: 3000, fisso: true }, centro: [c[0], 0, c[1] - 30 * (1 - e)], taglia: af ? raggio * 1.3 : 120, luce: { forza: 2.4 * am, amb: 0.55 * am, sole: [-0.7, 0.75, 0.62], larga: 0.03, colore: [1, 0.86, 0.68] }, sfondo: ["#3d0f0c", "#140404"], pellicola: { film: true, esp: 1.32, sat: 1.08, alone: 0.06, vig: 0.24, con: 0.08, grana: 0.02 }, fuoco: { d: e < 0.5 ? D : DD, f: e < 0.5 ? 0.4 : 0.15 } });
+      const am = k.scuro ? 0.6 : 1; L.disegna(l, { t, cam: { da: mi(g0, g1), a: mi(m0, m1), sposta: [0, finale === 2 ? (v ? -0.42 : -0.3) : (v ? -0.3 : -0.12) * (1 - e) + (v ? -0.1 : 0.05) * e], fov, vicino: 8, lontano: 3000, fisso: true }, centro: [c[0], 0, c[1] - 30 * (1 - e)], taglia: af ? raggio * 1.3 : 120, luce: { forza: 2.4 * am, amb: 0.55 * am, sole: [-0.7, 0.75, 0.62], larga: 0.03, colore: [1, 0.86, 0.68], sagoma: { tipo: "finestra", n: 2, lato: 0.8, morbida: 0.03, buio: 0.42 } }, aria: [{ n: 30, c: [1.5, 0.9, 0.6], s: 0.2, su: [0.6, 1, 0], area: [110, 50, 90], da: [c[0], 30, c[1]] }], sfondo: ["#3d0f0c", "#140404"], pellicola: { film: true, esp: 1.32, sat: 1.08, alone: 0.06, vig: 0.24, con: 0.08, grana: 0.02 }, fuoco: { d: e < 0.5 ? D : DD, f: e < 0.5 ? 0.4 : 0.15 } });
     });
     chiedi(); $(".tessera").focus({ preventScroll: true });
   },

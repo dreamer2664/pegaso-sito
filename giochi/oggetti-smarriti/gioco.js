@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=d761a29d";
-import { mat, molla, piano, blocco, tubo, tinta } from "../comune/lente.js?v=d761a29d";
-import { GIRI, richieste, scegli, vaACapo, voto } from "./regole.js?v=d761a29d";
+import { html, testo, mescola } from "../comune/sala.js?v=76146364";
+import { mat, molla, piano, blocco, tubo, tinta } from "../comune/lente.js?v=76146364";
+import { GIRI, richieste, scegli, vaACapo, voto } from "./regole.js?v=76146364";
 /* Pezzi che ingombrano senza dire niente: cavi, catene, fiamme piatte. */
 const VIA = /cable|connector|schuko|chain|flame/;
 const CARTA = "#dcb982", BRUNO = "#2c1a0c";
@@ -57,7 +57,7 @@ export default {
       const [sc, sa, va] = P.muro, w0 = v ? [] : [0, 1, 2]; for (const n of w0) l.push([sc, mat.per(mat.va(n * 23 - (v ? 0 : 8), by - 14, -36), mat.sc(0.021, 0.021, 0.021), mat.va(-(sc.lo[0] + sc.hi[0]) / 2, -sc.lo[1], 0))]);
       scat.forEach((q) => { const m = q.v ? va : sa; if (v) return; l.push([m, mat.per(mat.va(q.x, by - 14 + q.y, -36 + q.z), mat.ry(q.r), mat.sc(q.s, q.s, q.s), mat.va(-(m.lo[0] + m.hi[0]) / 2, -m.lo[1], -(m.lo[2] + m.hi[2]) / 2))]); });
       if (tF) { const [w, h] = dim, Y = cy.passo(dt), a = cr.passo(dt) * 0.09, f = cf.passo(dt), G = mat.per(mat.rx(-EL), mat.va(v ? 0 : -8.6, (v ? 7.5 : 8) + Y - 0.55, v ? 4 : 3), mat.rz(a + Math.sin(t * 0.9) * (k.calmo ? 0 : 0.008)), mat.ry(f)), M = (z, g) => mat.per(G, mat.ry(g), mat.va(0, -h / 2 + 0.55, z), mat.sc(w, h, 1)); l.push({ maglia: P.q, mat: { d: tF, r: 0.85, k: 0, tipo: 1 }, M: M(0.03, 0) }); if (tR) l.push({ maglia: P.q, mat: { d: tR, r: 0.85, k: 0, tipo: 1 }, M: M(0.03, Math.PI) }); l.push({ maglia: P.filo, mat: { c: tinta("#f2ead8"), r: 0.9, k: 0 }, M: G }); }
-      L.disegna(l, { t, cam: { da: [0, D * SE, D * CE], a: [0, 0, 0], fov: 22, vicino: 8, lontano: 190, fisso: true, minimo: 1 }, centro: [0, -1, 0], taglia: v ? 14 : 22, luce: { forza: buio ? 2.6 : 4.6, amb: buio ? 0.35 : 0.62, sole: [-0.62, 0.75, 0.22], larga: 0.035 }, sfondo: buio ? ["#17302a", "#0f211c"] : ["#c6e0d3", "#a9cdbb"], fuoco: { d: D, f: 0.5 }, pellicola: { vig: 0.18, con: 0.06, alone: 0.03 } });
+      L.disegna(l, { t, cam: { da: [0, D * SE, D * CE], a: [0, 0, 0], fov: 22, vicino: 8, lontano: 190, fisso: true, minimo: 1 }, centro: [0, -1, 0], taglia: v ? 14 : 22, luce: { forza: buio ? 2.6 : 4.6, amb: buio ? 0.35 : 0.62, sole: [-0.62, 0.75, 0.22], larga: 0.035, sagoma: { tipo: "finestra", n: 3, lato: 0.86, morbida: 0.025, buio: 0.34 } }, aria: [{ n: 34, c: [1.5, 1.3, 0.9], s: 0.022, su: [0.1, 0.12, 0], area: [20, 10, 12], da: [0, 4, 0] }], sfondo: buio ? ["#17302a", "#0f211c"] : ["#c6e0d3", "#a9cdbb"], fuoco: { d: D, f: 0.5 }, pellicola: { vig: 0.18, con: 0.06, alone: 0.03 } });
     });
     await scaffale();
   },

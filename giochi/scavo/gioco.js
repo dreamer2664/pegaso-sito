@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=d761a29d";
-import { mat, molla, blocco, tornio, griglia, unisci, steso, superficie } from "../comune/lente.js?v=d761a29d";
-import { QUANTI, MASSIMO, scaletta, nomi, vale, voto } from "./regole.js?v=d761a29d";
+import { html, testo, ricorda } from "../comune/sala.js?v=76146364";
+import { mat, molla, blocco, tornio, griglia, unisci, steso, superficie } from "../comune/lente.js?v=76146364";
+import { QUANTI, MASSIMO, scaletta, nomi, vale, voto } from "./regole.js?v=76146364";
 /* Una cassa di sabbia vera: ogni spazzolata la abbassa, e il calco esce dai punti più alti. */
 const LX = 18, LZ = 18.6, MX = 128, MZ = 132, COL = 8, RIGHE = 10;
 const RUM = `float rg(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } float gn(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(rg(i), rg(i + vec2(1, 0)), f.x), mix(rg(i + vec2(0, 1)), rg(i + 1.), f.x), f.y); } float fb(vec2 p) { mat2 m = mat2(.8, .6, -.6, .8); float a = .5, s = 0.; for (int i = 0; i < 4; i++) { s += a * gn(p); p = m * p * 2.1 + 3.7; a *= .5; } return s; }`;

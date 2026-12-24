@@ -1,7 +1,7 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=d761a29d";
-import { mat, molla, griglia, distanza } from "../comune/lente.js?v=d761a29d";
-import { QUANTE, scegli, esito } from "./regole.js?v=d761a29d";
-import { erbario } from "./erbario.js?v=d761a29d";
+import { html, testo, ricorda } from "../comune/sala.js?v=76146364";
+import { mat, molla, griglia, distanza } from "../comune/lente.js?v=76146364";
+import { QUANTE, scegli, esito } from "./regole.js?v=76146364";
+import { erbario } from "./erbario.js?v=76146364";
 /* Ogni risposta fa spuntare un pezzo di pianta diverso nello stesso vaso. Alla fine l'innesto si scuote e resta una pianta sola. */
 const LEGNO = `void pelle(inout Pelle s) { vec2 q = vP.xz * .012; s.c = lin(texture(uDt, q).rgb) * uC; vec3 t = texture(uSt, q).rgb, b = texture(uBt, q).rgb * 2. - 1.; s.r = t.g; s.n = normalize(vec3(b.x, b.z, -b.y)); }`;
 /* in fondo: i vetri della serra e le piante degli altri, fuori fuoco */
@@ -37,7 +37,7 @@ export default {
       l.push({ maglia: P.piano, mat: { d: P.ld, s: P.ls, b: P.lb, c: [1.5, 1.12, 0.76], k: 0, pelle: LEGNO } }, { maglia: P.ombra, mat: { tipo: 2, pelle: OMBRA, r: 1, senzaOmbra: true }, M: mat.per(mat.va(1.5, 0.05, -1), mat.sc(13.5, 1, 13.5)) }); const G0 = mat.per(mat.ry(0.35 + (k.calmo ? 0 : Math.sin(t * 0.22) * 0.22 + zo * Math.sin(t * 0.3) * 0.3)), mat.rz(sh * 0.05)); l.push([P.vaso, mat.per(G0, MV)]); const T = mat.per(G0, mat.va(0, HV * 0.86, 0)); l.push({ maglia: P.terra, mat: { c: [0.075, 0.045, 0.028], k: 0, pelle: TERRA }, M: T });
       for (const p of pezzi) { const e = passo(p.m); if (e > 0.01) metti(l, p.id, mat.per(T, p.B), e, passo(p.f), br, p.fase); } if (intera) for (const p of intera) metti(l, p.id, mat.per(T, p.B), passo(p.m), passo(p.f), br, p.fase);
       /* raggi di sole attraverso i vetri, e polline che galleggia */ if (!k.scuro) l.push({ maglia: P.fondo, mat: { tipo: 2, q: [k.calmo ? 0 : 1, 0, 0, 0], pelle: RAGGI }, M: mat.va(0, 0, 175) }); l.push({ maglia: P.fondo, mat: { d: P.verde, q: [k.scuro ? 0.1 : 1.05, 0, 0, 0], pelle: FONDO, senzaOmbra: true } }); const alt = HV + al, c = alt * (v ? 0.5 : 0.5), D0 = v ? distanza(38, alt / 0.5, fov, asp) : distanza(1, alt / 0.62, fov, asp), am = k.scuro ? 0.42 : 1;
-      L.disegna(l, { t, cam: { da: [Math.sin(0.12) * D0, c + D0 * 0.16, Math.cos(0.12) * D0], a: [0, c, 0], sposta: [v ? 0 : -0.24 * (1 - zo), zo > 0.5 || fase ? (v ? -0.36 : -0.24) * zo - (v ? 0.12 : 0.02) * (1 - zo) : v ? -0.12 : -0.02], fov, vicino: 10, lontano: 900, fisso: true }, centro: [0, 20, 0], taglia: 62, luce: { forza: 3.4 * am, amb: 0.8 * am, sole: [-0.6, 0.85, 0.45], larga: 0.02, colore: k.scuro ? [0.7, 0.8, 1] : [1, 0.93, 0.78], giro: 1.2 }, sfondo: k.scuro ? ["#0d1a14", "#07100b"] : ["#cfe3c8", "#8fae86"], pellicola: { film: true, esp: 1.22, alone: 0.12, vig: 0.14, sat: 1.3, con: 0.1, grana: 0.015 }, fuoco: { d: D0, f: 0.6 } });
+      L.disegna(l, { t, cam: { da: [Math.sin(0.12) * D0, c + D0 * 0.16, Math.cos(0.12) * D0], a: [0, c, 0], sposta: [v ? 0 : -0.24 * (1 - zo), zo > 0.5 || fase ? (v ? -0.36 : -0.24) * zo - (v ? 0.12 : 0.02) * (1 - zo) : v ? -0.12 : -0.02], fov, vicino: 10, lontano: 900, fisso: true }, centro: [0, 20, 0], taglia: 62, luce: { forza: 3.4 * am, amb: 0.8 * am, sole: [-0.6, 0.85, 0.45], larga: 0.02, colore: k.scuro ? [0.7, 0.8, 1] : [1, 0.93, 0.78], giro: 1.2, sagoma: { tipo: "fronde", n: 5, lato: 0.95, morbida: 0.12, buio: 0.4 } }, raggi: { f: 0.14, c: [1, 0.95, 0.7] }, aria: [{ n: 46, c: [1.6, 1.5, 0.9], s: 0.13, su: [0.6, 0.8, 0], area: [70, 60, 50], da: [0, 24, 4] }], sfondo: k.scuro ? ["#0d1a14", "#07100b"] : ["#cfe3c8", "#8fae86"], pellicola: { film: true, esp: 1.22, alone: 0.12, vig: 0.14, sat: 1.3, con: 0.1, grana: 0.015 }, fuoco: { d: D0, f: 0.6 } });
     });
     chiedi(); $(".etichetta").focus({ preventScroll: true });
   },

@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=d761a29d";
-import { mat, molla, griglia, tornio, tubo, unisci, distanza, blocco } from "../comune/lente.js?v=d761a29d";
-import { QUANTE, FORME, scegli, profilo, vaso, argilla, forma } from "./regole.js?v=d761a29d";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=76146364";
+import { mat, molla, griglia, tornio, tubo, unisci, distanza, blocco } from "../comune/lente.js?v=76146364";
+import { QUANTE, FORME, scegli, profilo, vaso, argilla, forma } from "./regole.js?v=76146364";
 /* Il tornio: ogni domanda tocca una fascia d'argilla, dal piede all'orlo. Alla fine il vaso va in forno e torna dipinto. */
 const N = 72, R = 92, H0 = 23;
 const PELLE = `float hh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); } float nn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hh(i), hh(i + vec2(1, 0)), f.x), mix(hh(i + vec2(0, 1)), hh(i + 1.), f.x), f.y); }
@@ -52,7 +52,7 @@ export default {
       for (const [y, fila] of [[9, ["pithos", "lekythos", "cratere", "anfora", "kylix", "lekythos", "pithos"]], [33, ["anfora", "kylix", "lekythos", "trozzella", "pithos", "cratere", "anfora"]], [57, ["kylix", "pithos", "anfora", "cratere", "lekythos", "trozzella", "kylix"]]]) { l.push({ maglia: P.mensola, mat: { c: [0.2, 0.1, 0.05], r: 0.6, k: 0 }, M: mat.va(0, y, -61) }); fila.forEach((n, q) => l.push({ maglia: P.fatti[n], mat: { q: [(q * 7 + y) % 3, 0, 0, 0], k: 0, pelle: FATTI }, M: mat.per(mat.va((q - 3) * 19 + (y % 5) * 2 - 4, y + 0.8, -61), mat.ry(q * 2.1), mat.sc(0.68, 0.68, 0.68)) })); }
       l.push({ maglia: P.vaso, mat: { tx: trama, q: [cot, 1 - cot * 0.9, stato === "tornio" ? c : -1, pit], pelle: PELLE }, M: O }); if (man > 0 && id) { const s = 0.86 + 0.14 * man; l.push({ maglia: P.manici[id], mat: { q: [man, 0, 0, 0], pelle: MANICI }, M: mat.per(O, mat.sc(s, 1, s)) }); }
       const cy = 11 + (alt / 2 - 11) * z, fin = id === "trozzella" ? 1.32 : 1.06, Dg = v ? distanza(27, 58, fov, asp) : distanza(1, 40, fov, asp), Df = v ? distanza(id === "kylix" ? 36 : 29, (alt * fin) / 0.42, fov, asp) : distanza(1, Math.max(28, alt * fin) / 0.7, fov, asp), D0 = Dg + (Df - Dg) * z;
-      L.disegna(l, { t, cam: { da: [0, cy + D0 * (0.2 - 0.05 * z), D0], a: [0, cy, 0], sposta: [v ? 0 : -0.3 * z, v ? -0.02 * (1 - z) - 0.4 * z : 0.02], fov, vicino: 8, lontano: 600, fisso: true }, centro: [0, 10, 0], taglia: 40, luce: { forza: 3.1 * am, amb: 0.55 * am, sole: [-0.75, 0.6, 0.55], larga: 0.03, colore: [1, 0.86, 0.68] }, sfondo: ["#2b4a52", "#1a2e34"], pellicola: { film: true, esp: 1.36, alone: 0.1, vig: 0.2, sat: 1.14, con: 0.05, grana: 0.018 }, fuoco: { d: D0, f: 0.5 } });
+      L.disegna(l, { t, cam: { da: [0, cy + D0 * (0.2 - 0.05 * z), D0], a: [0, cy, 0], sposta: [v ? 0 : -0.3 * z, v ? -0.02 * (1 - z) - 0.4 * z : 0.02], fov, vicino: 8, lontano: 600, fisso: true }, centro: [0, 10, 0], taglia: 40, luce: { forza: 3.1 * am, amb: 0.55 * am, sole: [-0.75, 0.6, 0.55], larga: 0.03, colore: [1, 0.86, 0.68], sagoma: { tipo: "fronde", n: 4, lato: 0.95, morbida: 0.08, buio: 0.42 } }, raggi: { f: 0.16, c: [1, 0.8, 0.55] }, aria: [{ n: 40, c: [1.5, 1.1, 0.7], s: 0.08, su: [0.4, 0.6, 0], area: [50, 34, 34], da: [0, 14, 6] }], sfondo: ["#2b4a52", "#1a2e34"], pellicola: { film: true, esp: 1.36, alone: 0.1, vig: 0.2, sat: 1.14, con: 0.05, grana: 0.018 }, fuoco: { d: D0, f: 0.5 } });
     });
     chiedi(); tira.focus({ preventScroll: true });
   },

@@ -1,5 +1,5 @@
 /* Il labirinto, senza schermo. */
-import { mescola } from "../comune/puri.js?v=d761a29d";
+import { mescola } from "../comune/puri.js?v=76146364";
 export const BIVI = 10, VITE = 4;
 /** Le tre porte: [{ r, ok }], in ordine sparso. */
 export const porte = (d, caso) => mescola([{ r: d[1], ok: true }, { r: d[2], ok: false }, { r: d[3], ok: false }], caso);

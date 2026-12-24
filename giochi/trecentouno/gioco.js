@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=d761a29d";
-import { mat, piano, tornio, molla, tinta } from "../comune/lente.js?v=d761a29d";
-import { mira, valore, nome, punto, prova, resto, libero, ANELLI } from "./regole.js?v=d761a29d";
+import { html, testo, mescola } from "../comune/sala.js?v=76146364";
+import { mat, piano, tornio, molla, tinta } from "../comune/lente.js?v=76146364";
+import { mira, valore, nome, punto, prova, resto, libero, ANELLI } from "./regole.js?v=76146364";
 const PALETTA = ["#c8102e", "#f2c230", "#e9e4d4"];
 export default {
   stanza: { t: 1.1, buio: 0.6 }, tieni: true,
@@ -51,7 +51,7 @@ export default {
       if (volo) { volo.t += dt; if (volo.cade === undefined) { const e = Math.min(1, volo.t / 0.33), p = volo.da.map((a, i) => a + (volo.a[i] - a) * e); p[1] += Math.sin(e * Math.PI) * 4; l.push(...freccia(mat.per(mat.va(...p), mat.rz(volo.rz + e * 9)), tiri)); } else { volo.cade += dt; const c = volo.cade; l.push(...freccia(mat.per(mat.va(volo.a[0] * (1 + c * 0.3), volo.a[1] - c * c * 170, 3 + c * 30), mat.rx(c * 9), mat.ry(c * 5)), tiri)); if (c > 1) volo = null; } }
       else if (stato === "mira" || stato === "quesito") l.push(...freccia(mat.per(mat.va(x, y, 5.2 + q * 5 + Math.sin(T * 2.2) * 0.35 * sw), mat.ry(-0.32), mat.rx(-0.2), mat.rz(T * 0.3 * sw)), n0 = tiri + (stato === "mira" ? 1 : 0)));
       const zoom = v ? 118 - (stato === "mira" ? 6 : 0) + q * 12 : 116, sp = v ? [0, stato === "fine" ? -0.45 : -0.1 - q * 0.32] : [stato === "fine" ? -0.42 : -0.4, 0];
-      L.disegna(l, { t: T, cam: { da: [px * 1.6 + 9 + Math.sin(T * 0.4) * 1.4 * sw, py * 1.4 + 5, zoom], a: [px, py, 0], fov: v ? 25 : 25, sposta: sp, vicino: 20, lontano: 400, minimo: 0.5 }, centro: [0, 0, 5], taglia: 34, luce: { forza: 4.3, amb: 0.5, larga: 0.018, sole: [-0.45, 0.8, 0.75], colore: [1, 0.92, 0.8], ao: 1 }, sfondo: ["#0b1511", "#0b1511"], pellicola: { film: true, vig: 0.36, con: 0.1, esp: 1.34, alone: 0.07 } });
+      L.disegna(l, { t: T, cam: { da: [px * 1.6 + 9 + Math.sin(T * 0.4) * 1.4 * sw, py * 1.4 + 5, zoom], a: [px, py, 0], fov: v ? 25 : 25, sposta: sp, vicino: 20, lontano: 400, minimo: 0.5 }, centro: [0, 0, 5], taglia: 34, luce: { forza: 4.3, amb: 0.5, larga: 0.018, sole: [-0.45, 0.8, 0.75], colore: [1, 0.92, 0.8], ao: 1, sagoma: { tipo: "persiana", n: 6, lato: 1, morbida: 0.06, buio: 0.5 } }, aria: [{ n: 34, c: [1.5, 1.2, 0.7], s: 0.05, su: [0.2, 0.25, 0], area: [34, 34, 12], da: [0, 0, 9] }], sfondo: ["#0b1511", "#0b1511"], pellicola: { film: true, vig: 0.36, con: 0.1, esp: 1.34, alone: 0.07 } });
     });
     mostra(); k.di("Trecentouno. Scegli dove mirare."); 
   },

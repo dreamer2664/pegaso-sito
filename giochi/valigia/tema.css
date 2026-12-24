@@ -9,3 +9,4 @@
 @media (max-width:400px) { [data-gioco="valigia"] .scelte span { left:0; right:0; padding:.4rem .1rem; font-size:.84rem; letter-spacing:-.015em; } }
 /* cartellini da bagaglio, con l’occhiello */
 [data-gioco="valigia"] .scelte span { padding-top:.95rem; background:radial-gradient(circle at 50% .5rem, #c9791c 0 3.5px, #8a4c12 3.6px 5px, transparent 5.2px), #fff7e4; clip-path:polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%, 0 10px); border-radius:0; } [data-gioco="valigia"] .scelte button:is(:hover, :focus-visible) span { background-color:#ffe08a; }
+[data-gioco="valigia"] :is(.momento, .conta-v) { text-shadow:0 0 6px #f39a3f, 0 0 16px #f39a3f, 0 0 26px #f39a3f; } html.scuro [data-gioco="valigia"] :is(.momento, .conta-v) { text-shadow:0 0 14px #14122e; }

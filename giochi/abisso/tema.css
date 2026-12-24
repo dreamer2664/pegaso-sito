@@ -21,3 +21,4 @@
 @media (min-aspect-ratio:9/10) { [data-gioco="abisso"] .scala-a { right:2.4rem; top:18%; bottom:14%; width:14px; border-radius:7px; } [data-gioco="abisso"] .scala-a b { right:-6px; width:26px; height:26px; margin-top:-13px; } [data-gioco="abisso"] .record-a { right:20px; width:18px; } [data-gioco="abisso"] .tuffo-a { top:26%; } }
 [data-gioco="abisso"] .spiega-a { text-wrap:balance; }
 /* l’aiuto */ .sala[data-gioco="abisso"] { --aiuto-su:9.4rem; --aiuto-sx:.8rem; --aiuto-dx:auto; --aiuto-fondo:#b9f6ff; --aiuto-testo:#04323f; }
+.sala[data-gioco="abisso"] { --aiuto-su:12.6rem; }

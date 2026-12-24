@@ -21,3 +21,4 @@
 }
 /* l’aiuto */ .sala[data-gioco="lato-b"] { --aiuto-su:3.5rem; --aiuto-dx:.8rem; --aiuto-fondo:#141414; --aiuto-testo:#fff; }
 .sala[data-gioco="lato-b"]:has(.inizio:not([hidden])) > [title] { visibility:hidden; }
+/* sul tetto, di sera: scritte chiare */ .sala[data-gioco="lato-b"], html.scuro .sala[data-gioco="lato-b"] { --mondo:#3a2350; --inchiostro:#fff3d6; --fuoco:#fff; } [data-gioco="lato-b"] :is(.quadrante, .inizio > p) { text-shadow:0 1px 3px #1a0a2acc, 0 0 18px #1a0a2a; }

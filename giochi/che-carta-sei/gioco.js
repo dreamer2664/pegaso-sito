@@ -1,7 +1,7 @@
-import { html, testo, ricorda, limita, casoDa } from "../comune/sala.js?v=d761a29d";
-import { mat, molla, griglia, distanza } from "../comune/lente.js?v=d761a29d";
-import { QUANTE, scegli, esito } from "./regole.js?v=d761a29d";
-import { FIGURE } from "./figure.js?v=d761a29d";
+import { html, testo, ricorda, limita, casoDa } from "../comune/sala.js?v=76146364";
+import { mat, molla, griglia, distanza } from "../comune/lente.js?v=76146364";
+import { QUANTE, scegli, esito } from "./regole.js?v=76146364";
+import { FIGURE } from "./figure.js?v=76146364";
 /* Un mazzo su un tappeto di velluto. Le carte si lanciano a destra o a sinistra; l'ultima è una lamina che cambia colore quando la inclini. */
 const CW = 25, CH = 36, TX = 700, TY = 1008;
 const TAGLIO = `vec2 q = abs((vU - .5) * vec2(${CW}., ${CH}.)) - vec2(${CW / 2 - 1.6}, ${CH / 2 - 1.6}); float bo = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - 1.6; s.a = step(bo, 0.);`;
@@ -41,7 +41,7 @@ export default {
       for (const c of lan.slice(-26)) { const e = c.t, s = 1 - e, arco = Math.sin(Math.PI * e) * 7, fin = e >= 1, scl = 1 - 0.3 * e, px = c.x0 * s + c.X * e, py = (C0[1] + c.y0) * s + c.h * e + arco, pz = c.Z * e, rx = inc * s + (c.giri ? Math.PI / 2 : -Math.PI / 2) * e; l.push({ maglia: P.carta, mat: { tipo: 1, d: fin && lan.length - c.n > 2 ? P.tele[(c.n + 1) % 3] : P.tele[c.tra], c: [1, 1, 1], q: [0, 0, c.v * s * 0.6, 0], pelle: FRONTE, piega: PIEGA }, M: mat.per(mat.va(px, py, pz), mat.ry(c.a * e), mat.rx(c.giri ? rx : Math.PI / 2 * e + inc * s), mat.sc(scl, scl, scl)) }); }
       if (fase < 1) { if (P.tele[i % 3]) { const dy = (1 - en) * -14, dz = (1 - en) * -26, s = 0.8 + 0.2 * en; l.push({ maglia: P.carta, mat: { tipo: 1, d: P.tele[i % 3], c: [1, 1, 1], q: [limita(x / 10, -1, 1), 0, limita(x * 0.05, -1, 1) + (1 - en) * 0.7, 0], pelle: FRONTE, piega: PIEGA }, M: mat.per(mat.va(0, 0, dz), posa(x, y + dy, -x * 0.018, (1 - en) * 2.4), mat.sc(s, s, s)) }); } }
       if (fase === 2 && lam) { const e = z, g = (1 - Math.min(1, e)) * Math.PI * 3; l.push({ maglia: P.carta, mat: { tipo: 1, d: lam[0], tx: lam[1], c: [1, 1, 1], q: [a1, a2, 1.05 * am, 0], pelle: LAMINA }, M: mat.per(mat.va(0, (1 - e) * -16, (1 - e) * -26), posa(0, 0, 0, a1 + g), mat.rx(a2), mat.sc(0.8 + 0.22 * e, 0.8 + 0.22 * e, 0.8 + 0.22 * e)) }); }
-      const D0 = v ? distanza(34, 63 + 14 * z, fov, asp) : distanza(1, 50 - 2 * z, fov, asp), n = [0, Math.sin(-inc), Math.cos(-inc)]; L.disegna(l, { t, cam: { da: [0, C0[1] + n[1] * D0, n[2] * D0], a: C0, sposta: [v ? 0 : -0.28 * z, (v ? -0.06 : 0.0) * (1 - z) - (v ? 0.3 : 0) * z], fov, vicino: 10, lontano: 600, fisso: true }, centro: [0, 12, 0], taglia: 58, luce: { forza: 2.6 * am, amb: 0.6 * am, sole: [-0.45, 0.62, 0.8], larga: 0.03, colore: [1, 0.86, 0.66] }, sfondo: ["#0a2029", "#050f14"], pellicola: { film: true, esp: 1.42, alone: 0.1, vig: 0.3, sat: 1.2, con: 0.12, grana: 0.018 }, fuoco: { d: D0, f: 0.45 } });
+      const D0 = v ? distanza(34, 63 + 14 * z, fov, asp) : distanza(1, 50 - 2 * z, fov, asp), n = [0, Math.sin(-inc), Math.cos(-inc)]; L.disegna(l, { t, cam: { da: [0, C0[1] + n[1] * D0, n[2] * D0], a: C0, sposta: [v ? 0 : -0.28 * z, (v ? -0.06 : 0.0) * (1 - z) - (v ? 0.3 : 0) * z], fov, vicino: 10, lontano: 600, fisso: true }, centro: [0, 12, 0], taglia: 58, luce: { forza: 2.6 * am, amb: 0.6 * am, sole: [-0.45, 0.62, 0.8], larga: 0.03, colore: [1, 0.86, 0.66] }, aria: [{ n: 36, c: [1.4, 1, 0.5], s: 0.09, su: [0.4, 0.5, 0], area: [60, 40, 30], da: [0, 14, 12] }], sfondo: ["#0a2029", "#050f14"], pellicola: { film: true, esp: 1.42, alone: 0.1, vig: 0.3, sat: 1.2, con: 0.12, grana: 0.018 }, fuoco: { d: D0, f: 0.45 } });
     });
     stampa(0); chiedi(); entra.a = 1; $(".si-v").focus({ preventScroll: true });
   },

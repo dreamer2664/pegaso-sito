@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=d761a29d";
-import { mat, piano, molla, tinta } from "../comune/lente.js?v=d761a29d";
-import { DURATA, valore, misura, sguardo, alternative, voto, parete } from "./regole.js?v=d761a29d";
+import { html, testo, mescola } from "../comune/sala.js?v=76146364";
+import { mat, piano, molla, tinta } from "../comune/lente.js?v=76146364";
+import { DURATA, valore, misura, sguardo, alternative, voto, parete } from "./regole.js?v=76146364";
 const N = 10;
 /* la tela: immagine intera, particolare ingrandito dove si guarda da vicino, trama del tessuto e vernice */
 const TELA = `void pelle(inout Pelle s) { vec3 a = texture(uTx, vU).rgb; vec2 q = (vU - uQ.xy) / uQ.zw; vec2 m = smoothstep(vec2(0.), vec2(.06), q) * smoothstep(vec2(0.), vec2(.06), 1. - q); if (uQ.z > 0.) a = mix(a, texture(uTx2, clamp(q, 0., 1.)).rgb, m.x * m.y); a = pow(a, vec3(2.2)); s.c = a;
@@ -33,7 +33,7 @@ export default {
       if (stato === "guarda") { e = Math.min(1, e + dt / DURATA); if (e - ultimoPasso > 0.055) { ultimoPasso = e; k.suona("passo", { pan: Math.round(e / 0.055) % 2 ? 0.25 : -0.25 }); } }
       if (stato === "fine") { zf = Math.min(1, zf + dt * 0.7); esito.forEach(([z, p], n) => appendi(l, z, ...posti[n], !p, false)); const lar = Math.max(...posti.map((p) => p[0])) + 34, m = v ? lar * 0.55 : lar, g = v ? Math.sin(t * 0.25) * lar * 0.5 * sw : Math.sin(t * 0.2) * 6 * sw; cam = { da: [g * 1.1, 0, (m / TG) * (v ? 1 : 0.62)], a: [g, 0, 0], sposta: v ? [0, -0.4] : [0, -0.2] }; }
       else if (q) { const x = stato === "detto" ? mano.passo(dt) : e; if (stato === "guarda") $(".lontano").textContent = `A ${distanza(q, sguardo(q, e).m)} dalla tela`; const o = sguardo(q, x, v ? 1.62 : 1.75), oscilla = sw * o.m * 0.02; appendi(l, q, 0, 0, false, true); cam = { da: [o.x + Math.sin(t * 0.7) * oscilla + x * 3, o.y + Math.cos(t * 0.9) * oscilla - x * 2, o.m / TG], a: [o.x, o.y, 0], sposta: v ? [0, -0.3] : [-0.36 * Math.min(1, 0.2 + x), 0] }; } else return;
-      const d = cam.da[2]; L.disegna(l, { t, cam: { ...cam, fov: 24, vicino: Math.max(0.5, d * 0.2), lontano: d + 400, minimo: 0.5 }, centro: stato === "fine" ? [0, 0, 0] : [0, 0, 3], taglia: stato === "fine" ? 190 : 46, luce: { forza: 2.7, amb: 0.95, sole: [0.12, 0.8, 0.75], colore: [1, 0.93, 0.82], larga: 0.03 }, sfondo: ["#2a070f", "#14030a"], pellicola: { vig: 0.45, con: 0.06, alone: 0.05, esp: 1.12 } });
+      const d = cam.da[2]; L.disegna(l, { t, cam: { ...cam, fov: 24, vicino: Math.max(0.5, d * 0.2), lontano: d + 400, minimo: 0.5 }, centro: stato === "fine" ? [0, 0, 0] : [0, 0, 3], taglia: stato === "fine" ? 190 : 46, luce: { forza: 2.7, amb: 0.95, sole: [0.12, 0.8, 0.75], colore: [1, 0.93, 0.82], larga: 0.03, sagoma: { tipo: "finestra", n: 4, lato: 1, morbida: 0.05, buio: 0.6 } }, aria: [{ n: 30, c: [1.3, 1, 0.7], s: 0.06, su: [0.2, 0.3, 0], area: [40, 30, 14], da: [0, 0, 10] }], sfondo: ["#2a070f", "#14030a"], pellicola: { vig: 0.45, con: 0.06, alone: 0.05, esp: 1.12 } });
     });
     const distanza = (z, m) => { const cm = (m / TG) * (z.w / misura(z.r)[0]); return cm < 95 ? `${Math.max(1, Math.round(cm))} centimetri` : `${(cm / 100).toFixed(1).replace(".", ",")} metri`; };
     await prossimo();

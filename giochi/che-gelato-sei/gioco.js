@@ -1,7 +1,7 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=d761a29d";
-import { mat, molla, griglia, tubo, unisci, distanza } from "../comune/lente.js?v=d761a29d";
-import { casoDa } from "../comune/puri.js?v=d761a29d";
-import { QUANTE, scegli, esito } from "./regole.js?v=d761a29d";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=76146364";
+import { mat, molla, griglia, tubo, unisci, distanza } from "../comune/lente.js?v=76146364";
+import { casoDa } from "../comune/puri.js?v=76146364";
+import { QUANTE, scegli, esito } from "./regole.js?v=76146364";
 /* Una torre di palline su un cono di cialda. Le palline cadono, si schiacciano, e tutta la torre ondeggia. */
 const RUM = `float h3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5); } float ru(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + 1.), f.x), f.y), f.z); }`;
 const CREMA = (extra) => `${RUM} float cr(vec3 p) { return ru(p * vec3(1.5, 1.9, 1.5)) * .42 + ru(p * vec3(4.2, 5.4, 4.2)) * .30 + ru(p * 11.) * .16 + ru(p * 27.) * .12; } void pelle(inout Pelle s) { vec3 p = vL + uQ.x * 7.; float a = cr(p), e = .05; vec3 g = vec3(cr(p + vec3(e, 0, 0)), cr(p + vec3(0, e, 0)), cr(p + vec3(0, 0, e))) - a; s.n = normalize(s.n - g * 2.1); s.c *= .72 + .5 * a; s.ao *= mix(.55, 1., smoothstep(-5.2, -1., vL.y)); s.r = .5; s.lacca = .3; s.em = uC * .06 * (1. + s.n.y); ${extra} }`;
@@ -48,7 +48,7 @@ export default {
       /* nelle vaschette c'è gelato vero: una pallina 3D dietro ogni cartellino, dove sta il bottone */
       for (const x of vetrina) { if (!x.b.isConnected || t0g++ < 6) continue; if ((x.att -= dt) > 0) continue; const e = Math.max(0, ps(x.m)); if (e < 0.02) continue; const q = x.b.getBoundingClientRect(), s0 = k.sala.getBoundingClientRect(), y0 = q.top - s0.top + 46, a = L.raggio(q.left - s0.left + q.width / 2, y0), b = L.raggio(q.right - s0.left - 5, y0), h = (-a.o[1] / a.d[1]) * 0.78, su2 = (r) => r.o.map((o, j) => o + r.d[j] * h), A = su2(a), Bq = su2(b), R = (Math.abs(Bq[0] - A[0]) / (RS * 1.16)) * 1; l.push({ maglia: P.pal[x.n % 3], mat: { c: GUSTI[x.g][0], k: 0, q: [x.n * 2.3 + i, 0, 0, 0], pelle: CREMA(GUSTI[x.g][2]), senzaOmbra: true }, M: mat.per(mat.va(A[0], A[1] - RS * R * (1 - e) * 1.2, A[2]), mat.ry(x.n * 1.9 + i), mat.sc(R * e, R * e * 0.92, R * e)) }); }
       const alto1 = B0 + BOCCA + alz * PASSO + 8, tutto = B0 + BOCCA + (QUANTE + 1) * PASSO + 11, c = alto1 - 8 + (tutto / 2 - alto1 + 8) * f, Dg = v ? distanza(24, 62, fov, asp) : distanza(1, 46, fov, asp), Df = v ? distanza(26, tutto / 0.5, fov, asp) : distanza(1, tutto / 0.86, fov, asp), D0 = Dg + (Df - Dg) * f, am = k.scuro ? 0.5 : 1;
-      L.disegna(l, { t, cam: { da: [Math.sin(k.calmo ? 0 : Math.sin(t * 0.3) * 0.16) * D0, c + D0 * 0.07, D0], a: [0, c, 0], sposta: [v ? 0 : -0.32, v ? -0.2 * (1 - f) - 0.38 * f : 0.02], fov, vicino: 10, lontano: 700, fisso: true }, centro: [0, c, 0], taglia: 34 + 30 * f, luce: { forza: 2.7 * am, amb: 0.8 * am, sole: [-0.65, 0.8, 0.7], larga: 0.03, colore: [1, 0.95, 0.88] }, sfondo: ["#f9b4b4", "#f9b4b4"], pellicola: { film: true, esp: 1.3, alone: 0.07, vig: 0.14, sat: 1.3, con: 0.07, grana: 0.01 }, fuoco: { d: D0, f: 0.45 } });
+      L.disegna(l, { t, cam: { da: [Math.sin(k.calmo ? 0 : Math.sin(t * 0.3) * 0.16) * D0, c + D0 * 0.07, D0], a: [0, c, 0], sposta: [v ? 0 : -0.32, v ? -0.2 * (1 - f) - 0.38 * f : 0.02], fov, vicino: 10, lontano: 700, fisso: true }, centro: [0, c, 0], taglia: 34 + 30 * f, luce: { forza: 2.7 * am, amb: 0.8 * am, sole: [-0.65, 0.8, 0.7], larga: 0.03, colore: [1, 0.95, 0.88], sagoma: { tipo: "fronde", n: 4, lato: 1, morbida: 0.07, buio: 0.62 } }, sfondo: ["#f9b4b4", "#f9b4b4"], pellicola: { film: true, esp: 1.3, alone: 0.07, vig: 0.14, sat: 1.3, con: 0.07, grana: 0.01 }, fuoco: { d: D0, f: 0.45 } });
     });
     chiedi(); $(".vaschetta").focus({ preventScroll: true });
   },
