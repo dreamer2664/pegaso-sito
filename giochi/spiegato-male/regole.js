@@ -1,5 +1,5 @@
 /* Le regole di Spiegato male, senza schermo. */
-import { dado, mescola } from "../comune/puri.js?v=319d494f";
+import { dado, mescola } from "../comune/puri.js?v=d761a29d";
 /** Da 100 a 20 punti in venti secondi; sotto non si scende. */
 export const valore = (s) => Math.max(20, Math.round(100 - 4 * Math.max(0, s - 2)));
 /** Tre titoli sbagliati ma credibili: prima quelli dello stesso genere. */

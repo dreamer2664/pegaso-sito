@@ -1,0 +1,15 @@
+{
+"_nota": "Le dieci consegne: nome, posizione in metri dal Liceo (x verso est, z verso sud, da OpenStreetMap), raggio del fascio, altezza del luogo, che cosa si legge. Ogni notizia viene dalle voci di Wikipedia in italiano indicate in «fonte», lette il 24.12.2026.",
+"mete": [
+{ "n": "Cattedrale di Santa Maria Maggiore", "x": -24, "z": -337, "r": 30, "h": 24, "t": "Davanti è romanica, dietro è gotica: la costruirono dal 1126 al Trecento.", "fonte": "Duomo di Barletta" },
+{ "n": "Castello", "x": 174, "z": -412, "r": 48, "h": 17, "t": "Normanno, poi svevo, angioino e aragonese. I quattro bastioni a punta servivano contro i cannoni.", "fonte": "Castello di Barletta" },
+{ "n": "Eraclio, il Colosso", "x": -421, "z": -199, "r": 26, "h": 15, "t": "Bronzo tardoantico alto 4 metri e mezzo. Gambe e braccia le rifece Fabio Alfano nel 1491. In dialetto è Arè.", "fonte": "Colosso di Barletta" },
+{ "n": "Palazzo della Marra", "x": -396, "z": -463, "r": 26, "h": 15, "t": "Barocco leccese, lontano da Lecce. Dal 2007 ospita i quadri di Giuseppe De Nittis.", "fonte": "Palazzo della Marra" },
+{ "n": "Cantina della Sfida", "x": -221, "z": -385, "r": 26, "h": 13, "t": "Si ricorda qui la provocazione che portò alla Disfida del 13 febbraio 1503: tredici italiani contro tredici francesi.", "fonte": "Disfida di Barletta" },
+{ "n": "Porta Marina", "x": -162, "z": -603, "r": 26, "h": 14, "t": "L’unica porta rimasta delle vecchie mura. Fu ricostruita qui nel 1751.", "fonte": "Barletta" },
+{ "n": "Teatro Curci", "x": -596, "z": -243, "r": 28, "h": 14, "t": "Inaugurato nel 1872, porta il nome del compositore Giuseppe Curci.", "fonte": "Teatro Curci" },
+{ "n": "Faro Napoleonico", "x": -28, "z": -1243, "r": 34, "h": 26, "t": "Ricostruito nel 1807 per volere di Giuseppe Bonaparte. È spento dal 1959: stasera fa un’eccezione.", "fonte": "Faro di Barletta" },
+{ "n": "Stadio Puttilli", "x": -231, "z": 622, "r": 60, "h": 14, "t": "Su questa pista Pietro Mennea corse i 200 metri in 19″96, il 17 agosto 1980.", "fonte": "Stadio Cosimo Puttilli" },
+{ "n": "Stazione", "x": -663, "z": 214, "r": 32, "h": 12, "t": "Sulla linea Adriatica. Da qui parte anche il treno per Spinazzola.", "fonte": "Stazione di Barletta" }
+]
+}

@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=319d494f";
-import { mat, molla, griglia, tornio, tubo, unisci, distanza, blocco } from "../comune/lente.js?v=319d494f";
-import { QUANTE, FORME, scegli, profilo, vaso, argilla, forma } from "./regole.js?v=319d494f";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=d761a29d";
+import { mat, molla, griglia, tornio, tubo, unisci, distanza, blocco } from "../comune/lente.js?v=d761a29d";
+import { QUANTE, FORME, scegli, profilo, vaso, argilla, forma } from "./regole.js?v=d761a29d";
 /* Il tornio: ogni domanda tocca una fascia d'argilla, dal piede all'orlo. Alla fine il vaso va in forno e torna dipinto. */
 const N = 72, R = 92, H0 = 23;
 const PELLE = `float hh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); } float nn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hh(i), hh(i + vec2(1, 0)), f.x), mix(hh(i + vec2(0, 1)), hh(i + 1.), f.x), f.y); }

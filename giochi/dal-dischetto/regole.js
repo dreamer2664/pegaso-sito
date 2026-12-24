@@ -1,5 +1,5 @@
 /* I rigori, senza schermo. Angoli: 0 alto a sinistra, 1 alto a destra, 2 basso a sinistra, 3 basso a destra. */
-import { dado, mescola } from "../comune/puri.js?v=319d494f";
+import { dado, mescola } from "../comune/puri.js?v=d761a29d";
 export const RIGORI = 5;
 export const angoli = (d, caso) => mescola([[d[1], true], [d[2], false], [d[3], false], [d[4], false]], caso);
 /** Dove si butta il portiere: sul pallone se sbagli, dalla parte opposta se la risposta è giusta. */

@@ -1,4 +1,4 @@
-import { dado, mescola } from "../comune/puri.js?v=319d494f";
+import { dado, mescola } from "../comune/puri.js?v=d761a29d";
 export const QUANTI = 10, ITALIA = 301340;
 const prendi = (l, n, visti, caso) => { const m = mescola(l, caso); return [...m.filter((i) => !visti.includes(i)), ...m.filter((i) => visti.includes(i))].slice(0, n); };
 /** Cinque facili, tre medi, due difficili. */

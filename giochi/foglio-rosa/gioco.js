@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=319d494f";
-import { mat, molla, griglia, blocco, tornio, unisci, sfera, steso, superficie } from "../comune/lente.js?v=319d494f";
-import { QUANTI, scaletta, risposte, promosso, voto } from "./regole.js?v=319d494f";
+import { html, testo, ricorda } from "../comune/sala.js?v=d761a29d";
+import { mat, molla, griglia, blocco, tornio, unisci, sfera, steso, superficie } from "../comune/lente.js?v=d761a29d";
+import { QUANTI, scaletta, risposte, promosso, voto } from "./regole.js?v=d761a29d";
 /* Una provinciale al tramonto: i cartelli arrivano nei fari, veri fogli di alluminio riflettente. */
 const COLL = `float hr(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); } float nr(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(hr(i), hr(i + vec2(1, 0)), f.x), mix(hr(i + vec2(0, 1)), hr(i + 1.), f.x), f.y); } float fr(vec2 p) { return nr(p) * .5 + nr(p * 2.1) * .27 + nr(p * 4.3) * .15 + nr(p * 9.) * .08; }`;
 /* q = (metri fatti, fari, larghezza utile, 0) : tutto ciò che è a terra scorre */

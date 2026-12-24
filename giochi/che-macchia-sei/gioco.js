@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=319d494f";
-import { mat, molla, blocco, tornio, sfera, griglia, unisci, steso, superficie } from "../comune/lente.js?v=319d494f";
-import { QUANTE, GOCCE, scaletta, esito, spandi } from "./regole.js?v=319d494f";
+import { html, testo, ricorda } from "../comune/sala.js?v=d761a29d";
+import { mat, molla, blocco, tornio, sfera, griglia, unisci, steso, superficie } from "../comune/lente.js?v=d761a29d";
+import { QUANTE, GOCCE, scaletta, esito, spandi } from "./regole.js?v=d761a29d";
 /* Tre gocce d'inchiostro, un foglio che si piega e si riapre: la macchia nasce da dove hai toccato. */
 const LX = 8.4, LZ = 17.6, CHINE = [["#0b0b16", "#b3122a"], ["#101a5c", "#0b0b16"], ["#16110f", "#d06a00"], ["#0d3b3a", "#16110f"], ["#3a0f4f", "#c2185b"], ["#0b0b16", "#1f5fd0"]];
 const FINALI = { farfalla: ["#12206e", "#e2571e"], due: ["#111019", "#8f1d2c"], albero: ["#123a24", "#5a8f1a"], pipistrello: ["#120d1d", "#4a1b6d"], maschera: ["#7a0f2e", "#d59a12"], gatto: ["#17120f", "#c65a12"], razzo: ["#b01c1c", "#ef8a00"], corona: ["#9a6200", "#b3122a"] };

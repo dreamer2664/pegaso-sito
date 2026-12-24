@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=319d494f";
-import { mat, molla, piano, blocco, tornio, tinta, OMBRE } from "../comune/lente.js?v=319d494f";
-import { campo, leggi, dove, punti, scarto, tacche, voto } from "./regole.js?v=319d494f";
+import { html, testo, mescola } from "../comune/sala.js?v=d761a29d";
+import { mat, molla, piano, blocco, tornio, tinta, OMBRE } from "../comune/lente.js?v=d761a29d";
+import { campo, leggi, dove, punti, scarto, tacche, voto } from "./regole.js?v=d761a29d";
 const N = 10, LMAX = 17.5, BOCCA = 4.4, TW = 512, TH = 3584;
 const cifre = (v) => (v >= 10000 ? Math.round(v).toLocaleString("it-IT") : v >= 1000 ? Math.round(v).toLocaleString("it-IT", { useGrouping: "always" }) : String(v).replace(".", ","));
 const corto = (v) => (v >= 1e9 ? `${cifre(v / 1e9)} mrd` : v >= 1e6 ? `${cifre(v / 1e6)} mln` : v >= 1e4 ? `${cifre(v / 1e3)}mila` : cifre(v));

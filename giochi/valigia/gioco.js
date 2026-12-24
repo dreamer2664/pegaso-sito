@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=319d494f";
-import { mat, molla, piano } from "../comune/lente.js?v=319d494f";
-import { scegli as pescaNuove, POSTI, viaggio, entra } from "./regole.js?v=319d494f";
+import { html, testo, ricorda } from "../comune/sala.js?v=d761a29d";
+import { mat, molla, piano } from "../comune/lente.js?v=d761a29d";
+import { scegli as pescaNuove, POSTI, viaggio, entra } from "./regole.js?v=d761a29d";
 /* Misure in centimetri, valigia vista dall'alto. Il coperchio si apre verso il basso e fa da vassoio. */
 /* la fodera: tela a righe dentro i due gusci; mentre il coperchio si chiude torna pelle */
 const FODERA = `void pelle(inout Pelle s) { float l = dot(s.c, vec3(.3, .6, .1)); vec2 d = vec2(33. - abs(vL.x), min(vL.y - .6, 52.4 - vL.y)); float m = smoothstep(0., .7, min(d.x, d.y)) * uQ.x, r = abs(fract(vL.x * .19) - .5); vec3 t = mix(vec3(.10, .42, .40), vec3(.93, .85, .67), step(.445, r)); t = mix(t, vec3(.80, .20, .09), step(abs(r - .40), .012)); float tr = .94 + .06 * sin(vL.x * 24.) * sin(vL.y * 24.); s.c = mix(s.c, t * tr * clamp(.45 + l * 1.5, .5, 1.05), m); s.r = mix(s.r, .92, m); }`;

@@ -1,6 +1,6 @@
-import { html, testo, pesca, ricorda, casoDa } from "../comune/sala.js?v=319d494f";
-import { mat, molla, blocco, griglia, tornio, tinta, sfera, distanza } from "../comune/lente.js?v=319d494f";
-import { turni, compila, correzione, grado } from "./regole.js?v=319d494f";
+import { html, testo, pesca, ricorda, casoDa } from "../comune/sala.js?v=d761a29d";
+import { mat, molla, blocco, griglia, tornio, tinta, sfera, distanza } from "../comune/lente.js?v=d761a29d";
+import { turni, compila, correzione, grado } from "./regole.js?v=d761a29d";
 /* Un banco di legno visto dall'alto. Il passaporto è un libretto vero, aperto in verticale: sopra la foto, sotto i dati. Millimetri. */
 const N = 10, PW = 125, PH = 88, CW = 1024, CH = Math.round((CW * PH * 2) / PW), NOMI = ["Capitale", "Moneta", "Lingua principale"], RY = [0.585, 0.7, 0.815], RH = 0.105;
 const COPERTE = ["#7a1022", "#123a6b", "#0c5a3c", "#1a1f2b", "#7c4a0d", "#4b1f63", "#0d5966", "#8c2f12"];

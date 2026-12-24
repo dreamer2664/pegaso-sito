@@ -49,7 +49,7 @@
    Solo l'ossatura: l'aspetto di ogni gioco sta nel suo tema.css. --inchiostro è il colore dei due tasti in alto. */
 html.in-sala, html.in-sala body { overflow:hidden; } html.in-sala .scia { display:none; }
 .sala[hidden] { display:none; }
-.sala { position:fixed; inset:0; z-index:90; overflow:hidden; background:var(--mondo, #111); color:var(--inchiostro, #fff); font-family:var(--ui); outline:0; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+.sala { position:fixed; inset:0; z-index:90; overflow:hidden; overflow:clip; background:var(--mondo, #111); color:var(--inchiostro, #fff); font-family:var(--ui); outline:0; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
 .sala *, .sala *::before { box-sizing:border-box; } .sala :is(h1,h2,h3,p,ul,ol,dl,dd,figure) { margin:0; padding:0; } .sala button { font:inherit; color:inherit; letter-spacing:0; cursor:pointer; touch-action:manipulation; } .sala button:disabled { cursor:default; }
 .sala :focus-visible { outline:3px solid var(--fuoco, currentColor); outline-offset:3px; }
 .sala-tela { position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .5s; } .sala.pronta .sala-tela { opacity:1; }
