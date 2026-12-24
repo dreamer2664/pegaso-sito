@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=018b69fe";
-import { mat, piano, tornio, molla, tinta } from "../comune/lente.js?v=018b69fe";
-import { mira, valore, nome, punto, prova, resto, libero, ANELLI } from "./regole.js?v=018b69fe";
+import { html, testo, mescola } from "../comune/sala.js?v=b67ec872";
+import { mat, piano, tornio, molla, tinta } from "../comune/lente.js?v=b67ec872";
+import { mira, valore, nome, punto, prova, resto, libero, ANELLI } from "./regole.js?v=b67ec872";
 const PALETTA = ["#c8102e", "#f2c230", "#e9e4d4"];
 export default {
   stanza: { t: 1.1, buio: 0.6 }, tieni: true,
@@ -27,10 +27,10 @@ export default {
       $(".domanda").textContent = d.d; $(".risposte").replaceChildren(...r.map((x, i) => { const q = html(`<button type="button"><span>${testo(x)}</span></button>`); q.addEventListener("click", () => rispondi(q, x === d.r[0], d.r[0])); q.dataset.n = i + 1; return q; })); $(".mirino").hidden = true; $(".quesito").hidden = false; ui.classList.add("chiede"); zo.a = 1; durata = scade = p.s; secondo = 9; k.di(d.d); $(".risposte").firstChild.focus({ preventScroll: true }); $(".quesito").dataset.giusta = d.r[0];
     };
     const rispondi = async (b, ok, giusta) => {
-      if (stato !== "quesito") return; stato = "volo"; [...$(".risposte").children].forEach((x) => { x.disabled = true; if (x.textContent === giusta) x.classList.add("giusta"); }); if (b && !ok) b.classList.add("errata"); if (ok) giuste++;
+      if (stato !== "quesito") return; stato = "volo"; k.annota(ok, $(".domanda").textContent, giusta); [...$(".risposte").children].forEach((x) => { x.disabled = true; if (x.textContent === giusta) x.classList.add("giusta"); }); if (b && !ok) b.classList.add("errata"); if (ok) giuste++;
       const [x, y] = punto(t), s = (n) => (Math.random() - 0.5) * n, va = ok ? [x + s(0.25), y + s(0.25)] : [...mescola([[23.5, -6], [-24, 4], [19, 17]])[0]]; k.suona("lancio"); volo = { t: 0, da: [2, -13, 95], a: [...va, ok ? 2.6 : 0], ok, rz: s(1.5), rx: s(0.12) - 0.06, ry: s(0.14) }; await k.aspetta(k.calmo ? 60 : 330);
       const v = valore(t); if (ok) { k.suona("pianta"); k.vibra(18); scossa = 1; piantate.push(volo); if (piantate.length > 9) piantate.shift(); volo = null; resta = resto(resta, v); presi.add(chiave(t)); if (!libero(presi, resta)) { presi.clear(); piantate.splice(0, piantate.length - 1); } k.suona("si"); scrivi(v); } else { k.suona("rimbalza"); k.vibra([12, 60, 20]); volo.cade = 0; scrivi(0); }
-      k.di(ok ? `Giusto. Restano ${resta}` : `Sbagliato: era ${giusta}. Restano ${resta}`); await k.aspetta(ok ? 900 : 1900); if (resta === 0) return fine(); stato = "mira"; zo.a = 0; $(".mirino").hidden = false; $(".quesito").hidden = true; ui.classList.remove("chiede"); t = libero(presi, resta, ANELLI[t.a].m) || t; mostra(); k.tensione(1 - resta / 301);
+      k.di(ok ? `Giusto. Restano ${resta}` : `Sbagliato: era ${giusta}. Restano ${resta}`); await k.aspetta(ok ? 900 : 1900); if (resta === 0) return fine(); stato = "mira"; zo.a = 0; $(".mirino").hidden = false; $(".quesito").hidden = true; ui.classList.remove("chiede"); t = libero(presi, resta, ANELLI[t.a].m) || t; mostra(); $(".tocca").focus({ preventScroll: true }); k.tensione(1 - resta / 301);
     };
     const scrivi = (v) => { $(".punti").textContent = resta; const p = html(`<span>${v ? "−" + v : "fuori"}</span>`); $(".fatti").append(p); while ($(".fatti").children.length > 6) $(".fatti").firstChild.remove(); k.suona("gesso"); };
     const fine = () => {

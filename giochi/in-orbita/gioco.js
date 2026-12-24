@@ -1,6 +1,6 @@
-import { html, testo, pescaGruppi, mescola, ricorda, numero } from "../comune/sala.js?v=018b69fe";
-import { mat, molla, sfera, griglia, tubo } from "../comune/lente.js?v=018b69fe";
-import { MONDI, ORDINE, dove, punti, giudizio } from "./regole.js?v=018b69fe";
+import { html, testo, pescaGruppi, mescola, ricorda, numero } from "../comune/sala.js?v=b67ec872";
+import { mat, molla, sfera, griglia, tubo } from "../comune/lente.js?v=b67ec872";
+import { MONDI, ORDINE, dove, punti, giudizio } from "./regole.js?v=b67ec872";
 /* Dieci mondi veri, fotografati dalle sonde. La luce viene dal Sole, che sta in (0, 0, 0): la calcola ogni superficie da sé. */
 const N = 10, TAU = Math.PI * 2;
 const ROCCIA = (bordo, extra = "") => `void pelle(inout Pelle s) { s.n = normalize(vN); vec3 L = normalize(-vP), V = normalize(uOcchio - vP); float nl = dot(s.n, L), g = smoothstep(-.12, 1., nl); ${extra} vec3 a = vec3(${bordo}); float r = pow(1. - clamp(dot(s.n, V), 0., 1.), 3.2); s.em = s.c * (g * 1.75 + .028) + a * r * (.12 + 1.5 * smoothstep(-.3, .7, nl)); s.em *= uQ.x; s.c = vec3(0.); s.r = 1.; s.k = 0.; }`;
@@ -25,8 +25,8 @@ export default {
     const domanda = () => { const d = A[giro[i]]; stato = "cerca"; errori = 0; esclusi.clear(); ORDINE.forEach((n) => (luce[n].a = 1)); ui.dataset.stato = "cerca"; $(".conto-o").textContent = `Indizio ${i + 1} di ${N}. Punti ${tot}`; $(".testo-o").textContent = d[0]; $(".nota-o").textContent = ""; $(".scegli-o").textContent = "Atterra qui"; scelto = 0; vai(null); k.di(d[0]); k.tensione(i / N); };
     const premi = () => {
       if (stato === "detto") { k.suona("segnale"); return ++i < N ? domanda() : fine(); } if (stato !== "cerca" || !scelto || esclusi.has(scelto)) return; const d = A[giro[i]];
-      if (scelto === d[1]) { const p = punti(errori); tot += p; stato = "detto"; ui.dataset.stato = "si"; $(".nota-o").textContent = `${MONDI[d[1]][0]}, più ${p}. ${d[2]}`; k.suona("arrivo"); k.vibra(14); }
-      else { errori++; esclusi.add(scelto); luce[scelto].a = 0.16; k.suona("vuoto"); k.vibra([20, 40, 20]); if (errori >= 3) { stato = "detto"; ui.dataset.stato = "no"; const v = d[1]; vai(v); $(".nota-o").textContent = `Era ${MONDI[v][0]}. ${d[2]}`; } else { $(".nota-o").textContent = `${scelto === "sole" ? "Il Sole no" : scelto === "terra" || scelto === "luna" ? `La ${MONDI[scelto][0]} no` : `${MONDI[scelto][0]} no`}. ${errori === 1 ? "Ancora due tentativi." : "Ultimo tentativo."}`; vai(null); } }
+      if (scelto === d[1]) { const p = punti(errori); tot += p; k.annota(!errori, d[0], MONDI[d[1]][0], d[2]); stato = "detto"; ui.dataset.stato = "si"; $(".nota-o").textContent = `${MONDI[d[1]][0]}, più ${p}. ${d[2]}`; k.suona("arrivo"); k.vibra(14); }
+      else { errori++; esclusi.add(scelto); luce[scelto].a = 0.16; k.suona("vuoto"); k.vibra([20, 40, 20]); if (errori >= 3) { stato = "detto"; ui.dataset.stato = "no"; const v = d[1]; k.annota(false, d[0], MONDI[v][0], d[2]); vai(v); $(".nota-o").textContent = `Era ${MONDI[v][0]}. ${d[2]}`; } else { $(".nota-o").textContent = `${scelto === "sole" ? "Il Sole no" : scelto === "terra" || scelto === "luna" ? `La ${MONDI[scelto][0]} no` : `${MONDI[scelto][0]} no`}. ${errori === 1 ? "Ancora due tentativi." : "Ultimo tentativo."}`; vai(null); } }
       $(".scegli-o").disabled = stato !== "detto"; $(".scegli-o").textContent = stato !== "detto" ? "Atterra qui" : i + 1 < N ? "Riparti" : "Rientra"; $(".conto-o").textContent = `Indizio ${i + 1} di ${N}. Punti ${tot}`;
     };
     const fine = () => { stato = "cerca"; vai(null); stato = "fine"; const [a, b] = giudizio(tot), pr = k.primato("migliore", tot); ui.remove(); const f = html(`<div class="rientro"><p class="tot-o">${tot}<small> punti su 100</small></p><h2 tabindex="-1">${testo(a)}</h2><p>${testo(b)}</p><p>${pr.nuovo ? "È la tua missione migliore." : `La tua migliore: ${pr.migliore}.`}</p></div>`); f.append(k.azioni({ ancora: "Nuova missione", condividi: `In orbita, sul Pegaso: ${tot} punti su 100. ${a}.` })); k.campo.append(f); f.querySelector("h2").focus({ preventScroll: true }); k.suona(tot > 50 ? "vinto" : "perso"); };

@@ -13,3 +13,4 @@
 [data-gioco="che-pianta-sei"] .mosse { display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; margin-top:1rem; } [data-gioco="che-pianta-sei"] .mosse button { min-height:50px; padding:.2rem 1.25rem 0; border:0; border-radius:25px 25px 25px 4px; background:#fffef4; color:#17331f; font:700 1.12rem/1 Insegna; box-shadow:0 3px 0 #9bb08c; } [data-gioco="che-pianta-sei"] .mosse .primo { background:#0d5c2c; color:#fff; box-shadow:0 3px 0 #06331a; }
 @media (min-aspect-ratio:9/10) { [data-gioco="che-pianta-sei"] .etichette { top:50%; bottom:auto; translate:0 -40%; gap:1rem; } }
 html.scuro .sala[data-gioco="che-pianta-sei"] { --inchiostro:#f0f7e6; }
+.sala[data-gioco="che-pianta-sei"] > div > button { background:rgba(255,255,255,.88); border-radius:50%; }

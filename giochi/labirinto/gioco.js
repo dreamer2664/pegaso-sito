@@ -1,6 +1,6 @@
-import { html, testo, pesca, ricorda } from "../comune/sala.js?v=018b69fe";
-import { mat, molla, griglia, piano, tornio, tubo, blocco, unisci } from "../comune/lente.js?v=018b69fe";
-import { BIVI, VITE, porte, passi, finale } from "./regole.js?v=018b69fe";
+import { html, testo, pesca, ricorda } from "../comune/sala.js?v=b67ec872";
+import { mat, molla, griglia, piano, tornio, tubo, blocco, unisci } from "../comune/lente.js?v=b67ec872";
+import { BIVI, VITE, porte, passi, finale } from "./regole.js?v=b67ec872";
 /* Una stanza di pietra con tre corridoi a volta. La luce è quella delle fiaccole, calcolata una per una. Centimetri. */
 const X = [-215, 0, 215], RA = 66, HA = 172, FIAC = [[-322, 218, 26], [-107.5, 218, 26], [107.5, 218, 26], [322, 218, 26]];
 const FUOCO = `vec3 fuoco(vec3 p, vec3 n) { vec3 t = vec3(0.); ${FIAC.map(([x, y, z], i) => `{ vec3 l = vec3(${x.toFixed(1)}, ${(y + 24).toFixed(1)}, ${(z + 14).toFixed(1)}) - p; float d = length(l), f = .84 + .1 * sin(uT * ${(9 + i * 2.3).toFixed(1)} + ${i}.) + .07 * sin(uT * ${(23 - i * 3).toFixed(1)}); t += vec3(1., .46, .15) * f * (max(dot(n, l / d), 0.) + .1) * 14000. / (d * d + 2600.); }`).join(" ")} { vec3 l = uOcchio + vec3(26., -10., -30.) - p; float d = length(l); t += vec3(1., .5, .2) * (max(dot(n, l / d), 0.) + .06) * uQ.y * 13000. / (d * d + 9000.); } return t; }`;
@@ -19,7 +19,7 @@ const MOSTRO = `${FUOCO} ${RUMORE} void pelle(inout Pelle s) {
   else if (m < 2.5) { float f = vU.y; c = mix(vec3(.012, .007, .005), vec3(.075, .036, .018), f * .8 + .3 * fract(sin(floor(vL.x * 1.7) * 91.7) * 437.)); ao = .25 + .75 * vU.x; luc = .4; asp = 12.; }
   else if (m < 3.5) { float a = tre(vL * vec3(.9, .35, .9)); c = mix(vec3(.05, .02, .01), vec3(.13, .055, .024), a); c *= 1. - .6 * step(.955, fract(vU.y * 9.)); ao = vU.x; luc = .6; asp = 30.; }
   else { float a = tre(vL * .7); c = mix(vec3(.34, .17, .05), vec3(.10, .055, .025), smoothstep(.45, .9, a) * .35); F = vec3(.8, .45, .16); luc = 1.; asp = 60.; ao = max(.3, vU.x); }
-  vec3 l = fuoco(vP, N); l = l * vec3(.8, .95, 1.25); float chiave = dot(N, normalize(vec3(.62, .5, .62))); l *= mix(.16, 1.5, smoothstep(-.25, .95, chiave)); vec3 L = normalize(uOcchio + vec3(26., -10., -30.) - vP), H = normalize(L + V); float sp = pow(max(dot(N, H), 0.), asp) * (asp + 8.) * .04 * luc;
+  vec3 l = fuoco(vP, N); l = l * vec3(.8, .95, 1.25); float chiave = dot(N, normalize(vec3(.62, .5, .62))); l *= mix(.3, 1.65, smoothstep(-.3, .9, chiave)) * (m < .5 ? 1.45 : 1.); vec3 L = normalize(uOcchio + vec3(26., -10., -30.) - vP), H = normalize(L + V); float sp = pow(max(dot(N, H), 0.), asp) * (asp + 8.) * .04 * luc;
   float bordo = pow(1. - clamp(dot(N, V), 0., 1.), 3.2) * smoothstep(.15, .9, abs(N.x) + N.y * .4);
   s.em += (c * l * 1.55 + F * l * sp * 1.6 + mix(vec3(.10, .16, .26), vec3(1., .34, .08), step(0., N.x)) * bordo * (m > 1.5 && m < 2.5 ? .05 : .34)) * ao * uQ.x; s.c = vec3(0.); s.r = 1.; s.k = 0.; }`;
 const FIATO = `${RUMORE} void pelle(inout Pelle s) { vec2 q = vU * 2. - 1.; float r = length(q), n = tre(vec3(q * 2.2, uT * .9 + uQ.w)) * .7 + tre(vec3(q * 5., uT * 1.4)) * .3; float a = smoothstep(1., .1, r) * smoothstep(.2, .95, n) * (1. - .4 * r) * uQ.y; s.em = vec3(.75, .5, .34) * a * .13 * uQ.x; s.a = a * .07; s.c = vec3(0.); s.r = 1.; }`;
@@ -40,7 +40,7 @@ export default {
     const apri = () => { const d = A[giro[i]]; D = porte(d); stato = "scegli"; ui.dataset.stato = "scegli"; $(".bivio-n").textContent = `Bivio ${i + 1} di ${BIVI}. Il Minotauro è ${passi(errori)}.`; $(".enigma").textContent = d[0]; $(".voce-l").textContent = ""; $(".oltre").hidden = true; B.forEach((b, q) => { b.disabled = false; b.className = "varco"; b.querySelector(".che").textContent = D[q].r; }); posX = posZ = yaw = 0; mostro = 0; filo = null; k.di(d[0]); k.tensione(Math.min(1, errori * 0.28 + i * 0.03)); B[1].focus({ preventScroll: true }); };
     const cammina = async (q, fino, ms) => { ultimoP = 0; await k.anima(ms, (e) => { posZ = -fino * e; posX = X[q] * Math.min(1, e * 1.9) ** 1.2; yaw = -Math.atan2(X[q] - posX, 420) * 0.9; passo = e * (fino / 78); if (Math.floor(passo) > ultimoP) { ultimoP = Math.floor(passo); k.suona("passo", { n: ultimoP }); } }, (x) => x < 0.5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2); };
     const entra = async (q) => {
-      if (stato !== "scegli") return; stato = "cammina"; ui.dataset.stato = "cammina"; const d = A[giro[i]], ok = D[q].ok; B.forEach((b, n) => { b.disabled = true; b.classList.add(D[n].ok && ok ? "retto" : n === q ? "storto" : "spento"); });
+      if (stato !== "scegli") return; stato = "cammina"; ui.dataset.stato = "cammina"; const d = A[giro[i]], ok = D[q].ok; k.annota(ok, d[0], d[1], d[4]); B.forEach((b, n) => { b.disabled = true; b.classList.add(D[n].ok && ok ? "retto" : n === q ? "storto" : "spento"); });
       if (ok) { giusti++; filo = P.fili[q] || (P.fili[q] = P.filo(X[q])); k.suona("giusto"); $(".voce-l").textContent = d[4]; await cammina(q, 760, 2100); }
       else { errori++; await cammina(q, 480, 1500); k.suona("mostro"); k.vibra([60, 40, 120]); trema.u = 60; k.anima(650, (e) => (mostro = e)); await k.aspetta(k.calmo ? 900 : 1150); $(".voce-l").textContent = `Era «${d[1]}». ${d[4]}`; B.forEach((b, n) => D[n].ok && (b.className = "varco retto")); }
       stato = "detto"; ui.dataset.stato = "detto"; const o = $(".oltre"); o.hidden = false; o.textContent = errori >= VITE ? "Scappa" : i + 1 < BIVI ? (ok ? "Prossimo bivio" : "Torna indietro") : "Verso la luce"; o.focus({ preventScroll: true });

@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=018b69fe";
-import { mat, molla, tinta, piano, OMBRE } from "../comune/lente.js?v=018b69fe";
-import { scegli as pescaNuove, fila, classifica } from "./regole.js?v=018b69fe"; import { lettera } from "./lettere.js?v=018b69fe";
+import { html, testo, ricorda } from "../comune/sala.js?v=b67ec872";
+import { mat, molla, tinta, piano, OMBRE } from "../comune/lente.js?v=b67ec872";
+import { scegli as pescaNuove, fila, classifica } from "./regole.js?v=b67ec872"; import { lettera } from "./lettere.js?v=b67ec872";
 /* Sei caratteri, sei materiali, sei pareti. */
 const C = {
   bodoni: { file: "bodoni.woff2", muro: "#0c4a34", su: "#ffffff", corpo: 1, stile: { forma: "scalpello", raggio: 0.13, spesso: 0.09 }, mat: { c: tinta("#e2b04e"), r: 0.2, k: 1 } },
@@ -26,7 +26,7 @@ export default {
     const L2 = [0, 1].map(() => ({ m: null, s: molla(0, 90, 13), x: molla(0, 13, 7), y: molla(0, 13, 7), r: molla(0, 45, 11), n: null }));
     const ui = html(`<div class="ring"><h2 class="tema-d" tabindex="-1"></h2><button type="button" class="meta-a"><span></span></button><button type="button" class="meta-b"><span></span></button></div>`), tema = ui.querySelector(".tema-d"), B = [...ui.querySelectorAll("button")]; k.campo.append(ui); let sopra = -1;
     const largo = () => k.sala.clientWidth > k.sala.clientHeight * 1.05;
-    const mostra = () => { const d = D[ordine[i]]; tema.innerHTML = `${testo(d.d)} <span>${i + 1} di ${D.length}</span>`; ui.dataset.n = i + 1; col = d.v.map((n) => C[n].muro); d.v.forEach((n, j) => { const b = B[j], c = C[n]; b.querySelector("span").textContent = d.r[j]; b.style.cssText = `color:${c.su};--corpo:${c.corpo};font-family:"Lettera-${n}"`; b.classList.remove("vinta", "persa"); const q = L2[j]; q.m = forma(d.s, n); q.n = n; q.s.ferma(k.calmo ? 1 : 0.01); q.s.a = 1; q.r.ferma(k.calmo ? 0 : j ? 1.6 : -1.6); q.r.a = 0; }); conf.ferma(0.5); conf.a = 0.5; fermo = false; k.suona("duello"); k.di(`Duello ${i + 1} di ${D.length}. ${d.d} ${d.r[0]}, oppure ${d.r[1]}?`); if (D[ordine[i + 1]]) k.dopo(260, () => { const e = D[ordine[i + 1]]; e.v.forEach((n) => forma(e.s, n)); }); };
+    const mostra = () => { const d = D[ordine[i]]; tema.innerHTML = `${testo(d.d)} <span>${i + 1} di ${D.length}</span>`; ui.dataset.n = i + 1; col = d.v.map((n) => C[n].muro); d.v.forEach((n, j) => { const b = B[j], c = C[n]; b.querySelector("span").textContent = d.r[j]; b.style.cssText = `color:${c.su};--corpo:${c.corpo};font-family:"Lettera-${n}"`; b.classList.remove("vinta", "persa"); const q = L2[j]; q.m = forma(d.s, n); q.n = n; q.s.ferma(k.calmo ? 1 : 0.01); q.s.a = 1; q.r.ferma(k.calmo ? 0 : j ? 1.6 : -1.6); q.r.a = 0; }); conf.ferma(0.5); conf.a = 0.5; fermo = false; k.vibra(9); k.suona("duello"); k.di(`Duello ${i + 1} di ${D.length}. ${d.d} ${d.r[0]}, oppure ${d.r[1]}?`); if (D[ordine[i + 1]]) k.dopo(260, () => { const e = D[ordine[i + 1]]; e.v.forEach((n) => forma(e.s, n)); }); };
     const scegli = async (j) => { if (fermo) return; fermo = true; const d = D[ordine[i]]; esiti.push([d.v[j], d.v[1 - j]]); k.suona(d.v[j]); k.vibra?.(12); conf.a = j ? 0 : 1; if (k.calmo) conf.ferma(j ? 0 : 1); L2[1 - j].s.a = 0; L2[j].s.a = 1.35; if (!k.calmo) L2[j].r.a = Math.PI * 2 * (j ? 1 : -1); B[j].classList.add("vinta"); B[1 - j].classList.add("persa"); await k.aspetta(820); if (++i < D.length) mostra(); else fine(); };
     B.forEach((b, j) => { b.addEventListener("click", () => scegli(j)); b.addEventListener("pointerenter", () => { sopra = j; }); b.addEventListener("pointerleave", () => { if (sopra === j) sopra = -1; }); b.addEventListener("focus", () => { if (b.matches(":focus-visible")) sopra = j; }); });
     k.su(k.sala, "pointermove", (e) => { punta[0] = e.clientX / innerWidth - 0.5; punta[1] = e.clientY / innerHeight - 0.5; }); k.su(document, "keydown", (e) => { if (finale) return; const j = { ArrowLeft: 0, ArrowUp: 0, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (j !== undefined) { e.preventDefault(); B[j].focus(); } });
@@ -37,7 +37,7 @@ export default {
       L2.forEach((q, j) => { if (!q.m || !posto[j]) return; const [px, py, al] = posto[j], [x, y] = inM(px, py), s = Math.max(0.001, q.s.passo(dt) * (sopra === j && !fermo ? 1.1 : 1)) * al * AL, a = q.r.passo(dt), c = C[q.n], v = finale ? 0 : j ? 0.42 : -0.42; if (s < 0.01) return;
         lista.push({ maglia: q.m.g, mat: c.mat, M: mat.per(mat.va(x, y, c.stile.spesso * s + (Math.abs(Math.sin(a / 2)) * 0.9 + 0.25) * s * 0.5), mat.ry(v + a + gx + punta[0] * 0.5 + Math.sin(T * 0.9 + j * 2) * 0.09), mat.rx(0.1 + gy + punta[1] * 0.35 + Math.sin(T * 0.7 + j) * 0.05), mat.rz(finale ? 0 : j ? -0.06 : 0.06), mat.sc(s, s, s)) }); });
       lista.push({ maglia: p0.muro, mat: OMBRE, M: mat.va(0, 0, 0) });
-      L.disegna(lista, { t: T, cam: { da: [0, 0, Z], a: [0, 0, 0], fov: FOV, fisso: true, vicino: 2, lontano: 14, minimo: 0.1 }, centro: [0, 0, 0.3], taglia: 2.7, luce: { forza: 2.6, amb: 1.25, sole: [-0.5, 0.62, 1], larga: 0.09, ao: 0, ombra: 0.5 }, sfondo: col, fondoGL: PARETE, q: [cf, g ? 1 : 0, 0, 0], pellicola: { film: 0, vig: 0, con: 0, sat: 1, grana: 0, alone: 0 } }); });
+      L.disegna(lista, { t: T, cam: { da: [0, 0, Z], a: [0, 0, 0], fov: FOV, fisso: true, vicino: 2, lontano: 14, minimo: 0.1 }, centro: [0, 0, 0.3], taglia: g ? 3.7 : 2.7, luce: { forza: 2.6, amb: 1.25, sole: [-0.5, 0.62, 1], larga: 0.09, ao: 0, ombra: 0.5 }, sfondo: col, fondoGL: PARETE, q: [cf, g ? 1 : 0, 0, 0], pellicola: { film: 0, vig: 0, con: 0, sat: 1, grana: 0, alone: 0 } }); });
     mostra();
   },
 };

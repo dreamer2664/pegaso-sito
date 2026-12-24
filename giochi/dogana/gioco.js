@@ -1,6 +1,6 @@
-import { html, testo, pesca, ricorda, casoDa } from "../comune/sala.js?v=018b69fe";
-import { mat, molla, blocco, griglia, tornio, tinta, sfera, distanza } from "../comune/lente.js?v=018b69fe";
-import { turni, compila, correzione, grado } from "./regole.js?v=018b69fe";
+import { html, testo, pesca, ricorda, casoDa } from "../comune/sala.js?v=b67ec872";
+import { mat, molla, blocco, griglia, tornio, tinta, sfera, distanza } from "../comune/lente.js?v=b67ec872";
+import { turni, compila, correzione, grado } from "./regole.js?v=b67ec872";
 /* Un banco di legno visto dall'alto. Il passaporto è un libretto vero, aperto in verticale: sopra la foto, sotto i dati. Millimetri. */
 const N = 10, PW = 125, PH = 88, CW = 1024, CH = Math.round((CW * PH * 2) / PW), NOMI = ["Capitale", "Moneta", "Lingua principale"], RY = [0.585, 0.7, 0.815], RH = 0.105;
 const COPERTE = ["#7a1022", "#123a6b", "#0c5a3c", "#1a1f2b", "#7c4a0d", "#4b1f63", "#0d5966", "#8c2f12"];
@@ -13,6 +13,7 @@ export default {
   suoni: { arriva: (S) => { S.colpo("carta", { vol: 0.35, vel: 0.8 }); S.colpo("cassa", { f: 210, vol: 0.2, dopo: 0.22 }); }, timbro: (S) => { S.colpo("cassa", { f: 120, vol: 0.9 }); S.colpo("legno", { f: 260, vol: 0.5 }); S.colpo("carta", { vol: 0.14, dopo: 0.02, vel: 1.4 }); }, penna: (S) => S.soffio(0.42, { vol: 0.1, taglio: 3200, a: 1700, tipo: "bandpass", q: 1.6 }), riga: (S) => S.colpo("carta", { vol: 0.14, vel: 1.5 }), bene: (S) => S.fila("campana", [79, 84], 0.09, { vol: 0.13, eco: 0.4 }), male: (S) => { S.nota(233, 0.16, { tipo: "square", vol: 0.09, taglio: 1400 }); S.nota(196, 0.3, { tipo: "square", vol: 0.09, taglio: 1200, dopo: 0.17 }); } },
   record: (l) => (l("migliore") === null ? [] : [["Controlli giusti, al meglio", `${l("migliore")} su ${N}`]]),
   async avvia(k) {
+    k.conCopertina = true;
     const L = k.L || (await k.lente({ luce: "mono" })); if (!L.pronto) {
       await document.fonts.load("20px Insegna", "Aà"); const F = (n) => L.foto(k.file(n + ".webp"), { rip: true }), foto = new Image(), [ld, ls, lb, pd, ps, pb] = await Promise.all([...["legno-d", "legno-s", "legno-b", "pelle-d", "pelle-s", "pelle-b"].map(F), ((foto.src = k.file("nuche.webp")), foto.decode())]), M = (g) => L.maglia(g);
       const foglio = griglia(20, 48, (u, t) => { const z = (t - 0.5) * PH * 2, a = Math.min(1, Math.abs(z) / PH); return [(u - 0.5) * PW, 3 + 3.2 * Math.sin(Math.min(1, a * 1.15) * Math.PI) ** 0.8 * (1 - a * 0.5) + (1 - Math.min(1, a * 14)) * -2, z]; });
@@ -38,7 +39,7 @@ export default {
     let colore = "#7a1022";
     const arriva = async () => { const p = A[giro[i]]; segno = null; righe = compila(p, T[i], A); colore = stampa(); stato = "arriva"; ui.dataset.stato = "arriva"; $(".verbale").textContent = ""; $(".coda").textContent = `Passaporto ${i + 1} di ${N}`; $(".chiama").hidden = true; $(".timbra").hidden = false; R.forEach((b, r) => { b.setAttribute("aria-label", `${NOMI[r]}: ${righe[r]}. Segna come falsa`); b.disabled = false; b.className = "riga-d"; }); $(".sr").textContent = `${p[0]}. Capitale ${righe[0]}, moneta ${righe[1]}, lingua ${righe[2]}.`; k.tensione(i / N); k.suona("arriva"); ruota.v = 0.5; ruota.a = 0; await k.anima(620, (e) => (off = 1 - e)); if (stato !== "arriva") return; stato = "guarda"; ui.dataset.stato = "guarda"; (i ? $(".timbra") : R[0]).focus({ preventScroll: true }); };
     const decidi = async (r) => {
-      if (stato !== "guarda") return; stato = "decide"; ui.dataset.stato = "decide"; const p = A[giro[i]], ok = r === T[i]; giusti += ok; R.forEach((b) => (b.disabled = true)); const vera = { 0: p[1], 1: p[3], 2: p[4][0] };
+      if (stato !== "guarda") return; stato = "decide"; ui.dataset.stato = "decide"; const p = A[giro[i]], ok = r === T[i]; giusti += ok; R.forEach((b) => (b.disabled = true)); const vera = { 0: p[1], 1: p[3], 2: p[4][0] }; k.annota(ok, p[0], T[i] < 0 ? "Tutto in regola" : `${NOMI[T[i]]}: ${vera[T[i]]}`, T[i] < 0 ? `${p[1]}, ${p[3]}, ${p[4].join(" e ")}.` : `Sul passaporto c’era scritto «${righe[T[i]]}».`);
       if (r < 0) { await k.anima(300, (e) => (timbro = e * 0.5)); await k.anima(130, (e) => (timbro = 0.5 + e * 0.5), (x) => x * x); segno = { timbro: true, ok }; botta.u = 60; k.suona("timbro"); k.vibra(30); stampa(); await k.aspetta(k.calmo ? 0 : 120); k.anima(420, (e) => (timbro = 1 - e)); }
       else { k.suona("penna"); segno = { riga: r, e: 0 }; await k.anima(420, (e) => { segno.e = e; stampa(); }, (x) => x); }
       if (T[i] >= 0) { segno.vera = T[i]; segno.testo = vera[T[i]]; stampa(); } await k.aspetta(180); k.suona(ok ? "bene" : "male"); if (!ok) k.vibra([20, 40, 20]);

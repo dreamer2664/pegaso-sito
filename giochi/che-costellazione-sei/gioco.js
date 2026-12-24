@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=018b69fe";
-import { sfera, griglia } from "../comune/lente.js?v=018b69fe";
-import { QUANTE, scegli, esito } from "./regole.js?v=018b69fe";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=b67ec872";
+import { sfera, griglia } from "../comune/lente.js?v=b67ec872";
+import { QUANTE, scegli, esito } from "./regole.js?v=b67ec872";
 /* Il cielo vero: 2.557 stelle al loro posto, con il loro colore. Le risposte sono stelle; chi gioca disegna una linea da una all'altra. */
 const G = Math.PI / 180, dir = (a, d) => [Math.cos(d * G) * Math.cos(a * G), Math.sin(d * G), -Math.cos(d * G) * Math.sin(a * G)], sca = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], vet = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], nor = (a) => { const n = Math.hypot(...a) || 1; return a.map((x) => x / n); };
 /** Dove finisce una direzione sullo schermo, guardando verso c. */
@@ -43,7 +43,7 @@ export default {
       if (!calmo) { if (!met && Math.random() < dt / 7) met = { t: 0, a: Math.random() * 6.28, x: (Math.random() - 0.5) * 0.5, y: Math.random() * 0.3 }; if (met) { met.t += dt * 1.3; const r = nor(vet(c, [0, 1, 0])), u = vet(r, c), p0 = c.map((x, j) => x * 340 + r[j] * (met.x * 300 + Math.cos(met.a) * met.t * 150) + u[j] * (met.y * 300 + Math.sin(met.a) * met.t * 150)), ca = -Math.cos(met.a), sa = -Math.sin(met.a), X = r.map((x, j) => x * ca + u[j] * sa), Y = r.map((x, j) => -x * sa + u[j] * ca); l.push({ maglia: P.meteora, mat: { tipo: 2, q: [Math.sin(Math.PI * Math.min(1, met.t)), 0, 0, 0], pelle: "void pelle(inout Pelle s) { float y = abs(vU.y - .5) * 2.; s.em = vec3(.8, .9, 1.) * pow(1. - vU.x, 2.5) * exp(-y * y * 9.) * 2.2 * uQ.x; s.a = -1.; }" }, M: [...X, 0, ...Y, 0, -c[0], -c[1], -c[2], 0, ...p0, 1] }); if (met.t > 1) met = null; } }
       const giu = fase && fovF ? (v ? 0.42 : 0) : 0, lat = fase && !v ? -0.24 : 0;
       L.disegna(l, { t, senzaOmbre: true, cam: { da: O, a: O.map((x, j) => x + c[j] * 100), sposta: [lat * (e >= 1 ? 1 : e), -giu * (e >= 1 ? 1 : e)], fov: fov + salto * 9, vicino: 4, lontano: 1600, fisso: true }, luce: { forza: 0, amb: 0, sole: [0, 1, 0] }, sfondo: ["#02030a", "#02030a"], pellicola: { film: true, esp: 1.15, alone: 0.22, vig: 0.3, sat: 1.1, con: 0.03, grana: 0.02 } });
-      const metti = (b, d) => { const [x, y, on] = L.proietta(d.map((z) => z * 370)); b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-22px)`; b.style.visibility = on && x > -40 && x < w + 40 ? "" : "hidden"; }; bottoni.forEach((b, n) => metti(b, opzioni[n].v)); nomi.forEach((b) => metti(b, b.d));
+      const metti = (b, d) => { const [x, y, on] = L.proietta(d.map((z) => z * 370)); b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-22px)`; b.style.visibility = on && x > -40 && x < w + 40 ? "" : "hidden"; }; bottoni.forEach((b, n) => metti(b, opzioni[n].v)); const messi = []; nomi.forEach((b) => { metti(b, b.d); if (b.style.visibility) return; const p = L.proietta(b.d.map((z) => z * 370)), x = k.limita(p[0], 46, w - 46); let y = p[1]; if (messi.some((q) => Math.abs(q[0] - x) < 72 && Math.abs(q[1] - y) < 20)) y -= 40; messi.push([x, y]); b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-22px)`; }); /* i nomi non escono dallo schermo e non si coprono */
     });
     await chiedi();
   },

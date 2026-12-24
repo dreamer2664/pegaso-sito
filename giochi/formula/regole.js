@@ -1,5 +1,5 @@
 /* Una formula è un elenco di quantità. Senza schermo. */
-import { pescaPari } from "../comune/puri.js?v=018b69fe";
+import { pescaPari } from "../comune/puri.js?v=b67ec872";
 /** Sei domande in cui ogni essenza compare tre volte. */
 export const scegli = (domande, visti, caso) => pescaPari(domande, (d) => d.slice(1).map((b) => b[1]), 6, visti, caso);
 /** versi: [[essenza, quantità], …]. Torna le percentuali intere, dalla più alta, con somma 100. */

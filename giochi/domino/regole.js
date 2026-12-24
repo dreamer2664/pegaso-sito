@@ -1,5 +1,5 @@
 /* Il domino, senza schermo. Una coppia: [richiamo, risposta, tipo, …fonte] */
-import { mescola } from "../comune/puri.js?v=018b69fe";
+import { mescola } from "../comune/puri.js?v=b67ec872";
 export const TESSERE = 12;
 /** Tre risposte sbagliate dello stesso tipo, più quella giusta, in ordine sparso. */
 export const mano = (p, tutte, caso = Math.random) => mescola([p[1], ...mescola([...new Set(tutte.filter((x) => x[2] === p[2] && x[1] !== p[1]).map((x) => x[1]))], caso).slice(0, 3)], caso);

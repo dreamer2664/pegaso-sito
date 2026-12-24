@@ -1,6 +1,6 @@
-import { html, testo, ricorda, casoDa } from "../comune/sala.js?v=018b69fe";
-import { mat, molla, griglia, tornio, sfera, unisci, distanza } from "../comune/lente.js?v=018b69fe";
-import { DOMANDE, ARIA, zona, fondo, bolle, rotta, rientro } from "./regole.js?v=018b69fe";
+import { html, testo, ricorda, casoDa } from "../comune/sala.js?v=b67ec872";
+import { mat, molla, griglia, tornio, sfera, unisci, distanza } from "../comune/lente.js?v=b67ec872";
+import { DOMANDE, ARIA, zona, fondo, bolle, rotta, rientro } from "./regole.js?v=b67ec872";
 /* Un batiscafo giallo e tutto il mare sopra. L'acqua sta in ogni ombreggiatore: mangia prima il rosso, poi il verde, poi tutto. */
 const ACQUA = (extra = "", luce = 1) => `
 vec3 mare(vec3 d) { float h = d.y * .5 + .5; vec3 a = uQ.xyz * mix(.35, 2.4, pow(h, 1.6)); float r = atan(d.x, -d.z) * 9.; a += uQ.xyz * uQ.w * pow(max(0., d.y), .8) * smoothstep(.3, 1., sin(r + uT * .13) * .5 + sin(r * 2.7 - uT * .19) * .35 + .35) * 1.6; return a; }
@@ -37,7 +37,7 @@ cupolino: M(tornio(Array.from({ length: 17 }, (_, i) => { const a = Math.PI / 2 
     const mostraAria = () => { const e = $(".aria-a"); [...e.children].forEach((x, n) => x.classList.toggle("vuota", n >= aria)); e.setAttribute("aria-label", `Aria: ${aria} bombole su ${ARIA}`); };
     const chiedi = () => { const d = A[giro[i]]; D = bolle(d); stato = "chiedi"; ui.dataset.stato = "chiedi"; scelta = -1; $(".chi-a").textContent = d[0]; $(".spiega-a").textContent = ""; $(".giu-a").hidden = true; BB.forEach((b, n) => { b.disabled = false; b.className = "bolla-a"; b.firstElementChild.textContent = D[n][0]; vive[n].v = 0; k.dopo(k.calmo ? 0 : n * 90, () => stato === "chiedi" && (vive[n].a = 1)); }); mostraAria(); k.di(d[0]); k.tensione(i / DOMANDE); };
     const tocca = (n) => {
-      if (stato !== "chiedi") return; stato = "detto"; const d = A[giro[i]], ok = D[n][1]; scelta = n; BB.forEach((b, q) => { b.disabled = true; b.classList.add(D[q][1] ? "buona-a" : q === n ? "scoppiata" : "svanita"); vive[q].a = D[q][1] ? 1 : 0; }); k.suona("scoppia", { ok }); ui.dataset.stato = ok ? "si" : "no";
+      if (stato !== "chiedi") return; stato = "detto"; const d = A[giro[i]], ok = D[n][1]; k.annota(ok, d[0], d[1], d[4]); scelta = n; BB.forEach((b, q) => { b.disabled = true; b.classList.add(D[q][1] ? "buona-a" : q === n ? "scoppiata" : "svanita"); vive[q].a = D[q][1] ? 1 : 0; }); k.suona("scoppia", { ok }); ui.dataset.stato = ok ? "si" : "no";
       if (ok) { giuste++; prof.a = fondo(giuste); dond.u = 0.5; k.dopo(200, () => k.suona("scendi")); k.vibra(14); } else { aria--; dond.u = 1.6; mostraAria(); k.suona("allarme"); k.vibra([30, 40, 30]); }
       $(".spiega-a").textContent = d[4]; const g = $(".giu-a"); g.hidden = false; g.textContent = aria <= 0 || i + 1 >= DOMANDE ? "Risali" : "Prossima domanda"; g.focus({ preventScroll: true });
     };

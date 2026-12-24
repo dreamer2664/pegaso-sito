@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=018b69fe";
-import { mat, blocco, piano, molla, tinta } from "../comune/lente.js?v=018b69fe";
-import { COL, RIGHE, VITE, ALFABETO, riga, testata, giusta, posto, prossimo, voto } from "./regole.js?v=018b69fe";
+import { html, testo, mescola } from "../comune/sala.js?v=b67ec872";
+import { mat, blocco, piano, molla, tinta } from "../comune/lente.js?v=b67ec872";
+import { COL, RIGHE, VITE, ALFABETO, riga, testata, giusta, posto, prossimo, voto } from "./regole.js?v=b67ec872";
 const CW = 3.2, CH = 5.5, NR = RIGHE + 1, TINTE = ["#f4f1e6", "#ffc21a", "#6fe08a", "#ff6a55"], PW = 64, PH = 112, PER = 32;
 /** Tutte le palette in una trama sola: 4 tinte, una casella per segno. */
 function palette() {
@@ -27,10 +27,10 @@ export default {
     const dove = () => `${pos ? `Dopo ${lista[pos - 1][1]}, ${lista[pos - 1][0]}` : "Prima di tutti"}${pos < lista.length ? `, prima di ${lista[pos][1]}, ${lista[pos][0]}` : ""}`;
     const sposta = (n) => { n = k.limita(n, 0, lista.length); if (stato !== "scegli" || n === pos) return; pos = n; disegna(); k.di(dove()); };
     const conferma = async () => {
-      if (stato === "avanti") { if (ritardi >= VITE) return fine(); k.suona("tic"); return chiedi(); } if (stato !== "scegli") return; stato = "attesa"; const x = e, ok = giusta(lista, x, pos); e = null; if (ok) { punti++; lista.splice(pos, 0, x); evid = [x, 2]; k.suona("parte"); k.vibra(18); } else { ritardi++; lista.splice(pos, 0, x); evid = [x, 3]; k.suona("ritardo"); k.vibra([20, 60, 20]); } disegna();
+      if (stato === "avanti") { if (ritardi >= VITE) return fine(); k.suona("tic"); return chiedi(); } if (stato !== "scegli") return; stato = "attesa"; const x = e, ok = giusta(lista, x, pos); e = null; k.annota(ok, x[1], String(x[0]), x[2]); if (ok) { punti++; lista.splice(pos, 0, x); evid = [x, 2]; k.suona("parte"); k.vibra(18); } else { ritardi++; lista.splice(pos, 0, x); evid = [x, 3]; k.suona("ritardo"); k.vibra([20, 60, 20]); } disegna();
       if (!ok) { await k.aspetta(1000); lista.splice(lista.indexOf(x), 1); lista.splice(posto(lista, x), 0, x); disegna(); } $(".chiede").textContent = `${x[0]}`; $(".detto").textContent = x[2]; ui.classList.add("svelato"); $(".ok").textContent = ritardi >= VITE ? "Vedi il risultato" : "Prossima riga"; k.di(`${ok ? "Giusto" : "In ritardo"}. ${x[0]}. ${x[2]}`); k.tensione(ritardi / VITE); await k.aspetta(250); stato = "avanti"; };
     const fine = () => { stato = "fine"; k.suona("annuncio"); const p = k.primato("migliore", punti), v = voto(punti); ui.remove(); for (let r = 0; r < NR; r++) scrivi(r, " ".repeat(COL), 0, r * 0.03); const T = [`${punti} IN ORARIO`, `RECORD ${p.migliore}`]; k.dopo(500, () => { scrivi(4, "  " + T[0], 0); scrivi(6, "  " + T[1], 1); });
-      const f = html(`<div class="cartello arrivo"><h2 tabindex="-1">${v[0]}</h2><p>${punti === 1 ? "Un evento" : punti + " eventi"} al posto giusto. ${v[1]}</p></div>`); f.append(k.azioni({ ancora: "Altro tabellone", condividi: `Tabellone, sul Pegaso: ${punti} eventi storici in ordine. ${v[0]}.` })); k.campo.append(html(`<div class="atrio"></div>`)); k.campo.lastChild.append(f); f.querySelector("h2").focus({ preventScroll: true }); };
+      const f = html(`<div class="cartello arrivo"><h2 tabindex="-1">${v[0]}</h2><p>${punti === 1 ? "Un evento" : punti + " eventi"} al posto giusto. ${v[1]}</p></div>`); f.append(k.azioni({ ancora: "Altro tabellone", condividi: `Tabellone, sul Pegaso: ${punti} ${punti === 1 ? "evento storico" : "eventi storici"} in ordine. ${v[0]}.` })); k.campo.append(html(`<div class="atrio"></div>`)); k.campo.lastChild.append(f); f.querySelector("h2").focus({ preventScroll: true }); };
     const tocco = (p) => { const r = L.raggio(p.x, p.y), q = (2 - r.o[2]) / r.d[2], y = r.o[1] + r.d[1] * q; sposta(Math.floor((NR * CH) / 2 / CH - y / CH - 1)); };
     k.trascina($(".binario"), { giu: tocco, muovi: tocco }); $(".piuprima").addEventListener("click", () => sposta(pos - 1)); $(".dopo").addEventListener("click", () => sposta(pos + 1)); $(".ok").addEventListener("click", conferma);
     k.su(k.sala, "keydown", (ev) => { const d = { ArrowUp: -1, ArrowDown: 1 }[ev.key]; if (d) { ev.preventDefault(); sposta(pos + d); } else if (ev.key === "Enter" && !ev.target.closest("button") && stato !== "fine") { ev.preventDefault(); conferma(); } });

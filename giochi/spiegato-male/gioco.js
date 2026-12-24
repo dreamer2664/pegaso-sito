@@ -1,6 +1,6 @@
-import { html, testo, pesca, ricorda, mescola, numero } from "../comune/sala.js?v=018b69fe";
-import { mat, molla, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=018b69fe";
-import { valore, alternative, righe, verdetto } from "./regole.js?v=018b69fe";
+import { html, testo, pesca, ricorda, mescola, numero } from "../comune/sala.js?v=b67ec872";
+import { mat, molla, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=b67ec872";
+import { valore, alternative, righe, verdetto } from "./regole.js?v=b67ec872";
 /* Una sala di velluto rosso, buia. L'unica luce vera è lo schermo: la trama è proiettata lì. */
 const N = 10, TINTE = { a: ["#14566b", "#0a2a3d"], f: ["#3a2a6b", "#160f33"], d: ["#5a3a1c", "#26150b"], c: ["#7a2450", "#340c26"], p: ["#26352e", "#0c1411"], z: ["#7a3413", "#2b0f08"] };
 /* tende: pieghe vere, che ondeggiano appena */
@@ -38,7 +38,7 @@ export default {
     };
     const strappa = (q) => {
       if (stato !== "scegli") return; stato = "detto"; ui.dataset.stato = "detto"; const d = F[giro[i]], ok = scelte[q] === d[1], p = ok ? valore((performance.now() - t0) / 1000) : 0, B = [...ui.querySelectorAll(".biglietto")]; tot += p; indovinati += ok; B.forEach((b, n) => { b.disabled = true; b.classList.add(n === q ? "strappato" : "resta"); if (scelte[n] === d[1]) b.classList.add("vero"); else if (n === q) b.classList.add("falso"); });
-      k.suona("strappa"); k.S.dopo(170, () => k.suona(ok ? "bene" : "male")); k.vibra(ok ? 14 : [20, 40, 20]); luci.a = ok ? 0.6 : 0.2; lampo.v = ok ? 1.7 : 0.4; dipingi("trama", d[1], ok ? ["#1d6b4a", "#08281c"] : ["#7c1d18", "#2a0706"], String(d[2])); $(".esito-f").textContent = ok ? `Più ${p} punti` : `Era «${d[1]}»`; const s = $(".segue"); s.hidden = false; s.textContent = i + 1 < N ? "Prossimo film" : "Accendi le luci"; s.focus({ preventScroll: true });
+      k.annota(ok, d[0], `${d[1]} (${d[2]})`); k.suona("strappa"); k.S.dopo(170, () => k.suona(ok ? "bene" : "male")); k.vibra(ok ? 14 : [20, 40, 20]); luci.a = ok ? 0.6 : 0.2; lampo.v = ok ? 1.7 : 0.4; dipingi("trama", d[1], ok ? ["#1d6b4a", "#08281c"] : ["#7c1d18", "#2a0706"], String(d[2])); $(".esito-f").textContent = ok ? `Più ${p} punti` : `Era «${d[1]}»`; const s = $(".segue"); s.hidden = false; s.textContent = i + 1 < N ? "Prossimo film" : "Accendi le luci"; s.focus({ preventScroll: true });
     };
     const avanti = () => { if (stato !== "detto") return; k.suona("tic"); if (++i < N) film(); else fine(); };
     const fine = () => {
