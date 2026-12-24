@@ -11,3 +11,7 @@
 @media (max-height:620px) { [data-gioco="onde-corte"] .tastiera-o { min-height:12.4rem; padding-top:.7rem; } [data-gioco="onde-corte"] .tastiera-o h2 { font-size:1.6rem; } [data-gioco="onde-corte"] .detto-o { font-size:.95rem; } [data-gioco="onde-corte"] .tasto-o { min-height:48px; font-size:1.2rem; } }
 @media (min-aspect-ratio:9/10) { [data-gioco="onde-corte"] .tastiera-o { inset:0 0 0 auto; width:min(38vw, 31rem); min-height:0; align-content:center; gap:1.5rem; padding:2.6rem; } [data-gioco="onde-corte"] .tastiera-o h2 { font-size:3.1rem; } [data-gioco="onde-corte"] .detto-o { font-size:1.15rem; } [data-gioco="onde-corte"] .tasto-o { min-height:84px; font-size:1.7rem; } [data-gioco="onde-corte"] .onda-o { inset:.95rem auto auto 4rem; } .sala[data-gioco="onde-corte"] { --aiuto-su:1rem; --aiuto-dx:calc(min(38vw, 31rem) + 1.2rem); } }
 @media (prefers-reduced-motion:reduce) { [data-gioco="onde-corte"] .tasto-o { transition:none; } }
+
+[data-gioco="onde-corte"] .tastiera-o { background:linear-gradient(rgb(12 10 26 / 0), rgb(12 10 26 / .82) 22%, rgb(12 10 26 / .95)); color:#fff; border:0; border-radius:0; clip-path:none; padding-top:2.4rem; }
+@media (min-aspect-ratio:9/10) { [data-gioco="onde-corte"] .tastiera-o { background:linear-gradient(90deg, rgb(12 10 26 / 0), rgb(12 10 26 / .8) 26%, rgb(12 10 26 / .93)); padding-left:4rem; } }
+.sala[data-gioco="onde-corte"] { --mondo:#14121f; --chiusa-fondo:#0f0d1cf2; --chiusa-fondo-l:#0f0d1cf2; }

@@ -10,3 +10,7 @@
 @media (max-height:620px) { [data-gioco="che-macchia-sei"] .scritta h2 { font-size:1.5rem; margin-bottom:.5rem; } [data-gioco="che-macchia-sei"] .macchia-b { min-height:46px; font-size:1.1rem; padding:.3rem 1.6rem; } [data-gioco="che-macchia-sei"] .vedi { min-height:calc(3 * 46px + 1rem); gap:.45rem; } }
 @media (prefers-color-scheme:dark) { [data-gioco="che-macchia-sei"] .scritta { color:#fbeee0; } .sala[data-gioco="che-macchia-sei"] { --mondo:#5c1f1a; --inchiostro:#fbeee0; --fuoco:#fbeee0; } }
 @media (min-aspect-ratio:9/10) { [data-gioco="che-macchia-sei"] .scritta { inset:0 0 0 auto; width:min(40vw, 34rem); display:grid; align-content:center; padding:2.5rem; } [data-gioco="che-macchia-sei"] .scritta h2 { font-size:3.2rem; min-height:2.1em; display:grid; align-content:end; margin-bottom:1.6rem; } [data-gioco="che-macchia-sei"] .macchia-b { min-height:78px; font-size:1.7rem; } [data-gioco="che-macchia-sei"] .vedi { min-height:calc(3 * 78px + 1.3rem); } }
+
+.sala[data-gioco="che-macchia-sei"] { --mondo:#24120a; --inchiostro:#f9f0df; --fuoco:#f9f0df; }
+
+[data-gioco="che-macchia-sei"] .scritta { color:#f9f0df; text-shadow:0 1px 10px #000c; }

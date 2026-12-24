@@ -1,10 +1,10 @@
 /* La sala: tutto quello che i giochi hanno in comune e che non si vede. L'aspetto lo decide ogni gioco (gioco.js e tema.css).
    Un gioco esporta: { suoni: { nome: (S, o) => … }, stanza, ambiente(S), musica, record(leggi), avvia: async (k) => {} }. Guida: sito/giochi/LEGGIMI.md */
-import S, { EFFETTI, midi } from "./suono.js?v=67603605";
-import { limita, mescola, casoDa, numero, dado, semina } from "./puri.js?v=67603605";
-import { lente } from "./lente.js?v=67603605";
+import S, { EFFETTI, midi } from "./suono.js?v=319d494f";
+import { limita, mescola, casoDa, numero, dado, semina } from "./puri.js?v=319d494f";
+import { lente } from "./lente.js?v=319d494f";
 export { midi, S };
-export * from "./puri.js?v=67603605";
+export * from "./puri.js?v=319d494f";
 const radice = document.documentElement, V = import.meta.url.match(/\?.*$/)?.[0] || "";
 const ICONE = { esci: "M6 6l12 12M18 6 6 18", suono: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11", muto: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5", coppa: "M7 4h10v5a5 5 0 0 1-10 0zM7 5.5H4c0 3 1 4.5 3.3 4.8M17 5.5h3c0 3-1 4.5-3.3 4.8M12 14v4M8.5 20h7" };
 const PI2 = Math.PI * 2;
@@ -36,7 +36,7 @@ function monta(gioco, { slug, nome, dati, bottone, record }) {
     slug, dati, mem, limita, mescola, casoDa, numero, html, testo, S, dado, leggi: (c, v) => (sfidato && VISTI.test(c) ? visti0.slice() : mem.leggi(c, v)), salva: (c, v) => { if (!(sfidato && VISTI.test(c))) mem.salva(c, v); }, get calmo() { return calmo(); }, get scuro() { return radice.classList.contains("scuro"); }, get campo() { return campo; }, get sala() { return sala; }, get L() { return L; }, get suonoAcceso() { return S.acceso; },
     file: (n) => new URL(`../${slug}/${n}`, import.meta.url).href + V, comune: (n) => new URL(`../materiali/${n}`, import.meta.url).href + V,
     /** Apre la tela 3D dietro a tutto. Una sola per gioco. */
-    async lente(o = {}) { const c = document.createElement("canvas"); c.className = "sala-tela"; c.setAttribute("aria-hidden", "true"); sala.prepend(c); k.tela = c; const v = vita, l = await lente(c, { piena: /[?&]piena/.test(location.search), tieni: /[?&]piena/.test(location.search), calmo, ...o, luce: k.comune((o.luce || "studio") + ".luce") }); if (v !== vita) { l.chiudi(); throw new Error("chiuso"); } L = l; return l; },
+    async lente(o = {}) { const c = document.createElement("canvas"); c.className = "sala-tela"; c.setAttribute("aria-hidden", "true"); sala.prepend(c); k.tela = c; const v = vita, l = await lente(c, { piena: /[?&]piena/.test(location.search), tieni: /[?&]piena/.test(location.search), calmo, ...o, luce: (o.luce || "").startsWith("./") ? k.file(o.luce.slice(2)) : k.comune((o.luce || "studio") + ".luce") }); if (v !== vita) { l.chiudi(); throw new Error("chiuso"); } L = l; return l; },
     su(chi, tipi, fn, o) { tipi.split(" ").forEach((t) => chi.addEventListener(t, fn, { signal: stacca.signal, ...o })); },
     dopo(ms, fn) { const v = vita, id = setTimeout(() => v === vita && fn(), ms); pulizie.push(() => clearTimeout(id)); return id; },
     /* prepara(fn): caricamenti per dopo, solo quando la scena si vede già */ prepara(fn) { k.dopo(400, () => (sala.classList.contains("pronta") ? fn() : k.prepara(fn))); },

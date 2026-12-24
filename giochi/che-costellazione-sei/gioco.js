@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=67603605";
-import { sfera, griglia } from "../comune/lente.js?v=67603605";
-import { QUANTE, scegli, esito } from "./regole.js?v=67603605";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=319d494f";
+import { sfera, griglia } from "../comune/lente.js?v=319d494f";
+import { QUANTE, scegli, esito } from "./regole.js?v=319d494f";
 /* Il cielo vero: 2.557 stelle al loro posto, con il loro colore. Le risposte sono stelle; chi gioca disegna una linea da una all'altra. */
 const G = Math.PI / 180, dir = (a, d) => [Math.cos(d * G) * Math.cos(a * G), Math.sin(d * G), -Math.cos(d * G) * Math.sin(a * G)], sca = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], vet = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], nor = (a) => { const n = Math.hypot(...a) || 1; return a.map((x) => x / n); };
 /** Dove finisce una direzione sullo schermo, guardando verso c. */

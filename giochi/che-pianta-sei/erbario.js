@@ -1,6 +1,6 @@
 /* Le sei piante, costruite pezzo per pezzo: foglie, tubi e petali. Ogni pianta è fatta di «organi» che crescono dal terriccio. */
-import { mat, sfera, tubo, unisci, griglia } from "../comune/lente.js?v=67603605";
-import { casoDa } from "../comune/puri.js?v=67603605";
+import { mat, sfera, tubo, unisci, griglia } from "../comune/lente.js?v=319d494f";
+import { casoDa } from "../comune/puri.js?v=319d494f";
 const G = 2.39996, per = mat.per, va = mat.va, sc = mat.sc, rx = mat.rx, ry = mat.ry, rz = mat.rz;
 /** Una foglia lunga l e larga w: `forma(t)` dà la larghezza, `piega` quanto si inarca. */
 const foglia = (l, w, forma, curva = 0.6, coppa = 0.25, nx = 8, ny = 14) => griglia(nx, ny, (u, t) => { const a = curva * t, x = (u - 0.5) * w * forma(t); return [x, l * t * Math.cos(a * 0.7), l * t * Math.sin(a) + (coppa * x * x) / Math.max(w * 0.4, 0.01)]; });

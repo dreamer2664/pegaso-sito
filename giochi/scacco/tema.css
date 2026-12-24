@@ -7,3 +7,5 @@
 [data-gioco="scacco"] [data-stato="muovi"] footer { padding-bottom:max(3.4rem, env(safe-area-inset-bottom)); } [data-gioco="scacco"] .scacchi[data-stato="detto"] footer { background:linear-gradient(transparent, #050d0acc 40%); padding-top:2rem; }
 @media (min-aspect-ratio:9/10) { [data-gioco="scacco"] header { inset:0 auto 0 0; width:24vw; padding:5rem 0 0 2.4rem; text-align:left; } [data-gioco="scacco"] .segni-s { justify-content:flex-start; } [data-gioco="scacco"] .chi-s { margin:1.6rem 0 0; } [data-gioco="scacco"] footer { inset:auto auto 0 0; width:26vw; justify-items:start; text-align:left; padding:0 0 3rem 2.4rem; background:none !important; } .sala[data-gioco="scacco"] { --aiuto-dx:2rem; --aiuto-su:calc(100% - 5rem); } }
 .sala[data-gioco="scacco"]:has([data-stato="detto"]) > [title] { opacity:0; pointer-events:none; }
+
+[data-gioco="scacco"] .chi-s { text-shadow:0 1px 3px #000c, 0 2px 22px #000; }

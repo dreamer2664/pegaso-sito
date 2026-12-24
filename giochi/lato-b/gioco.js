@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=67603605";
-import { mat, piano, blocco, tornio, tinta, OMBRE, molla } from "../comune/lente.js?v=67603605";
-import { valore, voto } from "./nastro.js?v=67603605";
+import { html, testo, mescola } from "../comune/sala.js?v=319d494f";
+import { mat, piano, blocco, tornio, tinta, OMBRE, molla } from "../comune/lente.js?v=319d494f";
+import { valore, voto } from "./nastro.js?v=319d494f";
 const N = 10, COLORI = ["#0f8f8a", "#e23d28", "#f2b705", "#3a3f9e"];
 /* lo schermo a barre legge la musica vera: quattro fasce, dai bassi agli acuti */
 const LED = `void pelle(inout Pelle s) { vec2 g = vU * vec2(14., 9.); vec2 c = floor(g), f = fract(g) - .5; float q = c.x / 13. * 3., a = q < 1. ? mix(uQ.x, uQ.y, q) : q < 2. ? mix(uQ.y, uQ.z, q - 1.) : mix(uQ.z, uQ.w, q - 2.); a *= .82 + .3 * sin(c.x * 2.3 + uT * 9.) * sin(c.x * 1.1 - uT * 5.); float seg = step(max(abs(f.x) - .34, abs(f.y) - .28), 0.), on = step((8. - c.y) / 9., a) * step(.02, a) * seg; vec3 col = c.y < 2. ? vec3(1., .08, .03) : c.y < 4. ? vec3(1., .5, .02) : vec3(.1, 1., .35); s.c = vec3(.008); s.r = .18; s.em = col * (on * 2.2 + .025 * seg); }`;

@@ -1,4 +1,4 @@
-import { pesca, mescola, dado } from "../comune/puri.js?v=67603605";
+import { pesca, mescola, dado } from "../comune/puri.js?v=319d494f";
 export const COPPIE = 8;
 export const scaletta = (C, visti, caso = dado) => pesca(C.length, COPPIE, visti, caso);
 /** Sedici calzini: [numero della coppia, lato]. I due compagni non stanno mai uno accanto all'altro. */

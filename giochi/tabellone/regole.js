@@ -1,5 +1,5 @@
 /* Il tabellone: ordine degli eventi, scelta del prossimo, testo delle righe. Niente schermo. */
-import { dado } from "../comune/puri.js?v=67603605";
+import { dado } from "../comune/puri.js?v=319d494f";
 export const COL = 23, RIGHE = 8, VITE = 3;
 export const ALFABETO = " ABCDEFGHIJKLMNOPQRSTUVWXYZÀÈÉÌÒÙÖ0123456789’.,-/:";
 export const pulisci = (t) => [...t.toUpperCase()].map((c) => (ALFABETO.includes(c) ? c : " ")).join("");

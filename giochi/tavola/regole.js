@@ -1,4 +1,4 @@
-import { dado, mescola } from "../comune/puri.js?v=67603605";
+import { dado, mescola } from "../comune/puri.js?v=319d494f";
 export const QUANTI = 12, NOTI = [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 22, 24, 26, 27, 28, 29, 30, 33, 35, 47, 50, 53, 56, 74, 78, 79, 80, 82, 86, 88, 92, 94].map((z) => z - 1);
 /** Sette elementi famosi, tre meno, due difficili: indici, prima quelli non ancora usciti. */
 export function scaletta(E, visti, caso = dado) {

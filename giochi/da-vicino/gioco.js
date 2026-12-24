@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=67603605";
-import { mat, piano, molla, tinta } from "../comune/lente.js?v=67603605";
-import { DURATA, valore, misura, sguardo, alternative, voto, parete } from "./regole.js?v=67603605";
+import { html, testo, mescola } from "../comune/sala.js?v=319d494f";
+import { mat, piano, molla, tinta } from "../comune/lente.js?v=319d494f";
+import { DURATA, valore, misura, sguardo, alternative, voto, parete } from "./regole.js?v=319d494f";
 const N = 10;
 /* la tela: immagine intera, particolare ingrandito dove si guarda da vicino, trama del tessuto e vernice */
 const TELA = `void pelle(inout Pelle s) { vec3 a = texture(uTx, vU).rgb; vec2 q = (vU - uQ.xy) / uQ.zw; vec2 m = smoothstep(vec2(0.), vec2(.06), q) * smoothstep(vec2(0.), vec2(.06), 1. - q); if (uQ.z > 0.) a = mix(a, texture(uTx2, clamp(q, 0., 1.)).rgb, m.x * m.y); a = pow(a, vec3(2.2)); s.c = a;
