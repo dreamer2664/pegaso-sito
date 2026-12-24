@@ -1,6 +1,6 @@
-import { html } from "../comune/sala.js?v=67e2ed3a";
-import { mat, molla, griglia, sfera } from "../comune/lente.js?v=67e2ed3a";
-import { esito, nome } from "./regole.js?v=67e2ed3a";
+import { html } from "../comune/sala.js?v=67603605";
+import { mat, molla, griglia, sfera } from "../comune/lente.js?v=67603605";
+import { esito, nome } from "./regole.js?v=67603605";
 /* Un pianeta fatto di sole formule: otto leve cambiano mari, clima, nuvole, montagne, vita, anelli, lune e giro. */
 const R = 10, SOLE = [-0.72, 0.42, 0.56], RUM = `float hx(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); } float nx(vec3 p) { vec3 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); vec2 e = vec2(1, 0); return mix(mix(mix(hx(i), hx(i + e.xyy), f.x), mix(hx(i + e.yxy), hx(i + e.xxy), f.x), f.y), mix(mix(hx(i + e.yyx), hx(i + e.xyx), f.x), mix(hx(i + e.yxx), hx(i + 1.), f.x), f.y), f.z); } float fx(vec3 p) { float a = .5, s = 0.; for (int i = 0; i < 5; i++) { s += a * nx(p); p = p * 2.03 + 7.1; a *= .5; } return s; }`;
 /* q = (mari, calore, nuvole, rilievi); em = (vita, tempo delle nuvole, tempesta) */

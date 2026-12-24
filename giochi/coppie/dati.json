@@ -1,0 +1,488 @@
+{
+"_nota": "Due nomi, nota, fonte, prova.",
+"coppie": [
+[
+"Romeo",
+"Giulietta",
+"Verona, Shakespeare e una finta morte finita male.",
+"en:Romeo and Juliet",
+"Verona"
+],
+[
+"Dante",
+"Beatrice",
+"Lui la incontrò da bambino e se la portò in Paradiso.",
+"en:Beatrice Portinari",
+"Paradis"
+],
+[
+"Paolo",
+"Francesca",
+"Un libro letto in due, e finirono nel quinto canto dell’Inferno.",
+"en:Francesca da Rimini",
+"Inferno"
+],
+[
+"Renzo",
+"Lucia",
+"Un matrimonio rimandato di trentotto capitoli.",
+"en:The Betrothed (Manzoni novel)",
+"Renzo"
+],
+[
+"Ulisse",
+"Penelope",
+"Lei di giorno tesseva, di notte disfaceva. Per vent’anni.",
+"en:Penelope",
+"shroud"
+],
+[
+"Orfeo",
+"Euridice",
+"Non doveva voltarsi. Si voltò.",
+"en:Orpheus and Eurydice",
+"look back|looked back|turn"
+],
+[
+"Teseo",
+"Arianna",
+"Lei gli diede un filo, lui la mollò su un’isola.",
+"en:Ariadne",
+"Naxos"
+],
+[
+"Enea",
+"Didone",
+"Amore a Cartagine, poi lui doveva andare a fondare qualcosa.",
+"en:Dido",
+"Aeneas"
+],
+[
+"Giasone",
+"Medea",
+"Lei lo aiutò a rubare il vello d’oro. Non finì bene.",
+"en:Medea",
+"Golden Fleece"
+],
+[
+"Eco",
+"Narciso",
+"Lei ripeteva tutto, lui guardava solo sé stesso.",
+"en:Echo and Narcissus",
+"reflection|Narcissus"
+],
+[
+"Apollo",
+"Dafne",
+"Per non farsi prendere, lei diventò un alloro.",
+"en:Daphne",
+"laurel"
+],
+[
+"Perseo",
+"Medusa",
+"Con uno scudo a specchio non la guardò negli occhi.",
+"en:Medusa",
+"Perseus"
+],
+[
+"Achille",
+"Patroclo",
+"L’amico per cui Achille tornò a combattere.",
+"en:Patroclus",
+"Achilles"
+],
+[
+"Romolo",
+"Remo",
+"Una lupa, un colle a testa e un litigio sul confine.",
+"en:Romulus and Remus",
+"she-wolf"
+],
+[
+"Davide",
+"Golia",
+"Un ragazzo con la fionda contro un gigante.",
+"en:Goliath",
+"sling"
+],
+[
+"Caino",
+"Abele",
+"I primi fratelli, e il primo litigio serio.",
+"en:Cain and Abel",
+"Genesis"
+],
+[
+"Adamo",
+"Eva",
+"Una mela? Nella Bibbia c’è scritto solo «frutto».",
+"en:Adam and Eve",
+"fruit"
+],
+[
+"Antonio",
+"Cleopatra",
+"Generale romano, regina d’Egitto. Contro avevano Ottaviano.",
+"en:Cleopatra",
+"Antony"
+],
+[
+"Lancillotto",
+"Ginevra",
+"Lui il miglior cavaliere di Artù, lei la moglie di Artù.",
+"en:Guinevere",
+"Lancelot"
+],
+[
+"Tristano",
+"Isotta",
+"Colpa di una pozione bevuta per sbaglio.",
+"en:Tristan and Iseult",
+"potion"
+],
+[
+"Otello",
+"Desdemona",
+"Bastò un fazzoletto. E Iago.",
+"en:Othello",
+"handkerchief"
+],
+[
+"Cyrano",
+"Rossana",
+"Lui scriveva le lettere, un altro le firmava.",
+"en:Cyrano de Bergerac (play)",
+"Roxane"
+],
+[
+"Don Chisciotte",
+"Sancho Panza",
+"Uno vede giganti, l’altro vede mulini.",
+"en:Sancho Panza",
+"Don Quixote"
+],
+[
+"Sherlock Holmes",
+"Watson",
+"Quello che racconta le storie è il dottore.",
+"en:Dr. Watson",
+"narrator"
+],
+[
+"Jekyll",
+"Hyde",
+"Due nomi, una persona sola.",
+"en:Strange Case of Dr Jekyll and Mr Hyde",
+"Hyde"
+],
+[
+"Hansel",
+"Gretel",
+"Briciole di pane, casa di dolci, strega nel forno.",
+"en:Hansel and Gretel",
+"oven"
+],
+[
+"Il Gatto",
+"La Volpe",
+"Convinsero Pinocchio a seminare monete.",
+"en:The Fox and the Cat",
+"Pinocchio"
+],
+[
+"Peter Pan",
+"Wendy",
+"Lui non vuole crescere, lei a un certo punto sì.",
+"en:Wendy Darling",
+"grow"
+],
+[
+"La Bella",
+"La Bestia",
+"Una rosa, un castello, e i mobili che cantano.",
+"en:Beauty and the Beast",
+"rose"
+],
+[
+"Asterix",
+"Obelix",
+"Uno beve la pozione, l’altro ci cadde dentro da piccolo.",
+"en:Obelix",
+"cauldron"
+],
+[
+"Topolino",
+"Minni",
+"Debuttarono insieme, nel 1928.",
+"en:Minnie Mouse",
+"1928"
+],
+[
+"Paperino",
+"Paperina",
+"Lei la voce ce l’ha più chiara. Il carattere no.",
+"en:Daisy Duck",
+"Donald"
+],
+[
+"Cip",
+"Ciop",
+"Naso nero uno, naso rosso l’altro.",
+"en:Chip 'n' Dale",
+"nose"
+],
+[
+"Tom",
+"Jerry",
+"Sette Oscar, e quasi neanche una parola.",
+"en:Tom and Jerry",
+"seven Academy|Academy Award"
+],
+[
+"Shrek",
+"Fiona",
+"Lei di notte era un’orchessa, e alla fine le andò bene così.",
+"en:Princess Fiona",
+"ogre"
+],
+[
+"Simba",
+"Nala",
+"Amici da cuccioli, poi re e regina.",
+"en:Nala (The Lion King)",
+"Simba"
+],
+[
+"Timon",
+"Pumbaa",
+"Un suricato, un facocero e nessun pensiero.",
+"en:Timon and Pumbaa",
+"warthog"
+],
+[
+"Woody",
+"Buzz Lightyear",
+"Un cowboy e uno spaziale nella stessa cameretta.",
+"en:Buzz Lightyear",
+"Woody"
+],
+[
+"Aladdin",
+"Jasmine",
+"Un tappeto volante è un buon primo appuntamento.",
+"en:Jasmine (Aladdin)",
+"carpet"
+],
+[
+"Rapunzel",
+"Flynn Rider",
+"Lui voleva la corona, lei le lanterne.",
+"en:Rapunzel (Tangled)",
+"lantern|Flynn"
+],
+[
+"Elsa",
+"Anna",
+"Sorelle. Una congela tutto, l’altra bussa alla porta.",
+"en:Frozen (2013 film)",
+"sister"
+],
+[
+"Lilo",
+"Stitch",
+"Lei voleva un cane. Arrivò l’esperimento 626.",
+"en:Stitch (Lilo & Stitch)",
+"626"
+],
+[
+"Wall-E",
+"Eve",
+"Un robot che raccoglie rifiuti e una che cerca piante.",
+"en:WALL-E",
+"plant"
+],
+[
+"Mario",
+"Luigi",
+"Il fratello verde e alto è il numero due.",
+"https://en.wikipedia.org/wiki/Luigi_(character)",
+"brother"
+],
+[
+"Sonic",
+"Tails",
+"Un riccio velocissimo e una volpe con due code.",
+"en:Tails (Sonic the Hedgehog)",
+"two tails|fox"
+],
+[
+"Ash",
+"Pikachu",
+"Gli altri Pokémon stanno nella Poké Ball, lui no.",
+"en:Ash Ketchum",
+"Pikachu"
+],
+[
+"Goku",
+"Vegeta",
+"Rivali, poi amici. Più o meno.",
+"en:Vegeta",
+"rival"
+],
+[
+"Holly",
+"Benji",
+"Campi lunghissimi e un tiro che dura un episodio.",
+"en:Captain Tsubasa",
+"Benji|Wakabayashi"
+],
+[
+"Batman",
+"Robin",
+"Il ragazzo meraviglia è arrivato nel 1940.",
+"en:Robin (character)",
+"1940"
+],
+[
+"Frodo",
+"Sam",
+"Uno porta l’anello, l’altro porta lui.",
+"en:Samwise Gamgee",
+"Frodo"
+],
+[
+"Ron",
+"Hermione",
+"Si sono sopportati per sei libri.",
+"en:Hermione Granger",
+"Ron"
+],
+[
+"Han Solo",
+"Chewbacca",
+"Pilota e copilota del Millennium Falcon.",
+"en:Chewbacca",
+"Millennium Falcon"
+],
+[
+"C-3PO",
+"R2-D2",
+"Uno parla sei milioni di lingue, l’altro fa bip.",
+"en:C-3PO",
+"six million"
+],
+[
+"Jack",
+"Rose",
+"Sì, sulla porta forse ci stavano in due.",
+"en:Titanic (1997 film)",
+"Rose"
+],
+[
+"Barbie",
+"Ken",
+"Lui è arrivato due anni dopo, nel 1961.",
+"en:Ken (doll)",
+"1961"
+],
+[
+"Snoopy",
+"Woodstock",
+"Un cane e l’unico uccellino che vola peggio di un sasso.",
+"en:Woodstock (Peanuts)",
+"Snoopy"
+],
+[
+"Wallace",
+"Gromit",
+"L’inventore e il cane. Quello intelligente è il cane.",
+"en:Wallace & Gromit",
+"dog"
+],
+[
+"Stanlio",
+"Ollio",
+"Uno magro, uno grosso, e un pianoforte sulle scale.",
+"en:Laurel and Hardy",
+"piano"
+],
+[
+"Bud Spencer",
+"Terence Hill",
+"I loro nomi veri: Carlo Pedersoli e Mario Girotti.",
+"en:Bud Spencer",
+"Pedersoli"
+],
+[
+"Don Camillo",
+"Peppone",
+"Un prete e un sindaco che si vogliono bene di nascosto.",
+"en:Don Camillo and Peppone",
+"mayor"
+],
+[
+"Totò",
+"Peppino",
+"Con una lettera alla malafemmina sono entrati nella storia.",
+"en:Peppino De Filippo",
+"Totò"
+],
+[
+"Thelma",
+"Louise",
+"Un’auto scoperta, due amiche e un canyon.",
+"en:Thelma & Louise",
+"Canyon"
+],
+[
+"Bonnie",
+"Clyde",
+"Rapinavano banche negli Stati Uniti degli anni ’30.",
+"en:Bonnie and Clyde",
+"bank"
+],
+[
+"Lennon",
+"McCartney",
+"Firmavano insieme, anche le canzoni scritte da soli.",
+"en:Lennon–McCartney",
+"credit"
+],
+[
+"Pierre",
+"Marie Curie",
+"Marito e moglie, stesso laboratorio, stesso Nobel.",
+"en:Marie Curie",
+"Pierre"
+],
+[
+"Yin",
+"Yang",
+"Dentro ognuno c’è un puntino dell’altro.",
+"en:Yin and yang",
+"opposite"
+],
+[
+"Fish",
+"Chips",
+"Il piatto più inglese che c’è, avvolto nella carta.",
+"en:Fish and chips",
+"England|United Kingdom"
+],
+[
+"Cacio",
+"Pepe",
+"Con la pasta, e guai a chi ci mette la panna.",
+"en:Cacio e pepe",
+"pecorino|Pecorino"
+],
+[
+"Prosciutto",
+"Melone",
+"L’estate italiana, senza accendere i fornelli.",
+"en:Cantaloupe",
+"Melon pieces wrapped in prosciutto"
+]
+]
+}

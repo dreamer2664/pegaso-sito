@@ -1,0 +1,565 @@
+{
+"_nota": "Animale, gruppo (per le risposte sbagliate), nota, fonte, prova. L’ordine è quello dei calchi in calchi.webp: otto per riga.",
+"animali": [
+[
+"Tirannosauro",
+"dino",
+"Il suo morso era il più forte fra tutti gli animali di terra.",
+"en:Tyrannosaurus",
+"bite force being the largest"
+],
+[
+"Triceratopo",
+"dino",
+"Il nome dice tutto: faccia con tre corna.",
+"en:Triceratops",
+"three-horned face"
+],
+[
+"Stegosauro",
+"dino",
+"A che cosa servissero le piastre sulla schiena si discute ancora.",
+"en:Stegosaurus",
+"plates"
+],
+[
+"Brachiosauro",
+"dino",
+"Le zampe davanti erano più lunghe di quelle dietro, come nelle giraffe.",
+"en:Brachiosaurus",
+"giraffe"
+],
+[
+"Velociraptor",
+"dino",
+"Al cinema è enorme. Quello vero era grande più o meno come un tacchino.",
+"en:Velociraptor",
+"turkey"
+],
+[
+"Pteranodonte",
+"dino",
+"Volava, ma non era un dinosauro: era uno pterosauro.",
+"en:Pteranodon",
+"not dinosaurs|pterosaur"
+],
+[
+"Anchilosauro",
+"dino",
+"Una corazza sulla schiena e una mazza d’osso in fondo alla coda.",
+"en:Ankylosaurus",
+"club"
+],
+[
+"Parasaurolofo",
+"dino",
+"La cresta era vuota dentro: forse ci suonava come in una tromba.",
+"en:Parasaurolophus",
+"resonan|acoustic"
+],
+[
+"Spinosauro",
+"dino",
+"Una grande vela sulla schiena, retta da spine d’osso.",
+"en:Spinosaurus",
+"sail"
+],
+[
+"Diplodoco",
+"dino",
+"La coda aveva circa ottanta ossa.",
+"en:Diplodocus",
+"80 caudal|eighty"
+],
+[
+"Carnotauro",
+"dino",
+"Due corna sopra gli occhi e braccia più corte di quelle del tirannosauro.",
+"en:Carnotaurus",
+"proportionally shorter than in any other large carnivorous"
+],
+[
+"Ittiosauro",
+"dino",
+"Sembra un delfino, ma era un rettile marino.",
+"en:Ichthyosaur",
+"marine reptiles"
+],
+[
+"Mammut",
+"dino",
+"Gli ultimi vivevano su un’isola quando in Egitto c’erano già le piramidi.",
+"en:Woolly mammoth",
+"Wrangel Island"
+],
+[
+"Tigre dai denti a sciabola",
+"dino",
+"Non era una tigre. I canini arrivavano a ventotto centimetri.",
+"en:Smilodon",
+"28 cm"
+],
+[
+"Dodo",
+"dino",
+"Viveva solo a Mauritius. È sparito meno di un secolo dopo l’arrivo dei marinai.",
+"en:Dodo",
+"Mauritius"
+],
+[
+"Elefante",
+"terra",
+"Nella proboscide ci sono decine di migliaia di fasci di muscoli e nessun osso.",
+"en:Elephant",
+"muscle fascicles|no bone"
+],
+[
+"Giraffa",
+"terra",
+"Nel collo ha sette vertebre, come te.",
+"en:Giraffe",
+"not from the addition of more vertebrae"
+],
+[
+"Ippopotamo",
+"terra",
+"I suoi parenti più vicini sono le balene.",
+"en:Hippopotamus",
+"cetaceans"
+],
+[
+"Rinoceronte",
+"terra",
+"Il corno è di cheratina, come le unghie.",
+"en:Rhinoceros",
+"keratin"
+],
+[
+"Canguro",
+"terra",
+"Appena nato è grande come un fagiolo.",
+"en:Kangaroo",
+"jellybean|lima bean"
+],
+[
+"Leone",
+"terra",
+"Il ruggito si sente a otto chilometri.",
+"en:Lion",
+"8 km|8 kilomet|5 mi"
+],
+[
+"Orso bruno",
+"terra",
+"D’inverno rallenta il cuore e può dormire per mesi.",
+"en:Brown bear",
+"hibernat"
+],
+[
+"Dromedario",
+"terra",
+"Una gobba sola. Dentro c’è grasso, non acqua.",
+"en:Dromedary",
+"fat"
+],
+[
+"Cammello",
+"terra",
+"Due gobbe. Quello con una sola è il dromedario.",
+"en:Bactrian camel",
+"two humps"
+],
+[
+"Cavallo",
+"terra",
+"Sa dormire in piedi, bloccando le zampe.",
+"en:Horse",
+"sleep both standing|standing up"
+],
+[
+"Mucca",
+"terra",
+"Ha uno stomaco diviso in quattro parti.",
+"en:Cattle",
+"four compartments|four-chambered|four chambers|one stomach with four"
+],
+[
+"Cinghiale",
+"terra",
+"È l’antenato del maiale. Alcuni ormai passeggiano anche in città.",
+"en:Wild boar",
+"ancestor"
+],
+[
+"Gorilla",
+"terra",
+"Cammina appoggiandosi alle nocche.",
+"en:Gorilla",
+"knuckle"
+],
+[
+"Cervo",
+"terra",
+"Ogni anno i palchi cadono, poi ricrescono.",
+"en:Red deer",
+"antlers are shed"
+],
+[
+"Alce",
+"terra",
+"È il più grande dei cervi, e nuota benissimo.",
+"en:Moose",
+"largest"
+],
+[
+"Bisonte",
+"terra",
+"È l’animale terrestre più pesante del Nord America.",
+"en:American bison",
+"heaviest extant land animal"
+],
+[
+"Lama",
+"terra",
+"Sputa, soprattutto agli altri lama.",
+"en:Llama",
+"spit"
+],
+[
+"Stambecco",
+"terra",
+"Vive sulle pareti ripide delle Alpi, dove quasi nessuno lo segue.",
+"en:Alpine ibex",
+"steep, rough terrain"
+],
+[
+"Scoiattolo",
+"bosco",
+"Fa scorta di cibo in tanti nascondigli e ci torna quando non c’è altro.",
+"en:Red squirrel",
+"caches"
+],
+[
+"Riccio",
+"bosco",
+"Se ha paura si chiude a palla, tutto aculei.",
+"en:Hedgehog",
+"roll"
+],
+[
+"Volpe",
+"bosco",
+"È il carnivoro selvatico più diffuso al mondo.",
+"en:Red fox",
+"largest geographic range|most widely"
+],
+[
+"Castoro",
+"bosco",
+"Costruisce dighe, e i suoi denti sono arancioni.",
+"en:Beaver",
+"orange"
+],
+[
+"Tasso",
+"bosco",
+"Vive in gruppo, in tane con tante stanze e tanti ingressi.",
+"en:European badger",
+"multiple chambers"
+],
+[
+"Gatto",
+"bosco",
+"Dorme fra le dodici e le sedici ore al giorno.",
+"en:Cat",
+"12 and 16"
+],
+[
+"Cane",
+"bosco",
+"È stato il primo animale addomesticato dall’uomo.",
+"en:Dog",
+"first species to be domesticated|first"
+],
+[
+"Koala",
+"bosco",
+"Dorme fino a venti ore al giorno.",
+"en:Koala",
+"20 hours"
+],
+[
+"Bradipo",
+"bosco",
+"Scende dall’albero più o meno una volta a settimana, per andare in bagno.",
+"en:Sloth",
+"once a week"
+],
+[
+"Formichiere",
+"bosco",
+"Non ha denti. Ha una lingua che esce anche di sessanta centimetri.",
+"en:Giant anteater",
+"tongue"
+],
+[
+"Armadillo",
+"bosco",
+"Nella sua specie i fratelli nascono quasi sempre in quattro, tutti identici.",
+"en:Nine-banded armadillo",
+"identical quadruplets|four identical|quadruplets"
+],
+[
+"Pangolino",
+"bosco",
+"È l’unico mammifero con le squame.",
+"en:Pangolin",
+"only known mammals|scales"
+],
+[
+"Ornitorinco",
+"bosco",
+"Fa le uova, allatta e il maschio è velenoso. Tutto vero.",
+"en:Platypus",
+"lays eggs|venom"
+],
+[
+"Suricato",
+"bosco",
+"Mentre gli altri scavano, uno resta in piedi a fare la guardia.",
+"en:Meerkat",
+"sentinel|sentry"
+],
+[
+"Drago di Komodo",
+"bosco",
+"È la lucertola più grande del mondo.",
+"en:Komodo dragon",
+"largest"
+],
+[
+"Camaleonte",
+"bosco",
+"Muove gli occhi uno per volta, in direzioni diverse.",
+"en:Chameleon",
+"independently"
+],
+[
+"Tartaruga di terra",
+"bosco",
+"Una di loro, Jonathan, è nata prima della lampadina.",
+"en:Jonathan (tortoise)",
+"1832"
+],
+[
+"Coccodrillo",
+"bosco",
+"È più parente degli uccelli che delle lucertole.",
+"en:Crocodile",
+"more closely related to birds"
+],
+[
+"Gallo",
+"ali",
+"Al mondo ci sono più polli che persone, e di parecchio.",
+"en:Chicken",
+"billion"
+],
+[
+"Struzzo",
+"ali",
+"Corre a settanta all’ora. E la testa sotto la sabbia non la mette.",
+"en:Common ostrich",
+"do not bury their heads"
+],
+[
+"Fenicottero",
+"ali",
+"Diventa rosa per quello che mangia.",
+"en:Flamingo",
+"carotenoid"
+],
+[
+"Pinguino",
+"ali",
+"Il maschio dell’imperatore cova l’uovo sulle zampe, in piena notte polare.",
+"en:Emperor penguin",
+"incubat"
+],
+[
+"Gufo",
+"ali",
+"Non muove gli occhi: gira la testa, fino a tre quarti di giro.",
+"en:Owl",
+"270"
+],
+[
+"Corvo",
+"ali",
+"Riconosce le facce delle persone, e se la lega al dito.",
+"en:Crow",
+"recogni[sz]e"
+],
+[
+"Aquila",
+"ali",
+"In picchiata può superare i duecentoquaranta all’ora.",
+"en:Golden eagle",
+"240 to 320"
+],
+[
+"Cicogna",
+"ali",
+"Non canta: batte il becco.",
+"en:White stork",
+"bill-clattering|clatter"
+],
+[
+"Pipistrello",
+"ali",
+"Dorme a testa in giù e vola con le mani.",
+"en:Bat",
+"upside down"
+],
+[
+"Farfalla",
+"piccoli",
+"Da bruco a crisalide: dentro si rifà quasi da capo.",
+"en:Butterfly",
+"metamorphosis is complete"
+],
+[
+"Ape",
+"piccoli",
+"Per dire alle altre dove sono i fiori, balla.",
+"en:Honey bee",
+"dance"
+],
+[
+"Mantide",
+"piccoli",
+"Gira la testa quasi del tutto per guardarti.",
+"en:Mantis",
+"180"
+],
+[
+"Cervo volante",
+"piccoli",
+"Le corna sono mandibole. Le usa per fare la lotta.",
+"en:Lucanus cervus",
+"mandibles"
+],
+[
+"Scorpione",
+"piccoli",
+"Sotto la luce ultravioletta brilla di verde azzurro.",
+"en:Scorpion",
+"fluoresc|glow"
+],
+[
+"Ragno",
+"piccoli",
+"Ha otto zampe: non è un insetto.",
+"en:Spider",
+"eight"
+],
+[
+"Formica",
+"piccoli",
+"È una società intera: regine, operaie e soldati.",
+"en:Ant",
+"queens"
+],
+[
+"Chiocciola",
+"piccoli",
+"Ha migliaia di dentini, tutti sulla lingua.",
+"en:Snail",
+"radula|teeth"
+],
+[
+"Delfino",
+"mare",
+"Ogni delfino ha un fischio suo, come un nome.",
+"en:Common bottlenose dolphin",
+"signature whistle"
+],
+[
+"Polpo",
+"mare",
+"Tre cuori e sangue blu.",
+"en:Octopus",
+"three hearts"
+],
+[
+"Cavalluccio marino",
+"mare",
+"A portare i piccoli in pancia è il papà.",
+"en:Seahorse",
+"male's pouch"
+],
+[
+"Manta",
+"mare",
+"Può superare i sette metri da una punta all’altra.",
+"en:Manta ray",
+"7 m"
+],
+[
+"Squalo martello",
+"mare",
+"Con gli occhi così lontani vede quasi tutto intorno.",
+"en:Hammerhead shark",
+"360"
+],
+[
+"Squalo bianco",
+"mare",
+"I denti gli ricrescono per tutta la vita, fila dopo fila.",
+"en:Great white shark",
+"rows"
+],
+[
+"Balenottera azzurra",
+"mare",
+"È il più grande animale mai esistito, dinosauri compresi.",
+"en:Blue whale",
+"largest animal known ever"
+],
+[
+"Capodoglio",
+"mare",
+"È Moby Dick. Scende a più di mille metri in cerca di calamari.",
+"en:Sperm whale",
+"Moby"
+],
+[
+"Orca",
+"mare",
+"È un delfino. Il più grande.",
+"en:Orca",
+"largest"
+],
+[
+"Astice",
+"mare",
+"Vive a lungo: qualcuno arriva a cinquant’anni.",
+"en:Lobster",
+"50 years"
+],
+[
+"Tartaruga marina",
+"mare",
+"Torna a deporre le uova sulla spiaggia dove è nata.",
+"en:Loggerhead sea turtle",
+"natal|return"
+],
+[
+"Tricheco",
+"mare",
+"Usa le zanne anche per tirarsi su sul ghiaccio.",
+"en:Walrus",
+"climbing out of water onto ice"
+]
+]
+}

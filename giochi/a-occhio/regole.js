@@ -1,5 +1,5 @@
 /* La scala del metro è logaritmica: ogni centimetro di nastro moltiplica. Punti sull'errore in proporzione. */
-import { dado } from "../comune/puri.js?v=67e2ed3a";
+import { dado } from "../comune/puri.js?v=67603605";
 const buoni = [1, 1.5, 2, 3, 4, 5, 7, 10];
 export const tondo = (v) => { const e = 10 ** Math.floor(Math.log10(v)); return +(buoni.reduce((m, b) => (Math.abs(Math.log(b * e / v)) < Math.abs(Math.log(m * e / v)) ? b : m), 1) * e).toPrecision(3); };
 /** Da dove a dove va il nastro: ampio 150 volte, con la risposta ogni volta in un punto diverso. */

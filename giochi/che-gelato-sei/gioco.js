@@ -1,7 +1,7 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=67e2ed3a";
-import { mat, molla, griglia, tubo, unisci, distanza } from "../comune/lente.js?v=67e2ed3a";
-import { casoDa } from "../comune/puri.js?v=67e2ed3a";
-import { QUANTE, scegli, esito } from "./regole.js?v=67e2ed3a";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=67603605";
+import { mat, molla, griglia, tubo, unisci, distanza } from "../comune/lente.js?v=67603605";
+import { casoDa } from "../comune/puri.js?v=67603605";
+import { QUANTE, scegli, esito } from "./regole.js?v=67603605";
 /* Una torre di palline su un cono di cialda. Le palline cadono, si schiacciano, e tutta la torre ondeggia. */
 const RUM = `float h3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5); } float ru(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + 1.), f.x), f.y), f.z); }`;
 const CREMA = (extra) => `${RUM} float cr(vec3 p) { return ru(p * vec3(1.5, 1.9, 1.5)) * .42 + ru(p * vec3(4.2, 5.4, 4.2)) * .30 + ru(p * 11.) * .16 + ru(p * 27.) * .12; } void pelle(inout Pelle s) { vec3 p = vL + uQ.x * 7.; float a = cr(p), e = .05; vec3 g = vec3(cr(p + vec3(e, 0, 0)), cr(p + vec3(0, e, 0)), cr(p + vec3(0, 0, e))) - a; s.n = normalize(s.n - g * 2.1); s.c *= .72 + .5 * a; s.ao *= mix(.55, 1., smoothstep(-5.2, -1., vL.y)); s.r = .5; s.lacca = .3; s.em = uC * .06 * (1. + s.n.y); ${extra} }`;

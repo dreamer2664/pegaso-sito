@@ -1,0 +1,461 @@
+{
+"_nota": "Lingua, famiglia, nota, voci (brevi estratti di audiolibri LibriVox, di pubblico dominio), fonte, prova.",
+"_voci": {
+"ita1": "Le avventure di Pinocchio – https://archive.org/details/avventure_pinocchio_librivox",
+"ita2": "La Vita Nuova – https://archive.org/details/vitanuova_1405_librivox",
+"spa1": "Don Quijote, Volume 1 – https://archive.org/details/don_quijote_vol1_0706_librivox",
+"spa2": "Las Fábulas de Esopo, vol. 02 – https://archive.org/details/fabulas_esopo_02_librivox",
+"spa3": "Novelas Cortas – https://archive.org/details/novelas_cortas_krs_librivox",
+"fre1": "Fables de La Fontaine, livre 01 – https://archive.org/details/fables_lafontaine_01_librivox",
+"fre2": "Le Comte de Monte Cristo – https://archive.org/details/comte_monte_cristo_jg_librivox",
+"fre3": "Le tour du monde en quatre-vingts jours – https://archive.org/details/tour_du_monde_en_80_jours_librivox",
+"por1": "Amor de Perdição – https://archive.org/details/amor_de_perdicao_1408_librivox",
+"por2": "Os Lusíadas – https://archive.org/details/os_lusiadas_0908_librivox",
+"por3": "A Mão e a Luva – https://archive.org/details/a_mao_e_a_luva_1401_librivox",
+"cat1": "La Xava – https://archive.org/details/xava_2405_librivox",
+"cat2": "La fabricanta – https://archive.org/details/fabricanta_2303_librivox",
+"rum1": "Balade si Idile – https://archive.org/details/balade_si_idile_1908_librivox",
+"rum2": "Poezii – https://archive.org/details/poezii_2010_librivox",
+"lat1": "De Civitate Dei Libri XXII – https://archive.org/details/civitate_dei_libri_xxii_1909_librivox",
+"lat2": "De Bello Gallico Libri Septem – https://archive.org/details/bellum_gallicum_1210_librivox",
+"ger1": "Märchen – https://archive.org/details/grimm_maerchen_1_librivox",
+"ger2": "Alice's Abenteuer im Wunderland – https://archive.org/details/alices_abenteuer_0911",
+"ger3": "Märchen 2 – https://archive.org/details/grimm_maerchen2_librivox",
+"dut1": "Groote Verwachtingen – https://archive.org/details/grooteverwachtingen_1309_librivox",
+"dut2": "Anna Karenina – https://archive.org/details/annakarenina_dutch_1011_librivox",
+"dut3": "Sprookjes Verzameld door de Gebroeders Grimm, deel twee – https://archive.org/details/sprookjes_verzameld_door_de_gebroeders_grimm_deel_twee__librivox",
+"eng1": "The Art of War – https://archive.org/details/art_of_war_librivox",
+"eng2": "Alice's Adventures in Wonderland, by Lewis Carroll – https://archive.org/details/alice_in_wonderland_librivox",
+"eng3": "The Adventures of Tom Sawyer – https://archive.org/details/tom_sawyer_librivox",
+"swe1": "Baron Olson och andra historier – https://archive.org/details/baronolson_1309_librivox",
+"swe2": "Ja och Nej – https://archive.org/details/ja_och_nej_0903_librivox",
+"swe3": "Från barnaår till silfverhår. Första afdelningen – https://archive.org/details/fran_barnaar_mb_librivox",
+"dan1": "Udvalgte Danske Eventyr 001 – https://archive.org/details/danish_fairytales_0805_librivox",
+"dan2": "Guld og Aere – https://archive.org/details/guld_og_aere_librivox",
+"nor1": "Den siste viking – https://archive.org/details/densisteviking_2001_librivox",
+"rus1": "Childhood – https://archive.org/details/childhood_russian_librivox",
+"rus2": "Poezdka v Polesye – https://archive.org/details/Poezdka_Polesye_librivox",
+"rus3": "Белые ночи - White Nights – https://archive.org/details/white_nights_librivox",
+"pol1": "Antymonachomachia – https://archive.org/details/antymonachomachia_pn_librivox",
+"pol2": "Na wzgórzu róż – https://archive.org/details/na_wzgorzu_roz_1202_librivox",
+"pol3": "Wampir – https://archive.org/details/wampir_1309_librivox",
+"cze1": "Krysař – https://archive.org/details/krysar_2007_librivox",
+"ukr1": "Українські народні казки (Ukrainian Folk Tales) – https://archive.org/details/folk_tales_2412_librivox",
+"ukr2": "Вечері на хуторі біля Диканьки. ч2. Ніч перед рождеством. (Evenings on a Farm Near Dikanka: Christmas Eve) – https://archive.org/details/christmaseve_2101_librivox",
+"ukr3": "Байки Леонiда Глiбова (Fables by Glibov) – https://archive.org/details/fables_glibov_1212_librivox",
+"bul1": "Staroplaninski legendi – https://archive.org/details/staroplaninski_legendi_eu_0812_librivox-1",
+"bul2": "Жетварят - Zhetvariat (The Reaper) – https://archive.org/details/reaper_0806_librivox",
+"hrv1": "Priče iz Davnine – https://archive.org/details/prieizdavnine_1903_librivox",
+"lav1": "Lāčplēsis – https://archive.org/details/lacplesis_kb_librivox",
+"fin1": "Helsinkiin – https://archive.org/details/helsinkiin_librivox",
+"fin2": "Ruhtinas – https://archive.org/details/ruhtinas_1802_librivox",
+"hun1": "János Vitéz – https://archive.org/details/janos_vitez_dii_librivox",
+"hun2": "Egri csillagok – https://archive.org/details/egri_csillagok_1101_librivox",
+"gre1": "Ecclesiazusae – https://archive.org/details/ecclesiazusae_1709_librivox",
+"gre2": "Ύμνος εις την Αθηνά – https://archive.org/details/hymntoathena_1705_librivox",
+"gre3": "Epistole pros Collosaes – https://archive.org/details/epistole_pros_collosaes_1005_librivox",
+"gle1": "An Sgéaluidhe Gaedhealach – https://archive.org/details/ansgealuidhegaedhealach_2406_librivox",
+"epo1": "Fabeloj de Andersen – https://archive.org/details/fabeloj_andersen_1505_librivox",
+"heb1": "The Bible - The Book of Genesis – https://archive.org/details/genesis_librivox",
+"heb2": "Bible (Hebrew) 02: The Book of Exodus – https://archive.org/details/bible_hebrew_exodus_2304_librivox",
+"heb3": "העיוורת (The Blind) – https://archive.org/details/blind_2103_librivox",
+"ara1": "Kitab Adab al-Dunya w’al-Din (The Ethics of Religion and of this World) – https://archive.org/details/kitab_adab_dunya_1107_librivox",
+"ara2": "طبائع الاستبداد ومصارع الاستعباد (Tabai al-Istibdad wa-Masari al-Isti’bad) – https://archive.org/details/tabai_al-istibdad_wa-masari_al-istibad_1903_librivox",
+"hin1": "Do Sakhiyan – https://archive.org/details/dosakhiyan_2512_librivox",
+"hin2": "पंचतंत्र [Panchatantra] – https://archive.org/details/panchatantra_2604_librivox",
+"tam1": "Tiruppavai – https://archive.org/details/tiruppavai_nr_librivox",
+"jpn1": "Ogura Hyakunin Isshu – https://archive.org/details/hyakunin_isshu_librivox",
+"jpn2": "Oku no Hosomichi – https://archive.org/details/oku_no_hosomichi_librivox",
+"jpn3": "ふるさと (Furusato) – https://archive.org/details/furusato_1308_librivox",
+"chi1": "Lu Yu (Analects) read in Chinese – https://archive.org/details/lun_yu_0801_librivox",
+"chi2": "Di Zi Gui – https://archive.org/details/di_zi_gui_0805_librivox",
+"kor1": "금수회의록(Geum-su-Hue-I-Lok) Assembly of Animals – https://archive.org/details/animal_meeting_1509_librivox",
+"kor2": "단편 소설 (Short Stories) – https://archive.org/details/short_stories_hyun_1411_librivox",
+"kor3": "단편 소설 (Short Stories) – https://archive.org/details/short_stories_na_1412_librivox",
+"tgl1": "Ang Singsing nang Dalagang Marmol – https://archive.org/details/dalagangmarmol_1212_librivox",
+"tgl2": "Tagalog Short Works - Vol. 1 – https://archive.org/details/tagalog_short_works_1101_librivox",
+"ind1": "Mengelilingi Doenia Dalam 80 Hari – https://archive.org/details/mengelilingi_doenia_dalam_80_hari_2212_librivox"
+},
+"lingue": [
+[
+"Italiano",
+"rom",
+"Lo sapevi già. Ma una stazione facile ci vuole sempre.",
+[
+"ita1",
+"ita2"
+],
+"en:Italian language",
+"San Marino"
+],
+[
+"Spagnolo",
+"rom",
+"Grazie si dice «gracias». È la lingua madre di più di mezzo miliardo di persone.",
+[
+"spa1",
+"spa2",
+"spa3"
+],
+"en:Spanish language",
+"519 million|native speakers"
+],
+[
+"Francese",
+"rom",
+"Grazie si dice «merci». Oggi la parla più gente in Africa che in Francia.",
+[
+"fre1",
+"fre2",
+"fre3"
+],
+"en:French language",
+"Africa"
+],
+[
+"Portoghese",
+"rom",
+"Grazie si dice «obrigado», o «obrigada» se a dirlo è una donna.",
+[
+"por1",
+"por2",
+"por3"
+],
+"en:Portuguese language",
+"Brazil"
+],
+[
+"Catalano",
+"rom",
+"Si parla a Barcellona, ma anche ad Alghero, in Sardegna.",
+[
+"cat1",
+"cat2"
+],
+"en:Catalan language",
+"Alghero"
+],
+[
+"Rumeno",
+"rom",
+"È una lingua latina, come l’italiano, circondata da lingue slave.",
+[
+"rum1",
+"rum2"
+],
+"en:Romanian language",
+"Eastern Romance|Romance language"
+],
+[
+"Latino",
+"rom",
+"Sì, qualcuno alla radio l’ha parlato davvero: la Finlandia ci faceva un notiziario.",
+[
+"lat1",
+"lat2"
+],
+"en:Nuntii Latini",
+"Finnish"
+],
+[
+"Tedesco",
+"ger",
+"Grazie si dice «danke». I nomi comuni si scrivono con la maiuscola.",
+[
+"ger1",
+"ger2",
+"ger3"
+],
+"en:German language",
+"capital"
+],
+[
+"Olandese",
+"ger",
+"Si parla nei Paesi Bassi e in metà del Belgio, dove la chiamano fiammingo.",
+[
+"dut1",
+"dut2",
+"dut3"
+],
+"en:Dutch language",
+"Flemish"
+],
+[
+"Inglese",
+"ger",
+"È la lingua più studiata al mondo come seconda lingua.",
+[
+"eng1",
+"eng2",
+"eng3"
+],
+"en:English language",
+"second language"
+],
+[
+"Svedese",
+"ger",
+"Grazie si dice «tack». È la lingua di Pippi Calzelunghe.",
+[
+"swe1",
+"swe2",
+"swe3"
+],
+"en:Pippi Longstocking",
+"Swedish author|Astrid Lindgren"
+],
+[
+"Danese",
+"ger",
+"È la lingua di Andersen e della Sirenetta.",
+[
+"dan1",
+"dan2"
+],
+"en:Danish language",
+"Denmark"
+],
+[
+"Norvegese",
+"ger",
+"Danesi, svedesi e norvegesi fra loro si capiscono abbastanza bene.",
+[
+"nor1"
+],
+"en:Norwegian language",
+"mutually intelligible"
+],
+[
+"Russo",
+"sla",
+"Grazie si dice «spasibo». Si scrive in cirillico.",
+[
+"rus1",
+"rus2",
+"rus3"
+],
+"en:Russian language",
+"Cyrillic"
+],
+[
+"Polacco",
+"sla",
+"Grazie si dice «dziękuję». È la lingua madre di Chopin.",
+[
+"pol1",
+"pol2",
+"pol3"
+],
+"en:Polish language",
+"Poland"
+],
+[
+"Ceco",
+"sla",
+"La parola «robot» viene da qui.",
+[
+"cze1"
+],
+"en:Robot",
+"Czech"
+],
+[
+"Ucraino",
+"sla",
+"Si scrive in cirillico, come il russo, ma con qualche lettera diversa.",
+[
+"ukr1",
+"ukr2",
+"ukr3"
+],
+"en:Ukrainian language",
+"Cyrillic"
+],
+[
+"Bulgaro",
+"sla",
+"Il cirillico è nato proprio in Bulgaria.",
+[
+"bul1",
+"bul2"
+],
+"en:Cyrillic script",
+"Bulgaria"
+],
+[
+"Croato",
+"sla",
+"Si parla dall’altra parte dell’Adriatico, di fronte a noi.",
+[
+"hrv1"
+],
+"en:Croatian language",
+"Croatia"
+],
+[
+"Lettone",
+"sla",
+"Con il lituano è l’ultima lingua baltica rimasta viva.",
+[
+"lav1"
+],
+"en:Latvian language",
+"Lithuanian"
+],
+[
+"Finlandese",
+"alt",
+"Non somiglia allo svedese: è parente dell’estone.",
+[
+"fin1",
+"fin2"
+],
+"en:Finnish language",
+"Estonian"
+],
+[
+"Ungherese",
+"alt",
+"È parente lontano del finlandese, non delle lingue vicine.",
+[
+"hun1",
+"hun2"
+],
+"en:Hungarian language",
+"Uralic"
+],
+[
+"Greco",
+"alt",
+"Si scrive con un alfabeto che ha quasi tremila anni.",
+[
+"gre1",
+"gre2",
+"gre3"
+],
+"en:Greek alphabet",
+"BC"
+],
+[
+"Irlandese",
+"alt",
+"È una lingua celtica, e in Irlanda è la prima lingua ufficiale.",
+[
+"gle1"
+],
+"en:Irish language",
+"first official language"
+],
+[
+"Esperanto",
+"alt",
+"L’ha inventata un medico, Zamenhof, nel 1887. Il nome vuol dire «colui che spera».",
+[
+"epo1"
+],
+"en:Esperanto",
+"1887"
+],
+[
+"Ebraico",
+"ori",
+"Si scrive da destra a sinistra. Per secoli quasi nessuno la parlava: è rinata.",
+[
+"heb1",
+"heb2",
+"heb3"
+],
+"en:Hebrew language",
+"reviv"
+],
+[
+"Arabo",
+"ori",
+"Zucchero, zero e magazzino vengono da qui.",
+[
+"ara1",
+"ara2"
+],
+"en:Arabic",
+"sugar|Arabic"
+],
+[
+"Hindi",
+"ori",
+"Grazie si dice «dhanyavaad». Le lettere pendono da una riga.",
+[
+"hin1",
+"hin2"
+],
+"en:Devanagari",
+"horizontal line"
+],
+[
+"Tamil",
+"ori",
+"Si parla nel sud dell’India e nello Sri Lanka, da più di duemila anni.",
+[
+"tam1"
+],
+"en:Tamil language",
+"Sri Lanka"
+],
+[
+"Giapponese",
+"asi",
+"Si scrive mescolando tre sistemi: hiragana, katakana e kanji.",
+[
+"jpn1",
+"jpn2",
+"jpn3"
+],
+"en:Japanese language",
+"katakana"
+],
+[
+"Cinese",
+"asi",
+"La stessa sillaba, con un altro tono, è un’altra parola.",
+[
+"chi1",
+"chi2"
+],
+"en:Standard Chinese",
+"tone"
+],
+[
+"Coreano",
+"asi",
+"Il suo alfabeto l’ha voluto un re, Sejong, nel Quattrocento.",
+[
+"kor1",
+"kor2",
+"kor3"
+],
+"en:Hangul",
+"Sejong"
+],
+[
+"Tagalog",
+"asi",
+"È la base del filippino. Tre secoli di Spagna si sentono.",
+[
+"tgl1",
+"tgl2"
+],
+"en:Tagalog language",
+"Spanish"
+],
+[
+"Indonesiano",
+"asi",
+"«Orang utan» viene da qui: vuol dire persona della foresta.",
+[
+"ind1"
+],
+"en:Orangutan",
+"person"
+]
+]
+}

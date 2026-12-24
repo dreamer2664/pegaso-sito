@@ -1,7 +1,7 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=67e2ed3a";
-import { mat, molla, sfera, tornio, blocco, unisci } from "../comune/lente.js?v=67e2ed3a";
-import { PIANI, scaletta, esito } from "./regole.js?v=67e2ed3a";
-import { PIANO, CASA, H, monta } from "./case.js?v=67e2ed3a";
+import { html, testo, ricorda } from "../comune/sala.js?v=67603605";
+import { mat, molla, sfera, tornio, blocco, unisci } from "../comune/lente.js?v=67603605";
+import { PIANI, scaletta, esito } from "./regole.js?v=67603605";
+import { PIANO, CASA, H, monta } from "./case.js?v=67603605";
 /* Una torre di plastilina: ogni risposta cala dalla gru un piano diverso. */
 const PLASTI = `float ha(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); } float no(vec3 p) { vec3 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); vec2 e = vec2(1, 0); return mix(mix(mix(ha(i), ha(i + e.xyy), f.x), mix(ha(i + e.yxy), ha(i + e.xxy), f.x), f.y), mix(mix(ha(i + e.yyx), ha(i + e.xyx), f.x), mix(ha(i + e.yxx), ha(i + 1.), f.x), f.y), f.z); }
 void pelle(inout Pelle s) { vec3 p = vL * 1.9; float a = no(p), b = no(p + 5.2), c = no(p + 9.7); vec3 d = vec3(a, b, c) - .5; s.n = normalize(s.n + d * .34 + (vec3(no(vL * 7.), no(vL * 7. + 3.), no(vL * 7. + 6.)) - .5) * .1); float dito = no(vL * .8 + 20.); if (dito > .6) { float r = length(fract(vL.xy * .5 + a * .1) - .5); s.n = normalize(s.n + vec3(sin(r * 90.) * .05 * (dito - .6) * 2.5)); } s.c *= .93 + .13 * no(vL * 2.6 + 30.); s.r = .62; }`;

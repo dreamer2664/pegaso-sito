@@ -1,6 +1,6 @@
-import { html, testo, pescaGruppi, mescola, ricorda } from "../comune/sala.js?v=67e2ed3a";
-import { mat, molla, blocco, griglia, sfera, distanza } from "../comune/lente.js?v=67e2ed3a";
-import { TESSERE, mano, strada, spinte, fila, commento } from "./regole.js?v=67e2ed3a";
+import { html, testo, pescaGruppi, mescola, ricorda } from "../comune/sala.js?v=67603605";
+import { mat, molla, blocco, griglia, sfera, distanza } from "../comune/lente.js?v=67603605";
+import { TESSERE, mano, strada, spinte, fila, commento } from "./regole.js?v=67603605";
 /* Tessere vere, in fila su un tavolo rosso. L'ultima guarda chi gioca: sopra ha la risposta, sotto il richiamo per la prossima. */
 const TW = 20, TH = 38, TD = 4.6, DOM = { libro: "Chi l’ha scritto?", quadro: "Chi è l’artista?", idea: "Chi c’è dietro?", luogo: "In quale città?", musica: "Di chi è?" }, TINTE = { libro: "#0f6b5c", quadro: "#b3261e", idea: "#1f4aa8", luogo: "#c46a00", musica: "#7a2a86" };
 const OSSO = (c) => `void pelle(inout Pelle s) { s.lacca = .55; { float g = sin(vL.y * 1.4 + sin(vL.x * .7) * 1.3) * .03; s.c *= 1. + g; } if (vL.z < ${(-TD / 2 + 1.5).toFixed(2)}) { s.c = vec3(${c}); } }`;

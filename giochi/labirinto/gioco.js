@@ -1,6 +1,6 @@
-import { html, testo, pesca, ricorda } from "../comune/sala.js?v=67e2ed3a";
-import { mat, molla, griglia, piano, tornio, tubo, blocco, unisci } from "../comune/lente.js?v=67e2ed3a";
-import { BIVI, VITE, porte, passi, finale } from "./regole.js?v=67e2ed3a";
+import { html, testo, pesca, ricorda } from "../comune/sala.js?v=67603605";
+import { mat, molla, griglia, piano, tornio, tubo, blocco, unisci } from "../comune/lente.js?v=67603605";
+import { BIVI, VITE, porte, passi, finale } from "./regole.js?v=67603605";
 /* Una stanza di pietra con tre corridoi a volta. La luce è quella delle fiaccole, calcolata una per una. Centimetri. */
 const X = [-215, 0, 215], RA = 66, HA = 172, FIAC = [[-322, 218, 26], [-107.5, 218, 26], [107.5, 218, 26], [322, 218, 26]];
 const FUOCO = `vec3 fuoco(vec3 p, vec3 n) { vec3 t = vec3(0.); ${FIAC.map(([x, y, z], i) => `{ vec3 l = vec3(${x.toFixed(1)}, ${(y + 24).toFixed(1)}, ${(z + 14).toFixed(1)}) - p; float d = length(l), f = .84 + .1 * sin(uT * ${(9 + i * 2.3).toFixed(1)} + ${i}.) + .07 * sin(uT * ${(23 - i * 3).toFixed(1)}); t += vec3(1., .46, .15) * f * (max(dot(n, l / d), 0.) + .1) * 14000. / (d * d + 2600.); }`).join(" ")} { vec3 l = uOcchio + vec3(26., -10., -30.) - p; float d = length(l); t += vec3(1., .5, .2) * (max(dot(n, l / d), 0.) + .06) * uQ.y * 13000. / (d * d + 9000.); } return t; }`;

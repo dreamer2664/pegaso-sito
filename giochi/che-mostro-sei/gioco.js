@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=67e2ed3a";
-import { mat, molla, griglia, sfera, tubo, tornio, unisci, tinta } from "../comune/lente.js?v=67e2ed3a";
-import { PARTI, scaletta, esito, nome } from "./regole.js?v=67e2ed3a";
+import { html, testo, ricorda } from "../comune/sala.js?v=67603605";
+import { mat, molla, griglia, sfera, tubo, tornio, unisci, tinta } from "../comune/lente.js?v=67603605";
+import { PARTI, scaletta, esito, nome } from "./regole.js?v=67603605";
 /* Un uovo nudo che a ogni risposta si trasforma: pelo vero, a strati, come lo si fa nel cinema. */
 const COL = { viola: ["#7a3cff", "#c7ff4a"], verde: ["#4fc51d", "#ff8ad0"], arancio: ["#ff6a13", "#49d9ff"], azzurro: ["#17b1f2", "#ffd23c"], rosa: ["#ff4fa0", "#7df0c2"], nero: ["#2b2838", "#ff5d73"], giallo: ["#ffc40c", "#8f7bff"] }, PELO = { corto: [0.9, 210, 0, 0.1], lungo: [3.1, 170, 0.1, 1.5], riccio: [1.7, 120, 1, 0.3], punte: [2.3, 62, 0, 0] }, STRATI = 22, RX = 8, RY = 9.4;
 const DISEGNI = { unito: 0, pois: 1, strisce: 2, pancia: 3 };

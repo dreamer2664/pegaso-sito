@@ -1,0 +1,536 @@
+{
+"_nota": "Titolo, autore, anno, inizio, nota, fonte, prova. Le traduzioni dalle lingue straniere sono della redazione, salvo dove indicato.",
+"libri": [
+[
+"Pinocchio",
+"Carlo Collodi",
+"1883",
+"C’era una volta… «Un re!» diranno subito i miei piccoli lettori. No, ragazzi, avete sbagliato. C’era una volta un pezzo di legno.",
+"Uscì a puntate, e alla quindicesima il burattino moriva impiccato. I lettori protestarono.",
+"https://it.wikiquote.org/wiki/Carlo_Collodi",
+"C.era\\s+una\\s+volta[\\s\\S]{0,60}[Uu]n\\s+re"
+],
+[
+"I promessi sposi",
+"Alessandro Manzoni",
+"1840",
+"Quel ramo del lago di Como, che volge a mezzogiorno, tra due catene non interrotte di monti, tutto a seni e a golfi, a seconda dello sporgere e del rientrare di quelli,",
+"La prima frase continua per altre sei righe. Prendi fiato.",
+"https://it.wikiquote.org/wiki/I_promessi_sposi",
+"Quel\\s+ramo\\s+del\\s+lago\\s+di\\s+Como,\\s+che\\s+volge\\s+a\\s+mezzogiorno"
+],
+[
+"Divina Commedia",
+"Dante Alighieri",
+"1321",
+"Nel mezzo del cammin di nostra vita mi ritrovai per una selva oscura, ché la diritta via era smarrita.",
+"Il «mezzo del cammin» sono i trentacinque anni.",
+"https://it.wikiquote.org/wiki/Divina_Commedia",
+"Nel\\s+mezzo\\s+del\\s+cammin\\s+di\\s+nostra\\s+vita"
+],
+[
+"I Malavoglia",
+"Giovanni Verga",
+"1881",
+"Un tempo i Malavoglia erano stati numerosi come i sassi della strada vecchia di Trezza; ce n’erano persino ad Ognina, e ad Aci Castello,",
+"La barca si chiama Provvidenza. Non le va bene.",
+"https://it.wikiquote.org/wiki/Giovanni_Verga",
+"erano\\s+stati\\s+numerosi\\s+come\\s+i\\s+sassi\\s+della\\s+strada\\s+vecchia\\s+di\\s+Trezza"
+],
+[
+"Cuore",
+"Edmondo De Amicis",
+"1886",
+"Oggi è il primo giorno di scuola. Passarono come un sogno quei tre mesi di vacanza in campagna!",
+"È il diario di Enrico, terza elementare a Torino.",
+"https://it.wikisource.org/wiki/Cuore",
+"primo\\s+giorno\\s+di\\s+scuola.\\s+Passarono\\s+come\\s+un\\s+sogno"
+],
+[
+"Il fu Mattia Pascal",
+"Luigi Pirandello",
+"1904",
+"Una delle poche cose, anzi forse la sola ch’io sapessi di certo era questa: che mi chiamavo Mattia Pascal. E me ne approfittavo.",
+"Lo credono morto. Lui ne approfitta ancora.",
+"https://it.wikiquote.org/wiki/Luigi_Pirandello",
+"Una\\s+delle\\s+poche\\s+cose,\\s+anzi\\s+forse\\s+la\\s+sola"
+],
+[
+"Uno, nessuno e centomila",
+"Luigi Pirandello",
+"1926",
+"«Che fai?» mia moglie mi domandò, vedendomi insolitamente indugiare davanti allo specchio. «Niente,» le risposi, «mi guardo qua, dentro il naso, in questa narice.»",
+"Il naso pende a destra. Da lì crolla tutto.",
+"https://it.wikiquote.org/wiki/Luigi_Pirandello",
+"insolitamente\\s+indugiare\\s+davanti\\s+allo\\s+specchio"
+],
+[
+"La coscienza di Zeno",
+"Italo Svevo",
+"1923",
+"Vedere la mia infanzia? Più di dieci lustri me ne separano e i miei occhi presbiti forse potrebbero arrivarci",
+"Il protagonista fuma l’ultima sigaretta per tutto il romanzo.",
+"https://it.wikiquote.org/wiki/Italo_Svevo",
+"Vedere\\s+la\\s+mia\\s+infanzia"
+],
+[
+"Orlando furioso",
+"Ludovico Ariosto",
+"1516",
+"Le donne, i cavallier, l’arme, gli amori, le cortesie, l’audaci imprese io canto,",
+"Il senno di Orlando è finito sulla Luna, in un’ampolla.",
+"https://it.wikiquote.org/wiki/Ludovico_Ariosto",
+"Le\\s+donne,\\s+i\\s+cavallier"
+],
+[
+"Decameron",
+"Giovanni Boccaccio",
+"1353",
+"Umana cosa è aver compassione agli afflitti; e come che a ciascuna persona stea bene, a coloro è massimamente richiesto li quali già hanno di conforto avuto mestiere",
+"Dieci giovani, dieci giorni, cento novelle, una peste.",
+"https://it.wikiquote.org/wiki/Giovanni_Boccaccio",
+"Umana\\s+cosa\\s+è\\s+(?:l.)?aver(?:e)?\\s+compassione"
+],
+[
+"Le tigri di Mompracem",
+"Emilio Salgari",
+"1900",
+"La notte del 20 dicembre 1849 un uragano violentissimo imperversava sopra Mompracem, isola selvaggia, di fama sinistra,",
+"Sandokan nasce qui. Salgari in Malesia non c’era mai stato.",
+"https://it.wikiquote.org/wiki/Emilio_Salgari",
+"La\\s+notte\\s+del\\s+20\\s+dicembre\\s+1849"
+],
+[
+"Il Corsaro Nero",
+"Emilio Salgari",
+"1898",
+"Una voce robusta, che aveva una specie di vibrazione metallica, s’alzò dal mare ed echeggiò fra le tenebre, lanciando queste parole minacciose:",
+"Alla fine piange. Un corsaro.",
+"https://it.wikiquote.org/wiki/Emilio_Salgari",
+"Una\\s+voce\\s+robusta,\\s+che\\s+aveva\\s+una\\s+specie\\s+di\\s+vibrazione\\s+metallica"
+],
+[
+"Rosso Malpelo",
+"Giovanni Verga",
+"1878",
+"Malpelo si chiamava così perché aveva i capelli rossi; ed aveva i capelli rossi perché era un ragazzo malizioso e cattivo,",
+"Il ragionamento è assurdo apposta: parla il paese, non Verga.",
+"https://it.wikiquote.org/wiki/Giovanni_Verga",
+"Malpelo\\s+si\\s+chiamava\\s+così\\s+perché\\s+aveva\\s+i\\s+capelli\\s+rossi"
+],
+[
+"Ultime lettere di Jacopo Ortis",
+"Ugo Foscolo",
+"1802",
+"Il sacrificio della patria nostra è consumato: tutto è perduto; e la vita, seppure ne verrà concessa, non ci resterà che per piangere le nostre sciagure, e la nostra infamia.",
+"Dentro ci sono due amori perduti: Teresa e Venezia.",
+"https://it.wikiquote.org/wiki/Ugo_Foscolo",
+"Il\\s+sacrificio\\s+della\\s+patria\\s+nostra\\s+è\\s+consumato"
+],
+[
+"Il giornalino di Gian Burrasca",
+"Vamba",
+"1907",
+"Ecco fatto. Ho voluto ricopiare qui in questo mio giornalino il foglietto del calendario d’oggi, che segna l’entrata delle truppe italiane in Roma",
+"Quel giorno è anche il suo compleanno: compie nove anni.",
+"https://it.wikiquote.org/wiki/Vamba",
+"Ecco\\s+fatto"
+],
+[
+"Iliade",
+"Omero",
+"VIII secolo a.C.",
+"Cantami, o Diva, del Pelide Achille l’ira funesta che infiniti addusse lutti agli Achei,",
+"La traduzione è di Vincenzo Monti. Il cavallo di legno qui non c’è.",
+"https://it.wikipedia.org/wiki/Iliade",
+"Cantami,\\s+o\\s+Diva,\\s+del\\s+pelide\\s+Achille"
+],
+[
+"Odissea",
+"Omero",
+"VIII secolo a.C.",
+"Musa, quell’uom di multiforme ingegno dimmi, che molto errò, poich’ebbe a terra gittate d’Ilïòn le sacre torri;",
+"Vent’anni per tornare a casa. La traduzione è di Ippolito Pindemonte.",
+"https://it.wikiquote.org/wiki/Omero",
+"quell.uom\\s+di\\s+multiforme\\s+ingegno"
+],
+[
+"Orgoglio e pregiudizio",
+"Jane Austen",
+"1813",
+"È una verità universalmente riconosciuta che uno scapolo in possesso di un buon patrimonio debba essere in cerca di moglie.",
+"Lo pensa la signora Bennet, che ha cinque figlie da sposare.",
+"https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+"truth\\s+universally\\s+acknowledged"
+],
+[
+"Moby Dick",
+"Herman Melville",
+"1851",
+"Chiamatemi Ismaele. Alcuni anni fa, non importa quanti esattamente, con pochi soldi o nessuno in tasca, pensai di mettermi in mare",
+"Si salva solo lui, aggrappato a una bara.",
+"https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+"Call\\s+me\\s+Ishmael\\.\\s+Some\\s+years\\s+ago"
+],
+[
+"Racconto di due città",
+"Charles Dickens",
+"1859",
+"Era il tempo migliore, era il tempo peggiore, era l’età della saggezza, era l’età della follia,",
+"Le due città sono Londra e Parigi.",
+"https://www.gutenberg.org/cache/epub/98/pg98.txt",
+"It\\s+was\\s+the\\s+best\\s+of\\s+times"
+],
+[
+"Canto di Natale",
+"Charles Dickens",
+"1843",
+"Marley era morto, tanto per cominciare. Su questo non c’è il minimo dubbio.",
+"Poi torna, con le catene.",
+"https://www.gutenberg.org/cache/epub/46/pg46.txt",
+"Marley\\s+was\\s+dead"
+],
+[
+"David Copperfield",
+"Charles Dickens",
+"1850",
+"Se sarò io l’eroe della mia vita, o se quel posto toccherà a qualcun altro, lo diranno queste pagine.",
+"Dickens lo chiamava il suo figlio preferito.",
+"https://www.gutenberg.org/cache/epub/766/pg766.txt",
+"hero\\s+of\\s+my\\s+own\\s+life"
+],
+[
+"Alice nel paese delle meraviglie",
+"Lewis Carroll",
+"1865",
+"Alice cominciava a essere proprio stufa di stare seduta sulla riva accanto alla sorella, senza niente da fare:",
+"«A che serve un libro senza figure né dialoghi?», pensa. Poi passa un coniglio.",
+"https://www.gutenberg.org/cache/epub/11/pg11.txt",
+"beginning\\s+to\\s+get\\s+very\\s+tired\\s+of\\s+sitting\\s+by\\s+her\\s+sister"
+],
+[
+"La metamorfosi",
+"Franz Kafka",
+"1915",
+"Una mattina Gregor Samsa, svegliandosi da sogni inquieti, si ritrovò nel suo letto trasformato in un enorme insetto.",
+"La sua prima preoccupazione: ha perso il treno per il lavoro.",
+"https://www.gutenberg.org/cache/epub/5200/pg5200.txt",
+"Gregor\\s+Samsa\\s+woke\\s+from\\s+troubled\\s+dreams"
+],
+[
+"Anna Karenina",
+"Lev Tolstoj",
+"1877",
+"Le famiglie felici si somigliano tutte; ogni famiglia infelice è infelice a modo suo.",
+"Dopo questa frase il primo capitolo parla di un marito che dorme sul divano.",
+"https://www.gutenberg.org/cache/epub/1399/pg1399.txt",
+"[Hh]appy\\s+families\\s+are\\s+all\\s+alike"
+],
+[
+"Peter Pan e Wendy",
+"J. M. Barrie",
+"1911",
+"Tutti i bambini, tranne uno, crescono. Presto sanno che cresceranno,",
+"L’uno, naturalmente, è lui.",
+"https://www.gutenberg.org/cache/epub/16/pg16.txt",
+"All\\s+children,\\s+except\\s+one,\\s+grow\\s+up"
+],
+[
+"L’isola del tesoro",
+"Robert Louis Stevenson",
+"1883",
+"Poiché mi hanno chiesto di mettere per iscritto tutti i particolari dell’isola, dal principio alla fine, senza tacere nulla tranne la sua posizione, perché laggiù c’è ancora qualcosa di sepolto,",
+"Stevenson partì da una mappa disegnata per gioco col figliastro.",
+"https://www.gutenberg.org/cache/epub/120/pg120.txt",
+"bearings\\s+of\\s+the\\s+island"
+],
+[
+"Dracula",
+"Bram Stoker",
+"1897",
+"Bistrita, 3 maggio. Partito da Monaco alle 8 e 35 di sera, il primo maggio, e arrivato a Vienna la mattina dopo, presto; dovevamo arrivare alle 6 e 46, ma il treno aveva un’ora di ritardo.",
+"È il diario di Jonathan Harker. Il ritardo è il guaio minore.",
+"https://www.gutenberg.org/cache/epub/345/pg345.txt",
+"Left\\s+Munich\\s+at\\s+8:35"
+],
+[
+"Frankenstein",
+"Mary Shelley",
+"1818",
+"Sarai felice di sapere che nessun disastro ha accompagnato l’inizio di un’impresa che tu consideravi con tanti cattivi presentimenti.",
+"Scrive un esploratore diretto al Polo. Il mostro arriva dopo, sul ghiaccio.",
+"https://www.gutenberg.org/cache/epub/84/pg84.txt",
+"rejoice\\s+to\\s+hear\\s+that\\s+no\\s+disaster"
+],
+[
+"Il ritratto di Dorian Gray",
+"Oscar Wilde",
+"1890",
+"Lo studio era pieno dell’odore intenso delle rose, e quando il leggero vento estivo si muoveva tra gli alberi del giardino,",
+"Il quadro è già sul cavalletto. Manca poco.",
+"https://www.gutenberg.org/cache/epub/174/pg174.txt",
+"studio\\s+was\\s+filled\\s+with\\s+the\\s+rich\\s+odour\\s+of\\s+roses"
+],
+[
+"La guerra dei mondi",
+"H. G. Wells",
+"1898",
+"Nessuno avrebbe creduto, negli ultimi anni dell’Ottocento, che questo mondo era osservato con attenzione da intelligenze più grandi di quella dell’uomo,",
+"I marziani sbarcano vicino a Londra. Li ferma un raffreddore, più o meno.",
+"https://www.gutenberg.org/cache/epub/36/pg36.txt",
+"No\\s+one\\s+would\\s+have\\s+believed\\s+in\\s+the\\s+last\\s+years\\s+of\\s+the\\s+nineteenth\\s+century"
+],
+[
+"Le avventure di Tom Sawyer",
+"Mark Twain",
+"1876",
+"«Tom!» Nessuna risposta. «Tom!» Nessuna risposta. «Ma dove si è cacciato, quel ragazzo?»",
+"È nell’armadio, con la marmellata.",
+"https://www.gutenberg.org/cache/epub/74/pg74.txt",
+"What.s\\s+gone\\s+with\\s+that\\s+boy|What.s\\s+gone\\s+with\\s+that\\s+boy"
+],
+[
+"Le avventure di Huckleberry Finn",
+"Mark Twain",
+"1884",
+"Di me non sapete niente, a meno che non abbiate letto un libro che si chiama Le avventure di Tom Sawyer; ma non importa.",
+"Un seguito che comincia facendo pubblicità al primo.",
+"https://www.gutenberg.org/cache/epub/76/pg76.txt",
+"You\\s+don.t\\s+know\\s+about\\s+me"
+],
+[
+"Piccole donne",
+"Louisa May Alcott",
+"1868",
+"«Natale non sarà Natale senza regali» brontolò Jo, sdraiata sul tappeto.",
+"Le sorelle sono quattro: Meg, Jo, Beth e Amy.",
+"https://www.gutenberg.org/cache/epub/514/pg514.txt",
+"Christmas\\s+won.t\\s+be\\s+Christmas\\s+without\\s+any\\s+presents"
+],
+[
+"Jane Eyre",
+"Charlotte Brontë",
+"1847",
+"Quel giorno era impossibile fare una passeggiata.",
+"Meglio così: odiava le passeggiate lunghe.",
+"https://www.gutenberg.org/cache/epub/1260/pg1260.txt",
+"no\\s+possibility\\s+of\\s+taking\\s+a\\s+walk\\s+that\\s+day"
+],
+[
+"Cime tempestose",
+"Emily Brontë",
+"1847",
+"1801. Sono appena tornato da una visita al mio padrone di casa, l’unico vicino con cui avrò a che fare.",
+"Il padrone di casa è Heathcliff. Buona fortuna.",
+"https://www.gutenberg.org/cache/epub/768/pg768.txt",
+"visit\\s+to\\s+my\\s+landlord"
+],
+[
+"Uno studio in rosso",
+"Arthur Conan Doyle",
+"1887",
+"Nell’anno 1878 mi laureai in medicina all’Università di Londra, poi andai a Netley per il corso previsto per i chirurghi dell’esercito.",
+"Parla Watson. Cerca un coinquilino, e trova Sherlock Holmes.",
+"https://www.gutenberg.org/cache/epub/244/pg244.txt",
+"In\\s+the\\s+year\\s+1878\\s+I\\s+took\\s+my\\s+degree"
+],
+[
+"Il mastino dei Baskerville",
+"Arthur Conan Doyle",
+"1902",
+"Sherlock Holmes, che di solito si alzava molto tardi, salvo quando restava in piedi tutta la notte, era seduto a fare colazione.",
+"Un visitatore ha dimenticato il bastone. Holmes capisce anche che cane ha.",
+"https://www.gutenberg.org/cache/epub/2852/pg2852.txt",
+"usually\\s+very\\s+late\\s+in\\s+the\\s+mornings"
+],
+[
+"Robinson Crusoe",
+"Daniel Defoe",
+"1719",
+"Nacqui nel 1632, nella città di York, da una buona famiglia, anche se non del posto: mio padre era uno straniero di Brema,",
+"Il padre gli consiglia di restare a casa.",
+"https://www.gutenberg.org/cache/epub/521/pg521.txt",
+"born\\s+in\\s+the\\s+year\\s+1632,\\s+in\\s+the\\s+city\\s+of\\s+York"
+],
+[
+"I viaggi di Gulliver",
+"Jonathan Swift",
+"1726",
+"Mio padre aveva una piccola tenuta nel Nottinghamshire; io ero il terzo di cinque figli.",
+"Era medico di bordo, prima di svegliarsi legato da uomini di quindici centimetri.",
+"https://www.gutenberg.org/cache/epub/829/pg829.txt",
+"small\\s+estate\\s+in\\s+Nottinghamshire"
+],
+[
+"Il giro del mondo in 80 giorni",
+"Jules Verne",
+"1872",
+"Nel 1872, al numero 7 di Savile Row, Burlington Gardens, viveva Phileas Fogg,",
+"Licenzia un domestico per l’acqua della barba: due gradi troppo fredda.",
+"https://www.gutenberg.org/cache/epub/103/pg103.txt",
+"No\\.\\s+7,?\\s+Saville\\s+Row"
+],
+[
+"Ventimila leghe sotto i mari",
+"Jules Verne",
+"1870",
+"L’anno 1866 fu segnato da un avvenimento bizzarro, un fenomeno misterioso e inspiegabile che di certo nessuno ha dimenticato.",
+"Tutti pensano a un narvalo gigante. È il Nautilus.",
+"https://www.gutenberg.org/cache/epub/164/pg164.txt",
+"1866\\s+was\\s+signalised\\s+by\\s+a\\s+remarkable\\s+incident"
+],
+[
+"Don Chisciotte",
+"Miguel de Cervantes",
+"1605",
+"In un paese della Mancia, di cui non voglio ricordare il nome, viveva non molto tempo fa un gentiluomo",
+"Mai svelato: diversi paesi della Mancia dicono di essere loro.",
+"https://www.gutenberg.org/cache/epub/996/pg996.txt",
+"which\\s+I\\s+have\\s+no\\s+desire\\s+to\\s+call\\s+to\\s+mind"
+],
+[
+"I tre moschettieri",
+"Alexandre Dumas",
+"1844",
+"Il primo lunedì del mese di aprile del 1625, la cittadina di Meung sembrava in piena rivoluzione,",
+"È arrivato D’Artagnan, su un cavallo giallo.",
+"https://www.gutenberg.org/cache/epub/1257/pg1257.txt",
+"first\\s+Monday\\s+of\\s+the\\s+month\\s+of\\s+April,\\s+1625"
+],
+[
+"Il conte di Montecristo",
+"Alexandre Dumas",
+"1844",
+"Il 24 febbraio 1815 la vedetta di Notre-Dame de la Garde segnalò il tre alberi Pharaon, che veniva da Smirne, Trieste e Napoli.",
+"A bordo c’è Edmond Dantès, felice. Ancora per poco.",
+"https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+"24th\\s+of\\s+February,\\s+181[05]"
+],
+[
+"Notre-Dame de Paris",
+"Victor Hugo",
+"1831",
+"Fanno oggi trecentoquarantotto anni, sei mesi e diciannove giorni da quando i parigini si svegliarono al frastuono di tutte le campane",
+"Suonano per la festa dei folli. Eleggeranno Quasimodo.",
+"https://www.gutenberg.org/cache/epub/2610/pg2610.txt",
+"[Tt]hree\\s+hundred\\s+and\\s+forty-eight\\s+years,\\s+six\\s+months,\\s+and\\s+nineteen\\s+days"
+],
+[
+"I miserabili",
+"Victor Hugo",
+"1862",
+"Nel 1815 monsignor Charles-François-Bienvenu Myriel era vescovo di Digne. Era un vecchio di circa settantacinque anni;",
+"Jean Valjean arriva dopo, e gli ruba l’argenteria.",
+"https://www.gutenberg.org/cache/epub/135/pg135.txt",
+"In\\s+1815,\\s+M\\.\\s+Charles"
+],
+[
+"Madame Bovary",
+"Gustave Flaubert",
+"1857",
+"Eravamo in classe quando entrò il preside, seguito da uno nuovo, vestito da città, e da un bidello che portava un grosso banco.",
+"Quello nuovo è Charles, il futuro marito.",
+"https://www.gutenberg.org/cache/epub/2413/pg2413.txt",
+"We\\s+were\\s+in\\s+class\\s+when\\s+the\\s+head-?master\\s+came\\s+in"
+],
+[
+"Il richiamo della foresta",
+"Jack London",
+"1903",
+"Buck non leggeva i giornali, altrimenti avrebbe saputo che stavano per arrivare guai,",
+"Buck è un cane.",
+"https://www.gutenberg.org/cache/epub/215/pg215.txt",
+"Buck\\s+did\\s+not\\s+read\\s+the\\s+newspapers"
+],
+[
+"Il mago di Oz",
+"L. Frank Baum",
+"1900",
+"Dorothy viveva in mezzo alle grandi praterie del Kansas con lo zio Henry, che era un contadino, e la zia Em, che era sua moglie.",
+"Il tornado arriva entro il primo capitolo.",
+"https://www.gutenberg.org/cache/epub/55/pg55.txt",
+"Dorothy\\s+lived\\s+in\\s+the\\s+midst\\s+of\\s+the\\s+great\\s+Kansas\\s+prairies"
+],
+[
+"Il giardino segreto",
+"Frances Hodgson Burnett",
+"1911",
+"Quando Mary Lennox fu mandata a vivere dallo zio, a Misselthwaite Manor, tutti dissero che non si era mai vista una bambina dall’aria così sgradevole.",
+"Avevano ragione, all’inizio.",
+"https://www.gutenberg.org/cache/epub/113/pg113.txt",
+"Mary\\s+Lennox\\s+was\\s+sent\\s+to\\s+Misselthwaite\\s+Manor"
+],
+[
+"Il libro della giungla",
+"Rudyard Kipling",
+"1894",
+"Erano le sette di una sera caldissima, sulle colline di Seeonee, quando papà Lupo si svegliò dal riposo della giornata,",
+"Kipling lo scrisse nel Vermont, in mezzo alla neve.",
+"https://www.gutenberg.org/cache/epub/236/pg236.txt",
+"seven\\s+o.clock\\s+of\\s+a\\s+very\\s+warm\\s+evening\\s+in\\s+the\\s+Seeonee\\s+hills"
+],
+[
+"Il grande Gatsby",
+"Francis Scott Fitzgerald",
+"1925",
+"Quando ero più giovane e più vulnerabile, mio padre mi diede un consiglio che da allora non ho smesso di rigirarmi in testa.",
+"Il consiglio: prima di criticare, pensa a che fortune hai avuto tu.",
+"https://www.gutenberg.org/cache/epub/64317/pg64317.txt",
+"younger\\s+and\\s+more\\s+vulnerable\\s+years\\s+my\\s+father\\s+gave\\s+me\\s+some\\s+advice"
+],
+[
+"Delitto e castigo",
+"Fëdor Dostoevskij",
+"1866",
+"In una sera caldissima, all’inizio di luglio, un giovane uscì dallo sgabuzzino in cui abitava, in vicolo S., e lentamente, come indeciso, si avviò verso il ponte K.",
+"Fa anche le scale piano: deve l’affitto alla padrona di casa.",
+"https://www.gutenberg.org/cache/epub/2554/pg2554.txt",
+"exceptionally\\s+hot\\s+evening\\s+early\\s+in\\s+July"
+],
+[
+"Il vento tra i salici",
+"Kenneth Grahame",
+"1908",
+"La Talpa aveva lavorato sodo per tutta la mattina, alle pulizie di primavera della sua casetta.",
+"Poi molla la scopa ed esce. Fa benissimo.",
+"https://www.gutenberg.org/cache/epub/289/pg289.txt",
+"The\\s+Mole\\s+had\\s+been\\s+working\\s+very\\s+hard\\s+all\\s+the\\s+morning"
+],
+[
+"Zanna Bianca",
+"Jack London",
+"1906",
+"Una cupa foresta di abeti incombeva sulle due rive del fiume gelato.",
+"È il viaggio al contrario del Richiamo della foresta: da lupo a cane.",
+"https://www.gutenberg.org/cache/epub/910/pg910.txt",
+"Dark\\s+spruce\\s+forest\\s+frowned\\s+on\\s+either\\s+side"
+],
+[
+"La macchina del tempo",
+"H. G. Wells",
+"1895",
+"Il Viaggiatore del Tempo, perché così sarà comodo chiamarlo, ci stava spiegando una faccenda complicata.",
+"Il suo nome non lo dice mai nessuno.",
+"https://www.gutenberg.org/cache/epub/35/pg35.txt",
+"The\\s+Time\\s+Traveller\\s+\\(for\\s+so\\s+it\\s+will\\s+be\\s+convenient"
+],
+[
+"Il fantasma dell’Opera",
+"Gaston Leroux",
+"1910",
+"Il fantasma dell’Opera è esistito davvero. Non fu, come si è creduto a lungo, un’invenzione di artisti,",
+"Il lago sotto il teatro di Parigi c’è: è una cisterna.",
+"https://www.gutenberg.org/cache/epub/175/pg175.txt",
+"The\\s+Opera\\s+ghost\\s+really\\s+existed"
+],
+[
+"Il dottor Jekyll e il signor Hyde",
+"Robert Louis Stevenson",
+"1886",
+"Il signor Utterson, l’avvocato, era un uomo dal volto severo, mai illuminato da un sorriso;",
+"È lui che indaga. Chi sono gli altri due, ormai lo sanno tutti.",
+"https://www.gutenberg.org/cache/epub/43/pg43.txt",
+"Utterson\\s+the\\s+lawyer\\s+was\\s+a\\s+man\\s+of\\s+a\\s+rugged\\s+countenance"
+]
+]
+}
