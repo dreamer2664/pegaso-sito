@@ -1,10 +1,10 @@
 /* La sala: tutto quello che i giochi hanno in comune e che non si vede. L'aspetto lo decide ogni gioco (gioco.js e tema.css).
    Un gioco esporta: { suoni: { nome: (S, o) => … }, stanza, ambiente(S), musica, record(leggi), avvia: async (k) => {} }. Guida: sito/giochi/LEGGIMI.md */
-import S, { EFFETTI, midi } from "./suono.js?v=b67ec872";
-import { limita, mescola, casoDa, numero } from "./puri.js?v=b67ec872";
-import { lente } from "./lente.js?v=b67ec872";
+import S, { EFFETTI, midi } from "./suono.js?v=2d72f7c9";
+import { limita, mescola, casoDa, numero } from "./puri.js?v=2d72f7c9";
+import { lente } from "./lente.js?v=2d72f7c9";
 export { midi, S };
-export * from "./puri.js?v=b67ec872";
+export * from "./puri.js?v=2d72f7c9";
 const radice = document.documentElement, V = import.meta.url.match(/\?.*$/)?.[0] || "";
 const ICONE = { esci: "M6 6l12 12M18 6 6 18", suono: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11", muto: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5" };
 const icona = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONE[n]}"/></svg>`;
@@ -28,6 +28,7 @@ function monta(gioco, { slug, nome, dati, bottone, record }) {
     async lente(o = {}) { const c = document.createElement("canvas"); c.className = "sala-tela"; c.setAttribute("aria-hidden", "true"); sala.prepend(c); k.tela = c; const v = vita, l = await lente(c, { piena: /[?&]piena/.test(location.search), tieni: /[?&]piena/.test(location.search), ...o, luce: k.comune((o.luce || "studio") + ".luce") }); if (v !== vita) { l.chiudi(); throw new Error("chiuso"); } L = l; return l; },
     su(chi, tipi, fn, o) { tipi.split(" ").forEach((t) => chi.addEventListener(t, fn, { signal: stacca.signal, ...o })); },
     dopo(ms, fn) { const v = vita, id = setTimeout(() => v === vita && fn(), ms); pulizie.push(() => clearTimeout(id)); return id; },
+    /* prepara(fn): caricamenti per dopo, solo quando la scena si vede già */ prepara(fn) { k.dopo(400, () => (sala.classList.contains("pronta") ? fn() : k.prepara(fn))); },
     aspetta: (ms) => new Promise((r) => k.dopo(ms, r)),
     /** fn(dt, t) a ogni quadro. Restituisce la funzione che lo ferma. */
     giro(fn) { giri.push(fn); return () => { giri = giri.filter((g) => g !== fn); }; },

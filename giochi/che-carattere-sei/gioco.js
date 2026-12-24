@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=b67ec872";
-import { mat, molla, tinta, piano, OMBRE } from "../comune/lente.js?v=b67ec872";
-import { scegli as pescaNuove, fila, classifica } from "./regole.js?v=b67ec872"; import { lettera } from "./lettere.js?v=b67ec872";
+import { html, testo, ricorda } from "../comune/sala.js?v=2d72f7c9";
+import { mat, molla, tinta, piano, OMBRE } from "../comune/lente.js?v=2d72f7c9";
+import { scegli as pescaNuove, fila, classifica } from "./regole.js?v=2d72f7c9"; import { lettera } from "./lettere.js?v=2d72f7c9";
 /* Sei caratteri, sei materiali, sei pareti. */
 const C = {
   bodoni: { file: "bodoni.woff2", muro: "#0c4a34", su: "#ffffff", corpo: 1, stile: { forma: "scalpello", raggio: 0.13, spesso: 0.09 }, mat: { c: tinta("#e2b04e"), r: 0.2, k: 1 } },

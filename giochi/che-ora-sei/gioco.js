@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=b67ec872";
-import { mat, molla, piano, tinta, OMBRE } from "../comune/lente.js?v=b67ec872";
-import { scegli as pescaNuove, assi, ora, orario, quando } from "./regole.js?v=b67ec872";
+import { html, testo, ricorda } from "../comune/sala.js?v=2d72f7c9";
+import { mat, molla, piano, tinta, OMBRE } from "../comune/lente.js?v=2d72f7c9";
+import { scegli as pescaNuove, assi, ora, orario, quando } from "./regole.js?v=2d72f7c9";
 /* Cinque orologi veri. c: centro del quadrante; m: metà di quello che si inquadra (x, y e altezza); o/i/s: nome della lancetta delle ore, dei minuti, dei secondi e angolo in cui è stata scansionata, in gradi dalle dodici. */
 const O = {
   sveglia: { c: [0, 6.46, 2.5], m: [0, 8.2, 10.4], o: ["houd_hand", 157], i: ["minute_hand", -60.8], s: ["second_hand", 24], piedi: 0 },

@@ -1,6 +1,6 @@
-import { html, testo, ricorda, casoDa } from "../comune/sala.js?v=b67ec872";
-import { mat, molla, blocco, griglia, tornio, unisci, distanza } from "../comune/lente.js?v=b67ec872";
-import { RIGORI, angoli, tuffo, continua, scaletta, pagella } from "./regole.js?v=b67ec872";
+import { html, testo, ricorda, casoDa } from "../comune/sala.js?v=2d72f7c9";
+import { mat, molla, blocco, griglia, tornio, unisci, distanza } from "../comune/lente.js?v=2d72f7c9";
+import { RIGORI, angoli, tuffo, continua, scaletta, pagella } from "./regole.js?v=2d72f7c9";
 /* Uno stadio di notte e un portiere in carne e ossa: cinque pose che si fondono una nell'altra, vertice per vertice. Decimetri. */
 const GP = 1.42, POSE = { attesa: 0, spinta: 1, tuffo: 2, sconforto: 3, esulta: 4 };
 const DIVISA = `float ru(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); vec4 a = vec4(0., 1., 57., 113.); vec4 h = fract(sin(vec4(dot(i, a.yzw)) + vec4(0., 1., 57., 58.)) * 43758.5), k = fract(sin(vec4(dot(i, a.yzw)) + vec4(113., 114., 170., 171.)) * 43758.5); vec2 m = mix(vec2(mix(h.x, h.y, f.x), mix(k.x, k.y, f.x)), vec2(mix(h.z, h.w, f.x), mix(k.z, k.w, f.x)), f.y); return mix(m.x, m.y, f.z); }

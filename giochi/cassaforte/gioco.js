@@ -1,6 +1,6 @@
-import { html, testo, pesca, numero } from "../comune/sala.js?v=b67ec872";
-import { mat, molla, tornio, tubo, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=b67ec872";
-import { PROVE, punti, aiuto, segna, lingotti, verdetto } from "./regole.js?v=b67ec872";
+import { html, testo, pesca, numero } from "../comune/sala.js?v=2d72f7c9";
+import { mat, molla, tornio, tubo, blocco, piano, griglia, unisci, distanza } from "../comune/lente.js?v=2d72f7c9";
+import { PROVE, punti, aiuto, segna, lingotti, verdetto } from "./regole.js?v=2d72f7c9";
 /* Una porta da caveau vista di fronte. L'asse della porta è z; tutto è acciaio tornito, tranne il quadrante. */
 const N = 6, TAU = Math.PI * 2, GIU = mat.rx(Math.PI / 2), anello = (R, r, n = 72) => tubo(Array.from({ length: n + 1 }, (_, i) => [Math.cos((i / n) * TAU) * R, Math.sin((i / n) * TAU) * R, 0]), r, 14);
 function quadrante() {

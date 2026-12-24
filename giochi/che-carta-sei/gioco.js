@@ -1,7 +1,7 @@
-import { html, testo, ricorda, limita, casoDa } from "../comune/sala.js?v=b67ec872";
-import { mat, molla, griglia, distanza } from "../comune/lente.js?v=b67ec872";
-import { QUANTE, scegli, esito } from "./regole.js?v=b67ec872";
-import { FIGURE } from "./figure.js?v=b67ec872";
+import { html, testo, ricorda, limita, casoDa } from "../comune/sala.js?v=2d72f7c9";
+import { mat, molla, griglia, distanza } from "../comune/lente.js?v=2d72f7c9";
+import { QUANTE, scegli, esito } from "./regole.js?v=2d72f7c9";
+import { FIGURE } from "./figure.js?v=2d72f7c9";
 /* Un mazzo su un tappeto di velluto. Le carte si lanciano a destra o a sinistra; l'ultima è una lamina che cambia colore quando la inclini. */
 const CW = 25, CH = 36, TX = 700, TY = 1008;
 const TAGLIO = `vec2 q = abs((vU - .5) * vec2(${CW}., ${CH}.)) - vec2(${CW / 2 - 1.6}, ${CH / 2 - 1.6}); float bo = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - 1.6; s.a = step(bo, 0.);`;
