@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=fd4523ab";
-import { mat, molla, griglia, sfera } from "../comune/lente.js?v=fd4523ab";
-import { QUANTE, TAGLI, grezza, scaletta, esito } from "./regole.js?v=fd4523ab";
+import { html, testo, ricorda } from "../comune/sala.js?v=67e2ed3a";
+import { mat, molla, griglia, sfera } from "../comune/lente.js?v=67e2ed3a";
+import { QUANTE, TAGLI, grezza, scaletta, esito } from "./regole.js?v=67e2ed3a";
 /* Una pietra grezza sul marmo bianco: ogni risposta taglia una faccia. La luce dentro la gemma è calcolata raggio per raggio. */
 const R = 9.5, PIETRE = { /* quanto assorbe ogni colore, indice di rifrazione, colore delle ombre, fuoco (dispersione), opaca */
   diamante: [[0.02, 0.015, 0.01], 2.2, "#b9c9d8", 0.045, 0], rubino: [[0.09, 2.3, 1.7], 1.77, "#e8174b", 0.014, 0], smeraldo: [[2.3, 0.2, 0.78], 1.62, "#0a9a5b", 0.01, 0], zaffiro: [[2.3, 0.95, 0.07], 1.77, "#1c4fe0", 0.014, 0], ametista: [[0.62, 1.75, 0.14], 1.6, "#8d3be0", 0.012, 0], topazio: [[0.04, 0.5, 1.9], 1.66, "#ff9d1c", 0.012, 0], tormalina: [[0.1, 1.5, 0.7], 1.64, "#ff5c94", 0.01, 0], ossidiana: [[9, 9, 9], 1.5, "#40434d", 0, 1] };

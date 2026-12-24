@@ -1,0 +1,22 @@
+{"_nota": "esiti: nome, testo, curiosità, fonte, prova. domande: domanda e tre risposte [testo, primo esito, secondo esito].", "esiti": {
+"margherita": ["Margherita", "Semplice solo in apparenza. Piaci a tutti e non hai mai bisogno di aggiungere niente.", "Pomodoro, mozzarella e basilico: gli stessi colori della bandiera.", "en:Pizza Margherita", "flag"],
+"marinara": ["Marinara", "Niente fronzoli, molto carattere. Chi si aspetta il formaggio non ti ha capito.", "Il pesce non c’entra: si chiama così perché, dicono, la mangiavano i marinai.", "en:Pizza marinara", "poor sailors"],
+"diavola": ["Diavola", "Entri in una stanza e la temperatura sale. Con te non ci si annoia, al massimo ci si scotta.", "Il piccante del peperoncino non è un sapore: è un segnale di calore.", "en:Capsaicin", "heat|burning"],
+"stagioni": ["Quattro stagioni", "Hai quattro umori e tutti hanno ragione. Per conoscerti bisogna fare il giro completo.", "Ogni quarto è una stagione: i carciofi, per esempio, sono la primavera.", "en:Pizza quattro stagioni", "artichoke"],
+"formaggi": ["Quattro formaggi", "Se una cosa ti piace, ne prendi quattro. Affettuoso, abbondante, un filo eccessivo.", "Di solito uno dei quattro è il gorgonzola, che è verde apposta.", "en:Pizza quattro formaggi", "[Gg]orgonzola"],
+"ortolana": ["Ortolana", "Porti colore e buon senso. Sei quello che ha sempre l’acqua nello zaino, e la divide.", "Peperoni, pomodori e melanzane sono parenti stretti: stessa famiglia.", "en:Solanaceae", "eggplant"],
+"patatine": ["Patatine e würstel", "Dentro hai ancora otto anni, ed è il tuo lato migliore. Chi ti giudica, poi ti chiede un pezzo.", "Patata e pomodoro sono parenti, e sono arrivati tutti e due dalle Americhe.", "en:Potato", "Solanaceae|nightshade"],
+"hawaiana": ["Ananas", "Fai discutere un tavolo intero e ti diverti da matti. Un giorno ti daranno ragione.", "L’ha inventata un cuoco nato in Grecia, in un ristorante del Canada.", "en:Hawaiian pizza", "Canad"]},
+"domande": [
+["Il gruppo decide dove mangiare. Tu…", [["Vado bene ovunque, davvero", "margherita", "ortolana"], ["Ho già tre proposte e un voto", "stagioni", "formaggi"], ["Propongo il posto più strano", "hawaiana", "diavola"]]],
+["La bottiglia è finita, manca un bicchiere", [["Lo lascio a chi ha sete", "ortolana", "margherita"], ["Si gioca a carta, forbice, sasso", "patatine", "diavola"], ["Bevevo già l’acqua del rubinetto", "marinara", "stagioni"]]],
+["Un messaggio alle due di notte", [["Rispondo subito, con un audio di sei minuti", "formaggi", "stagioni"], ["Un meme, poi dormo", "patatine", "hawaiana"], ["Leggo domattina", "marinara", "margherita"]]],
+["Ti sfidano a qualcosa di stupido", [["Già fatto. Chi filma?", "diavola", "patatine"], ["Dipende dall’umore del minuto", "stagioni", "hawaiana"], ["Tengo io le giacche", "ortolana", "marinara"]]],
+["Il regalo che fai più volentieri", [["Una cosa fatta da me", "ortolana", "formaggi"], ["Un biglietto con tre parole giuste", "marinara", "margherita"], ["Una cosa inutile e bellissima", "hawaiana", "patatine"]]],
+["Come entri a una festa?", [["Si sente prima la risata", "diavola", "formaggi"], ["Con calma, saluto tutti", "margherita", "ortolana"], ["Vado dritto al tavolo del cibo", "patatine", "formaggi"]]],
+["Qualcuno ti critica i gusti", [["Rilancio con qualcosa di peggio", "hawaiana", "patatine"], ["Alzo le spalle", "marinara", "margherita"], ["Litighiamo per mezz’ora, felici", "diavola", "stagioni"]]],
+["La tua stanza, in questo momento", [["Piena. Ogni cosa è un ricordo", "formaggi", "patatine"], ["In ordine, con una pianta viva", "ortolana", "margherita"], ["Un angolo zen, uno disastroso", "stagioni", "diavola"]]],
+["Che cosa invidiano di te?", [["Non ho paura del ridicolo", "hawaiana", "diavola"], ["Non mi serve quasi niente", "marinara", "stagioni"], ["Faccio sentire tutti a casa", "margherita", "formaggi"]]],
+["Una giornata libera, senza piani", [["Cartoni e coperta", "patatine", "formaggi"], ["Mattina al mare, sera in montagna", "stagioni", "hawaiana"], ["Un giro a piedi, da solo", "marinara", "ortolana"]]],
+["Scegli una colonna sonora", [["Una canzone che sanno tutti", "margherita", "patatine"], ["Bassi che muovono i vetri", "diavola", "hawaiana"], ["La stessa playlist, da anni", "formaggi", "marinara"]]],
+["L’ultima fetta è lì, sola", [["La taglio in parti uguali", "ortolana", "stagioni"], ["Quale fetta?", "diavola", "formaggi"], ["«La vuoi tu?», e spero di no", "margherita", "marinara"]]]]}

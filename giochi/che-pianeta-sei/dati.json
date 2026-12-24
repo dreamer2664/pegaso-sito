@@ -1,0 +1,18 @@
+{"_nota": "esiti: nome, testo, curiosità, valori ideali delle otto leve, fonte, prova. leve: domanda, estremo sinistro, estremo destro, che cosa cambia sul pianeta.", "esiti": {
+"oceano": ["Un mondo d’acqua", "Profondo, in movimento, senza un confine preciso. Chi ti conosce sa che il bello sta sotto.", "Su Europa, una luna di Giove, c’è probabilmente più acqua che sulla Terra.", [1, 0.45, 0.45, 0.2, 0.45, 0.35, 0.55, 0.45], "en:Europa (moon)", "two or three times the volume"],
+"ghiaccio": ["La palla di neve", "Silenzioso e luccicante. Ci metti un po’ a scioglierti, ma ne vale la pena.", "Anche la Terra, molto tempo fa, potrebbe essere stata tutta bianca.", [0.55, 0, 0.3, 0.45, 0.2, 0.35, 0.35, 0.3], "en:Snowball Earth", "frozen"],
+"lava": ["Un mondo di lava", "Dentro hai qualcosa che bolle e ogni tanto si vede. Nessuno si è mai annoiato vicino a te.", "Esistono davvero: girano così vicino alla loro stella che la roccia si scioglie.", [0.15, 1, 0.35, 0.8, 0.15, 0.55, 0.45, 0.8], "en:Lava planet", "molten"],
+"giungla": ["La giungla", "Curi tutto e tutti, e intorno a te le cose crescono. Anche il disordine.", "Trecento milioni di anni fa, nelle foreste, volavano insetti simili a libellule con le ali larghe settanta centimetri.", [0.45, 0.65, 0.6, 0.5, 1, 0.4, 0.7, 0.5], "en:Meganeura", "65–75 cm"],
+"deserto": ["Il mondo dorato", "Poche cose, tutte essenziali. Il silenzio con te non è mai imbarazzante.", "Su Marte ci sono tempeste di polvere che coprono tutto il pianeta.", [0.05, 0.7, 0.1, 0.4, 0.15, 0.4, 0.25, 0.2], "en:Mars", "dust storms"],
+"gigante": ["Il gigante con gli anelli", "Occupi spazio e lo fai con stile. Hai sempre qualcuno che ti gira intorno.", "Saturno è così leggero che galleggerebbe, se esistesse una vasca abbastanza grande.", [0.5, 0.45, 0.85, 0.3, 0.35, 1, 0.85, 0.75], "en:Saturn", "less dense than water|float"],
+"terra": ["Un gemello della Terra", "Equilibrato, abitabile, con un buon clima. Non è poco: finora nessuno ne ha trovato un altro.", "Il mare copre circa sette decimi della Terra.", [0.65, 0.45, 0.5, 0.55, 0.7, 0.05, 0.2, 0.5], "en:Earth", "70.8%|71%"],
+"nomade": ["Il pianeta vagabondo", "Vai per la tua strada e non hai bisogno di un sole. Però quando passi, si vede.", "Ce ne sono davvero: viaggiano nella galassia senza una stella.", [0.3, 0.25, 0.85, 0.7, 0.3, 0.2, 0.05, 0.75], "en:Rogue planet", "not gravitationally bound"]},
+"leve": [
+["Quanto parli?", "Il minimo", "Senza prendere fiato", "Mari"],
+["Quando ti arrabbi…", "Divento ghiaccio", "Divento lava", "Temperatura"],
+["Si capisce quello che pensi?", "A occhio nudo", "Buona fortuna", "Nuvole"],
+["Le tue settimane", "Pianura", "Montagne russe", "Rilievi"],
+["La tua stanza", "Il vuoto, bellissimo", "Una giungla", "Vita"],
+["Entri a una festa", "Nessuno se ne accorge", "Si voltano tutti", "Anelli"],
+["Gli amici", "Uno, quello giusto", "Un’orbita intera", "Lune"],
+["Il tuo ritmo", "Pisolino", "Trottola", "Rotazione"]]}

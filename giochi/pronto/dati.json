@@ -1,0 +1,437 @@
+{
+"_nota": "Chi chiama, domanda, anno, nota, livello, fonte, prova.",
+"chiamate": [
+[
+"la Luna",
+"In che anno siete venuti a camminare quassù?",
+1969,
+"Era luglio. In Italia si restò svegli davanti alla tv quasi tutta la notte.",
+1,
+"en:Apollo 11",
+"July 20, 1969"
+],
+[
+"il Muro di Berlino",
+"In che anno mi avete preso a picconate?",
+1989,
+"Era una sera di novembre. Ero in piedi da ventotto anni.",
+1,
+"en:Fall of the Berlin Wall",
+"9 November 1989"
+],
+[
+"il Titanic",
+"In che anno ho incontrato quell’iceberg?",
+1912,
+"Era il mio primo viaggio.",
+1,
+"en:Titanic",
+"April 1912"
+],
+[
+"l’America",
+"In che anno Colombo ha sbattuto contro di me?",
+1492,
+"Cercava l’Asia, e fino alla fine disse di averla trovata.",
+1,
+"en:Christopher Columbus",
+"1492"
+],
+[
+"l’Italia",
+"In che anno sono diventata un regno unito?",
+1861,
+"La capitale era Torino.",
+1,
+"en:Kingdom of Italy",
+"1861"
+],
+[
+"la Bastiglia",
+"In che anno mi hanno preso d’assalto?",
+1789,
+"Dentro c’erano soltanto sette prigionieri.",
+1,
+"en:Storming of the Bastille",
+"14 July 1789"
+],
+[
+"la Repubblica italiana",
+"In che anno mi avete scelta al posto del re?",
+1946,
+"Fu anche la prima volta che le donne votarono in tutta Italia per una scelta nazionale.",
+1,
+"en:1946 Italian institutional referendum",
+"1946"
+],
+[
+"la Coppa del Mondo",
+"In che anno l’Italia mi ha vinta a Berlino, ai rigori?",
+2006,
+"In finale c’era la Francia.",
+1,
+"en:2006 FIFA World Cup final",
+"2006"
+],
+[
+"l’euro",
+"In che anno sono arrivato nei portafogli?",
+2002,
+"Esistevo già da tre anni, ma soltanto sui conti in banca.",
+1,
+"en:Euro",
+"2002"
+],
+[
+"l’Etna",
+"In che anno la mia lava arrivò fino a Catania?",
+1669,
+"La città era protetta dalle mura, ma la lava le superò.",
+3,
+"en:1669 eruption of Mount Etna",
+"1669"
+],
+[
+"la pizza Margherita",
+"In che anno, si racconta, ho preso il nome di una regina?",
+1889,
+"La storia è famosa, ma gli storici hanno qualche dubbio.",
+2,
+"en:Pizza Margherita",
+"1889"
+],
+[
+"la Torre Eiffel",
+"In che anno mi avete inaugurata?",
+1889,
+"Dovevano smontarmi dopo vent’anni.",
+2,
+"en:Eiffel Tower",
+"1889"
+],
+[
+"la Statua della Libertà",
+"In che anno mi hanno inaugurata a New York?",
+1886,
+"Ero arrivata dalla Francia dentro centinaia di casse.",
+2,
+"en:Statue of Liberty",
+"October 28, 1886"
+],
+[
+"il telefono",
+"Lo so, che coincidenza. In che anno Bell mi ha brevettato?",
+1876,
+"Meucci ci lavorava da prima, ma non aveva i soldi per il brevetto.",
+2,
+"en:Alexander Graham Bell",
+"1876"
+],
+[
+"l’aeroplano",
+"In che anno i fratelli Wright mi hanno fatto staccare da terra?",
+1903,
+"Il primo volo durò dodici secondi.",
+2,
+"en:Wright Flyer",
+"December 17, 1903"
+],
+[
+"la radio",
+"In che anno Marconi mi fece attraversare l’Atlantico?",
+1901,
+"Il messaggio era una sola lettera: la S.",
+2,
+"en:Guglielmo Marconi",
+"1901"
+],
+[
+"la penicillina",
+"In che anno Fleming mi trovò, per caso, in un piattino sporco?",
+1928,
+"Era appena tornato dalle vacanze.",
+2,
+"en:Penicillin",
+"1928"
+],
+[
+"il DNA",
+"In che anno avete capito che sono fatto a doppia elica?",
+1953,
+"La fotografia decisiva era di Rosalind Franklin.",
+2,
+"en:DNA",
+"1953"
+],
+[
+"il World Wide Web",
+"In che anno Tim Berners-Lee mi ha inventato?",
+1989,
+"Lavorava al CERN di Ginevra.",
+2,
+"en:World Wide Web",
+"1989"
+],
+[
+"YouTube",
+"In che anno è stato caricato il mio primo video?",
+2005,
+"Dura diciannove secondi, e ci sono degli elefanti.",
+2,
+"en:Me at the zoo",
+"2005"
+],
+[
+"l’iPhone",
+"In che anno mi hanno presentato?",
+2007,
+"Il tasto era uno solo.",
+2,
+"en:IPhone (1st generation)",
+"2007"
+],
+[
+"Topolino",
+"In che anno sono uscito al cinema con Steamboat Willie?",
+1928,
+"Fischiettavo al timone di un battello.",
+2,
+"en:Steamboat Willie",
+"1928"
+],
+[
+"Super Mario Bros.",
+"In che anno sono uscito per la prima volta?",
+1985,
+"Prima ero già comparso in Donkey Kong, ma mi chiamavano Jumpman.",
+2,
+"en:Super Mario Bros.",
+"1985"
+],
+[
+"Minecraft",
+"In che anno è uscita la mia versione completa?",
+2011,
+"La versione di prova girava già da due anni.",
+2,
+"en:Minecraft",
+"2011"
+],
+[
+"Harry Potter",
+"In che anno è uscito il mio primo libro, in inglese?",
+1997,
+"La prima tiratura era di cinquecento copie.",
+2,
+"en:Harry Potter and the Philosopher's Stone",
+"1997"
+],
+[
+"Titanic, il film",
+"In che anno sono uscito nelle sale?",
+1997,
+"Ho vinto undici Oscar.",
+2,
+"en:Titanic (1997 film)",
+"1997"
+],
+[
+"Guerre stellari",
+"In che anno è uscito il primo film?",
+1977,
+"Prima dell’uscita quasi nessuno ci credeva.",
+2,
+"en:Star Wars (film)",
+"1977"
+],
+[
+"Toy Story",
+"In che anno sono uscito, primo film tutto al computer?",
+1995,
+"È stato anche il primo lungometraggio della Pixar.",
+2,
+"en:Toy Story",
+"1995"
+],
+[
+"il Festival di Sanremo",
+"In che anno sono andato in onda per la prima volta?",
+1951,
+"C’era solo la radio, e i cantanti in gara erano tre.",
+2,
+"en:Sanremo Music Festival",
+"1951"
+],
+[
+"la televisione italiana",
+"In che anno la Rai ha cominciato a trasmettere?",
+1954,
+"Quasi nessuno aveva l’apparecchio: si andava a guardarla al bar.",
+2,
+"en:RAI",
+"1954"
+],
+[
+"la Cappella Sistina",
+"In che anno Michelangelo ha finito il mio soffitto?",
+1512,
+"Ci mise quattro anni, e stava in piedi, non sdraiato.",
+3,
+"en:Sistine Chapel ceiling",
+"1512"
+],
+[
+"la basilica di San Pietro",
+"In che anno mi hanno consacrata?",
+1626,
+"I lavori erano cominciati centoventi anni prima.",
+3,
+"en:St. Peter's Basilica",
+"1626"
+],
+[
+"la Divina commedia",
+"In che anno è morto il mio autore?",
+1321,
+"Era a Ravenna, lontano dalla sua Firenze.",
+2,
+"en:Dante Alighieri",
+"1321"
+],
+[
+"i cavalli di San Marco",
+"In che anno i Veneziani ci portarono via da Costantinopoli?",
+1204,
+"Stavamo sopra l’ippodromo.",
+3,
+"en:Horses of Saint Mark",
+"1204"
+],
+[
+"la Disfida di Barletta",
+"In che anno tredici italiani sfidarono tredici francesi?",
+1503,
+"Il 13 febbraio. Con noi giocate in casa.",
+1,
+"en:Challenge of Barletta",
+"1503"
+],
+[
+"la Magna Carta",
+"In che anno un re inglese mi firmò, contro voglia?",
+1215,
+"Si chiamava Giovanni Senza Terra.",
+3,
+"en:Magna Carta",
+"1215"
+],
+[
+"l’Invincibile Armata",
+"In che anno sono partita per invadere l’Inghilterra?",
+1588,
+"Mi hanno battuta gli Inglesi, e poi le tempeste.",
+3,
+"en:Spanish Armada",
+"1588"
+],
+[
+"Costantinopoli",
+"In che anno mi hanno preso gli Ottomani?",
+1453,
+"Le mie mura avevano resistito per mille anni.",
+2,
+"en:Fall of Constantinople",
+"1453"
+],
+[
+"Waterloo",
+"In che anno Napoleone ha perso qui da me?",
+1815,
+"Per questo oggi si dice «una Waterloo».",
+2,
+"en:Battle of Waterloo",
+"1815"
+],
+[
+"la presa di Porta Pia",
+"In che anno i bersaglieri sono entrati a Roma?",
+1870,
+"Il 20 settembre. Molte vie italiane si chiamano così.",
+3,
+"en:Capture of Rome",
+"1870"
+],
+[
+"la Grande guerra",
+"In che anno l’Italia è entrata in guerra?",
+1915,
+"Per gli altri era cominciata un anno prima.",
+2,
+"en:Military history of Italy during World War I",
+"1915"
+],
+[
+"l’Olimpiade di Roma",
+"In che anno mi avete ospitata?",
+1960,
+"Abebe Bikila vinse la maratona correndo scalzo.",
+2,
+"en:1960 Summer Olympics",
+"1960"
+],
+[
+"il canale di Suez",
+"In che anno mi hanno aperto alle navi?",
+1869,
+"Per l’inaugurazione Verdi non scrisse niente: l’Aida arrivò due anni dopo.",
+3,
+"en:Suez Canal",
+"November 1869"
+],
+[
+"la dinamite",
+"In che anno Alfred Nobel mi ha brevettata?",
+1867,
+"Con quei soldi si pagano ancora i premi Nobel.",
+3,
+"en:Dynamite",
+"1867"
+],
+[
+"Plutone",
+"In che anno avete deciso che non sono più un pianeta?",
+2006,
+"Ci sono rimasto male, ma ho cinque lune.",
+2,
+"en:Pluto",
+"2006"
+],
+[
+"la pecora Dolly",
+"In che anno sono nata, prima copia di un animale adulto?",
+1996,
+"Il nome viene dalla cantante Dolly Parton.",
+2,
+"en:Dolly (sheep)",
+"July 1996"
+],
+[
+"Laika",
+"In che anno mi avete mandata nello spazio?",
+1957,
+"Ero una cagnetta trovata per le strade di Mosca.",
+2,
+"en:Laika",
+"1957"
+],
+[
+"la Gioconda",
+"In che anno mi hanno rubata dal Louvre?",
+1911,
+"Il ladro era un imbianchino italiano. Mi tenne due anni in un baule.",
+3,
+"en:Mona Lisa",
+"1911"
+]
+]
+}

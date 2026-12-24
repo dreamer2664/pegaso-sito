@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=fd4523ab";
-import { mat, molla, griglia, tornio, sfera } from "../comune/lente.js?v=fd4523ab";
-import { QUANTI, scaletta, nomi, punti, quanto, distanze, voto } from "./regole.js?v=fd4523ab";
+import { html, testo, ricorda } from "../comune/sala.js?v=67e2ed3a";
+import { mat, molla, griglia, tornio, sfera } from "../comune/lente.js?v=67e2ed3a";
+import { QUANTI, scaletta, nomi, punti, quanto, distanze, voto } from "./regole.js?v=67e2ed3a";
 /* La merenda: un biscotto a forma di Paese, sul piatto. Ogni errore è un morso. */
 const N = 256, LATO = 43, FINITURE = [{ c: [0.62, 0.3, 0.09], z: 1 }, { c: [0.11, 0.045, 0.02], z: 0 }, { c: [0.62, 0.32, 0.11], z: 2 }, { c: [0.5, 0.2, 0.05], z: 1 }];
 /* q = (finitura, —, seme, cotto). La trama uTx: rosso = altezza, verde = quanto è vicino un morso. */

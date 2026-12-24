@@ -1,10 +1,10 @@
 /* La sala: tutto quello che i giochi hanno in comune e che non si vede. L'aspetto lo decide ogni gioco (gioco.js e tema.css).
    Un gioco esporta: { suoni: { nome: (S, o) => … }, stanza, ambiente(S), musica, record(leggi), avvia: async (k) => {} }. Guida: sito/giochi/LEGGIMI.md */
-import S, { EFFETTI, midi } from "./suono.js?v=fd4523ab";
-import { limita, mescola, casoDa, numero, dado, semina } from "./puri.js?v=fd4523ab";
-import { lente } from "./lente.js?v=fd4523ab";
+import S, { EFFETTI, midi } from "./suono.js?v=67e2ed3a";
+import { limita, mescola, casoDa, numero, dado, semina } from "./puri.js?v=67e2ed3a";
+import { lente } from "./lente.js?v=67e2ed3a";
 export { midi, S };
-export * from "./puri.js?v=fd4523ab";
+export * from "./puri.js?v=67e2ed3a";
 const radice = document.documentElement, V = import.meta.url.match(/\?.*$/)?.[0] || "";
 const ICONE = { esci: "M6 6l12 12M18 6 6 18", suono: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11", muto: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5", coppa: "M7 4h10v5a5 5 0 0 1-10 0zM7 5.5H4c0 3 1 4.5 3.3 4.8M17 5.5h3c0 3-1 4.5-3.3 4.8M12 14v4M8.5 20h7" };
 const PI2 = Math.PI * 2;

@@ -1,0 +1,22 @@
+{"_nota": "esiti: nome, testo, curiosità, fonte, prova. domande: domanda e tre risposte [testo, primo esito, secondo esito].", "esiti": {
+"bianca": ["La bianca di sempre", "Stai bene con tutto e non lo fai pesare. Il tuo unico nemico è una pozzanghera.", "In inglese «sneaker» viene da un verbo che vuol dire muoversi di nascosto: la gomma non fa rumore.", "en:Sneakers", "sneak"],
+"corsa": ["Quella da corsa", "Arrivi prima dell’appuntamento e riparti prima del dolce. Fermarti è l’unica cosa che ti stanca.", "Una delle prime suole da corsa moderne è nata in una piastra per cialde.", "en:Bill Bowerman", "waffle iron"],
+"montagna": ["Quella da montagna", "Solida, asciutta, affidabile. Se si rompe la macchina, è te che chiamano.", "La suola scolpita l’ha inventata un alpinista milanese, Vitale Bramani.", "en:Vibram", "Bramani"],
+"leopardata": ["La leopardata", "Entri e la stanza se ne accorge. Il dubbio «sarà troppo?» non ti è mai venuto.", "Le macchie vere si chiamano rosette, e ogni leopardo ha le sue.", "en:Leopard", "rosettes"],
+"neon": ["Quella che si illumina", "Dai il meglio dopo cena. Al buio gli altri inciampano, tu fai strada.", "Il LED blu ha vinto un premio Nobel.", "en:Light-emitting diode", "Nobel Prize"],
+"psichedelica": ["La psichedelica", "Nella tua testa c’è un colore in più. Ogni tanto lo fai vedere anche a noi.", "Annodare la stoffa prima di tingerla si fa da secoli: in Giappone si chiama shibori.", "en:Tie-dye", "[Ss]hibori"],
+"lunare": ["L’argento lunare", "Un po’ avanti, un po’ altrove. Fra dieci anni diranno che l’avevano sempre detto.", "Le coperte argentate dei soccorritori sono nate per lo spazio.", "en:Space blanket", "NASA"],
+"scarabocchiata": ["La scarabocchiata", "Ogni segno è una storia, e tu te le ricordi tutte. Nuova non ti è mai piaciuta.", "«Graffiti» è una parola italiana che usa tutto il mondo: viene da «graffiare».", "en:Graffiti", "Italian for scratches"]},
+"domande": [
+["La mattina, dieci minuti prima di uscire", [["Sono già sulla porta", "corsa", "montagna"], ["Mi cambio per la terza volta", "leopardata", "psichedelica"], ["Metto la prima cosa pulita", "bianca", "scarabocchiata"]]],
+["Il tuo zaino contiene, di sicuro", [["Un cerotto e un cacciavite", "montagna", "corsa"], ["Quattro penne, tutte mordicchiate", "scarabocchiata", "psichedelica"], ["Un caricatore per tutti", "neon", "lunare"]]],
+["Ti danno un muro vuoto", [["Lo riempio subito", "scarabocchiata", "leopardata"], ["Bianco è già bello", "bianca", "montagna"], ["Ci proietto un film", "lunare", "neon"]]],
+["In gruppo sei quello che…", [["Decide la strada", "montagna", "corsa"], ["Decide la musica", "neon", "psichedelica"], ["Decide che va bene tutto", "bianca", "scarabocchiata"]]],
+["Che cosa ti fa perdere la pazienza?", [["Chi cammina piano", "corsa", "leopardata"], ["Chi dice «non si può»", "lunare", "psichedelica"], ["Chi si lamenta della pioggia", "montagna", "bianca"]]],
+["La tua ora migliore", [["L’alba, prima di tutti", "corsa", "bianca"], ["Mezzanotte passata", "neon", "leopardata"], ["Quella in cui guardo il soffitto", "psichedelica", "lunare"]]],
+["Una foto di gruppo. Dove sei?", [["Al centro, ovvio", "leopardata", "neon"], ["Di lato, ma si vede che rido", "scarabocchiata", "bianca"], ["Sto facendo la foto", "lunare", "montagna"]]],
+["Un pomeriggio di noia", [["Invento una regola nuova per un gioco vecchio", "psichedelica", "lunare"], ["Scrivo sul banco. A matita", "scarabocchiata", "neon"], ["Noia? Mai avuta", "leopardata", "corsa"]]],
+["Qual è il tuo superpotere?", [["Trovo sempre la via", "montagna", "neon"], ["Mi ricordo i dettagli", "scarabocchiata", "bianca"], ["Faccio voltare le teste", "leopardata", "lunare"]]],
+["Compri una pianta", [["Di plastica, ma bellissima", "lunare", "leopardata"], ["Le do un nome", "psichedelica", "scarabocchiata"], ["Una sola, e sta benissimo", "bianca", "corsa"]]],
+["Il tuo messaggio più frequente", [["«Sono sotto»", "corsa", "neon"], ["«Guarda che cielo»", "psichedelica", "montagna"], ["«Ok»", "bianca", "corsa"]]],
+["Salta la corrente", [["Finalmente", "neon", "lunare"], ["Racconto storie di fantasmi", "leopardata", "scarabocchiata"], ["Ho la torcia in tasca", "montagna", "psichedelica"]]]]}

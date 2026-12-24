@@ -1,5 +1,5 @@
 /* Gli scacchi che servono per un matto in una mossa. Caselle 0-63: a1 = 0, h1 = 7, a8 = 56. Niente arrocco né en passant: i problemi scelti non ne hanno. */
-import { dado, mescola } from "../comune/puri.js?v=fd4523ab";
+import { dado, mescola } from "../comune/puri.js?v=67e2ed3a";
 export const QUANTI = 6, NOMI = { p: "pedone", n: "cavallo", b: "alfiere", r: "torre", q: "donna", k: "re" };
 export const casa = (c) => "abcdefgh"[c % 8] + (1 + (c >> 3));
 export const daCasa = (s) => "abcdefgh".indexOf(s[0]) + (s[1] - 1) * 8;

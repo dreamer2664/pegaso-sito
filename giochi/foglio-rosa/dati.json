@@ -1,0 +1,575 @@
+{
+"_nota": "Cartello, significato giusto, due sbagliati, nota, livello, descrizione, posto nel foglio. I nomi sono quelli ufficiali dei file di Wikimedia Commons (Italian traffic signs), usati nella voce Segnaletica stradale in Italia; ogni disegno è stato confrontato con il suo testo.",
+"cartelli": [
+[
+"fermarsi e dare precedenza - stop",
+"Fermarsi sempre, anche se non arriva nessuno",
+"Fermarsi solo se arriva qualcuno",
+"Rallentare",
+"È l’unico cartello con otto lati: si riconosce anche da dietro.",
+1,
+"Ottagono rosso con la scritta stop",
+0
+],
+[
+"dare precedenza",
+"Dare la precedenza",
+"Pericolo generico",
+"Avere la precedenza",
+"È l’unico triangolo con la punta in giù.",
+1,
+"Triangolo bianco e rosso con la punta in giù",
+1
+],
+[
+"senso vietato",
+"Non si può entrare",
+"Non si può sostare",
+"Strada senza uscita",
+"Dall’altra parte la strada è a senso unico.",
+1,
+"Cerchio rosso con una barra bianca",
+2
+],
+[
+"divieto di transito",
+"Nessun veicolo può passare, nei due sensi",
+"Fine di tutti i divieti",
+"Non si può parcheggiare",
+"Vale per tutti i veicoli, anche per le bici.",
+2,
+"Cerchio bianco con il bordo rosso, vuoto",
+3
+],
+[
+"divieto di sosta",
+"Non si può parcheggiare",
+"Non ci si può nemmeno fermare",
+"Non si può entrare",
+"Una fermata breve, con il conducente pronto a ripartire, è permessa.",
+1,
+"Cerchio blu e rosso con una barra",
+4
+],
+[
+"divieto di fermata",
+"Non ci si può fermare, nemmeno un attimo",
+"Si può solo fermare un momento",
+"Incrocio pericoloso",
+"Una barra vieta la sosta, due vietano anche la fermata.",
+2,
+"Cerchio blu e rosso con due barre incrociate",
+5
+],
+[
+"diritto di precedenza",
+"Hai la precedenza agli incroci",
+"Parcheggio riservato",
+"Lavori in corso",
+"Finisce quando lo stesso cartello torna barrato.",
+2,
+"Rombo bianco e giallo",
+6
+],
+[
+"fine del diritto di precedenza",
+"Non hai più la precedenza",
+"Hai la precedenza agli incroci",
+"Strada chiusa",
+"Da qui torna la regola normale: si guarda a destra.",
+2,
+"Rombo bianco e giallo, barrato",
+7
+],
+[
+"divieto di sorpasso",
+"Vietato sorpassare",
+"Vietato alle auto rosse",
+"Strada per sole auto",
+"L’auto rossa è quella che sta sorpassando.",
+1,
+"Cerchio rosso con un’auto rossa e una nera",
+8
+],
+[
+"fine del divieto di sorpasso",
+"Si può sorpassare di nuovo",
+"Vietato sorpassare",
+"Strada riservata alle auto",
+"I cartelli di fine divieto sono grigi e barrati.",
+1,
+"Cerchio grigio con due auto, barrato",
+9
+],
+[
+"divieto di segnalazioni acustiche",
+"Vietato suonare il clacson",
+"Vietata la musica in auto",
+"Banda musicale in arrivo",
+"In caso di pericolo immediato si può suonare lo stesso.",
+2,
+"Cerchio rosso con una trombetta barrata",
+10
+],
+[
+"transito vietato ai pedoni",
+"I pedoni non possono passare",
+"Attraversamento pedonale",
+"Zona pedonale",
+"Il bordo rosso vieta, il fondo blu permette o obbliga.",
+1,
+"Cerchio rosso con un uomo che cammina",
+11
+],
+[
+"transito vietato ai velocipedi",
+"Le biciclette non possono passare",
+"Pista ciclabile",
+"Attenzione alle biciclette",
+"La pista ciclabile ha lo stesso disegno, ma bianco su blu.",
+1,
+"Cerchio rosso con una bicicletta",
+12
+],
+[
+"divieto di transito motocicli",
+"Le moto non possono passare",
+"Strada per sole moto",
+"Parcheggio moto",
+"Una cosa disegnata nel cerchio rosso è una cosa vietata.",
+1,
+"Cerchio rosso con una moto",
+13
+],
+[
+"distanziamento minimo obbligatorio",
+"Tenere almeno 70 metri dall’auto davanti",
+"Limite di 70 all’ora per 100 metri",
+"Fra 70 metri si parcheggia",
+"La distanza è scritta fra le due auto.",
+2,
+"Cerchio rosso con due auto e 70 m",
+15
+],
+[
+"limite di velocità 50",
+"Non superare i 50 all’ora",
+"Andare almeno a 50 all’ora",
+"Strada statale 50",
+"Nei centri abitati è il limite normale anche senza cartello.",
+1,
+"Cerchio rosso con il numero 50",
+16
+],
+[
+"fine limite di velocità 50",
+"Il limite di 50 finisce qui",
+"Non superare i 50 all’ora",
+"50 metri alla fine della strada",
+"Da qui valgono i limiti normali di quel tipo di strada.",
+1,
+"Cerchio grigio con il numero 50, barrato",
+17
+],
+[
+"limite minimo di velocità",
+"Andare almeno a 30 all’ora",
+"Non superare i 30 all’ora",
+"Fine della zona 30",
+"Il blu obbliga: è il minimo, non il massimo.",
+3,
+"Cerchio blu con il numero 30",
+18
+],
+[
+"direzione obbligatoria dritto",
+"Si può solo andare dritto",
+"Senso unico",
+"Strada con precedenza",
+"È tondo: i cerchi blu sono obblighi. Il senso unico è un quadrato.",
+2,
+"Cerchio blu, freccia in su",
+19
+],
+[
+"direzione obbligatoria a destra",
+"Si può solo girare a destra",
+"Curva pericolosa a destra",
+"Passare a destra dell’ostacolo",
+"Gli obblighi sono frecce bianche su un cerchio blu.",
+1,
+"Cerchio blu, freccia a destra",
+20
+],
+[
+"passaggio obbligatorio a destra",
+"Passare a destra dell’ostacolo",
+"Girare alla prossima a destra",
+"Discesa a destra",
+"Si trova davanti alle isole spartitraffico.",
+2,
+"Cerchio blu, freccia in basso a destra",
+21
+],
+[
+"passaggi consentiti",
+"Si può passare sia a destra sia a sinistra",
+"Strettoia",
+"Doppio senso di circolazione",
+"L’ostacolo sta in mezzo: scegli tu il lato.",
+2,
+"Cerchio blu, due frecce verso il basso",
+22
+],
+[
+"rotatoria",
+"Obbligo di girare nella rotatoria",
+"Fra poco c’è una rotatoria",
+"Vietata l’inversione",
+"Il triangolo con le stesse frecce, invece, avvisa che la rotatoria è vicina.",
+2,
+"Cerchio blu, tre frecce che girano",
+23
+],
+[
+"circolazione rotatoria",
+"Fra poco c’è una rotatoria",
+"Obbligo di girare nella rotatoria",
+"Raccolta differenziata",
+"Il triangolo avvisa, il cerchio blu obbliga.",
+2,
+"Triangolo con tre frecce che girano",
+24
+],
+[
+"percorso pedonale",
+"Strada solo per chi va a piedi",
+"Attraversamento pedonale",
+"Vietato ai pedoni",
+"Cerchio blu: qui passano i pedoni e nessun altro.",
+2,
+"Cerchio blu con un uomo che cammina",
+25
+],
+[
+"pista ciclabile",
+"Corsia solo per le biciclette",
+"Le biciclette non possono passare",
+"Noleggio biciclette",
+"Dove c’è, le bici devono usarla.",
+1,
+"Cerchio blu con una bicicletta",
+26
+],
+[
+"catene da neve obbligatorie",
+"Servono le catene da neve o gomme invernali",
+"Strada sterrata",
+"Gommista vicino",
+"Le gomme invernali valgono come le catene.",
+1,
+"Cerchio blu con una gomma e delle catene",
+27
+],
+[
+"curva pericolosa a destra",
+"Curva pericolosa a destra",
+"Si può solo girare a destra",
+"Strada che finisce a destra",
+"Il triangolo avvisa di un pericolo, non dà un ordine.",
+1,
+"Triangolo con una freccia che piega a destra",
+28
+],
+[
+"doppia curva dx",
+"Due curve, la prima a destra",
+"Due curve, la prima a sinistra",
+"Strada sdrucciolevole",
+"Si legge dal basso: il primo tratto dice da che parte si gira.",
+2,
+"Triangolo con una freccia a zigzag",
+29
+],
+[
+"strada sdrucciolevole",
+"Strada scivolosa",
+"Guidatori distratti",
+"Curve in serie",
+"Con la pioggia lo spazio per frenare si allunga molto.",
+1,
+"Triangolo con un’auto che sbanda",
+30
+],
+[
+"dosso",
+"Dosso, non si vede oltre",
+"Cunetta",
+"Galleria",
+"Dietro la cima può esserci qualsiasi cosa: niente sorpassi.",
+2,
+"Triangolo con una gobba",
+31
+],
+[
+"cunetta",
+"Avvallamento nella strada",
+"Dosso",
+"Attraversamento di un fiume",
+"È il contrario del dosso. Quando piove si può riempire.",
+3,
+"Triangolo con un avvallamento",
+32
+],
+[
+"strettoia simmetrica",
+"La strada si stringe dai due lati",
+"La strada si allarga",
+"Fine dell’autostrada",
+"Quando si stringe da un lato solo, si piega una linea sola.",
+1,
+"Triangolo con due linee che si avvicinano",
+33
+],
+[
+"discesa pericolosa",
+"Discesa ripida",
+"Salita ripida",
+"Sconto del 10 per cento",
+"La percentuale dice di quanti metri si scende ogni cento.",
+1,
+"Triangolo, 10 per cento, pendenza in giù",
+34
+],
+[
+"salita ripida",
+"Salita ripida",
+"Discesa ripida",
+"Frana",
+"Si legge da sinistra a destra, come una frase.",
+2,
+"Triangolo, 10 per cento, pendenza in su",
+35
+],
+[
+"attraversamento pedonale",
+"Qui ci sono le strisce pedonali",
+"Strada solo per chi va a piedi",
+"Vietato ai pedoni",
+"Quello triangolare, invece, avvisa che le strisce sono più avanti.",
+1,
+"Quadrato blu con un uomo sulle strisce",
+36
+],
+[
+"bambini",
+"Vicino c’è una scuola o un parco giochi",
+"Vietato ai bambini",
+"Asilo aperto",
+"Fuori città il cartello sta circa 150 metri prima.",
+1,
+"Triangolo con due bambini",
+37
+],
+[
+"animali selvatici vaganti",
+"Possono attraversare animali selvatici",
+"Zoo a pochi metri",
+"Riserva di caccia",
+"Succede soprattutto all’alba e al tramonto.",
+1,
+"Triangolo con un cervo che salta",
+38
+],
+[
+"animali domestici vaganti",
+"Possono attraversare animali da pascolo",
+"Possono attraversare animali selvatici",
+"Fattoria didattica",
+"La mucca per gli animali d’allevamento, il cervo per quelli selvatici.",
+1,
+"Triangolo con una mucca",
+39
+],
+[
+"lavori",
+"Lavori in corso",
+"Attraversamento pedonale",
+"Discarica",
+"Il fondo giallo dice che il cartello è provvisorio.",
+1,
+"Triangolo giallo con un uomo che spala",
+40
+],
+[
+"semaforo verticale",
+"Fra poco c’è un semaforo",
+"Semaforo spento",
+"Obbligo di fermarsi",
+"Serve dove il semaforo arriva a sorpresa, magari dopo una curva.",
+1,
+"Triangolo con tre luci",
+41
+],
+[
+"passaggio a livello con barriere",
+"Passaggio a livello con le sbarre",
+"Passaggio a livello senza sbarre",
+"Recinto di animali",
+"Il treno a vapore, da solo, vuol dire che le sbarre non ci sono.",
+2,
+"Triangolo con una staccionata",
+42
+],
+[
+"passaggio a livello senza barriere",
+"Passaggio a livello senza sbarre",
+"Stazione vicina",
+"Museo ferroviario",
+"Un treno lanciato può avere bisogno di centinaia di metri per fermarsi.",
+2,
+"Triangolo con un treno a vapore",
+43
+],
+[
+"croce di S.Andrea",
+"I binari sono proprio qui",
+"Incrocio di due strade",
+"Divieto di fermata",
+"Si chiama croce di Sant’Andrea.",
+3,
+"Croce bianca e rossa",
+44
+],
+[
+"forte vento laterale",
+"Vento forte di lato",
+"Aeroporto vicino",
+"Direzione consigliata",
+"È una manica a vento, come negli aeroporti. Attenti sui ponti.",
+1,
+"Triangolo con una manica a vento",
+45
+],
+[
+"aeromobili",
+"Aerei a bassa quota",
+"Aeroporto a destra",
+"Vento forte di lato",
+"Serve a non spaventarsi per il rumore improvviso.",
+1,
+"Triangolo con un aereo",
+46
+],
+[
+"caduta massi da destra",
+"Possono cadere massi",
+"Strada di ghiaia",
+"Lavori in corso",
+"Il pericolo sono anche i sassi già caduti sulla strada.",
+1,
+"Triangolo con sassi che cadono",
+47
+],
+[
+"materiale instabile",
+"Ghiaia che può schizzare sul parabrezza",
+"Possono cadere massi",
+"Strada scivolosa",
+"Meglio aumentare la distanza dall’auto davanti.",
+2,
+"Triangolo con sassi che schizzano da un’auto",
+48
+],
+[
+"altri pericoli",
+"Un pericolo che non ha un cartello suo",
+"Fine di tutti i divieti",
+"Obbligo di fermarsi",
+"Di solito un pannello sotto spiega quale.",
+2,
+"Triangolo con un punto esclamativo",
+49
+],
+[
+"sbocco su molo",
+"La strada finisce sull’acqua",
+"Traghetto per le auto",
+"Parcheggio allagato",
+"Si trova nei porti e lungo i canali.",
+1,
+"Triangolo con un’auto che cade in acqua",
+50
+],
+[
+"dare precedenza nei sensi unici alternati",
+"Aspettare chi arriva di fronte",
+"Passare per primi",
+"Doppio senso di circolazione",
+"La freccia rossa è la tua, e deve aspettare.",
+3,
+"Cerchio rosso, freccia nera in giù e rossa in su",
+51
+],
+[
+"diritto di precedenza nei sensi unici alternati",
+"Passare per primi nella strettoia",
+"Aspettare chi arriva di fronte",
+"Senso unico",
+"La tua freccia è quella bianca. Se l’altro è già dentro, però, si aspetta.",
+3,
+"Quadrato blu, freccia rossa in giù e bianca in su",
+52
+],
+[
+"intersezione con precedenza a destra",
+"Incrocio: precedenza a chi viene da destra",
+"Strada chiusa",
+"Incrocio dove hai la precedenza",
+"È la regola di base quando non ci sono altri segnali.",
+3,
+"Triangolo con una croce nera",
+53
+],
+[
+"intersezione con diritto di precedenza",
+"Incrocio dove hai la precedenza",
+"Incrocio: precedenza a chi viene da destra",
+"Si può solo andare dritto",
+"La linea grossa è la tua strada.",
+3,
+"Triangolo con una freccia grossa e una linea sottile",
+54
+],
+[
+"strada senza uscita",
+"Strada senza uscita",
+"Incrocio a T",
+"Doccia pubblica",
+"La barra rossa è il punto dove la strada finisce.",
+1,
+"Quadrato blu con una T rossa e bianca",
+55
+],
+[
+"ospedale",
+"Ospedale: guidare piano e senza rumore",
+"Hotel",
+"Eliporto",
+"Dorme gente: qui il clacson dà ancora più fastidio.",
+1,
+"Quadrato blu con un letto e una croce",
+56
+],
+[
+"senso unico frontale",
+"Strada a senso unico",
+"Si può solo andare dritto",
+"Hai la precedenza agli incroci",
+"È quadrato: informa. Il cerchio blu con la freccia, invece, obbliga.",
+3,
+"Quadrato blu con una freccia bianca in su",
+57
+]
+]
+}

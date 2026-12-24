@@ -1,0 +1,22 @@
+{"_nota": "esiti: nome, testo, curiosità, fonte, prova. domande: domanda e tre risposte [testo, primo esito, secondo esito].", "esiti": {
+"farfalla": ["Una farfalla", "Cambi idea, stagione e colore, e ogni volta stai meglio di prima.", "Le farfalle assaggiano con le zampe.", "en:Butterfly", "tarsi|feet"],
+"due": ["Due che si guardano", "Vedi le persone prima delle cose. Per te ogni storia comincia da una conversazione.", "È un’illusione famosa: c’è chi vede i due volti e chi, in mezzo, un vaso.", "en:Rubin vase", "two faces|vase"],
+"albero": ["Un albero", "Cresci piano e non ti sposta nessuno. Sotto di te si sta bene.", "Nello Utah c’è un bosco che è un solo albero: migliaia di tronchi, una radice.", "en:Pando (tree)", "single"],
+"pipistrello": ["Un pipistrello", "Dai il meglio quando gli altri dormono. Ti orienti anche al buio.", "È l’unico mammifero che vola davvero.", "en:Bat", "only mammals"],
+"maschera": ["Una maschera", "Ti fai vedere un pezzo alla volta. Chi arriva all’ultimo è fortunato.", "In latino «persona» voleva dire proprio maschera, quella degli attori.", "en:Persona", "mask"],
+"gatto": ["Un gatto", "Affettuoso, ma decidi tu quando. E la sedia migliore è la tua.", "Un gatto dorme fra dodici e sedici ore al giorno.", "en:Cat", "12.{0,12}16 hours|12 and 16"],
+"razzo": ["Un razzo", "Hai già la testa nel posto dopo. Qualcuno deve pur correre avanti.", "Il primo razzo a carburante liquido volò per due secondi e mezzo.", "en:Robert H. Goddard", "2.5.second|two.and.a.half|2½"],
+"corona": ["Una corona", "Non la chiedi, ma quando c’è da decidere si girano tutti verso di te.", "La Corona ferrea di Monza è una delle più antiche d’Europa.", "en:Iron Crown", "oldest"]},
+"domande": [
+["A prima vista è…", [["Una cosa che vola", "farfalla", "pipistrello"], ["Una faccia", "maschera", "due"], ["Una cosa che cresce", "albero", "corona"]]],
+["Se si muovesse…", [["Ti salterebbe in braccio", "gatto", "farfalla"], ["Partirebbe verso l’alto", "razzo", "pipistrello"], ["Starebbe ferma, per dignità", "corona", "albero"]]],
+["Al centro c’è…", [["Un segreto", "maschera", "pipistrello"], ["Una chiacchierata", "due", "gatto"], ["Il motore", "razzo", "corona"]]],
+["Che rumore fa?", [["Un fruscio", "albero", "farfalla"], ["Un rombo", "razzo", "gatto"], ["Un sussurro", "due", "maschera"]]],
+["Dove la appendi?", [["Sopra il letto", "farfalla", "gatto"], ["All’ingresso: la vedono tutti", "corona", "maschera"], ["In cantina", "pipistrello", "razzo"]]],
+["Che ora è, lì dentro?", [["Notte fonda", "pipistrello", "gatto"], ["Mezzogiorno", "albero", "corona"], ["Un minuto prima di partire", "razzo", "farfalla"]]],
+["Chi l’ha fatta?", [["Un genio", "corona", "razzo"], ["Due persone insieme", "due", "albero"], ["Un gatto con le zampe sporche", "gatto", "maschera"]]],
+["Ti sta guardando?", [["Sì, e mi giudica", "maschera", "gatto"], ["Guarda qualcun altro", "due", "farfalla"], ["No, dorme", "pipistrello", "albero"]]],
+["Che titolo le dai?", [["«Senza titolo»", "maschera", "pipistrello"], ["«Io»", "corona", "gatto"], ["«Noi»", "due", "farfalla"]]],
+["Le manca qualcosa?", [["Un po’ di colore", "farfalla", "maschera"], ["Le radici", "albero", "due"], ["No, è perfetta", "corona", "razzo"]]],
+["Vista di lato…", [["È un paesaggio", "albero", "farfalla"], ["Dice la stessa cosa, meglio", "due", "maschera"], ["Cade tutto giù", "gatto", "razzo"]]],
+["Che cosa ne fai?", [["Un aeroplanino", "razzo", "due"], ["La nascondo in un libro", "pipistrello", "maschera"], ["La pianto in giardino", "albero", "farfalla"]]]]}

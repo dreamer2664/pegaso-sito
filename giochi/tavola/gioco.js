@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=fd4523ab";
-import { mat, molla, griglia, blocco, unisci, distanza, tinta } from "../comune/lente.js?v=fd4523ab";
-import { QUANTI, scaletta, cubi, voto } from "./regole.js?v=fd4523ab";
+import { html, testo, ricorda } from "../comune/sala.js?v=67e2ed3a";
+import { mat, molla, griglia, blocco, unisci, distanza, tinta } from "../comune/lente.js?v=67e2ed3a";
+import { QUANTI, scaletta, cubi, voto } from "./regole.js?v=67e2ed3a";
 /* Un laboratorio chiaro: in basso la tavola periodica da accendere, sopra sei elementi veri da scegliere. */
 const LATO = 9.4, CELLA = 2, TIPI = { m: 0, n: 1, g: 2, l: 3, r: 4 };
 /* ogni famiglia ha il suo colore, quando si accende */ const FAMIGLIA = { m: "#1f74e0", n: "#0f9d58", g: "#ff4f9a", l: "#7b4dff", r: "#ffb300" };

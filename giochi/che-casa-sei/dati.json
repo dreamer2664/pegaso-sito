@@ -1,0 +1,22 @@
+{"_nota": "esiti: nome, testo, curiosità, fonte, prova. domande: domanda e tre risposte [testo, primo esito, secondo esito].", "esiti": {
+"faro": ["Un faro", "Stai un po’ in disparte e fai luce a tutti. Chi si perde sa dove guardare.", "Quello di Alessandria d’Egitto era una delle sette meraviglie del mondo.", "en:Lighthouse of Alexandria", "Seven Wonders"],
+"castello": ["Un castello", "Muri spessi, tavola lunga, porte da scegliere bene. Dentro si sta come re.", "Castel del Monte, qui vicino, è sulla moneta italiana da un centesimo.", "en:Castel del Monte, Apulia", "1.cent|one.cent"],
+"trullo": ["Un trullo", "Semplice fuori, fresco d’estate e pieno di gente. Una sedia in più c’è sempre.", "I trulli si costruivano a secco: solo pietre, niente malta.", "en:Trullo", "mortar|dry stone"],
+"albero": ["Una casa sull’albero", "Hai ancora un posto dove i grandi non salgono. Tienilo stretto.", "In Nuova Guinea i Korowai costruiscono case vere in cima agli alberi.", "en:Tree house", "Korowai"],
+"grattacielo": ["Un grattacielo", "Punti in alto e hai sempre una luce accesa. La vista, però, è tutta tua.", "Il primo grattacielo, a Chicago, aveva dieci piani.", "en:Home Insurance Building", "[Tt]en stories"],
+"camper": ["Un camper", "Casa è dove parcheggi. Hai poche cose, e tutte con una storia.", "La prima casa viaggiante a benzina è del 1902.", "en:Recreational vehicle", "first gasoline-driven motorhome"],
+"barca": ["Una casa galleggiante", "Dondoli, ma non affondi. I vicini cambiano, il tramonto no.", "Ad Amsterdam ci vivono circa duemilaquattrocento famiglie.", "en:Houseboat", "2,400"],
+"baita": ["Una baita", "Calda dentro, tranquilla fuori. Da te si arriva con il freddo e si resta fino a tardi.", "In origine gli chalet erano i rifugi dei pastori sulle Alpi.", "en:Chalet", "herder"]},
+"domande": [
+["La prima cosa che porti in casa?", [["Un divano enorme", "baita", "castello"], ["Una cartina del mondo", "camper", "faro"], ["Una pianta", "albero", "trullo"]]],
+["Suonano alla porta", [["Apro prima del secondo squillo", "trullo", "camper"], ["Guardo dallo spioncino", "castello", "faro"], ["Quale porta?", "barca", "albero"]]],
+["La tua finestra dà su…", [["Il mare", "faro", "barca"], ["La città accesa", "grattacielo", "castello"], ["Ogni giorno una cosa diversa", "camper", "barca"]]],
+["In casa fa freddo", [["Accendo il camino", "baita", "castello"], ["Metto due maglioni", "albero", "faro"], ["Lo alzo dal telefono", "grattacielo", "camper"]]],
+["Dove si mangia?", [["A una tavolata da venti", "trullo", "castello"], ["Sul divano", "baita", "grattacielo"], ["Con i piedi che penzolano", "albero", "barca"]]],
+["Il tuo vicino ideale", [["Un gabbiano", "faro", "barca"], ["Una nonna che cucina troppo", "trullo", "baita"], ["Uno che non si vede mai", "castello", "grattacielo"]]],
+["Che cosa c’è sul tetto?", [["La neve", "baita", "albero"], ["L’antenna più alta di tutte", "grattacielo", "faro"], ["Le valigie", "camper", "barca"]]],
+["C’è una stanza segreta?", [["Ne ho tre", "castello", "grattacielo"], ["Sì, ma serve la scala", "albero", "faro"], ["Non ho segreti", "trullo", "camper"]]],
+["Arriva un temporale", [["Dondolo", "barca", "albero"], ["Che temporale? Muri da un metro", "castello", "trullo"], ["Metto in moto", "camper", "grattacielo"]]],
+["Domenica mattina", [["Profumo di sugo", "trullo", "baita"], ["Colazione in un posto nuovo", "camper", "barca"], ["Silenzio assoluto", "faro", "albero"]]],
+["All’ingresso ci sono…", [["Scarponi pieni di fango", "baita", "albero"], ["Scarpe in ordine di colore", "grattacielo", "faro"], ["Le scarpe di tutti gli ospiti", "trullo", "castello"]]],
+["Si trasloca!", [["Mai", "castello", "baita"], ["Un’altra volta? Che bello", "barca", "camper"], ["Solo se è più in alto", "grattacielo", "faro"]]]]}

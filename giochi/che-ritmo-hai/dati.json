@@ -1,0 +1,22 @@
+{"_nota": "esiti: nome, testo, curiosità, fonte, prova. domande: domanda e tre risposte [testo, primo esito, secondo esito].", "esiti": {
+"techno": ["Techno", "Costante, preciso, instancabile. Alle quattro di notte sei fresco come alle dieci.", "È nata a Detroit, la città delle automobili.", "en:Techno", "Detroit"],
+"hiphop": ["Hip hop", "Prendi quello che c’è e ne fai una cosa tua. Le parole ti vengono prima degli altri.", "Tutto cominciò alle feste di quartiere del Bronx, con due giradischi.", "en:Hip-hop", "Bronx"],
+"valzer": ["Valzer", "Galante, un po’ antico, con la testa che gira. Tieni la porta aperta a chiunque.", "Quando arrivò nelle sale fece scandalo: si ballava abbracciati.", "en:Waltz", "shock|scandal|indecen|closed"],
+"reggae": ["Reggae", "Ti appoggi dove gli altri non guardano: sul tempo debole. E stai benissimo.", "È patrimonio dell’umanità per l’Unesco.", "en:Reggae", "UNESCO"],
+"samba": ["Samba", "Porti la festa anche in fila alle poste. Stare fermo ti viene male.", "Nelle grandi parate di Rio ogni scuola sfila con migliaia di persone.", "en:Samba school", "thousand"],
+"rock": ["Rock", "Diretto, rumoroso, sincero. Tre accordi ti bastano per dire tutto.", "La chitarra elettrica nacque per un problema semplice: quella normale non si sentiva.", "en:Electric guitar", "amplif"],
+"pizzica": ["Pizzica", "Quando parti, non ti ferma nessuno. Hai radici profonde e piedi velocissimi.", "Nel Salento si suonava per guarire chi credeva di essere stato morso da un ragno.", "en:Tarantism", "bite"],
+"disco": ["Disco", "Brilli. Entri, si accende tutto, e chi stava per andare via resta.", "«Discoteca» è fatta come «biblioteca»: vuol dire raccolta di dischi.", "en:Nightclub", "disc|record"]},
+"domande": [
+["Come ti svegli?", [["Al terzo rinvio, con calma", "reggae", "valzer"], ["Un secondo prima della sveglia", "techno", "pizzica"], ["Cantando, purtroppo per gli altri", "samba", "disco"]]],
+["Cammini per strada", [["A passo di marcia", "techno", "rock"], ["Con la testa che va a tempo", "hiphop", "reggae"], ["Fermandoti a salutare tutti", "samba", "valzer"]]],
+["Devi convincere qualcuno", [["Alzo il volume", "rock", "pizzica"], ["Trovo la rima giusta", "hiphop", "disco"], ["Con gentilezza, e un inchino", "valzer", "reggae"]]],
+["Hai dieci minuti di pausa", [["Mi sdraio", "reggae", "techno"], ["Mi sistemo i capelli", "disco", "hiphop"], ["Mi muovo ancora di più", "pizzica", "samba"]]],
+["Il tuo vestito preferito", [["Quello che luccica", "disco", "samba"], ["Quello con i buchi", "rock", "hiphop"], ["Quello di mio nonno", "valzer", "pizzica"]]],
+["A un matrimonio ti trovano…", [["In mezzo al cerchio, scalzo", "pizzica", "samba"], ["Vicino alle casse", "techno", "rock"], ["A ballare con la zia", "valzer", "disco"]]],
+["Quando qualcosa va storto", [["Ci scrivo sopra due righe", "hiphop", "rock"], ["Andrà tutto bene", "reggae", "samba"], ["Continuo come se niente fosse", "techno", "disco"]]],
+["La luce giusta", [["Una palla di specchi", "disco", "techno"], ["Il tramonto", "reggae", "hiphop"], ["Un falò", "pizzica", "rock"]]],
+["Gli amici ti chiamano per…", [["Organizzare la festa", "samba", "disco"], ["Dire le cose come stanno", "rock", "hiphop"], ["Avere un consiglio saggio", "valzer", "reggae"]]],
+["Quanto dura una tua serata?", [["Fino all’alba", "techno", "samba"], ["Finché reggono le gambe", "pizzica", "valzer"], ["Il giusto, poi un panino", "hiphop", "reggae"]]],
+["Con un tamburello in mano", [["Lo consumo", "pizzica", "samba"], ["Lo registro e ci faccio una base", "hiphop", "techno"], ["Lo lancio al pubblico", "rock", "disco"]]],
+["Il tuo motto", [["Ancora una", "disco", "pizzica"], ["Più forte", "rock", "techno"], ["Piano piano", "reggae", "valzer"]]]]}

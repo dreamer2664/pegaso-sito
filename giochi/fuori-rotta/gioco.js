@@ -1,6 +1,6 @@
-import { html, testo, mescola, numero } from "../comune/sala.js?v=fd4523ab";
-import { mat, sfera, tubo, tornio, molla, tinta } from "../comune/lente.js?v=fd4523ab";
-import { km, sulGlobo, inGradi, coordinate, giudizio, grado } from "./regole.js?v=fd4523ab";
+import { html, testo, mescola, numero } from "../comune/sala.js?v=67e2ed3a";
+import { mat, sfera, tubo, tornio, molla, tinta } from "../comune/lente.js?v=67e2ed3a";
+import { km, sulGlobo, inGradi, coordinate, giudizio, grado } from "./regole.js?v=67e2ed3a";
 const N = 8, R = 10, TILT = 0.5;
 const TERRA = `void pelle(inout Pelle s) { float m = 1. - smoothstep(.45, .8, s.r); vec3 V = normalize(uOcchio - vP); float f = pow(1. - clamp(dot(s.n, V), 0., 1.), 2.6), g = smoothstep(-.25, .5, dot(s.n, uSole)); s.c = mix(s.c, s.c * 1.5 + vec3(.0, .008, .03), m); s.r = mix(.95, .34, m); s.em += vec3(.09, .32, 1.) * f * (g * 1.25 + .06); }`;
 const SPAZIO = `float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }

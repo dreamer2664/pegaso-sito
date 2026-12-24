@@ -1,0 +1,575 @@
+{
+"_nota": "Parola, che cosa voleva dire (o da dove viene), due risposte sbagliate, parola antica, nota, fonte, prova.",
+"parole": [
+[
+"Muscolo",
+"Topolino",
+"Molla",
+"Sasso",
+"musculus",
+"Sotto la pelle un bicipite che si muove sembra un topo che corre.",
+"https://www.treccani.it/vocabolario/muscolo/",
+"topo"
+],
+[
+"Salario",
+"Sale",
+"Sudore",
+"Soldato",
+"salarium",
+"Era il denaro dato ai soldati romani per il sale e altri viveri.",
+"https://www.treccani.it/vocabolario/salario2/",
+"sale"
+],
+[
+"Candidato",
+"Vestito di bianco",
+"Votato",
+"Onesto",
+"candidatus",
+"A Roma chi cercava voti girava con una toga sbiancata.",
+"https://www.treccani.it/vocabolario/candidato/",
+"bianc|candid"
+],
+[
+"Rivale",
+"Chi usa lo stesso ruscello",
+"Chi corre più veloce",
+"Chi vive lontano",
+"rivalis",
+"Due vicini, una sola acqua: ecco il litigio.",
+"https://www.treccani.it/vocabolario/rivale1/",
+"riva|corso d.acqua|ruscello"
+],
+[
+"Compagno",
+"Chi divide il pane",
+"Chi cammina accanto",
+"Chi ha la stessa età",
+"cum e panis",
+"Lo stesso pane sta anche in «compagnia».",
+"https://www.treccani.it/vocabolario/compagno2/",
+"pane"
+],
+[
+"Calcolo",
+"Sassolino",
+"Dito",
+"Riga",
+"calculus",
+"Con i sassolini si imparava a contare.",
+"en:Calculus",
+"means \"pebble\""
+],
+[
+"Desiderio",
+"Dalle stelle",
+"Dal cuore",
+"Dalla sete",
+"de e sidera",
+"Sidera vuol dire stelle, le stesse di «siderale».",
+"https://www.treccani.it/vocabolario/desiderio/",
+"sid[eĕ]r|stell"
+],
+[
+"Influenza",
+"L’influsso degli astri",
+"Il freddo",
+"Lo starnuto",
+"influentia",
+"Un tempo si credeva che le epidemie dipendessero dal cielo.",
+"https://www.treccani.it/vocabolario/influenza/",
+"influ"
+],
+[
+"Quarantena",
+"Quaranta giorni",
+"Quattro mura",
+"Quarto porto",
+"quaranta",
+"A Venezia le navi sospette aspettavano prima di sbarcare.",
+"en:Quarantine",
+"forty days"
+],
+[
+"Malaria",
+"Aria cattiva",
+"Male antico",
+"Acqua ferma",
+"mala aria",
+"Si pensava venisse dai vapori delle paludi, non dalle zanzare.",
+"https://www.treccani.it/vocabolario/malaria/",
+"aria"
+],
+[
+"Ciao",
+"Schiavo",
+"Pace",
+"Salute",
+"s-ciao, veneziano",
+"Voleva dire «sono tuo schiavo», cioè al tuo servizio.",
+"https://www.treccani.it/vocabolario/ciao/",
+"schiavo"
+],
+[
+"Robot",
+"Lavoro forzato",
+"Uomo di ferro",
+"Macchina",
+"robota, ceco",
+"La usò per primo Karel Čapek in un dramma del 1920.",
+"https://www.treccani.it/vocabolario/robot/",
+"lavoro"
+],
+[
+"Algebra",
+"Rimettere insieme",
+"Contare",
+"Nascondere",
+"al-giabr, arabo",
+"In spagnolo l’algebrista era anche chi aggiustava le ossa.",
+"https://www.treccani.it/vocabolario/algebra/",
+"arab"
+],
+[
+"Zero",
+"Vuoto",
+"Cerchio",
+"Ultimo",
+"sifr, arabo",
+"Dalla stessa parola viene «cifra».",
+"https://www.treccani.it/vocabolario/zero/",
+"vuoto|arab"
+],
+[
+"Alcol",
+"Polvere finissima",
+"Acqua di fuoco",
+"Uva",
+"al-kuhl, arabo",
+"Era la polvere nera per truccare gli occhi.",
+"https://www.treccani.it/vocabolario/alcole/",
+"polvere|arab"
+],
+[
+"Zucchero",
+"Dall’arabo",
+"Dal tedesco",
+"Dal greco antico",
+"sukkar",
+"È arrivato in Sicilia insieme alla canna.",
+"https://www.treccani.it/vocabolario/zucchero/",
+"arab"
+],
+[
+"Limone",
+"Dall’arabo",
+"Dal francese",
+"Dall’inglese",
+"limun",
+"Prima, in latino, c’era soltanto il cedro.",
+"https://www.treccani.it/vocabolario/limone/",
+"arab"
+],
+[
+"Tulipano",
+"Turbante",
+"Bicchiere",
+"Labbra",
+"tülbent, turco",
+"Il fiore ha la forma di un turbante.",
+"https://www.treccani.it/vocabolario/tulipano/",
+"turbante"
+],
+[
+"Ananas",
+"Da una lingua del Sudamerica",
+"Dal latino",
+"Dal giapponese",
+"nana, guaranì",
+"Quasi tutte le lingue lo chiamano così. L’inglese no: pineapple.",
+"en:Pineapple",
+"Tupi"
+],
+[
+"Cioccolato",
+"Da una lingua del Messico",
+"Dallo spagnolo antico",
+"Dallo svizzero",
+"dal nahuatl",
+"Gli Aztechi lo bevevano, ed era amaro.",
+"en:Chocolate",
+"Nahuatl"
+],
+[
+"Pomodoro",
+"Pomo d’oro",
+"Pomo di moro",
+"Frutto dolce",
+"pomo d’oro",
+"I primi arrivati in Europa erano probabilmente gialli.",
+"https://www.treccani.it/vocabolario/pomodoro/",
+"oro"
+],
+[
+"Cappuccino",
+"Dal saio dei frati",
+"Dalla città di Capua",
+"Da «cappello»",
+"cappuccio",
+"Il colore è quello del loro abito.",
+"en:Cappuccino",
+"Capuchin friars"
+],
+[
+"Vaccino",
+"Dalle vacche",
+"Dalla puntura",
+"Da «vita»",
+"vaccinus",
+"Il primo usava una malattia leggera delle mucche.",
+"https://www.treccani.it/vocabolario/vaccino1/",
+"vacc"
+],
+[
+"Panico",
+"Dal dio Pan",
+"Dal pane",
+"Dal buio",
+"Pan, dio greco",
+"Il dio dei boschi spaventava chi lo svegliava.",
+"en:Pan (god)",
+"panic"
+],
+[
+"Vulcano",
+"Dal dio del fuoco",
+"Da «volare»",
+"Da un’isola greca",
+"Vulcanus",
+"Il dio aveva la fucina sotto l’Etna.",
+"https://www.treccani.it/vocabolario/vulcano/",
+"dio"
+],
+[
+"Cereali",
+"Dalla dea Cerere",
+"Da «cera»",
+"Da «cerchio»",
+"Ceres",
+"Era la dea dei raccolti.",
+"en:Cereal",
+"goddess of grain"
+],
+[
+"Museo",
+"Casa delle Muse",
+"Casa muta",
+"Casa dei re",
+"museion",
+"Le Muse erano nove, una per ogni arte.",
+"https://www.treccani.it/vocabolario/museo/",
+"Muse"
+],
+[
+"Atlante",
+"Da un titano",
+"Da un oceano",
+"Da una nave",
+"Atlas",
+"Reggeva il cielo sulle spalle, e finì disegnato sui libri di carte.",
+"https://www.treccani.it/vocabolario/atlante1/",
+"Atlante|gigante|titano"
+],
+[
+"Gennaio",
+"Dal dio Giano",
+"Da «generare»",
+"Da «gelo»",
+"Ianuarius",
+"Giano ha due facce: guarda l’anno vecchio e quello nuovo.",
+"https://www.treccani.it/vocabolario/gennaio/",
+"Giano"
+],
+[
+"Marzo",
+"Dal dio Marte",
+"Da «mare»",
+"Da «marcio»",
+"Martius",
+"Con la primavera ricominciavano le guerre.",
+"https://www.treccani.it/vocabolario/marzo/",
+"Marte"
+],
+[
+"Luglio",
+"Da Giulio Cesare",
+"Da «luce»",
+"Dalla dea Luna",
+"Iulius",
+"Agosto invece viene da Augusto.",
+"https://www.treccani.it/vocabolario/luglio/",
+"Giulio"
+],
+[
+"Settembre",
+"Settimo mese",
+"Mese del seme",
+"Mese del settimo re",
+"september",
+"L’anno romano cominciava a marzo, e il conto è rimasto.",
+"https://www.treccani.it/vocabolario/settembre/",
+"sett"
+],
+[
+"Sabato",
+"Riposo",
+"Festa",
+"Saturno",
+"shabbat, ebraico",
+"In inglese, invece, saturday viene proprio da Saturno.",
+"https://www.treccani.it/vocabolario/sabato/",
+"riposo|ebr"
+],
+[
+"Domenica",
+"Giorno del Signore",
+"Giorno di casa",
+"Giorno del sole",
+"dominicus dies",
+"In inglese e in tedesco è rimasto il giorno del sole.",
+"https://www.treccani.it/vocabolario/domenica/",
+"signore|Signore|domin"
+],
+[
+"Ginnasio",
+"Stare nudi",
+"Correre",
+"Studiare",
+"gymnasion",
+"Gli atleti greci si allenavano senza vestiti.",
+"https://www.treccani.it/vocabolario/ginnasio/",
+"nud"
+],
+[
+"Scuola",
+"Tempo libero",
+"Fatica",
+"Silenzio",
+"scholé",
+"Per i Greci studiare era il modo migliore di riposarsi.",
+"https://www.treccani.it/vocabolario/scuola/",
+"ozio|tempo libero|libero"
+],
+[
+"Pedagogo",
+"Chi accompagna i bambini",
+"Chi cammina molto",
+"Chi scrive libri",
+"paidagogós",
+"Era lo schiavo che portava il figlio del padrone a lezione.",
+"https://www.treccani.it/vocabolario/pedagogo/",
+"fanciull|bambin|schiavo|ragazz"
+],
+[
+"Idiota",
+"Privato cittadino",
+"Senza testa",
+"Straniero",
+"idiótes",
+"Era chi non si occupava degli affari della città.",
+"https://www.treccani.it/vocabolario/idiota/",
+"privato"
+],
+[
+"Barbaro",
+"Chi balbetta",
+"Chi ha la barba",
+"Chi combatte",
+"bárbaros",
+"Ai Greci le altre lingue suonavano come «bar bar».",
+"en:Barbarian",
+"babbl|bar-bar|bar..bar"
+],
+[
+"Ironia",
+"Finzione",
+"Ferro",
+"Riso",
+"eironéia",
+"Socrate fingeva di non sapere, e intanto faceva domande.",
+"https://www.treccani.it/vocabolario/ironia/",
+"finzion|dissimulaz|fing"
+],
+[
+"Persona",
+"Maschera",
+"Passo",
+"Voce",
+"persona",
+"Quella degli attori, a teatro.",
+"https://www.treccani.it/vocabolario/persona/",
+"maschera"
+],
+[
+"Fascino",
+"Malocchio",
+"Sorriso",
+"Luce",
+"fascinum",
+"Prima di essere bello era un incantesimo.",
+"https://www.treccani.it/vocabolario/fascino/",
+"malocchio|malefici|mali[ae]"
+],
+[
+"Libro",
+"Corteccia",
+"Bilancia",
+"Libero",
+"liber",
+"Prima della carta si scriveva sulla parte interna della corteccia.",
+"https://www.treccani.it/vocabolario/libro/",
+"cortecci|scorza"
+],
+[
+"Foglio",
+"Foglia",
+"Folla",
+"Filo",
+"folium",
+"Le Sibille scrivevano i loro responsi sulle foglie.",
+"https://www.treccani.it/vocabolario/foglia/",
+"foglia, foglio"
+],
+[
+"Pagina",
+"Pergola di viti",
+"Pelle",
+"Campo di grano",
+"pagina",
+"Le colonne di testo stavano in fila come le viti.",
+"https://www.treccani.it/vocabolario/pagina/",
+"vit|pergol"
+],
+[
+"Penna",
+"Piuma",
+"Dolore",
+"Punta",
+"penna",
+"Per secoli si è scritto con quelle d’oca.",
+"https://www.treccani.it/vocabolario/penna/",
+"penn|pium"
+],
+[
+"Lapis",
+"Pietra",
+"Lampo",
+"Lapide",
+"lapis",
+"Il nome intero era lapis haematites, una pietra rossa.",
+"https://www.treccani.it/vocabolario/lapis/",
+"pietra"
+],
+[
+"Matita",
+"Pietra rossa",
+"Dito magico",
+"Bastoncino",
+"lapis haematites",
+"Haimatites vuol dire «color del sangue».",
+"https://www.treccani.it/vocabolario/matita/",
+"ematit|haemat|sangu"
+],
+[
+"Delta",
+"Dalla lettera greca",
+"Da «dente»",
+"Da «dea»",
+"delta",
+"Visto dall’alto quello del Nilo è un triangolo, come la lettera Δ.",
+"en:River delta",
+"Greek letter delta"
+],
+[
+"Isola",
+"Dal latino insula",
+"Da «sola»",
+"Dal greco isos",
+"insula",
+"A Roma si chiamavano insulae anche i palazzi d’affitto.",
+"https://www.treccani.it/vocabolario/isola/",
+"insula|[iī]ns"
+],
+[
+"Nostalgia",
+"Dolore del ritorno",
+"Notte senza sonno",
+"Male al naso",
+"nóstos e álgos",
+"La inventò un medico svizzero per i soldati lontani da casa.",
+"https://www.treccani.it/vocabolario/nostalgia/",
+"ritorno"
+],
+[
+"Melanconia",
+"Bile nera",
+"Mela marcia",
+"Miele amaro",
+"melankholía",
+"Gli antichi medici davano la colpa a un liquido del corpo.",
+"https://www.treccani.it/vocabolario/malinconia/",
+"bile"
+],
+[
+"Clessidra",
+"Ruba l’acqua",
+"Chiude il tempo",
+"Gira la sabbia",
+"klepsydra",
+"Le prime funzionavano ad acqua, non a sabbia.",
+"https://www.treccani.it/vocabolario/clessidra/",
+"acqua|rubare"
+],
+[
+"Ippopotamo",
+"Cavallo di fiume",
+"Maiale d’acqua",
+"Bocca grande",
+"híppos e potamós",
+"Lo battezzarono i Greci in viaggio lungo il Nilo.",
+"https://www.treccani.it/vocabolario/ippopotamo/",
+"fiume"
+],
+[
+"Rinoceronte",
+"Corno sul naso",
+"Pelle di roccia",
+"Toro grigio",
+"rhís e kéras",
+"La stessa radice di «naso» sta in «rinite».",
+"https://www.treccani.it/vocabolario/rinoceronte/",
+"naso"
+],
+[
+"Dinosauro",
+"Terribile lucertola",
+"Drago antico",
+"Grande osso",
+"deinós e sáuros",
+"Il nome è del 1842.",
+"en:Dinosaur",
+"terrible lizard"
+],
+[
+"Camaleonte",
+"Leone di terra",
+"Cento colori",
+"Piccolo drago",
+"khamaí e léon",
+"A guardarlo, il leone non si direbbe.",
+"https://www.treccani.it/vocabolario/camaleonte/",
+"leone"
+]
+]
+}

@@ -1,6 +1,6 @@
-import { html, testo, pescaGruppi, mescola, ricorda, numero } from "../comune/sala.js?v=fd4523ab";
-import { mat, molla, sfera, griglia, tubo } from "../comune/lente.js?v=fd4523ab";
-import { MONDI, ORDINE, dove, punti, giudizio } from "./regole.js?v=fd4523ab";
+import { html, testo, pescaGruppi, mescola, ricorda, numero } from "../comune/sala.js?v=67e2ed3a";
+import { mat, molla, sfera, griglia, tubo } from "../comune/lente.js?v=67e2ed3a";
+import { MONDI, ORDINE, dove, punti, giudizio } from "./regole.js?v=67e2ed3a";
 /* Dieci mondi veri, fotografati dalle sonde. La luce viene dal Sole, che sta in (0, 0, 0): la calcola ogni superficie da sé. */
 const N = 10, TAU = Math.PI * 2;
 const ROCCIA = (bordo, extra = "") => `void pelle(inout Pelle s) { s.n = normalize(vN); vec3 L = normalize(-vP), V = normalize(uOcchio - vP); float nl = dot(s.n, L), g = smoothstep(-.12, 1., nl); ${extra} vec3 a = vec3(${bordo}); float r = pow(1. - clamp(dot(s.n, V), 0., 1.), 3.2); s.em = s.c * (g * 1.75 + .028) + a * r * (.12 + 1.5 * smoothstep(-.3, .7, nl)); s.em *= uQ.x; s.c = vec3(0.); s.r = 1.; s.k = 0.; }`;
