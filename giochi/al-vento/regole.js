@@ -1,6 +1,6 @@
 /* Disegno e punteggio delle bandiere. Senza schermo. */
 export const TINTE = [["r", "rosso", "#cf1f2c"], ["o", "arancione", "#f2831a"], ["y", "giallo", "#fccf14"], ["g", "verde", "#0f7a3b"], ["c", "azzurro", "#4fa8e2"], ["b", "blu", "#12398a"], ["w", "bianco", "#ffffff"], ["n", "nero", "#141414"]];
-export const VUOTO = "#d9d2c2", GIRO = 10;
+export const VUOTO = "#fffcf4", GIRO = 10;
 function punti(f) { const [t, a, b, r] = f;
   if (t === "r") return [[a, b], [a + r, b], [a + r, b + f[4]], [a, b + f[4]]]; if (t === "p") return f.slice(1).reduce((l, v, i) => (i % 2 ? l[l.length - 1].push(v) : l.push([v]), l), []);
   if (t === "o") return Array.from({ length: 72 }, (_, i) => [a + r * Math.cos((i * Math.PI) / 36), b + r * Math.sin((i * Math.PI) / 36)]);

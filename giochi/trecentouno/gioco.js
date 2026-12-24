@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=2d72f7c9";
-import { mat, piano, tornio, molla, tinta } from "../comune/lente.js?v=2d72f7c9";
-import { mira, valore, nome, punto, prova, resto, libero, ANELLI } from "./regole.js?v=2d72f7c9";
+import { html, testo, mescola } from "../comune/sala.js?v=5e3c44ca";
+import { mat, piano, tornio, molla, tinta } from "../comune/lente.js?v=5e3c44ca";
+import { mira, valore, nome, punto, prova, resto, libero, ANELLI } from "./regole.js?v=5e3c44ca";
 const PALETTA = ["#c8102e", "#f2c230", "#e9e4d4"];
 export default {
   stanza: { t: 1.1, buio: 0.6 }, tieni: true,
@@ -29,13 +29,13 @@ export default {
     const rispondi = async (b, ok, giusta) => {
       if (stato !== "quesito") return; stato = "volo"; k.annota(ok, $(".domanda").textContent, giusta); [...$(".risposte").children].forEach((x) => { x.disabled = true; if (x.textContent === giusta) x.classList.add("giusta"); }); if (b && !ok) b.classList.add("errata"); if (ok) giuste++;
       const [x, y] = punto(t), s = (n) => (Math.random() - 0.5) * n, va = ok ? [x + s(0.25), y + s(0.25)] : [...mescola([[23.5, -6], [-24, 4], [19, 17]])[0]]; k.suona("lancio"); volo = { t: 0, da: [2, -13, 95], a: [...va, ok ? 2.6 : 0], ok, rz: s(1.5), rx: s(0.12) - 0.06, ry: s(0.14) }; await k.aspetta(k.calmo ? 60 : 330);
-      const v = valore(t); if (ok) { k.suona("pianta"); k.vibra(18); scossa = 1; piantate.push(volo); if (piantate.length > 9) piantate.shift(); volo = null; resta = resto(resta, v); presi.add(chiave(t)); if (!libero(presi, resta)) { presi.clear(); piantate.splice(0, piantate.length - 1); } k.suona("si"); scrivi(v); } else { k.suona("rimbalza"); k.vibra([12, 60, 20]); volo.cade = 0; scrivi(0); }
+      const v = valore(t); if (ok) { L.colpo(true, 0.9); k.suona("pianta"); scossa = 1; piantate.push(volo); if (piantate.length > 9) piantate.shift(); volo = null; resta = resto(resta, v); presi.add(chiave(t)); if (!libero(presi, resta)) { presi.clear(); piantate.splice(0, piantate.length - 1); } k.suona("si"); scrivi(v); } else { k.suona("rimbalza"); volo.cade = 0; scrivi(0); }
       k.di(ok ? `Giusto. Restano ${resta}` : `Sbagliato: era ${giusta}. Restano ${resta}`); await k.aspetta(ok ? 900 : 1900); if (resta === 0) return fine(); stato = "mira"; zo.a = 0; $(".mirino").hidden = false; $(".quesito").hidden = true; ui.classList.remove("chiede"); t = libero(presi, resta, ANELLI[t.a].m) || t; mostra(); $(".tocca").focus({ preventScroll: true }); k.tensione(1 - resta / 301);
     };
-    const scrivi = (v) => { $(".punti").textContent = resta; const p = html(`<span>${v ? "−" + v : "fuori"}</span>`); $(".fatti").append(p); while ($(".fatti").children.length > 6) $(".fatti").firstChild.remove(); k.suona("gesso"); };
+    const scrivi = (v) => { $(".punti").textContent = resta; const p = html(v ? `<span>−${v}</span>` : `<span class="vuoto-g" role="img" aria-label="Fuori">×</span>`); $(".fatti").append(p); while ($(".fatti").children.length > 6) $(".fatti").firstChild.remove(); k.suona("gesso"); };
     const fine = () => {
       stato = "fine"; k.suona("chiuso"); const pr = k.primato("migliore", tiri, "basso"), voto = tiri <= 7 ? ["Da campione", "Quasi solo tripli, e quasi tutti a segno."] : tiri <= 10 ? ["Mano ferma", "Hai rischiato quando serviva."] : tiri <= 15 ? ["Buona serata", "Qualche singolo in meno e chiudi prima."] : ["Alla fine, chiuso", "Con i tripli si fa prima, ma bisogna saperle."]; ui.remove();
-      const f = html(`<div class="conto"><p class="grande">${tiri}</p><h2 tabindex="-1">${voto[0]}</h2><p>Hai chiuso con ${tiri} freccette, ${giuste} a segno. ${voto[1]}</p><p>${pr.nuovo ? "È il tuo record." : `Il tuo record è ${pr.migliore}.`}</p></div>`); f.append(k.azioni({ ancora: "Un’altra partita", condividi: `Trecentouno, sul Pegaso: chiuso con ${tiri} freccette.` })); k.campo.append(f); f.querySelector("h2").focus({ preventScroll: true }); zo.a = 2;
+      const f = html(`<div class="conto"><p class="grande">${tiri}<small> freccette</small></p><h2 tabindex="-1">${voto[0]}</h2><p>Hai chiuso con ${tiri} freccette, ${giuste} a segno. ${voto[1]}</p><p>${pr.nuovo ? "È il tuo record." : `Il tuo record è ${pr.migliore}.`}</p></div>`); f.append(k.azioni({ ancora: "Un’altra partita", condividi: `Trecentouno, sul Pegaso: chiuso con ${tiri} freccette.` })); k.campo.append(f); f.querySelector("h2").focus({ preventScroll: true }); zo.a = 2;
     };
     const tocco = (p) => { const r = L.raggio(p.x, p.y), q = (4 - r.o[2]) / r.d[2]; punta_(mira(r.o[0] + r.d[0] * q, r.o[1] + r.d[1] * q)); };
     k.trascina(ui, { giu: (p) => { if (stato !== "mira") return false; tocco(p); }, muovi: (p) => tocco(p.ev.pointerType === "touch" ? { x: p.x, y: p.y - 34 } : p) }); $(".tira").addEventListener("click", tira);
@@ -48,7 +48,7 @@ export default {
       if (volo) { volo.t += dt; if (volo.cade === undefined) { const e = Math.min(1, volo.t / 0.33), p = volo.da.map((a, i) => a + (volo.a[i] - a) * e); p[1] += Math.sin(e * Math.PI) * 4; l.push(...freccia(mat.per(mat.va(...p), mat.rz(volo.rz + e * 9)), tiri)); } else { volo.cade += dt; const c = volo.cade; l.push(...freccia(mat.per(mat.va(volo.a[0] * (1 + c * 0.3), volo.a[1] - c * c * 170, 3 + c * 30), mat.rx(c * 9), mat.ry(c * 5)), tiri)); if (c > 1) volo = null; } }
       else if (stato === "mira" || stato === "quesito") l.push(...freccia(mat.per(mat.va(x, y, 5.2 + q * 5 + Math.sin(T * 2.2) * 0.35 * sw), mat.ry(-0.32), mat.rx(-0.2), mat.rz(T * 0.3 * sw)), n0 = tiri + (stato === "mira" ? 1 : 0)));
       const zoom = v ? 118 - (stato === "mira" ? 6 : 0) + q * 12 : 116, sp = v ? [0, stato === "fine" ? -0.45 : -0.1 - q * 0.32] : [stato === "fine" ? -0.42 : -0.4, 0];
-      L.disegna(l, { t: T, cam: { da: [px * 1.6 + 9 + Math.sin(T * 0.4) * 1.4 * sw, py * 1.4 + 5, zoom], a: [px, py, 0], fov: v ? 25 : 25, sposta: sp, vicino: 20, lontano: 400, minimo: 0.5 }, centro: [0, 0, 5], taglia: 34, luce: { forza: 4.3, amb: 0.5, larga: 0.018, sole: [-0.45, 0.8, 0.75], colore: [1, 0.92, 0.8], ao: 1 }, sfondo: ["#0b1511", "#0b1511"], pellicola: { film: true, vig: 0.62, con: 0.1, esp: 1.25, alone: 0.07 } });
+      L.disegna(l, { t: T, cam: { da: [px * 1.6 + 9 + Math.sin(T * 0.4) * 1.4 * sw, py * 1.4 + 5, zoom], a: [px, py, 0], fov: v ? 25 : 25, sposta: sp, vicino: 20, lontano: 400, minimo: 0.5 }, centro: [0, 0, 5], taglia: 34, luce: { forza: 4.3, amb: 0.5, larga: 0.018, sole: [-0.45, 0.8, 0.75], colore: [1, 0.92, 0.8], ao: 1 }, sfondo: ["#0b1511", "#0b1511"], pellicola: { film: true, vig: 0.36, con: 0.1, esp: 1.34, alone: 0.07 } });
     });
     mostra(); k.di("Trecentouno. Scegli dove mirare."); 
   },

@@ -1,12 +1,13 @@
 /* La sala: tutto quello che i giochi hanno in comune e che non si vede. L'aspetto lo decide ogni gioco (gioco.js e tema.css).
    Un gioco esporta: { suoni: { nome: (S, o) => … }, stanza, ambiente(S), musica, record(leggi), avvia: async (k) => {} }. Guida: sito/giochi/LEGGIMI.md */
-import S, { EFFETTI, midi } from "./suono.js?v=2d72f7c9";
-import { limita, mescola, casoDa, numero } from "./puri.js?v=2d72f7c9";
-import { lente } from "./lente.js?v=2d72f7c9";
+import S, { EFFETTI, midi } from "./suono.js?v=5e3c44ca";
+import { limita, mescola, casoDa, numero } from "./puri.js?v=5e3c44ca";
+import { lente } from "./lente.js?v=5e3c44ca";
 export { midi, S };
-export * from "./puri.js?v=2d72f7c9";
+export * from "./puri.js?v=5e3c44ca";
 const radice = document.documentElement, V = import.meta.url.match(/\?.*$/)?.[0] || "";
 const ICONE = { esci: "M6 6l12 12M18 6 6 18", suono: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11", muto: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5" };
+const PI2 = Math.PI * 2;
 const icona = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONE[n]}"/></svg>`;
 /** Da testo HTML a elemento. I dati passano da `testo()` o da textContent. */
 export const html = (s) => { const t = document.createElement("template"); t.innerHTML = s.trim(); return t.content.firstElementChild; };
@@ -18,14 +19,14 @@ function memoria(slug) {
 }
 
 function monta(gioco, { slug, nome, dati, bottone, record }) {
-  const mem = memoria(slug); let sala, campo, voce, bSuono, aperta = false, stacca = null, pulizie = [], raf = 0, giri = [], t0 = 0, prima = null, vita = 0, L = null, note = [], foglio = null;
+  const mem = memoria(slug); let sala, campo, voce, bSuono, aperta = false, stacca = null, pulizie = [], raf = 0, giri = [], t0 = 0, prima = null, vita = 0, L = null, note = [], foglio = null, fila = 0, record_ = false;
   const calmo = () => radice.classList.contains("calmo") || matchMedia("(prefers-reduced-motion: reduce)").matches;
   const mostraRecord = () => { if (!record) return; const r = gioco.record?.(mem.leggi) || []; record.replaceChildren(...r.map(([a, b]) => html(`<div><dt>${testo(a)}</dt><dd>${testo(b)}</dd></div>`))); record.parentElement.hidden = !r.length; }; mostraRecord();
   const k = {
     slug, dati, mem, limita, mescola, casoDa, numero, html, testo, S, leggi: mem.leggi, salva: mem.salva, get calmo() { return calmo(); }, get scuro() { return radice.classList.contains("scuro"); }, get campo() { return campo; }, get sala() { return sala; }, get L() { return L; }, get suonoAcceso() { return S.acceso; },
     file: (n) => new URL(`../${slug}/${n}`, import.meta.url).href + V, comune: (n) => new URL(`../materiali/${n}`, import.meta.url).href + V,
     /** Apre la tela 3D dietro a tutto. Una sola per gioco. */
-    async lente(o = {}) { const c = document.createElement("canvas"); c.className = "sala-tela"; c.setAttribute("aria-hidden", "true"); sala.prepend(c); k.tela = c; const v = vita, l = await lente(c, { piena: /[?&]piena/.test(location.search), tieni: /[?&]piena/.test(location.search), ...o, luce: k.comune((o.luce || "studio") + ".luce") }); if (v !== vita) { l.chiudi(); throw new Error("chiuso"); } L = l; return l; },
+    async lente(o = {}) { const c = document.createElement("canvas"); c.className = "sala-tela"; c.setAttribute("aria-hidden", "true"); sala.prepend(c); k.tela = c; const v = vita, l = await lente(c, { piena: /[?&]piena/.test(location.search), tieni: /[?&]piena/.test(location.search), calmo, ...o, luce: k.comune((o.luce || "studio") + ".luce") }); if (v !== vita) { l.chiudi(); throw new Error("chiuso"); } L = l; return l; },
     su(chi, tipi, fn, o) { tipi.split(" ").forEach((t) => chi.addEventListener(t, fn, { signal: stacca.signal, ...o })); },
     dopo(ms, fn) { const v = vita, id = setTimeout(() => v === vita && fn(), ms); pulizie.push(() => clearTimeout(id)); return id; },
     /* prepara(fn): caricamenti per dopo, solo quando la scena si vede già */ prepara(fn) { k.dopo(400, () => (sala.classList.contains("pronta") ? fn() : k.prepara(fn))); },
@@ -43,9 +44,25 @@ function monta(gioco, { slug, nome, dati, bottone, record }) {
     },
     suona(n, o = {}) { if (S.acceso) (gioco.suoni?.[n] || EFFETTI[n])?.(S, o); }, accendiSuono() { if (!S.acceso) bSuono.click(); }, tensione(v) { S.forza = limita(v, 0, 1); }, vibra(x) { if (!calmo()) try { navigator.vibrate?.(x); } catch (e) { /* non c'è */ } },
     di(t) { voce.textContent = ""; setTimeout(() => (voce.textContent = t), 60); },
-    primato(ch, v, meglio = "alto") { const p = mem.leggi(ch), nuovo = p === null || (meglio === "alto" ? v > p : v < p); if (nuovo) mem.salva(ch, v); mostraRecord(); return { nuovo: nuovo && p !== null, migliore: nuovo ? v : p }; },
+    primato(ch, v, meglio = "alto") { const p = mem.leggi(ch), nuovo = p === null || (meglio === "alto" ? v > p : v < p); if (nuovo) mem.salva(ch, v); if (nuovo && p !== null) record_ = true; mostraRecord(); return { nuovo: nuovo && p !== null, migliore: nuovo ? v : p }; },
     /** Una risposta data: a fine partita si può rileggere. annota(giusta?, domanda, risposta, perché) */
-    annota(ok, domanda, risposta, nota = "") { note.push([!!ok, String(domanda), String(risposta), String(nota || "")]); },
+    annota(ok, domanda, risposta, nota = "") { note.push([!!ok, String(domanda), String(risposta), String(nota || "")]); k.esito(ok); },
+    /** Il contraccolpo di una risposta: la camera scatta o trema, e le file di risposte giuste si festeggiano. */
+    esito(ok) { L?.colpo(!!ok); k.vibra(ok ? 14 : [30, 40, 30]); fila = ok ? fila + 1 : 0; const t = { 3: "Tre di fila!", 5: "Cinque di fila!", 8: "Otto di fila!", 10: "Dieci di fila!", 15: "Quindici di fila!", 20: "Venti di fila!" }[fila]; if (!t || calmo()) return; k.dopo(420, () => { const e = html(`<p class="fila-sala" aria-hidden="true">${t}</p>`); sala.append(e); k.suona("fila"); setTimeout(() => e.remove(), 1500); }); },
+    /** Coriandoli sopra alla scena, nei colori del gioco. */
+    coriandoli(colori, n = 110) {
+      if (calmo()) return; const c = document.createElement("canvas"), g = c.getContext("2d"), q = Math.min(2, devicePixelRatio || 1), w = sala.clientWidth, h = sala.clientHeight; c.className = "coriandoli-sala"; c.setAttribute("aria-hidden", "true"); c.width = w * q; c.height = h * q; g.scale(q, q); sala.append(c);
+      const p = Array.from({ length: n }, (_, i) => { const lato = i % 2 ? 1 : -1, a = -PI2 * (0.13 + Math.random() * 0.1), v = h * (0.85 + Math.random() * 0.75); return { x: lato > 0 ? -10 : w + 10, y: h * (0.62 + Math.random() * 0.1), u: Math.cos(a) * v * lato * Math.min(1, w / h + 0.25), v: Math.sin(a) * v, a: Math.random() * 6, r: (Math.random() - 0.5) * 11, l: 6 + Math.random() * 8, t: i % 3, c: colori[i % colori.length], d: Math.random() * 0.25 }; }); let t = 0;
+      const via = k.giro((dt) => { t += dt; g.clearRect(0, 0, w, h); for (const o of p) { if (t < o.d) continue; o.v += h * 1.15 * dt; o.u *= 1 - 1.5 * dt; o.v *= 1 - 1.1 * dt; o.x += (o.u + Math.sin(t * 5 + o.a) * 26) * dt; o.y += o.v * dt; o.a += o.r * dt; g.save(); g.translate(o.x, o.y); g.rotate(o.a); g.scale(1, Math.cos(o.a * 2.3)); g.globalAlpha = limita((3.4 - t) * 2, 0, 1); g.fillStyle = o.c; if (o.t === 1) { g.beginPath(); g.arc(0, 0, o.l * 0.45, 0, 7); g.fill(); } else g.fillRect(-o.l / 2, -o.l * 0.3, o.l, o.l * (o.t ? 0.28 : 0.6)); g.restore(); } if (t > 3.4) { via(); c.remove(); } }); pulizie.push(() => c.remove());
+    },
+    /* il risultato arriva: il numero grande sale, il record si vede, i coriandoli solo se è andata bene */
+    arrivo(d) {
+      let e = d.parentElement; while (e && e !== campo && !e.querySelector("h2")) e = e.parentElement; if (!e) return; const bene = note.length > 3 && note.filter((x) => x[0]).length >= note.length * 0.8, tasto = d.querySelector(".tasto-capo"), st = getComputedStyle(tasto);
+      if (record_) { const h = e.querySelector("h2"); if (h && getComputedStyle(h).textAlign === "center") e.dataset.centro = ""; if (h && !h.classList.contains("sr")) h.before(html(`<p class="record-sala" style="--fondo-r:${/rgba\(.*, 0\)|transparent/.test(st.backgroundColor) ? "#e9c46a" : st.backgroundColor};--testo-r:${/rgba\(.*, 0\)|transparent/.test(st.backgroundColor) ? "#111" : st.color}">Nuovo record</p>`)); }
+      if (record_ || bene) k.dopo(350, () => { k.coriandoli([.../rgba\(.*, 0\)|transparent/.test(st.backgroundColor) ? [] : [st.backgroundColor], "#ffd257", "#ffffff", "#ff6b4a", "#39b8a6"]); k.suona("festa"); });
+      if (calmo()) return; let n = null, max = 30; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const x = w.currentNode; if (!/^\s*[\d.]+\s*$/.test(x.data) || x.parentElement.closest("li, .mosse")) continue; const s = parseFloat(getComputedStyle(x.parentElement).fontSize); if (s > max) { max = s; n = x; } }
+      if (!n) return; const fine = n.data, v = +fine.replace(/\./g, ""); if (!(v > 0)) return; const punto = /\./.test(fine) || v >= 1000; k.anima(Math.min(1500, 500 + v * 40), (q) => { n.data = q >= 1 ? fine : punto ? numero(v * q) : String(Math.round(v * q)); });
+    },
     /** Un foglio sopra al gioco, con il titolo e un tasto per chiuderlo. */
     foglio(titolo, dentro, classe = "") { foglio?.chiudi(); const da = document.activeElement, f = html(`<section class="foglio-sala ${classe}" role="dialog" aria-modal="true" aria-label="${testo(titolo)}"><header><h2 tabindex="-1">${testo(titolo)}</h2><button type="button" aria-label="Chiudi">${icona("esci")}</button></header><div class="corpo-foglio"></div></section>`); f.lastChild.append(dentro); f.chiudi = () => { f.remove(); foglio = null; campo.inert = false; da?.isConnected && da.focus({ preventScroll: true }); }; f.querySelector("header button").addEventListener("click", () => { k.suona("tic"); f.chiudi(); }); campo.inert = true; sala.append(f); foglio = f; f.querySelector("h2").focus({ preventScroll: true }); return f; },
     rivedi() { const n = note.filter((x) => x[0]).length, d = html(`<div><p class="conto-foglio">${n} su ${note.length}</p><ol>${note.map(([ok, q, a, w]) => `<li class="${ok ? "" : "mancata"}"><p>${testo(q)}</p><p><strong>${testo(a)}</strong><span class="vh">${ok ? " (giusta)" : " (sbagliata)"}</span></p>${w ? `<p class="perche">${testo(w)}</p>` : ""}</li>`).join("")}</ol></div>`); k.foglio("Le tue risposte", d, "ripasso"); },
@@ -71,7 +88,7 @@ function monta(gioco, { slug, nome, dati, bottone, record }) {
     async manda(t, copia) { const s = t + "\n" + location.href.split(/[?#]/)[0]; try { if (!copia && navigator.share && matchMedia("(pointer: coarse)").matches) return await navigator.share({ text: s }); await navigator.clipboard.writeText(s); k.avviso("Copiato: incollalo dove vuoi."); } catch (e) { if (e.name !== "AbortError") k.avviso("Non riesco a copiare il risultato."); } },
     avviso(t) { const m = html(`<p class="sala-avviso" role="status">${testo(t)}</p>`); sala.append(m); setTimeout(() => m.remove(), 2600); },
     /** I bottoni di fine partita, uguali per funzione e diversi per aspetto. */
-    azioni({ ancora = "Gioca ancora", condividi, altri = [] }) { const d = html(`<div class="mosse tasti-fine"></div>`), b = (t, fn, c = "") => { const x = html(`<button type="button" class="${c}">${testo(t)}</button>`); x.addEventListener("click", () => { k.suona("tic"); fn(); }); d.append(x); }; b(ancora, () => k.ricomincia(), "primo tasto-capo"); altri.forEach(([t, fn]) => b(t, fn)); if (condividi) b("Condividi", () => k.condividi(condividi)); note.length ? b("Le risposte", () => k.rivedi()) : b("Esci", () => history.back()); if (!sala.querySelector(".firma-sala")) { const f = html(`<p class="firma-sala">Ideazione e creazione: Carlo Rella</p>`); sala.append(f); pulizie.push(() => f.remove()); } return d; },
+    azioni({ ancora = "Gioca ancora", condividi, altri = [] }) { const d = html(`<div class="mosse tasti-fine"></div>`), b = (t, fn, c = "") => { const x = html(`<button type="button" class="${c}">${testo(t)}</button>`); x.addEventListener("click", () => { k.suona("tic"); fn(); }); d.append(x); }; b(ancora, () => k.ricomincia(), "primo tasto-capo"); altri.forEach(([t, fn]) => b(t, fn)); if (condividi) b("Condividi", () => k.condividi(condividi)); note.length ? b("Le risposte", () => k.rivedi()) : b("Esci", () => history.back()); if (!sala.querySelector(".firma-sala")) { const f = html(`<p class="firma-sala">Ideazione e creazione: Carlo Rella</p>`); sala.append(f); pulizie.push(() => f.remove()); } requestAnimationFrame(() => d.isConnected && k.arrivo(d)); return d; },
     ricomincia(x) { smonta(true); avvia(x); }, esci: () => history.back(), alTermine: (fn) => pulizie.push(fn),
   };
   function costruisci() {
@@ -79,9 +96,9 @@ function monta(gioco, { slug, nome, dati, bottone, record }) {
     sala.setAttribute("aria-label", nome); sala.style.setProperty("--copertina", `url("${k.file("copertina.webp").replace(V, "")}")`); campo = sala.querySelector(".campo"); voce = sala.querySelector(".vh"); bSuono = sala.querySelector("[data-suono]"); sala.querySelector("[data-esci]").addEventListener("click", () => history.back());
     const segna = () => { bSuono.innerHTML = icona(S.acceso ? "suono" : "muto"); bSuono.setAttribute("aria-label", S.acceso ? "Spegni il suono" : "Accendi il suono"); bSuono.setAttribute("aria-pressed", S.acceso); }; bSuono.addEventListener("click", () => { S.accendi(!S.acceso); segna(); k.suona("tic"); }); segna(); k.segnaSuono = segna; document.body.append(sala);
   }
-  function smonta(tieni) { vita++; note = []; foglio?.chiudi(); stacca?.abort(); pulizie.forEach((f) => f()); pulizie = []; giri = []; gioco.lascia?.(); campo.replaceChildren(); campo.className = "campo"; sala.classList.remove("pronta"); if (L && !(tieni && gioco.tieni)) { L.chiudi(); L = null; } if (!L) sala.querySelectorAll(".sala-tela").forEach((c) => c.remove()); }
+  function smonta(tieni) { vita++; note = []; fila = 0; record_ = false; sala.querySelectorAll(".fila-sala").forEach((x) => x.remove()); foglio?.chiudi(); stacca?.abort(); pulizie.forEach((f) => f()); pulizie = []; giri = []; gioco.lascia?.(); campo.replaceChildren(); campo.className = "campo"; sala.classList.remove("pronta"); if (L && !(tieni && gioco.tieni)) { L.chiudi(); L = null; } if (!L) sala.querySelectorAll(".sala-tela").forEach((c) => c.remove()); }
   async function avvia(x) {
-    stacca = new AbortController(); const v = vita; sala.classList.add("carica"); try { await gioco.avvia(k, x); if (v !== vita) return; /* il primo quadro prepara i colori: si mostra quando è pronto */ await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); if (v !== vita) return; sala.classList.remove("carica"); sala.classList.add("pronta"); }
+    stacca = new AbortController(); const v = vita; sala.classList.add("carica"); try { await gioco.avvia(k, x); if (v !== vita) return; /* il primo quadro prepara i colori: si mostra quando è pronto */ await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); if (v !== vita) return; sala.classList.remove("carica"); sala.classList.add("pronta"); L?.entra(); }
     catch (e) { if (v !== vita) return; console.error(e); sala.classList.remove("carica"); campo.replaceChildren(html(`<div class="sala-guasto"><p>${/webgl2|hdr/.test(e.message) ? "Questo gioco usa la grafica 3D, e qui il browser non la offre. Prova con un altro browser aggiornato." : "Qualcosa non si è caricato. Controlla la connessione e riprova."}</p></div>`)); }
   }
   function giro(t) { raf = requestAnimationFrame(giro); const dt = Math.min(0.05, (t - (t0 || t)) / 1000); t0 = t; for (const g of giri.slice()) g(dt, t / 1000); }
