@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=76146364";
-import { mat, molla, blocco, tornio, griglia, unisci, sfera, steso, superficie } from "../comune/lente.js?v=76146364";
-import { QUANTI, scaletta, scelte, stazione, segnale, occhio, voto } from "./regole.js?v=76146364";
+import { html, testo, ricorda } from "../comune/sala.js?v=24494da3";
+import { mat, molla, blocco, tornio, griglia, unisci, sfera, steso, superficie } from "../comune/lente.js?v=24494da3";
+import { QUANTI, scaletta, scelte, stazione, segnale, occhio, voto } from "./regole.js?v=24494da3";
 /* Una radio di bachelite: la manopola gira davvero il quadrante, e dal fruscio esce una voce. */
 const RUM = `float rg(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } float gn(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(rg(i), rg(i + vec2(1, 0)), f.x), mix(rg(i + vec2(0, 1)), rg(i + 1.), f.x), f.y); }`;
 const RD = 3.75, QY = -0.35;

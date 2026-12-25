@@ -1,4 +1,4 @@
-import { mat, sfera, tornio, blocco, tubo, unisci } from "../comune/lente.js?v=76146364";
+import { mat, sfera, tornio, blocco, tubo, unisci } from "../comune/lente.js?v=24494da3";
 /* Otto case di plastilina: per ognuna un piano da impilare (alto H) e una casa intera. Ogni pezzo è [colore, forma, posizione]. */
 export const H = 3.2;
 const v = mat.va, per = mat.per, sc = mat.sc, B = (w, h, d, r = 0.12) => blocco(w, h, d, r, 3), T = (p, s = 28) => tornio(p, s), PI = Math.PI, giro = (n, f) => Array.from({ length: n }, (_, i) => f((i / n) * 2 * PI, i));

@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=76146364";
-import { mat, molla, blocco, tubo, griglia, unisci } from "../comune/lente.js?v=76146364";
-import { COPPIE, scaletta, stendi, voto } from "./regole.js?v=76146364";
+import { html, testo, ricorda } from "../comune/sala.js?v=24494da3";
+import { mat, molla, blocco, tubo, griglia, unisci } from "../comune/lente.js?v=24494da3";
+import { COPPIE, scaletta, stendi, voto } from "./regole.js?v=24494da3";
 /* Sedici calzini stesi al sole. Dietro ognuno c'è un'etichetta con un nome; chi trova il compagno prende colore. */
 const RUM = `float rg(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } float gn(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(rg(i), rg(i + vec2(1, 0)), f.x), mix(rg(i + vec2(0, 1)), rg(i + 1.), f.x), f.y); }`;
 const PX = 3.42, PY = 5.05, GAMBA = 1.95, RAG = 0.72, PIEDE = 1.05, ARCO = (Math.PI / 2) * RAG, TOT = GAMBA + ARCO + PIEDE;

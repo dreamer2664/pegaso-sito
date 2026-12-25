@@ -1,4 +1,4 @@
-import { pesca, conta } from "../comune/puri.js?v=76146364";
+import { pesca, conta } from "../comune/puri.js?v=24494da3";
 export const QUANTE = 8;
 export const scaletta = (D, visti, caso) => pesca(D.length, QUANTE, visti, caso);
 export const PESO = { techno: -0.22, hiphop: -0.27, valzer: 0.73, reggae: -0.27, samba: 0.73, rock: -0.23, pizzica: -0.26, disco: -0.21 };

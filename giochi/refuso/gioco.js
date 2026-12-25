@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=76146364";
-import { mat, molla, piano, blocco, tornio, tubo, tinta } from "../comune/lente.js?v=76146364";
-import { apri, righe, scegli, orologio, voto, PENA } from "./regole.js?v=76146364";
+import { html, testo, mescola } from "../comune/sala.js?v=24494da3";
+import { mat, molla, piano, blocco, tornio, tubo, tinta } from "../comune/lente.js?v=24494da3";
+import { apri, righe, scegli, orologio, voto, PENA } from "./regole.js?v=24494da3";
 const EM = 4, ALTO = 4.9, PASSO = 5.45, SEGNI = "abcdefghijklmnopqrstuvwxyzàèéìòùABCDEFGHIJKLMNOPQRSTUVWXYZÈÀ’,.:;?!", CW = 128, CH = 160, PER = 16;
 /** L'alfabeto inciso: nel rosso la lettera netta, nel verde la stessa sfumata, che serve per il rilievo. */
 function cassa() { const c = document.createElement("canvas"); c.width = 2048; c.height = 1024; const x = c.getContext("2d"), w = {}; x.fillStyle = "#000"; x.fillRect(0, 0, 2048, 1024); x.font = "700 118px Insegna"; x.textAlign = "center"; x.globalCompositeOperation = "lighter"; [...SEGNI].forEach((s, i) => { const m = x.measureText(s).width, a = (i % PER) * CW + CW / 2, b = Math.floor(i / PER) * CH + 116, k = Math.min(1, 120 / m); w[s] = (m / 118) * EM; x.save(); x.translate(a, b); x.scale(k, 1); x.fillStyle = "#f00"; x.fillText(s, 0, 0); x.shadowColor = "#0f0"; x.shadowBlur = 9; x.shadowOffsetX = 4000; x.fillStyle = "#000"; x.translate(-4000 / k, 0); x.fillText(s, 0, 0); x.restore(); }); return { c, w }; }

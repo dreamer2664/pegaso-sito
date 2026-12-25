@@ -1,5 +1,5 @@
 /* Quanto vale una risposta, da dove si guarda, chi fa da distrattore. */
-import { dado } from "../comune/puri.js?v=76146364";
+import { dado } from "../comune/puri.js?v=24494da3";
 export const DURATA = 26;
 export const valore = (e) => Math.max(20, Math.round((100 - 80 * Math.min(1, Math.max(0, e))) / 5) * 5);
 /** Quadro in unità di scena: stessa superficie per tutti, proporzioni vere. */

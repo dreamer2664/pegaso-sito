@@ -1,4 +1,4 @@
-import { dado, mescola } from "../comune/puri.js?v=76146364";
+import { dado, mescola } from "../comune/puri.js?v=24494da3";
 export const LASTRE = 12, VITE = 3;
 /** Dodici salti: cinque facili, quattro medi, tre difficili, più le riserve per chi cade. */
 export function scaletta(D, visti, caso = dado) { const g = (l, n) => { const m = mescola(D.map((_, i) => i).filter((i) => D[i][4] === l), caso); return [...m.filter((i) => !visti.includes(i)), ...m.filter((i) => visti.includes(i))].slice(0, n); }; return [...g(1, 5), ...g(2, 5), ...g(3, 4)]; }

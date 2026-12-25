@@ -1,4 +1,4 @@
-import { pesca, mescola, dado } from "../comune/puri.js?v=76146364";
+import { pesca, mescola, dado } from "../comune/puri.js?v=24494da3";
 export const QUANTI = 10, MASSIMO = QUANTI * 2, FW = 900, FH = 1740;
 /** Dieci ossa diverse: metà chieste per nome, metà con un indizio (0 = nome, 1 e 2 = indizi). */
 export const scaletta = (O, visti, caso = dado) => { const l = pesca(O.length, QUANTI, visti, caso), m = mescola(l.map((_, i) => i < QUANTI / 2), caso); return l.map((i, n) => [i, m[n] ? 0 : 1 + Math.floor(caso() * 2)]); };

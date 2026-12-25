@@ -1,6 +1,6 @@
-import { html, testo } from "../comune/sala.js?v=76146364";
-import { mat, molla } from "../comune/lente.js?v=76146364";
-import { D, QUADRI, SOGLIA, SCHEGGE, FONDO, schegge, verso, scarto, punti, DOMANDA, MASSIMO, voto } from "./regole.js?v=76146364";
+import { html, testo } from "../comune/sala.js?v=24494da3";
+import { mat, molla } from "../comune/lente.js?v=24494da3";
+import { D, QUADRI, SOGLIA, SCHEGGE, FONDO, schegge, verso, scarto, punti, DOMANDA, MASSIMO, voto } from "./regole.js?v=24494da3";
 /* Le schegge stanno sui raggi che escono dall'occhio giusto: la pittura si proietta da lì, quindi da lì (e solo da lì) combacia. */
 const VOLA = `void piega(inout vec3 p, inout vec3 n, vec2 uv) { vec3 E = vec3(0., 0., ${D.toFixed(1)}); float h = fract(sin(floor(uv.y) * 91.7) * 437.5), a = clamp(uQ.x * 1.5 - h * .5, 0., 1.); a = a * a * (3. - 2. * a); p = E + (p - E) * mix(1., ${D.toFixed(1)} / (${D.toFixed(1)} - p.z), a); if (uQ.x > .999) n = uv.x < .5 ? vec3(0., 0., 1.) : n; }`;
 const PITTURA = `uniform mat4 uNiente; void pelle(inout Pelle s) { if (vU.x > .5 && uQ.x > .985) discard; vec3 E = vec3(0., 0., ${D.toFixed(1)}), P = E + (vL - E) * (${D.toFixed(1)} / (${D.toFixed(1)} - vL.z)); vec2 u = vec2(P.x / uQ.y + .5, .5 - P.y / uQ.z); if (vU.x < .5) { vec3 c = pow(texture(uDt, clamp(u, .001, .999)).rgb, vec3(2.2)); s.c = c * .55; s.em = c * (.62 + .25 * uQ.x) + vec3(1., .85, .5) * uQ.w * .12; s.r = .5; } else if (vU.x < 1.5) { s.c = vec3(.80,.74,.62); s.em = vec3(1., .72, .3) * uQ.w * .5; s.r = .8; } else { float t = .85 + .15 * sin(vL.x * 160.) * sin(vL.y * 160.); s.c = vec3(.50,.38,.24) * t; s.r = .95; } }`.replace("uniform mat4 uNiente; ", "");

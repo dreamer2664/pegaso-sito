@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=76146364";
-import { mat, molla, griglia, blocco, sfera, tubo, unisci, steso, superficie } from "../comune/lente.js?v=76146364";
-import { QUANTE, LANCIO, RICETTA, scaletta, esito } from "./regole.js?v=76146364";
+import { html, testo, ricorda } from "../comune/sala.js?v=24494da3";
+import { mat, molla, griglia, blocco, sfera, tubo, unisci, steso, superficie } from "../comune/lente.js?v=24494da3";
+import { QUANTE, LANCIO, RICETTA, scaletta, esito } from "./regole.js?v=24494da3";
 /* Una pizza vera sulla tovaglia a quadri: a ogni risposta cade un ingrediente, poi il forno decide. */
 const R = 10, NOI = `float hp(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); } float np(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(hp(i), hp(i + vec2(1, 0)), f.x), mix(hp(i + vec2(0, 1)), hp(i + 1.), f.x), f.y); } float fp(vec2 p) { return np(p) * .5 + np(p * 2.07) * .26 + np(p * 4.2) * .14 + np(p * 8.7) * .1; }`;
 /* q = (salsa 0…1, mozzarella 0…1, cottura 0…1, 0) */

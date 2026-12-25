@@ -1,5 +1,5 @@
 /* Dieci orari diventano un'ora sola. Senza schermo. Le ore dopo la mezzanotte sono 24, 25, 26… */
-import { dado, pescaGruppi } from "../comune/puri.js?v=76146364";
+import { dado, pescaGruppi } from "../comune/puri.js?v=24494da3";
 export const OROLOGI = ["sveglia", "parete", "tasca", "pendola", "taschino"];
 /** Due domande per orologio, una sull'ora e una sul passo, dalla sveglia al taschino. */
 export const scegli = (domande, visti, caso = dado) => pescaGruppi(domande, (d) => d[2] + d[0], 1, visti, caso).map((i) => [i, OROLOGI.indexOf(domande[i][2]) + caso() * 0.9]).sort((a, b) => a[1] - b[1]).map(([i]) => i);

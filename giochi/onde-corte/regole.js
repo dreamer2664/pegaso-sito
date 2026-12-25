@@ -1,4 +1,4 @@
-import { pesca, mescola, dado } from "../comune/puri.js?v=76146364";
+import { pesca, mescola, dado } from "../comune/puri.js?v=24494da3";
 export const QUANTI = 10;
 export const scaletta = (L, visti, caso = dado) => pesca(L.length, QUANTI, visti, caso);
 /** La giusta, due della stessa famiglia e una di un'altra. */
