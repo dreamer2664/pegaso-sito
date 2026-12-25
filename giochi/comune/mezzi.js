@@ -1,6 +1,6 @@
 /* Mezzi: carrozzerie nate da sezioni che si raccordano, e poi verniciate dalla pelle (vetri, portiere, fregi). Metri; il muso guarda verso +z. */
-import { griglia, tornio } from "./lente.js?v=24494da3";
-import { cantiere, RUMORI } from "./case.js?v=24494da3";
+import { griglia, tornio } from "./lente.js?v=1d889f4d";
+import { cantiere, RUMORI } from "./case.js?v=1d889f4d";
 const PI = Math.PI, segno = (v, e) => Math.sign(v) * Math.abs(v) ** (2 / e);
 /** Un corpo teso fra sezioni [z, mezza larghezza, y sotto, y sopra, spigolo]: spigolo 2 = ovale, 5 = quasi una scatola. */
 export function scocca(sez, { giri = 44, passi = 6 } = {}) { const n = (sez.length - 1) * passi, cr = (a, b, c, d, t) => 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t); return griglia(giri, n, (s, t) => { const q = t * (sez.length - 1), i = Math.min(sez.length - 2, Math.floor(q)), f = q - i, S = (k) => sez[Math.max(0, Math.min(sez.length - 1, k))], [z, x, y0, y1, e] = [0, 1, 2, 3, 4].map((k) => cr(S(i - 1)[k], S(i)[k], S(i + 1)[k], S(i + 2)[k], f)), a = s * 2 * PI - PI / 2; return [segno(Math.cos(a), e) * Math.max(0.0005, x), (y0 + y1) / 2 + segno(Math.sin(a), e) * (y1 - y0) / 2, z]; }); }

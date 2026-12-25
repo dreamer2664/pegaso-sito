@@ -1,6 +1,6 @@
 /* Attori: persone vere in tre dimensioni. Un file .att (scripts/giochi/modelli/vesti.py) porta corpi, abiti e movimenti ripresi dal vero;
    qui si recitano: dissolvenze fra le mosse, sguardi, battiti di ciglia, mani che afferrano. Metri, y in su, guardano verso +z. */
-import { mat, tinta } from "./lente.js?v=24494da3";
+import { mat, tinta } from "./lente.js?v=1d889f4d";
 const PI = Math.PI, RIGA = 18;
 export const ZONE = { pelle: 0, labbra: 1, occhi: 2, capelli: 3, sopra: 4, sotto: 5, scarpe: 6, cinta: 7, testa: 8, ferro: 9, extra: 10, altro: 11 };
 /** Di che cosa è fatto un abito. Il numero intero sceglie la stoffa, la parte decimale quanto è ruvida. */

@@ -1,7 +1,7 @@
-import { html, testo } from "../comune/sala.js?v=24494da3";
-import { mat, molla, griglia, blocco, tornio, tubo, unisci, sfera } from "../comune/lente.js?v=24494da3";
-import { leggi, muri, nastri, chiome, carte, altezze, FACCIATA, TERRA, STRADA, CHIOMA } from "./citta.js?v=24494da3";
-import { DURATA, URTO, ora, punti, vola, prossima, consegnato, voto } from "./regole.js?v=24494da3";
+import { html, testo } from "../comune/sala.js?v=1d889f4d";
+import { mat, molla, griglia, blocco, tornio, tubo, unisci, sfera } from "../comune/lente.js?v=1d889f4d";
+import { leggi, muri, nastri, chiome, carte, altezze, FACCIATA, TERRA, STRADA, CHIOMA } from "./citta.js?v=1d889f4d";
+import { DURATA, URTO, ora, punti, vola, prossima, consegnato, voto } from "./regole.js?v=1d889f4d";
 /* Un aeroplano piegato con il Pegaso parte dal tetto del Liceo e consegna l'edizione sopra la Barletta vera. */
 const VENTO = `void pelle(inout Pelle s) { float a = vU.x * 6.2831853, f = fract(vU.x * 5. + uT * .9 + vU.y * .4), c = smoothstep(.0, .5, f) * smoothstep(1., .5, f); s.a = -1.; s.em = vec3(1., .93, .75) * uQ.x * (.25 + 1.1 * c * c); }`;
 const FASCIO = `void pelle(inout Pelle s) { vec3 V = normalize(uOcchio - vP); float b = abs(dot(normalize(vec3(s.n.x, 0., s.n.z)), normalize(vec3(V.x, 0., V.z)))), alto = 1. - vU.y, riga = .75 + .25 * sin(vU.y * 60. - uT * 2.6); float d = length(uOcchio.xz - uQ.yz); s.a = -1.; s.em = vec3(1., .72, .28) * uQ.x * pow(b, 1.6) * (alto * alto * .55 + .5 * exp(-vU.y * 26.)) * riga * smoothstep(12., 60., d); }`;

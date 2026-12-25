@@ -1,4 +1,4 @@
-import { dado, mescola } from "../comune/puri.js?v=24494da3";
+import { dado, mescola } from "../comune/puri.js?v=1d889f4d";
 export const VITE = 3, ONDATE = 15, TEMPO = 26;
 /** Quindici ondate: le prime sei facili, poi sei medie, poi tre difficili. */
 export function scaletta(D, visti, caso = dado) { const g = (l, n) => { const m = mescola(D.map((_, i) => i).filter((i) => D[i][5] === l), caso); return [...m.filter((i) => !visti.includes(i)), ...m.filter((i) => visti.includes(i))].slice(0, n); }; return [...g(1, 5), ...g(2, 7), ...g(3, 3)]; }

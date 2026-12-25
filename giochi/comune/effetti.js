@@ -1,6 +1,6 @@
 /* Effetti: particelle descritte a nodi, come in uno studio di effetti. Un effetto è un elenco di emettitori; ognuno dice quante particelle fa,
    dove nascono, come si muovono, come cambiano misura e colore, e che cosa nasce quando muoiono. Tutto in un solo disegno. */
-import { mat, tinta } from "./lente.js?v=24494da3";
+import { mat, tinta } from "./lente.js?v=1d889f4d";
 const cas = (v) => (Array.isArray(v) && v.length === 2 && typeof v[0] === "number" ? v[0] + Math.random() * (v[1] - v[0]) : v);
 const vett = (v) => (typeof v === "function" ? v() : v.map(cas));
 /** Curva: numero, oppure [[t, valore], …] con t da 0 a 1. */

@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=24494da3";
-import { mat, molla, griglia, blocco, unisci, tinta, steso, superficie } from "../comune/lente.js?v=24494da3";
-import { PAROLE, PROVE, FILE, scaletta, valida, colora, punti, voto } from "./regole.js?v=24494da3";
+import { html, testo, ricorda } from "../comune/sala.js?v=1d889f4d";
+import { mat, molla, griglia, blocco, unisci, tinta, steso, superficie } from "../comune/lente.js?v=1d889f4d";
+import { PAROLE, PROVE, FILE, scaletta, valida, colora, punti, voto } from "./regole.js?v=1d889f4d";
 /* Una tastiera meccanica: le parole si compongono con tasti veri, che cambiano colore quando si girano. */
 const ALF = "abcdefghilmnopqrstuvz<>", PX = 10.7, KX = 7.35, KZ = 8.7, Z0 = -31, KZ0 = 38, BIANCO = tinta("#f3f1fb"), TINTE = [tinta("#4a4768"), tinta("#ffb400"), tinta("#12b76a")], CORALLO = tinta("#ff5a5f");
 const quad = (a, n = 5) => { const c = Math.cos(a), s = Math.sin(a), r = 1 / (Math.abs(c) ** n + Math.abs(s) ** n) ** (1 / n); return [c * r, s * r]; };

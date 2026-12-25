@@ -104,6 +104,11 @@ const S = {
     const c = this.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.rumore; s.loop = true; s.loopEnd = this.rumoreFine; f.type = tipo; f.frequency.value = taglio; f.Q.value = q; g.gain.value = (vol *= 0.42); s.connect(f); f.connect(g); let u = g; if (pan && c.createStereoPanner) { u = c.createStereoPanner(); u.pan.value = pan; g.connect(u); } u.connect(this.sottofondo); s.start(0, caso(3)); const via = [s];
     if (onda) { const l = c.createOscillator(), a = c.createGain(), b = c.createGain(); l.frequency.value = 1 / onda[0]; a.gain.value = vol * onda[1]; b.gain.value = taglio * onda[1] * 0.6; l.connect(a); a.connect(g.gain); l.connect(b); b.connect(f.frequency); l.start(); via.push(l); } this.fermi.push(() => via.forEach((n) => { try { n.stop(); } catch (e) { /* già fermo */ } }));
   },
+  /** Una voce che non si ferma (motore, ronzio, corda sfregata): S.motore({ f, tipo, taglio }) → { gira(f, vol, taglio) }. Parte muta. */
+  motore({ f = 60, tipo = "sawtooth", sotto = 0.5, taglio = 400, q = 0.8 } = {}) {
+    const c = this.ctx, a = c.createOscillator(), b = c.createOscillator(), l = c.createBiquadFilter(), g = c.createGain(); a.type = tipo; b.type = "square"; a.frequency.value = f; b.frequency.value = f * sotto; l.frequency.value = taglio; l.Q.value = q; g.gain.value = 0; a.connect(l); b.connect(l); l.connect(g); g.connect(this.sottofondo); a.start(); b.start(); this.fermi.push(() => [a, b].forEach((n) => { try { n.stop(); } catch (e) { /* già fermo */ } }));
+    return { gira: (f2, vol, t2 = taglio) => { const t = c.currentTime; a.frequency.setTargetAtTime(f2, t, 0.06); b.frequency.setTargetAtTime(f2 * sotto, t, 0.06); g.gain.setTargetAtTime(vol, t, 0.06); l.frequency.setTargetAtTime(t2, t, 0.06); } };
+  },
   /** Ogni tanto succede qualcosa: fn() dopo un tempo a caso fra min e max secondi. */
   ognitanto(min, max, fn) { let id; const vai = () => { id = setTimeout(() => { if (this.acceso && !this.basso && !document.hidden) fn(this); vai(); }, caso(max, min) * 1000); }; vai(); this.fermi.push(() => clearTimeout(id)); },
   parti() {

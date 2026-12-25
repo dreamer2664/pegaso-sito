@@ -1,6 +1,6 @@
 /* Cieli scritti a mano: sfumatura, sole o luna, stelle, nuvole. Lo stesso cielo si vede sullo sfondo e illumina la scena.
    const C = cielo({ … }); k.lente({ luce: C }); poi nella vista cielo: { glsl: C.glsl }, luce: { sole: C.sole }. */
-import { tinta } from "./lente.js?v=24494da3";
+import { tinta } from "./lente.js?v=1d889f4d";
 const v3 = (c, f = 1) => `vec3(${(typeof c === "string" ? tinta(c) : c).map((x) => (x * f).toFixed(5)).join(", ")})`, n1 = (x) => Number(x).toFixed(4);
 /** Una direzione da azimut (0 = +z, 90 = +x) e altezza, in gradi. */
 export const verso = (az, su) => { const a = (az * Math.PI) / 180, h = (su * Math.PI) / 180; return [Math.sin(a) * Math.cos(h), Math.sin(h), Math.cos(a) * Math.cos(h)]; };

@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=24494da3";
-import { mat, molla, blocco, griglia, tornio, tubo, sfera, piano, unisci, distanza } from "../comune/lente.js?v=24494da3";
-import { ERRORI, coppia, pesi, sentenza } from "./regole.js?v=24494da3";
+import { html, testo, ricorda } from "../comune/sala.js?v=1d889f4d";
+import { mat, molla, blocco, griglia, tornio, tubo, sfera, piano, unisci, distanza } from "../comune/lente.js?v=1d889f4d";
+import { ERRORI, coppia, pesi, sentenza } from "./regole.js?v=1d889f4d";
 /* Una bilancia da farmacista, d'ottone, su un banco di mogano. Il giogo è un pendolo vero: oscilla e si ferma da solo. */
 const B = 46, YG = 74, CAT = 47, OTTONE = [0.92, 0.6, 0.24], VERDE = [0.02, 0.055, 0.045];
 const PIATTI = [-1, 1], MIS = [2.2, 2.8, 3.4, 4, 4.7, 5.5];

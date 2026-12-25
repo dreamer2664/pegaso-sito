@@ -1,15 +1,15 @@
-import { html } from "../comune/sala.js?v=24494da3";
-import { mat, tornio, sfera, griglia, molla } from "../comune/lente.js?v=24494da3";
-import { palco, titolo } from "../comune/palco.js?v=24494da3";
-import { primo } from "../comune/regia.js?v=24494da3";
-import { onde, mare } from "../comune/acqua.js?v=24494da3";
-import { CANTIERI, vernicia, legno, galleggia } from "../comune/barche.js?v=24494da3";
-import { RUMORI } from "../comune/case.js?v=24494da3";
-import { canna, fra } from "../comune/natura.js?v=24494da3";
-import { sabbia, unisce, taglia } from "../comune/voxel.js?v=24494da3";
-import { cono } from "../comune/effetti.js?v=24494da3";
-import { N, L as C, X0, Z0, RE, PAUSA, ONDA, SECCHIO, spiaggia, acqua, livello, spinta, nuova, passo, voto } from "./regole.js?v=24494da3";
-import COPIONE from "./copione.js?v=24494da3";
+import { html } from "../comune/sala.js?v=1d889f4d";
+import { mat, tornio, sfera, griglia, molla } from "../comune/lente.js?v=1d889f4d";
+import { palco, titolo } from "../comune/palco.js?v=1d889f4d";
+import { primo } from "../comune/regia.js?v=1d889f4d";
+import { onde, mare } from "../comune/acqua.js?v=1d889f4d";
+import { CANTIERI, vernicia, legno, galleggia } from "../comune/barche.js?v=1d889f4d";
+import { RUMORI } from "../comune/case.js?v=1d889f4d";
+import { canna, fra } from "../comune/natura.js?v=1d889f4d";
+import { sabbia, unisce, taglia } from "../comune/voxel.js?v=1d889f4d";
+import { cono } from "../comune/effetti.js?v=1d889f4d";
+import { N, L as C, X0, Z0, RE, PAUSA, ONDA, SECCHIO, spiaggia, acqua, livello, spinta, nuova, passo, voto } from "./regole.js?v=1d889f4d";
+import COPIONE from "./copione.js?v=1d889f4d";
 /* Tutto a un palmo da terra: la spiaggia è grande come un tavolo, i granelli si vedono. */
 const SERA = { alto: "#3f8fd0", medio: "#a9d6e6", basso: "#ffe3b8", terra: "#cbb083", curva: 0.5, astro: { az: 196, su: 26, colore: "#ffdca6", raggio: 1.6, forza: 34, alone: 0.7 }, nuvole: { quante: 0.42, colore: "#fff6ea", ombra: "#c9b8c4", passo: 1.1, corre: 0.008 } };
 const SABBIA = `${RUMORI} void pelle(inout Pelle s) { vec2 p = vP.xz; float g = va(p * 900.) * .5 + va(p * 420. + vP.y * 300.) * .5, m = fb(p * 7.), um = clamp(max(vU.x, smoothstep(-.42, -.72, p.y + m * .12)), 0., 1.); vec3 c = mix(vec3(.72, .47, .22), vec3(.84, .60, .32), m) * (.72 + .5 * g); c = mix(c, c * vec3(.46, .42, .38), um * .85); float sp = step(.985, ha(floor(p * 700.))); s.c = c + sp * (1. - um) * vec3(.25, .22, .18); s.r = mix(.95, .42, um * um); s.n = normalize(s.n + (vec3(va(p * 520. + vP.y * 410.), .5, va(p * 520. + 31. - vP.y * 370.)) - .5) * mix(.55, .25, um)); s.em = s.c * .03; }`;

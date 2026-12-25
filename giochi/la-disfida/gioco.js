@@ -1,6 +1,6 @@
-import { html, testo } from "../comune/sala.js?v=24494da3";
-import { mat, molla, griglia, blocco, tornio, tubo, sfera, unisci, superficie } from "../comune/lente.js?v=24494da3";
-import { nuovo, carriera, colpo, finita, tremito, punti, voto, POSTI, TANTI, ELMO } from "./regole.js?v=24494da3";
+import { html, testo } from "../comune/sala.js?v=1d889f4d";
+import { mat, molla, griglia, blocco, tornio, tubo, sfera, unisci, superficie } from "../comune/lente.js?v=1d889f4d";
+import { nuovo, carriera, colpo, finita, tremito, punti, voto, POSTI, TANTI, ELMO } from "./regole.js?v=1d889f4d";
 /* La giostra dagli occhi del cavaliere. Il cavallo è una scultura vera, inclinata fino al galoppo; armature, gualdrappe e lance sono costruite qui. */
 const N2 = `float hr(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); } float nr(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(hr(i), hr(i + vec2(1, 0)), f.x), mix(hr(i + vec2(0, 1)), hr(i + 1.), f.x), f.y); }`;
 const PRATO = `${N2} void pelle(inout Pelle s) { vec2 p = vP.xz; float lon = length(fwidth(p)), n = nr(p * .09) * .6 + nr(p * .5) * .4, cal = smoothstep(4.4, 1.2, abs(p.x + .6) + (nr(p * .6) - .5) * 2.4) * smoothstep(48., 36., abs(p.y)); vec3 t = pow(texture(uDt, p / 2.7).rgb, vec3(2.2)); t = mix(vec3(dot(t, vec3(.3, .6, .1))), t, .5); vec3 b = texture(uBt, p / 2.7).rgb * 2. - 1.; float filo = nr(p * vec2(26., 7.)) * .5 + nr(p * vec2(9., 31.)) * .5; filo = mix(.5, filo, exp(-lon * 9.)); vec3 g = mix(vec3(.115,.12,.03), vec3(.25,.19,.065), nr(p * .17 + 5.)) * (.45 + 1.1 * filo); s.c = mix(g, t * vec3(1.3, 1.02, .74), max(cal, smoothstep(.62, .75, n) * .6)); float zo = smoothstep(.55, .75, nr(p * 3.7)) * cal * exp(-lon * 5.); s.c *= 1. - .45 * zo; s.r = .95; s.n = normalize(s.n + vec3(b.x, 0., -b.y) * .8 + vec3(nr(p * 5.) - .5, 0., nr(p * 5. + 7.) - .5) * .5 * exp(-lon * 6.)); }`;

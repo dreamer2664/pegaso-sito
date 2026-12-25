@@ -1,6 +1,6 @@
 /* Regia: dove sta la macchina da presa mentre le persone parlano. Primi piani, campi e controcampi, movimenti lenti; poi la scena torna al gioco. */
-import { limita } from "./puri.js?v=24494da3";
-import { storia } from "./storia.js?v=24494da3";
+import { limita } from "./puri.js?v=1d889f4d";
+import { storia } from "./storia.js?v=1d889f4d";
 const somma = (a, b, t = 1) => a.map((v, i) => v + b[i] * t), dolce = (t) => t * t * (3 - 2 * t);
 /** La testa di una persona, nel mondo. */
 export const testa = (p) => { const m = p.osso("testa"); return [m[12], m[13] + 0.09 * p.s, m[14]]; };

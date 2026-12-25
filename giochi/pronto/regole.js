@@ -1,4 +1,4 @@
-import { dado, mescola } from "../comune/puri.js?v=24494da3";
+import { dado, mescola } from "../comune/puri.js?v=1d889f4d";
 export const QUANTE = 8, MASSIMO = QUANTE * 10, OGGI = 2026;
 /** Tre telefonate facili, quattro medie, una difficile, in quest'ordine. */
 export function scaletta(C, visti, caso = dado) { return [[1, 3], [2, 4], [3, 1]].flatMap(([d, n]) => { const l = mescola(C.map((_, i) => i).filter((i) => C[i][4] === d), caso); return [...l.filter((i) => !visti.includes(i)), ...l.filter((i) => visti.includes(i))].slice(0, n); }); }

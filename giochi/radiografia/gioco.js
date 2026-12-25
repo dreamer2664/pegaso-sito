@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=24494da3";
-import { mat, molla, blocco, tornio, tubo, griglia, unisci } from "../comune/lente.js?v=24494da3";
-import { QUANTI, MASSIMO, FW, FH, scaletta, sotto, centro, voto } from "./regole.js?v=24494da3";
+import { html, testo, ricorda } from "../comune/sala.js?v=1d889f4d";
+import { mat, molla, blocco, tornio, tubo, griglia, unisci } from "../comune/lente.js?v=1d889f4d";
+import { QUANTI, MASSIMO, FW, FH, scaletta, sotto, centro, voto } from "./regole.js?v=1d889f4d";
 /* Una lastra appesa al diafanoscopio, in un ambulatorio a mattonelle: la lente ingrandisce davvero la pellicola. */
 const LX = 9, LY = 17.4, RL = 2.35, POSA = 0.55;
 const RUM = `float rg(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } float gn(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(rg(i), rg(i + vec2(1, 0)), f.x), mix(rg(i + vec2(0, 1)), rg(i + 1.), f.x), f.y); }`;

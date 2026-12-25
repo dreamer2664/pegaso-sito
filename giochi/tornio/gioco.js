@@ -1,11 +1,11 @@
-import { html } from "../comune/sala.js?v=24494da3";
-import { mat, griglia, tornio, sfera } from "../comune/lente.js?v=24494da3";
-import { palco, titolo } from "../comune/palco.js?v=24494da3";
-import { primo } from "../comune/regia.js?v=24494da3";
-import { RUMORI, cantiere, tinge, CASA } from "../comune/case.js?v=24494da3";
-import { cono } from "../comune/effetti.js?v=24494da3";
-import { M, PEZZI, SOTTILE, nuovo, premi, alza, passo, parete, somiglia, voto } from "./regole.js?v=24494da3";
-import COPIONE from "./copione.js?v=24494da3";
+import { html } from "../comune/sala.js?v=1d889f4d";
+import { mat, griglia, tornio, sfera } from "../comune/lente.js?v=1d889f4d";
+import { palco, titolo } from "../comune/palco.js?v=1d889f4d";
+import { primo } from "../comune/regia.js?v=1d889f4d";
+import { RUMORI, cantiere, tinge, CASA } from "../comune/case.js?v=1d889f4d";
+import { cono } from "../comune/effetti.js?v=1d889f4d";
+import { M, PEZZI, SOTTILE, nuovo, premi, alza, passo, parete, somiglia, voto } from "./regole.js?v=1d889f4d";
+import COPIONE from "./copione.js?v=1d889f4d";
 /* Una stanza scura, una finestra, la creta bagnata. Un centimetro del gioco è un centimetro vero. */
 const TAV = [0, 0.86, 0], cm = 0.01, INTONACO = `${RUMORI} void pelle(inout Pelle s) { vec2 p = abs(s.n.z) > .5 ? vP.xy : abs(s.n.x) > .5 ? vP.zy : vP.xz; float m = fb(p * 1.6), g = fb(p * 13.), c = smoothstep(.60, .74, fb(p * 2.3 + 7.)); s.c = mix(vec3(.55, .47, .36), vec3(.40, .33, .25), m) * (.82 + .3 * g); s.c = mix(s.c, vec3(.44, .27, .18) * (.7 + .5 * g), c * step(vP.y, 1.7)); s.n = normalize(s.n + (vec3(va(p * 40.), va(p * 40. + 9.), .5) - .5) * .18); s.r = .95; }`;
 const TAVOLE = `${RUMORI} void pelle(inout Pelle s) { vec3 q = vP; float a = abs(s.n.y) > .5 ? q.z : q.y, f = fb(vec2(a * 60., (q.x + q.z) * 2.2)), k = floor(a * 7.); s.c = mix(vec3(.20, .12, .07), vec3(.34, .21, .12), f) * (.75 + .35 * ha(vec2(k, 3.))); s.c = mix(s.c, vec3(.58, .47, .38), smoothstep(.55, .8, fb(q.xz * 5. + q.y)) * .4); s.r = .72; }`;

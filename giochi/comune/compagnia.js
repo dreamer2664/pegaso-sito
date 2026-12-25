@@ -1,7 +1,7 @@
 /* La compagnia: i ruoli già vestiti. Un gioco chiede «pescatore, nina, oste» e scarica solo quegli abiti e quelle mosse (materiali/gente).
    Ogni ruolo: [corpo, abiti, { zona: [colore o elenco di colori, stoffa] }, { barba, fattezze }]. I colori in elenco cambiano con il seme. */
-import { attori, veste } from "./attori.js?v=24494da3";
-import { casoDa } from "./puri.js?v=24494da3";
+import { attori, veste } from "./attori.js?v=1d889f4d";
+import { casoDa } from "./puri.js?v=1d889f4d";
 const C = ["testa", "occhi", "mani", "sopracciglia"], S = "scollo", A = "avambracci";
 const PELLI = ["#dba98a", "#d09a78", "#c68d6a", "#e2b496", "#b87d5b"], CHIOME = ["#1c120c", "#2c1c12", "#3b2415", "#5b3418", "#14100e", "#6e4a24"], IRIDI = ["#4a2e18", "#5a3a20", "#3b2a1c", "#4f5a3a", "#5b6e7a"];
 const JEANS = [["#2b3a55", "#3c5a86", "#23262c", "#4a5a6e"], "jeans"], SNEAKER = [["#e8e6e0", "#d8d8d8", "#2a2a2e", "#c84f2c"], "vernice"], CUOIO = [["#3a261a", "#4a2c18", "#2a1c14"], "cuoio"], NERO = ["#1c1a1a", "cuoio"];

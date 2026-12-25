@@ -1,7 +1,7 @@
 /* Terreno: un paesaggio da una funzione delle quote. Fitto vicino e rado lontano, con le normali vere; la terra si sceglie dalla pendenza e dalla quota,
    e i materiali si mescolano per altezza dei granelli, non in dissolvenza. */
-import { mat } from "./lente.js?v=24494da3";
-import { RUMORI } from "./case.js?v=24494da3";
+import { mat } from "./lente.js?v=1d889f4d";
+import { RUMORI } from "./case.js?v=1d889f4d";
 /** Rumore ripetibile anche dal codice, uguale per tutti. */
 export const colline = (seme = 1) => { const h = (x, z) => { let n = Math.imul(x, 374761393) + Math.imul(z, 668265263) + Math.imul(seme, 1442695041); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; }, n2 = (x, z) => { const i = Math.floor(x), j = Math.floor(z), a = x - i, b = z - j, u = a * a * (3 - 2 * a), v = b * b * (3 - 2 * b); return (h(i, j) * (1 - u) + h(i + 1, j) * u) * (1 - v) + (h(i, j + 1) * (1 - u) + h(i + 1, j + 1) * u) * v; }; return (x, z, ottave = 4) => { let s = 0, a = 0.5, t = 0; for (let o = 0; o < ottave; o++) { s += a * n2(x, z); t += a; [x, z] = [1.6 * x + 1.2 * z + 7.1, -1.2 * x + 1.6 * z + 3.3]; a *= 0.5; } return s / t; }; };
 /** Una zolla: maglia sulle quote alta(x, z). fitta: potenza che addensa i punti verso `fuoco` [x, z]. */

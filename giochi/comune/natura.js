@@ -1,6 +1,6 @@
 /* Cose di natura fatte a mano: scogli, pioggia, spighe, canne, ulivi. Ogni forma nasce da un seme, così due uguali non ci sono. */
-import { mat, sfera, griglia } from "./lente.js?v=24494da3";
-import { RUMORI } from "./case.js?v=24494da3";
+import { mat, sfera, griglia } from "./lente.js?v=1d889f4d";
+import { RUMORI } from "./case.js?v=1d889f4d";
 const h1 = (x, y, z) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 2147483647) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
 export const nuvola = (x, y, z) => { const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), s = (t) => t * t * (3 - 2 * t), u = s(x - i), v = s(y - j), w = s(z - k), m = (a, b, t) => a + (b - a) * t; return m(m(m(h1(i, j, k), h1(i + 1, j, k), u), m(h1(i, j + 1, k), h1(i + 1, j + 1, k), u), v), m(m(h1(i, j, k + 1), h1(i + 1, j, k + 1), u), m(h1(i, j + 1, k + 1), h1(i + 1, j + 1, k + 1), u), v), w); };
 const strati = (x, y, z, n = 4) => { let a = 0.5, s = 0, f = 1; for (let i = 0; i < n; i++) { s += a * nuvola(x * f, y * f, z * f); f *= 2.1; a *= 0.5; } return s; };

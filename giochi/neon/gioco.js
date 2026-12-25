@@ -1,7 +1,7 @@
-import { html, testo, pescaGruppi, mescola, ricorda, casoDa } from "../comune/sala.js?v=24494da3";
-import { mat, molla, blocco, griglia, tornio, tubo, unisci, distanza } from "../comune/lente.js?v=24494da3";
-import { INSEGNE, FUSIBILI, piana, mancano, aCapo, punti, luce } from "./regole.js?v=24494da3";
-import { LETTERE, punti as tratto, largo } from "./alfabeto.js?v=24494da3";
+import { html, testo, pescaGruppi, mescola, ricorda, casoDa } from "../comune/sala.js?v=1d889f4d";
+import { mat, molla, blocco, griglia, tornio, tubo, unisci, distanza } from "../comune/lente.js?v=1d889f4d";
+import { INSEGNE, FUSIBILI, piana, mancano, aCapo, punti, luce } from "./regole.js?v=1d889f4d";
+import { LETTERE, punti as tratto, largo } from "./alfabeto.js?v=1d889f4d";
 /* Un vicolo di notte, dopo la pioggia. I tubi sono modelli veri, piegati lettera per lettera; il muro e l'asfalto prendono la loro luce. */
 const TIPI = { film: ["FILM", [1, 0.05, 0.22], [0.1, 0.55, 1]], canzone: ["CANZONE", [0.02, 0.75, 1], [1, 0.12, 0.6]], libro: ["LIBRO", [1, 0.42, 0.03], [0.1, 0.9, 0.55]], videogioco: ["VIDEOGIOCO", [0.12, 1, 0.22], [1, 0.75, 0.05]], serie: ["SERIE TV", [0.62, 0.12, 1], [1, 0.45, 0.05]] };
 const AREA = [110, 62], CY = 36; /* il pezzo di muro che riceve la luce, e l'altezza dell'insegna */

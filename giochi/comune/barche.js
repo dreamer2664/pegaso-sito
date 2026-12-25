@@ -1,6 +1,6 @@
 /* Barche: scafi costruiti per ordinate, come in cantiere, con fasciame, bordo, banchi, alberi e vele che si gonfiano. Metri; la prua guarda verso +z. */
-import { tinta, mat } from "./lente.js?v=24494da3";
-import { cantiere, RUMORI } from "./case.js?v=24494da3";
+import { tinta, mat } from "./lente.js?v=1d889f4d";
+import { cantiere, RUMORI } from "./case.js?v=1d889f4d";
 export const LEGNI = { scafo: 0, dentro: 1, orlo: 2, asta: 3, cima: 4, vela: 5, fregio: 6, ferro: 7, tela: 8, fuoco: 9, banda: 10, segno: 11 }; const NOMI = Object.keys(LEGNI);
 /** Il profilo di uno scafo. L lunghezza, B larghezza, H altezza al centro, prua/poppa: quanto si alzano i capi, tonda: 0 poppa a specchio, 1 a punta. */
 export function linee({ L = 9, B = 2.6, H = 1.3, prua = 0.9, poppa = 0.45, tonda = 1, pesca = 0.45, slancio = 0.12 } = {}) {

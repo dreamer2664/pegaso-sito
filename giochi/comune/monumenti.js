@@ -1,7 +1,7 @@
 /* I monumenti di Barletta, semplificati ma riconoscibili: cattedrale col campanile, castello con i quattro bastioni a punta di lancia, vecchio faro, mura sul mare.
    Metri. Le zone sono quelle di case.js, quindi si vestono con CASA e tinge(). */
-import { mat } from "./lente.js?v=24494da3";
-import { cantiere, vano, MURO as Z } from "./case.js?v=24494da3";
+import { mat } from "./lente.js?v=1d889f4d";
+import { cantiere, vano, MURO as Z } from "./case.js?v=1d889f4d";
 const PI = Math.PI;
 /** Copia un pezzo dentro un altro, spostato e girato. */
 export function posa(C, m, M) { const k = C.p.length / 3; for (let i = 0; i < m.p.length; i += 3) { const p = mat.punto(M, [m.p[i], m.p[i + 1], m.p[i + 2]]), o = mat.punto(M, [0, 0, 0]), n = mat.punto(M, [m.n[i], m.n[i + 1], m.n[i + 2]]); C.p.push(...p); C.n.push(n[0] - o[0], n[1] - o[1], n[2] - o[2]); } C.u.push(...m.u); for (const v of m.z) C.z.push(v); for (const v of m.i) C.i.push(v + k); return C; }

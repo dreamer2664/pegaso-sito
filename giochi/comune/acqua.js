@@ -1,5 +1,5 @@
 /* Il mare: onde di Gerstner uguali sulla scheda grafica (le vede chi guarda) e nel codice (le sente chi galleggia). */
-import { griglia, mat, tinta } from "./lente.js?v=24494da3";
+import { griglia, mat, tinta } from "./lente.js?v=1d889f4d";
 /** Onde: [direzione in gradi, lunghezza in metri, altezza, ripidezza 0…1]. */
 export function onde(lista) {
   const g = 9.81, W = lista.map(([d, l, h, q = 0.6]) => { const a = d * Math.PI / 180, k = 2 * Math.PI / l; return { x: Math.sin(a), z: Math.cos(a), k, w: Math.sqrt(g * k), a: h / 2, q: q / (k * lista.length * Math.max(0.001, h / 2)) * (h / 2) * k > 1 ? 1 / (k * lista.length) : q / (k * lista.length) }; });

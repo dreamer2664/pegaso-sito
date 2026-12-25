@@ -1,5 +1,5 @@
 /* Dalle risposte al mare. Senza schermo. */
-import { pescaGruppi, mescola } from "../comune/puri.js?v=24494da3";
+import { pescaGruppi, mescola } from "../comune/puri.js?v=1d889f4d";
 /** Tre domande per asse, senza due dello stesso asse di fila. */
 export function scegli(domande, visti, caso) { const l = pescaGruppi(domande, (d) => d[0], 3, visti, caso); for (let k = 0; k < 400; k++) { const o = mescola(l, caso); if (o.every((x, i) => !i || domande[x][0] !== domande[o[i - 1]][0])) return o; } return l; }
 export const ASSI = ["f", "p", "c", "a"];

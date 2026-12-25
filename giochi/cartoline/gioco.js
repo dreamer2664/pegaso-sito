@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=24494da3";
-import { mat, molla, blocco, tornio, griglia, unisci } from "../comune/lente.js?v=24494da3";
-import { QUANTI, MASSIMO, scaletta, scelte, voto } from "./regole.js?v=24494da3";
+import { html, testo, ricorda } from "../comune/sala.js?v=1d889f4d";
+import { mat, molla, blocco, tornio, griglia, unisci } from "../comune/lente.js?v=1d889f4d";
+import { QUANTI, MASSIMO, scaletta, scelte, voto } from "./regole.js?v=1d889f4d";
 /* Cartoline vere del 1900, spesse e un po' curve. Dietro c'è scritto qualcosa; alla fine arriva il timbro. */
 const RUM = `float rg(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } float gn(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(rg(i), rg(i + vec2(1, 0)), f.x), mix(rg(i + vec2(0, 1)), rg(i + 1.), f.x), f.y); }`;
 const TELA = 1024, curva = (x, z) => 0.0035 * x * x + 0.0022 * z * z + 0.0016 * x * z;

@@ -1,6 +1,6 @@
 /* Case: i palazzi di Barletta a pezzi veri. Ogni tipo di casa è una maglia sola, con finestre incassate, persiane, balconi a petto d'oca, cornicioni;
    ogni esemplare ha le sue dodici tinte (istanze a zone di lente.js). Metri; la facciata guarda verso +z e poggia su y = 0, centrata in x. */
-import { mat, tinta } from "./lente.js?v=24494da3";
+import { mat, tinta } from "./lente.js?v=1d889f4d";
 const PI = Math.PI;
 export const MURO = { muro: 0, pietra: 1, cornice: 2, persiana: 3, vetro: 4, porta: 5, ferro: 6, tetto: 7, tenda: 8, dentro: 9, insegna: 10, verde: 11 };
 const NOMI = Object.keys(MURO);

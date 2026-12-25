@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=24494da3";
-import { mat, molla, griglia, blocco, distanza, steso, superficie } from "../comune/lente.js?v=24494da3";
-import { QUANTI, NOMI, casa, daCasa, leggi, muovi, mosse, giudica, scaletta, voto } from "./regole.js?v=24494da3";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=1d889f4d";
+import { mat, molla, griglia, blocco, distanza, steso, superficie } from "../comune/lente.js?v=1d889f4d";
+import { QUANTI, NOMI, casa, daCasa, leggi, muovi, mosse, giudica, scaletta, voto } from "./regole.js?v=1d889f4d";
 /* Una scacchiera vera, di notte, con una lampada sola. */
 const L0 = 5.7888, SU = 1.74, PEZZI = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
 const CASELLA = `void pelle(inout Pelle s) { vec2 p = vU - .5; float d = max(abs(p.x), abs(p.y)), b = smoothstep(.36, .5, d), c = smoothstep(.2, .16, length(p)); float a = uQ.x < .5 ? c * .9 : uQ.x < 1.5 ? b * .9 + .12 : b * step(.42, d); s.c = uC; s.r = .5; s.em = uC * uQ.y * .16; s.a = clamp(a, 0., .92); }`;

@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=24494da3";
-import { mat, molla, blocco, tornio, tubo, sfera, griglia, unisci } from "../comune/lente.js?v=24494da3";
-import { QUANTI, MASSIMO, scaletta, scelte, vale, voto } from "./regole.js?v=24494da3";
+import { html, testo, ricorda } from "../comune/sala.js?v=1d889f4d";
+import { mat, molla, blocco, tornio, tubo, sfera, griglia, unisci } from "../comune/lente.js?v=1d889f4d";
+import { QUANTI, MASSIMO, scaletta, scelte, vale, voto } from "./regole.js?v=1d889f4d";
 /* Una pentola di rame sul fuoco. Gli ingredienti cadono uno alla volta, galleggiano, e il sugo cambia colore. */
 const RUM = `float rg(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } float gn(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(rg(i), rg(i + vec2(1, 0)), f.x), mix(rg(i + vec2(0, 1)), rg(i + 1.), f.x), f.y); }`;
 const caso = (n) => { const x = Math.sin(n * 91.7) * 43758.5; return x - Math.floor(x); }, sparsi = (g, n, R, sc = 1) => unisci(Array.from({ length: n }, (_, i) => { const a = i * 2.4, r = R * Math.sqrt((i + 0.5) / n); return [g, mat.per(mat.va(Math.cos(a) * r + (caso(i) - 0.5) * 0.3, (caso(i + 40) - 0.5) * 0.14, Math.sin(a) * r + (caso(i + 9) - 0.5) * 0.3), mat.ry(i * 2), mat.rx(i), mat.sc(sc))]; }));

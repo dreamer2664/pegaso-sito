@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=24494da3";
-import { mat, molla, blocco, tubo, sfera, griglia, unisci, steso, superficie } from "../comune/lente.js?v=24494da3";
-import { QUANTI, MASSIMO, RIGA, scaletta, scelte, righe, vale, voto } from "./regole.js?v=24494da3";
+import { html, testo, ricorda } from "../comune/sala.js?v=1d889f4d";
+import { mat, molla, blocco, tubo, sfera, griglia, unisci, steso, superficie } from "../comune/lente.js?v=1d889f4d";
+import { QUANTI, MASSIMO, RIGA, scaletta, scelte, righe, vale, voto } from "./regole.js?v=1d889f4d";
 /* Una macchina da scrivere elettrica a pallina: la carta resta ferma, la pallina gira, s'inclina e batte. */
 const RUM = `float rg(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } float gn(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(rg(i), rg(i + vec2(1, 0)), f.x), mix(rg(i + vec2(0, 1)), rg(i + 1.), f.x), f.y); }`;
 const PASSO = 0.3, ALTA = 0.62, X0 = (-(RIGA - 1) / 2) * PASSO, RP = 1.05, YP = 3.3, LUNGO = 9.6, RIGHE = 12, INCL = 0.2, TASTI = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"], ZT = (r) => 6.5 + r * 1.42, YT = (r) => 1.5 - r * 0.4;

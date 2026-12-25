@@ -1,4 +1,4 @@
-import { pesca, mescola, dado } from "../comune/puri.js?v=24494da3";
+import { pesca, mescola, dado } from "../comune/puri.js?v=1d889f4d";
 export const QUANTI = 8, MASSIMO = QUANTI * 3, RIGA = 30;
 export const scaletta = (B, visti, caso = dado) => pesca(B.length, QUANTI, visti, caso);
 const anno = (b) => /a\.C\./.test(b[2]) ? -750 : +b[2];

@@ -1,0 +1,10 @@
+@font-face { font-family:Insegna; src:url(carattere.woff2) format("woff2"); font-display:swap; }
+.sala[data-gioco="campane"] { --mondo:#3a2c3e; --inchiostro:#ffe9cf; --fuoco:#ffd58a; --aiuto-su:4.4rem; --aiuto-fondo:#3b2433e6; --aiuto-testo:#ffe9cf; --chiusa-fondo:#2b1d2c; --chiusa-fondo-l:#2b1d2c; --chiusa-testo:#f6e2cd; --chiusa-acceso:#ffb36b; --chiusa-num:5.2rem; --chiusa-tit:1.9rem; --tasto:#ffb36b; --tasto-testo:#2b1322; --tasto-r:.2rem 1.4rem .2rem 1.4rem; --tasto2:#543a50; --tasto2-testo:#ffe9cf; --st-fondo:#2b1d2cf0; --st-testo:#fbe9d6; --st-orlo:0; --st-r:.2rem 1.6rem .2rem 1.6rem; --st-rn:.2rem .9rem; --st-nome:#2b1322; --st-scelta:#ffb36b; --st-inv:#2b1322; --st-rs:.2rem 1.2rem; --st-orlo-s:0; touch-action:none; }
+[data-gioco="campane"] [data-scelte] button { color:#2b1322; }
+[data-gioco="campane"] .torre-c { position:absolute; inset:0; pointer-events:none; color:#ffe9cf; } [data-gioco="campane"] .torre-c[hidden] { display:none; }
+[data-gioco="campane"] .che-c { position:absolute; left:3.4rem; right:3.4rem; top:max(.8rem, env(safe-area-inset-top)); margin:0; text-align:center; font:1.25rem/1.1 Insegna; text-shadow:0 1px 3px #1b0f1d, 0 0 16px #1b0f1d; }
+[data-gioco="campane"] .conta-c { position:absolute; left:1rem; top:calc(max(1rem, env(safe-area-inset-top)) + 3rem); margin:0; text-shadow:0 1px 3px #1b0f1d, 0 0 16px #1b0f1d; } [data-gioco="campane"] .conta-c b { display:block; font:400 2.7rem/1 Insegna; } [data-gioco="campane"] .conta-c span { font:600 .86rem/1.2 var(--ui); }
+[data-gioco="campane"] .sole-c { position:absolute; left:0; bottom:0; height:4px; width:100%; transform-origin:0 50%; background:#ffb36b; }
+[data-gioco="campane"] .ordine-c { position:absolute; left:50%; translate:-50% 0; bottom:max(1.6rem, env(safe-area-inset-bottom)); width:min(21rem, calc(100% - 2rem)); margin:0; text-align:center; font:650 1.08rem/1.35 var(--ui); text-wrap:balance; text-shadow:0 1px 2px #1b0f1d, 0 0 12px #1b0f1d, 0 0 4px #1b0f1d; }
+[data-gioco="campane"] .a-distesa { color:#ffd58a; }
+@media (max-height:26rem) { [data-gioco="campane"] .conta-c b { font-size:1.9rem; } [data-gioco="campane"] .ordine-c { bottom:.8rem; } }
