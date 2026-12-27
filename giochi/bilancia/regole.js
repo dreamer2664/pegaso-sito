@@ -1,5 +1,5 @@
 /* La bilancia, senza schermo. Una categoria: { domanda, unita, distacco, piccolo, voci: [[nome, valore, testo, …fonte]] } */
-import { dado } from "../comune/puri.js?v=0f0a3b64";
+import { dado } from "../comune/puri.js?v=6c528f82";
 export const ERRORI = 3;
 /** Una coppia della stessa categoria, più stretta man mano che la serie si allunga. Evita le voci appena viste. */
 export function coppia(categorie, serie, viste, caso = dado) {

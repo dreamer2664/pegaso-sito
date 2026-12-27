@@ -1,6 +1,6 @@
 /* Attori: persone vere in tre dimensioni. Un file .att (scripts/giochi/modelli/vesti.py) porta corpi, abiti e movimenti ripresi dal vero;
    qui si recitano: dissolvenze fra le mosse, sguardi, battiti di ciglia, mani che afferrano. Metri, y in su, guardano verso +z. */
-import { mat, tinta } from "./lente.js?v=0f0a3b64";
+import { mat, tinta } from "./lente.js?v=6c528f82";
 const PI = Math.PI, RIGA = 18;
 export const ZONE = { pelle: 0, labbra: 1, occhi: 2, capelli: 3, sopra: 4, sotto: 5, scarpe: 6, cinta: 7, testa: 8, ferro: 9, extra: 10, altro: 11 };
 /** Di che cosa è fatto un abito. Il numero intero sceglie la stoffa, la parte decimale quanto è ruvida. */
@@ -93,6 +93,8 @@ export async function attori(L, url, quanti = 24, { capi = "", mosse = "" } = {}
         osso(n) { const z = p.G[OS[n]], [x, y, zz, w] = z.q, m = [1 - 2 * (y * y + zz * zz), 2 * (x * y + zz * w), 2 * (x * zz - y * w), 0, 2 * (x * y - zz * w), 1 - 2 * (x * x + zz * zz), 2 * (y * zz + x * w), 0, 2 * (x * zz + y * w), 2 * (y * zz - x * w), 1 - 2 * (x * x + y * y), 0, ...z.p, 1]; return mat.per(p.matrice(), m); },
         /** Guarda un punto del mondo (o null). */
         guarda(q) { p.mira = q; return p; }, parla(v) { p.parlando = v; return p; },
+        /** Chiude il pugno: l "s" o "d", u 0…1. `palmo(l)` è il punto dove passa ciò che si impugna. */
+        pugno(l, u = 1) { const a = (l === "s" ? -0.95 : 0.95) * u; if (!u) { delete p.aggiunte["dita_" + l]; delete p.aggiunte["pollice_" + l]; } else { p.aggiunte["dita_" + l] = [0, 0, Math.sin(a), Math.cos(a)]; p.aggiunte["pollice_" + l] = [0, 0, Math.sin(a * 0.35), Math.cos(a * 0.35)]; } return p; }, palmo(l) { const m = p.osso("mano_" + l), q = [l === "s" ? -0.012 : 0.012, -0.105, 0.012]; return [0, 1, 2].map((i) => m[12 + i] + m[i] * q[0] + m[4 + i] * q[1] + m[8 + i] * q[2]); },
         /** Porta una mano ("s" o "d") su un punto del mondo. peso 0…1; gomito: verso dove piega. */
         mano(l, q, peso = 1, gomito) { if (!q || !peso) delete p.mani[l]; else p.mani[l] = { q, peso, gomito }; return p; } };
       tinge(p); gente.push(p); A.gente = gente; iscrivi(p, true); return p;

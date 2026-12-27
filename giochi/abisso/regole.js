@@ -1,5 +1,5 @@
 /* L'immersione, senza schermo. */
-import { dado, mescola } from "../comune/puri.js?v=0f0a3b64";
+import { dado, mescola } from "../comune/puri.js?v=6c528f82";
 export const DOMANDE = 11, ARIA = 3;
 /** Le zone vere dell'oceano, con la profondità dove cominciano (metri). */
 export const ZONE = [[0, "Zona illuminata"], [200, "Zona del crepuscolo"], [1000, "Zona di mezzanotte"], [4000, "Zona abissale"], [6000, "Zona adopelagica"], [10900, "Fossa delle Marianne"]];
