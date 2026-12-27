@@ -1,7 +1,7 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=4fee0a73";
-import { mat, molla, griglia, distanza } from "../comune/lente.js?v=4fee0a73";
-import { QUANTE, scegli, esito } from "./regole.js?v=4fee0a73";
-import { erbario } from "./erbario.js?v=4fee0a73";
+import { html, testo, ricorda } from "../comune/sala.js?v=0f0a3b64";
+import { mat, molla, griglia, distanza } from "../comune/lente.js?v=0f0a3b64";
+import { QUANTE, scegli, esito } from "./regole.js?v=0f0a3b64";
+import { erbario } from "./erbario.js?v=0f0a3b64";
 /* Ogni risposta fa spuntare un pezzo di pianta diverso nello stesso vaso. Alla fine l'innesto si scuote e resta una pianta sola. */
 const LEGNO = `void pelle(inout Pelle s) { vec2 q = vP.xz * .012; s.c = lin(texture(uDt, q).rgb) * uC; vec3 t = texture(uSt, q).rgb, b = texture(uBt, q).rgb * 2. - 1.; s.r = t.g; s.n = normalize(vec3(b.x, b.z, -b.y)); }`;
 /* in fondo: i vetri della serra e le piante degli altri, fuori fuoco */

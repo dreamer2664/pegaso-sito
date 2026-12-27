@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=4fee0a73";
-import { mat, molla, griglia, blocco, tornio, unisci } from "../comune/lente.js?v=4fee0a73";
-import { VITE, ONDATE, TEMPO, scaletta, alieni, premio, righe, voto } from "./regole.js?v=4fee0a73";
+import { html, testo, ricorda } from "../comune/sala.js?v=0f0a3b64";
+import { mat, molla, griglia, blocco, tornio, unisci } from "../comune/lente.js?v=0f0a3b64";
+import { VITE, ONDATE, TEMPO, scaletta, alieni, premio, righe, voto } from "./regole.js?v=0f0a3b64";
 /* Una sala giochi di notte, un cabinato, un gettone. Lo schermo è una tela di 208 × 184 punti dentro un tubo catodico. */
 const SW = 208, SH = 184, TINTE = ["#ff3b5c", "#ffd02e", "#29d3ff"], LIN = [[1, 0.045, 0.1], [1, 0.62, 0.03], [0.02, 0.62, 1]];
 const ALIENI = [["..#.....#..", "...#...#...", "..#######..", ".##.###.##.", "###########", "#.#######.#", "#.#.....#.#", "...##.##..."], ["...#####...", ".#########.", "###########", "##..###..##", "###########", "...##.##...", "..##.#.##..", "##.......##"], [".....#.....", "....###....", "..#######..", ".#.#####.#.", "###########", "..#.#.#.#..", ".#..#.#..#.", "#...#.#...#"]], NAVE = [".....#.....", "....###....", "....###....", ".#########.", "###########", "###########", "##.#####.##"], CUORE = [".#.#.", "#####", "#####", ".###.", "..#.."];

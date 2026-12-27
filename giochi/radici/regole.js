@@ -1,4 +1,4 @@
-import { dado, mescola, pesca } from "../comune/puri.js?v=4fee0a73";
+import { dado, mescola, pesca } from "../comune/puri.js?v=0f0a3b64";
 export const QUANTI = 10;
 export const scaletta = (P, visti, caso = dado) => pesca(P.length, QUANTI, visti, caso);
 export const significati = (p, caso = dado) => mescola([[p[1], true], [p[2], false], [p[3], false]], caso);
