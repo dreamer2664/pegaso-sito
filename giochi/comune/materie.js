@@ -1,0 +1,11 @@
+/* Materie di muri, tavoli e pavimenti, dipinte dal codice in metri veri. Si passano come `pelle` a un materiale di lente.js. */
+import { RUMORI } from "./case.js?v=90b1e6ca";
+const ASSE = "vec2 p = abs(s.n.z) > .5 ? vP.xy : abs(s.n.x) > .5 ? vP.zy : vP.xz;";
+/** Conci di pietra. chiara, scura: vec3 GLSL; w, h: misura del concio. */
+export const CONCIO = ({ chiara = "vec3(.72, .61, .46)", scura = "vec3(.50, .41, .31)", w = 0.74, h = 0.36, poi = "" } = {}) => `${RUMORI} void pelle(inout Pelle s) { ${ASSE} vec2 g = p / vec2(${w.toFixed(3)}, ${h.toFixed(3)}); g.x += step(1., mod(g.y, 2.)) * .5; vec2 f = fract(g), c = floor(g); float b = min(min(f.x, 1. - f.x) * ${w.toFixed(3)}, min(f.y, 1. - f.y) * ${h.toFixed(3)}), m = fb(p * 2.1), q = fb(p * 17.); s.c = mix(${scura}, ${chiara}, .25 + .5 * ha(c) + .3 * m) * (.72 + .4 * q); s.c *= mix(.42, 1., smoothstep(.0, .018, b)); s.c *= mix(.62, 1., smoothstep(.82, .55, fb(p * .8 + 3.))); s.n = normalize(s.n + (vec3(va(p * 26.), va(p * 26. + 7.), .5) - .5) * .34); s.r = .92; ${poi} }`;
+/** Assi di legno, lungo l'asse più lungo della faccia. */
+export const ASSI = ({ chiaro = "vec3(.34, .22, .13)", scuro = "vec3(.15, .09, .055)", r = 0.75, locale = false, poi = "" } = {}) => `${RUMORI} void pelle(inout Pelle s) { vec3 q = ${locale ? "vL" : "vP"}; float a = abs(s.n.y) > .5 ? q.z : q.y, f = fb(vec2((abs(s.n.x) > .5 ? q.z : q.x) * 2.4, a * 46.)); s.c = mix(${scuro}, ${chiaro}, f) * (.7 + .5 * fb(q.xz * 3. + q.y)); s.r = ${r.toFixed(2)}; s.n = normalize(s.n + vec3(0., (f - .5) * .35, (f - .5) * .25)); ${poi} }`;
+/** Intonaco vecchio. */
+export const CALCE = ({ chiara = "vec3(.62, .54, .43)", scura = "vec3(.42, .35, .27)", poi = "" } = {}) => `${RUMORI} void pelle(inout Pelle s) { ${ASSE} float m = fb(p * 1.6), g = fb(p * 13.); s.c = mix(${chiara}, ${scura}, m) * (.82 + .3 * g); s.n = normalize(s.n + (vec3(va(p * 40.), va(p * 40. + 9.), .5) - .5) * .2); s.r = .95; ${poi} }`;
+/** Stoffa liscia o velluto di una tinta sola. */
+export const STOFFA_ = (c, { vellu = 0.3 } = {}) => `${RUMORI} void pelle(inout Pelle s) { s.c = ${c} * (.8 + .3 * fb(vL.xy * 60. + vL.z * 30.)); float o = 1. - abs(dot(normalize(uOcchio - vP), s.n)); s.em = ${c} * pow(o, 3.) * ${vellu.toFixed(2)}; s.r = .95; }`;
