@@ -1,7 +1,7 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=94e3bc68";
-import { midi } from "../comune/suono.js?v=94e3bc68";
-import { mat, molla, griglia, blocco, tornio, unisci, steso, superficie } from "../comune/lente.js?v=94e3bc68";
-import { QUANTE, RITMI, STRATI, ACCORDI, colpo, scaletta, esito } from "./regole.js?v=94e3bc68";
+import { html, testo, ricorda } from "../comune/sala.js?v=8fdd4d6b";
+import { midi } from "../comune/suono.js?v=8fdd4d6b";
+import { mat, molla, griglia, blocco, tornio, unisci, steso, superficie } from "../comune/lente.js?v=8fdd4d6b";
+import { QUANTE, RITMI, STRATI, ACCORDI, colpo, scaletta, esito } from "./regole.js?v=8fdd4d6b";
 /* Una macchina dei ritmi, otto file per otto tasti di gomma. Ogni risposta accende una fila, e quella fila suona davvero. */
 const COL = ["#ff2e4d", "#ff7a1a", "#ffc814", "#7ddc1f", "#12c98a", "#19b8ff", "#5a63ff", "#e03cff"], PASSO = 2.15, LATO = 8 * PASSO;
 /* un colpo per strato: strato, nota, forza, quando, durata di un sedicesimo */

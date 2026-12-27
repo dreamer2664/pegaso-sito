@@ -1,6 +1,6 @@
-import { html, testo } from "../comune/sala.js?v=94e3bc68";
-import { mat, molla, griglia, blocco, tornio, unisci, sfera, superficie } from "../comune/lente.js?v=94e3bc68";
-import { nuova, spinta, passo, ordina, accerchiati, voto, FASCIA, TEMPI } from "./regole.js?v=94e3bc68";
+import { html, testo } from "../comune/sala.js?v=8fdd4d6b";
+import { mat, molla, griglia, blocco, tornio, unisci, sfera, superficie } from "../comune/lente.js?v=8fdd4d6b";
+import { nuova, spinta, passo, ordina, accerchiati, voto, FASCIA, TEMPI } from "./regole.js?v=8fdd4d6b";
 /* La piana di Canne dall'alto, con le spalle ad Annibale: quattromila soldati, ognuno con il suo passo. */
 const CASO = `float hx(float n) { return fract(sin(n * 78.233) * 43758.5453); } vec2 posto(float i, vec4 q) { float f = floor(q.w), c = mod(i, f), r = floor(i / f), p = fract(q.w) * 10.; return vec2(c - (f - 1.) * .5, r - 2.5) * p + (vec2(hx(i + q.z), hx(i * 1.7 + q.z)) - .5) * p * .5; }`;
 /* q = (passo, vivi 0…1, seme, soldati per fila + distanza/10) */
