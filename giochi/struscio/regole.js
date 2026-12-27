@@ -1,5 +1,5 @@
 /* Lo struscio: si cammina verso z negativo con tre palline in bilico. La folla è vera: ognuno sceglie la sua strada. */
-import { folla } from "../comune/strade.js?v=83b6c725";
+import { folla } from "../comune/strade.js?v=bee318ed";
 export const LARGO = 4.7, LUNGO = 78, R_IO = 0.27, VMAX = 2.9, SOGLIA = 0.62;
 export const SERE = [{ nome: "Primo sabato", gente: 26, zie: 2, palloni: 0, scioglie: 74, gusti: ["pistacchio", "limone", "amarena"] }, { nome: "Secondo sabato", gente: 34, zie: 3, palloni: 1, scioglie: 66, gusti: ["cioccolato", "mandorla", "fragola"] }, { nome: "Terzo sabato", gente: 40, zie: 4, palloni: 2, scioglie: 62, gusti: ["cannella", "fiordilatte", "gelso"] }];
 const FERMI = [[-2.7, -9, 0.34], [2.7, -9, 0.34], [-2.7, -21, 0.34], [2.7, -21, 0.34], [-2.7, -33, 0.34], [2.7, -33, 0.34], [-2.7, -45, 0.34], [2.7, -45, 0.34], [-2.7, -57, 0.34], [2.7, -57, 0.34], [2.9, -15, 1.05], [-2.9, -39, 1.05], [2.9, -63, 1.05]];

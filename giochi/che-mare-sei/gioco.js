@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=83b6c725";
-import { mat, molla } from "../comune/lente.js?v=83b6c725";
-import { scegli as pescaNuove, profilo, mare } from "./regole.js?v=83b6c725";
+import { html, testo, ricorda } from "../comune/sala.js?v=bee318ed";
+import { mat, molla } from "../comune/lente.js?v=bee318ed";
+import { scegli as pescaNuove, profilo, mare } from "./regole.js?v=bee318ed";
 /* Il mare: una superficie d'onde calcolata pixel per pixel. q = (con gli altri → luce, dentro → colore, costanza → onda lunga, quanto si vede → altezza). */
 const FOV = 38, FL = 2 * Math.tan((FOV * Math.PI) / 360), H0 = 2.6;
 const MARE = (hy) => `const float HY = ${hy.toFixed(3)}, FL = ${FL.toFixed(4)};
