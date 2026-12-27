@@ -1,11 +1,11 @@
-import { html } from "../comune/sala.js?v=6c528f82";
-import { mat, griglia, sfera, tornio, unisci, tubo, molla } from "../comune/lente.js?v=6c528f82";
-import { palco, titolo } from "../comune/palco.js?v=6c528f82";
-import { primo } from "../comune/regia.js?v=6c528f82";
-import { RUMORI } from "../comune/case.js?v=6c528f82";
-import { CONCIO, ASSI } from "../comune/materie.js?v=6c528f82";
-import { ASSALTI, FIATO, COLPO, nuova, comincia, gesto, passo, visto, voto } from "./regole.js?v=6c528f82";
-import COPIONE from "./copione.js?v=6c528f82";
+import { html } from "../comune/sala.js?v=94e3bc68";
+import { mat, griglia, sfera, tornio, unisci, tubo, molla } from "../comune/lente.js?v=94e3bc68";
+import { palco, titolo } from "../comune/palco.js?v=94e3bc68";
+import { primo } from "../comune/regia.js?v=94e3bc68";
+import { RUMORI } from "../comune/case.js?v=94e3bc68";
+import { CONCIO, ASSI } from "../comune/materie.js?v=94e3bc68";
+import { ASSALTI, FIATO, COLPO, nuova, comincia, gesto, passo, visto, voto } from "./regole.js?v=94e3bc68";
+import COPIONE from "./copione.js?v=94e3bc68";
 /* Una sala a volta sotto il livello della strada, tre sere di gennaio. L'avversario muove davvero le braccia: le mani seguono la spada, non un filmato. */
 const caso = (k) => { const x = Math.sin(k * 41.3 + 2.1) * 43758.5453; return x - Math.floor(x); }, nor = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); }, mix3 = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u), liscio = (u) => u * u * (3 - 2 * u);
 /* pose dell'avversario viste da chi gioca: mano, direzione della lama */
@@ -46,7 +46,7 @@ export default {
     const { E } = P, s = nuova(5), ui = html(`<div class="pedana" hidden><p class="conto-a"><b></b><span></span></p><div class="fiato-a" role="img" aria-label="Fiato">${"<i></i>".repeat(FIATO)}</div><svg class="gesso" aria-hidden="true"><path class="g1"/><path class="g2"/></svg><p class="riga-a" role="status"></p></div>`), $ = (q) => ui.querySelector(q); k.campo.append(ui);
     const nico = P.entra("paggio", { seme: 31, s: 0.94, colori: { sopra: ["#2a4a56", "lana"] } }), alv = P.entra("maestro", { seme: 15 }), bia = P.entra("popolana", { seme: 12, s: 0.97, meno: ["fazzoletto", "grembiule"], piu: ["c_coda"] });
     let modo = "storia", ok_ = null, lento = 0, occhio = 0, traccia = null, scossa = 0, mossa = null, urto = 0, avH = [...GUARDIA[0]], avB = [...GUARDIA[1]], miH = [...MIA[0]], miB = [...MIA[1]], tRitmo = 0, zaino = 0; const lampo = molla(0, 30, 9), rin = molla(0, 160, 14);
-    const dici = (t) => { $(".riga-a").textContent = t; }, stato = () => { $(".conto-a b").textContent = s.A.nome; $(".conto-a span").textContent = `${s.dati} tocchi su ${s.A.tocchi}`; ui.querySelectorAll(".fiato-a i").forEach((e, i) => e.classList.toggle("via", i >= s.fiato)); $(".fiato-a").setAttribute("aria-label", `Fiato: ${s.fiato} su ${FIATO}`); }, pan = (v) => [0, 0.8, 0, -0.8][v], buio = () => modo !== "storia" && s.A?.buio, NOMI = ["Alto!", "Destra!", "Basso!", "Sinistra!"];
+    const dici = (t) => { $(".riga-a").textContent = t; }, stato = () => { $(".conto-a b").textContent = s.A.nome; $(".conto-a span").textContent = `${s.dati} tocchi su ${s.A.tocchi}`; ui.querySelectorAll(".fiato-a i").forEach((e, i) => e.classList.toggle("spento-a", i >= s.fiato)); $(".fiato-a").setAttribute("aria-label", `Fiato: ${s.fiato} su ${FIATO}`); }, pan = (v) => [0, 0.8, 0, -0.8][v], buio = () => modo !== "storia" && s.A?.buio, NOMI = ["Alto!", "Destra!", "Basso!", "Sinistra!"];
     const evento = (ev) => { for (const e of ev) {
       if (e.che === "annuncio" || e.che === "cambio") k.suona("passo_", { pan: pan(e.v) });
       if (e.che === "parte") k.suona("fischio", { pan: pan(e.v) });

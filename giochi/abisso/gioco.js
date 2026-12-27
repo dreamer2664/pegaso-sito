@@ -1,6 +1,6 @@
-import { html, testo, ricorda, casoDa } from "../comune/sala.js?v=6c528f82";
-import { mat, molla, griglia, tornio, sfera, unisci, distanza } from "../comune/lente.js?v=6c528f82";
-import { DOMANDE, ARIA, zona, fondo, bolle, rotta, rientro } from "./regole.js?v=6c528f82";
+import { html, testo, ricorda, casoDa } from "../comune/sala.js?v=94e3bc68";
+import { mat, molla, griglia, tornio, sfera, unisci, distanza } from "../comune/lente.js?v=94e3bc68";
+import { DOMANDE, ARIA, zona, fondo, bolle, rotta, rientro } from "./regole.js?v=94e3bc68";
 /* Un batiscafo giallo e tutto il mare sopra. L'acqua sta in ogni ombreggiatore: mangia prima il rosso, poi il verde, poi tutto. */
 const MASSIMO = 11000;
 const ACQUA = (extra = "", luce = 1) => `
