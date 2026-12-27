@@ -1,11 +1,11 @@
-import { html } from "../comune/sala.js?v=8fdd4d6b";
-import { mat, griglia, sfera, tornio, unisci, tubo, molla } from "../comune/lente.js?v=8fdd4d6b";
-import { palco, titolo } from "../comune/palco.js?v=8fdd4d6b";
-import { primo } from "../comune/regia.js?v=8fdd4d6b";
-import { RUMORI } from "../comune/case.js?v=8fdd4d6b";
-import { CONCIO, ASSI } from "../comune/materie.js?v=8fdd4d6b";
-import { ASSALTI, FIATO, COLPO, nuova, comincia, gesto, passo, visto, voto } from "./regole.js?v=8fdd4d6b";
-import COPIONE from "./copione.js?v=8fdd4d6b";
+import { html } from "../comune/sala.js?v=83b6c725";
+import { mat, griglia, sfera, tornio, unisci, tubo, molla } from "../comune/lente.js?v=83b6c725";
+import { palco, titolo } from "../comune/palco.js?v=83b6c725";
+import { primo } from "../comune/regia.js?v=83b6c725";
+import { RUMORI } from "../comune/case.js?v=83b6c725";
+import { CONCIO, ASSI } from "../comune/materie.js?v=83b6c725";
+import { ASSALTI, FIATO, COLPO, nuova, comincia, gesto, passo, visto, voto } from "./regole.js?v=83b6c725";
+import COPIONE from "./copione.js?v=83b6c725";
 /* Una sala a volta sotto il livello della strada, tre sere di gennaio. L'avversario muove davvero le braccia: le mani seguono la spada, non un filmato. */
 const caso = (k) => { const x = Math.sin(k * 41.3 + 2.1) * 43758.5453; return x - Math.floor(x); }, nor = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); }, mix3 = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u), liscio = (u) => u * u * (3 - 2 * u);
 /* pose dell'avversario viste da chi gioca: mano, direzione della lama */

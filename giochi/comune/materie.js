@@ -1,5 +1,5 @@
 /* Materie di muri, tavoli e pavimenti, dipinte dal codice in metri veri. Si passano come `pelle` a un materiale di lente.js. */
-import { RUMORI } from "./case.js?v=8fdd4d6b";
+import { RUMORI } from "./case.js?v=83b6c725";
 const ASSE = "vec2 p = abs(s.n.z) > .5 ? vP.xy : abs(s.n.x) > .5 ? vP.zy : vP.xz;";
 /** Conci di pietra. chiara, scura: vec3 GLSL; w, h: misura del concio. */
 export const CONCIO = ({ chiara = "vec3(.72, .61, .46)", scura = "vec3(.50, .41, .31)", w = 0.74, h = 0.36, poi = "" } = {}) => `${RUMORI} void pelle(inout Pelle s) { ${ASSE} vec2 g = p / vec2(${w.toFixed(3)}, ${h.toFixed(3)}); g.x += step(1., mod(g.y, 2.)) * .5; vec2 f = fract(g), c = floor(g); float b = min(min(f.x, 1. - f.x) * ${w.toFixed(3)}, min(f.y, 1. - f.y) * ${h.toFixed(3)}), m = fb(p * 2.1), q = fb(p * 17.); s.c = mix(${scura}, ${chiara}, .25 + .5 * ha(c) + .3 * m) * (.72 + .4 * q); s.c *= mix(.42, 1., smoothstep(.0, .018, b)); s.c *= mix(.62, 1., smoothstep(.82, .55, fb(p * .8 + 3.))); s.n = normalize(s.n + (vec3(va(p * 26.), va(p * 26. + 7.), .5) - .5) * .34); s.r = .92; ${poi} }`;

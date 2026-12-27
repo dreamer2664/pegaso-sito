@@ -1,15 +1,15 @@
-import { html } from "../comune/sala.js?v=8fdd4d6b";
-import { mat, tinta } from "../comune/lente.js?v=8fdd4d6b";
-import { palco, titolo } from "../comune/palco.js?v=8fdd4d6b";
-import { primo, insieme } from "../comune/regia.js?v=8fdd4d6b";
-import { onde, mare } from "../comune/acqua.js?v=8fdd4d6b";
-import { CANTIERI, vernicia, legno, galleggia } from "../comune/barche.js?v=8fdd4d6b";
-import { faro } from "../comune/monumenti.js?v=8fdd4d6b";
-import { CASA, CHIANCHE, tinge, cantiere } from "../comune/case.js?v=8fdd4d6b";
-import { suolo } from "../comune/palco.js?v=8fdd4d6b";
-import { sfera_, cono, aloni } from "../comune/effetti.js?v=8fdd4d6b";
-import { COLORI, NOMI, QUADRI, nuova, comincia, passo, posto, cerchio, giusta, apri, matura, voto, SALE } from "./regole.js?v=8fdd4d6b";
-import COPIONE from "./copione.js?v=8fdd4d6b";
+import { html } from "../comune/sala.js?v=83b6c725";
+import { mat, tinta } from "../comune/lente.js?v=83b6c725";
+import { palco, titolo } from "../comune/palco.js?v=83b6c725";
+import { primo, insieme } from "../comune/regia.js?v=83b6c725";
+import { onde, mare } from "../comune/acqua.js?v=83b6c725";
+import { CANTIERI, vernicia, legno, galleggia } from "../comune/barche.js?v=83b6c725";
+import { faro } from "../comune/monumenti.js?v=83b6c725";
+import { CASA, CHIANCHE, tinge, cantiere } from "../comune/case.js?v=83b6c725";
+import { suolo } from "../comune/palco.js?v=83b6c725";
+import { sfera_, cono, aloni } from "../comune/effetti.js?v=83b6c725";
+import { COLORI, NOMI, QUADRI, nuova, comincia, passo, posto, cerchio, giusta, apri, matura, voto, SALE } from "./regole.js?v=83b6c725";
+import COPIONE from "./copione.js?v=83b6c725";
 /* Il cielo è il palcoscenico: la gente sta di spalle, il mare raddoppia tutto. */
 const SERA = { alto: "#080b22", medio: "#141a3e", basso: "#3a2f55", terra: "#0a0c18", curva: 0.4, astro: null, stelle: 0.55, nuvole: { quante: 0.3, colore: "#3a3760", ombra: "#141632", passo: 0.8, corre: 0.006 } };
 const Z = -46, BASE = [0, 1.2, Z], CHIARO = { oro: "#fff0c0", rosso: "#ffd0b8", verde: "#e0ffe8", viola: "#eadcff" };
