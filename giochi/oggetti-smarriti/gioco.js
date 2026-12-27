@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=17e5b199";
-import { mat, molla, piano, blocco, tubo, tinta } from "../comune/lente.js?v=17e5b199";
-import { GIRI, richieste, scegli, vaACapo, voto } from "./regole.js?v=17e5b199";
+import { html, testo, mescola } from "../comune/sala.js?v=ba5d9aa2";
+import { mat, molla, piano, blocco, tubo, tinta } from "../comune/lente.js?v=ba5d9aa2";
+import { GIRI, richieste, scegli, vaACapo, voto } from "./regole.js?v=ba5d9aa2";
 /* Pezzi che ingombrano senza dire niente: cavi, catene, fiamme piatte. */
 const VIA = /cable|connector|schuko|chain|flame/;
 const CARTA = "#dcb982", BRUNO = "#2c1a0c";

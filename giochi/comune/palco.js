@@ -1,11 +1,11 @@
 /* Il palco: apre la tela, mette il cielo, fa entrare la compagnia, muove la macchina da presa e disegna ogni fotogramma.
    Un gioco scrive solo che cosa c'è in scena: P.scena = (dt, t, l) => { l.push(…); return { …vista } }. */
-import { mat, OMBRE } from "./lente.js?v=17e5b199";
-import { cielo, ORE } from "./cieli.js?v=17e5b199";
-import { compagnia } from "./compagnia.js?v=17e5b199";
-import { effetti } from "./effetti.js?v=17e5b199";
-import { macchina, atto } from "./regia.js?v=17e5b199";
-import { leggi } from "./storia.js?v=17e5b199";
+import { mat, OMBRE } from "./lente.js?v=ba5d9aa2";
+import { cielo, ORE } from "./cieli.js?v=ba5d9aa2";
+import { compagnia } from "./compagnia.js?v=ba5d9aa2";
+import { effetti } from "./effetti.js?v=ba5d9aa2";
+import { macchina, atto } from "./regia.js?v=ba5d9aa2";
+import { leggi } from "./storia.js?v=ba5d9aa2";
 export { mat, OMBRE, cielo, ORE };
 const unisciV = (a, b) => { const o = { ...a }; for (const k in b) o[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && o[k] && typeof o[k] === "object" && !Array.isArray(o[k]) ? { ...o[k], ...b[k] } : b[k]; return o; };
 /** ora: nome in ORE o descrizione per cielo(); cast: opzioni di compagnia(); luce: file .luce al posto del cielo; vista: luci, nebbia, pellicola di base; prepara(P): costruisce le maglie una volta sola. */

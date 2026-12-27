@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=17e5b199";
-import { mat, piano, tornio, molla, tinta } from "../comune/lente.js?v=17e5b199";
-import { mira, valore, nome, punto, prova, resto, libero, ANELLI } from "./regole.js?v=17e5b199";
+import { html, testo, mescola } from "../comune/sala.js?v=ba5d9aa2";
+import { mat, piano, tornio, molla, tinta } from "../comune/lente.js?v=ba5d9aa2";
+import { mira, valore, nome, punto, prova, resto, libero, ANELLI } from "./regole.js?v=ba5d9aa2";
 const PALETTA = ["#c8102e", "#f2c230", "#e9e4d4"];
 export default {
   stanza: { t: 1.1, buio: 0.6 }, tieni: true,
