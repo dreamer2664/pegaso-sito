@@ -1,6 +1,6 @@
 /* Le cose che stanno in aria: l'aeroplano piegato, gli aquiloni con il filo, il vento. E le mille piccole cose della città, prese solo vicino a chi vola. */
-import { mat, griglia, blocco } from "../comune/lente.js?v=3ea1cf7e";
-import { canna, fra } from "../comune/natura.js?v=3ea1cf7e";
+import { mat, griglia, blocco } from "../comune/lente.js?v=d695f143";
+import { canna, fra } from "../comune/natura.js?v=d695f143";
 const PI = Math.PI;
 /* ---------- l'aeroplano ---------- */
 export const APERTURA = 1.66, LUNGO = 3.9;
