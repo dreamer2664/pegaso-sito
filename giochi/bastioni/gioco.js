@@ -1,12 +1,12 @@
-import { html } from "../comune/sala.js?v=d304d30a";
-import { mat, griglia, sfera, tornio, unisci, tubo, molla } from "../comune/lente.js?v=d304d30a";
-import { palco, titolo } from "../comune/palco.js?v=d304d30a";
-import { primo } from "../comune/regia.js?v=d304d30a";
-import { RUMORI } from "../comune/case.js?v=d304d30a";
-import { ASSI, CALCE } from "../comune/materie.js?v=d304d30a";
-import { fra, canna } from "../comune/natura.js?v=d304d30a";
-import { PROVE, RAGGIO, APERTO, SCALE, fortezza, bocca, lungo, nuova, comincia, metti, mira, togli, copri, assalto, passo, consiglio, voto } from "./regole.js?v=d304d30a";
-import COPIONE from "./copione.js?v=d304d30a";
+import { html } from "../comune/sala.js?v=1654be87";
+import { mat, griglia, sfera, tornio, unisci, tubo, molla } from "../comune/lente.js?v=1654be87";
+import { palco, titolo } from "../comune/palco.js?v=1654be87";
+import { primo } from "../comune/regia.js?v=1654be87";
+import { RUMORI } from "../comune/case.js?v=1654be87";
+import { ASSI, CALCE } from "../comune/materie.js?v=1654be87";
+import { fra, canna } from "../comune/natura.js?v=1654be87";
+import { PROVE, RAGGIO, APERTO, SCALE, fortezza, bocca, lungo, nuova, comincia, metti, mira, togli, copri, assalto, passo, consiglio, voto } from "./regole.js?v=1654be87";
+import COPIONE from "./copione.js?v=1654be87";
 /* Un modello di legno grande come un vassoio, una candela, le carte. Tutto a misura vera: un modulo è sette centimetri. */
 const U = 0.07, Y = 0.82, ALTO = 0.95, caso = (k) => { const x = Math.sin(k * 83.7 + 5.3) * 43758.5453; return x - Math.floor(x); };
 const LEGNO = (a, b, o = "") => `${RUMORI} void pelle(inout Pelle s) { vec3 n0 = abs(s.n); vec2 p = n0.y > .6 ? vL.xz : n0.x > n0.z ? vL.zy : vL.xy; float f = fb(vec2(p.x * 1.3, p.y * 11.)), g = va(p * vec2(3., 40.)); s.c = mix(${a}, ${b}, f) * (.78 + .34 * g); s.n = normalize(s.n + (vec3(g, .5, f) - .5) * .22); s.r = .62; ${o} }`;

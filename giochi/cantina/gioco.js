@@ -1,12 +1,12 @@
-import { html } from "../comune/sala.js?v=d304d30a";
-import { mat, tornio, tubo, griglia, sfera } from "../comune/lente.js?v=d304d30a";
-import { palco, titolo } from "../comune/palco.js?v=d304d30a";
-import { primo } from "../comune/regia.js?v=d304d30a";
-import { cantiere, RUMORI } from "../comune/case.js?v=d304d30a";
-import { CONCIO, ASSI } from "../comune/materie.js?v=d304d30a";
-import { canna, fra } from "../comune/natura.js?v=d304d30a";
-import { OSPITI, CHI, TACCHE, PROVE, nuova, guarda, chiedi, accusa, punti, pesca, voto } from "./regole.js?v=d304d30a";
-import COPIONE from "./copione.js?v=d304d30a";
+import { html } from "../comune/sala.js?v=1654be87";
+import { mat, tornio, tubo, griglia, sfera } from "../comune/lente.js?v=1654be87";
+import { palco, titolo } from "../comune/palco.js?v=1654be87";
+import { primo } from "../comune/regia.js?v=1654be87";
+import { cantiere, RUMORI } from "../comune/case.js?v=1654be87";
+import { CONCIO, ASSI } from "../comune/materie.js?v=1654be87";
+import { canna, fra } from "../comune/natura.js?v=1654be87";
+import { OSPITI, CHI, TACCHE, PROVE, nuova, guarda, chiedi, accusa, punti, pesca, voto } from "./regole.js?v=1654be87";
+import COPIONE from "./copione.js?v=1654be87";
 /* Una cantina di tufo sotto una volta a botte, illuminata solo dal fuoco. Si guarda intorno stando fermi al centro. */
 const CENTRO = [0, 1.52, 1.35], caso = (k) => { const x = Math.sin(k * 77.7 + 5.3) * 43758.5453; return x - Math.floor(x); }, NODI = { frate: "Frate", soldato: "Soldato", mercante: "Mercante", cantante: "Cantante", mensola: "Mensola", candela: "Candela", pavimento: "Pavimento" }, FINALI = { frate: "Preso_frate", soldato: "Preso_soldato", mercante: "Preso_mercante", cantante: "Preso_cantante" };
 const POSTI = { frate: [2.85, 0, 0.75, -1.7], soldato: [-2.95, 0, 0.3, 1.45], mercante: [1.0, 0, -1.75, 0.1], cantante: [2.45, 0, -1.5, -0.65] }, MEO = [-1.35, 0, -2.45, 0.2];

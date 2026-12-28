@@ -1,11 +1,11 @@
 /* Effetti: particelle descritte a nodi, come in uno studio di effetti. Un effetto è un elenco di emettitori; ognuno dice quante particelle fa,
    dove nascono, come si muovono, come cambiano misura e colore, e che cosa nasce quando muoiono. Tutto in un solo disegno. */
-import { mat, tinta } from "./lente.js?v=d304d30a";
+import { mat, tinta } from "./lente.js?v=1654be87";
 const cas = (v) => (Array.isArray(v) && v.length === 2 && typeof v[0] === "number" ? v[0] + Math.random() * (v[1] - v[0]) : v);
 const vett = (v) => (typeof v === "function" ? v() : v.map(cas));
 /** Curva: numero, oppure [[t, valore], …] con t da 0 a 1. */
 const curva = (c, t) => { if (typeof c === "number") return c; for (let i = 1; i < c.length; i++) if (t <= c[i][0]) { const [a, x] = c[i - 1], [b, y] = c[i], u = (t - a) / (b - a || 1); return x + (y - x) * u * u * (3 - 2 * u); } return c[c.length - 1][1]; };
-export const FORME = `float cop(vec2 q, float f, float s) { float r = length(q); if (f < .5) return exp(-r * r * 5.) * smoothstep(1., .7, r); if (f < 1.5) { float a = atan(q.y, q.x); return smoothstep(1., .25, r + .16 * sin(a * 3. + s * 9.) + .11 * sin(a * 7. - s * 5.)) * (.55 + .45 * smoothstep(-.8, .8, q.y)); } if (f < 2.5) return smoothstep(1., .82, r); if (f < 3.5) return smoothstep(.16, .0, abs(r - .8)); if (f < 4.5) return smoothstep(1., .9, max(abs(q.x), abs(q.y))); return exp(-abs(q.x) * 7.) * smoothstep(1., .2, abs(q.y)); }`;
+export const FORME = `float cop(vec2 q, float f, float s) { float r = length(q); if (f < .5) return exp(-r * r * 5.) * smoothstep(1., .7, r); if (f < 1.5) { float a = atan(q.y, q.x + 1e-5); return smoothstep(1., .25, r + .16 * sin(a * 3. + s * 9.) + .11 * sin(a * 7. - s * 5.)) * (.55 + .45 * smoothstep(-.8, .8, q.y)); } if (f < 2.5) return smoothstep(1., .82, r); if (f < 3.5) return smoothstep(.16, .0, abs(r - .8)); if (f < 4.5) return smoothstep(1., .9, max(abs(q.x), abs(q.y))); return exp(-abs(q.x) * 7.) * smoothstep(1., .2, abs(q.y)); }`;
 export const FORMA = { luce: 0, fumo: 1, disco: 2, anello: 3, quadro: 4, scia: 5 };
 export function effetti(L, massimo = 1500) {
   const m = L.maglia({ p: [-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], n: [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], u: [0, 0, 1, 0, 1, 1, 0, 1], i: [0, 1, 2, 0, 2, 3] });

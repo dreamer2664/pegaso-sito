@@ -1,10 +1,10 @@
 /* Attori: persone vere in tre dimensioni. Un file .att (scripts/giochi/modelli/vesti.py) porta corpi, abiti e movimenti ripresi dal vero;
    qui si recitano: dissolvenze fra le mosse, sguardi, battiti di ciglia, mani che afferrano. Metri, y in su, guardano verso +z. */
-import { mat, tinta } from "./lente.js?v=d304d30a";
+import { mat, tinta } from "./lente.js?v=1654be87";
 const PI = Math.PI, RIGA = 18;
 export const ZONE = { pelle: 0, labbra: 1, occhi: 2, capelli: 3, sopra: 4, sotto: 5, scarpe: 6, cinta: 7, testa: 8, ferro: 9, extra: 10, altro: 11 };
 /** Di che cosa è fatto un abito. Il numero intero sceglie la stoffa, la parte decimale quanto è ruvida. */
-export const STOFFA = { pelle: 0.5, tela: 1.86, lana: 2.95, cuoio: 3.5, lastra: 4.3, maglia: 5.42, capelli: 6.42, occhi: 7.05, righe: 8.86, quadri: 9.88, jeans: 10.9, seta: 11.36, vernice: 12.2, bronzo: 13.42, oro: 14.3, righelle: 15.86, manto: 16.62 };
+export const STOFFA = { pelle: 0.5, tela: 1.86, lana: 2.95, cuoio: 3.5, lastra: 4.3, maglia: 5.42, capelli: 6.42, occhi: 7.05, righe: 8.86, quadri: 9.88, jeans: 10.9, seta: 11.36, vernice: 12.2, bronzo: 13.42, oro: 14.3, righelle: 15.86, manto: 16.62, barre: 17.8, scacchi: 18.8, losanghe: 19.8, fasce: 20.8, spaccato: 21.8 };
 /** colore + stoffa → quattro numeri per la tabella. */
 export const veste = (c, st = "tela") => [...(typeof c === "string" ? tinta(c) : c), STOFFA[st]];
 const RUMORE = `float h1(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); } float n3(vec3 x) { vec3 i = floor(x), f = fract(x); f *= f * (3. - 2. * f); return mix(mix(mix(h1(i), h1(i + vec3(1,0,0)), f.x), mix(h1(i + vec3(0,1,0)), h1(i + vec3(1,1,0)), f.x), f.y), mix(mix(h1(i + vec3(0,0,1)), h1(i + vec3(1,0,1)), f.x), mix(h1(i + vec3(0,1,1)), h1(i + vec3(1,1,1)), f.x), f.y), f.z); }`;
@@ -22,6 +22,7 @@ void stoffa(inout Pelle s) {
   float tr = sin(vR.x * 2600. + vR.z * 1300.) * sin(vR.y * 2600.), te = vicino * exp(-lon * 900.); c *= .86 + .28 * g; c *= .5 + .5 * AO;
   if (st == 3 || st == 12) { float gr = n3(vR * 210.) * .6 + n3(vR * 90.) * .4; s.n = normalize(s.n + (vec3(n3(vR * 160.), n3(vR * 160. + 5.), n3(vR * 160. + 9.)) - .5) * (st == 3 ? .35 : .05) * vicino); s.r = clamp(ru + (gr - .5) * .3, .1, 1.); s.c = c * (.8 + .4 * gr); if (vZ == 6) { float su = smoothstep(.022, .017, vR.y); s.c = mix(s.c, vTin2.rgb * .5, su * step(vTin2.a, 15.9)); s.r = mix(s.r, .9, su); } return; }
   if (st == 8) c = mix(c, vTin2.rgb, smoothstep(.45, .55, abs(fract(vR.y * 17.) - .5) * 2.)); if (st == 15) c = mix(c, vTin2.rgb, smoothstep(.8, .86, abs(fract((vR.x + vR.z * step(.2, abs(vR.x))) * 34.) - .5) * 2.));
+  if (st > 16) { vec2 q = vec2(vR.x + vR.z, vR.y); float m = st == 17 ? step(.5, fract(q.x * 3.1)) : st == 18 ? mod(floor(q.x * 5.6) + floor(q.y * 5.6), 2.) : st == 19 ? mod(floor((q.x * 1.5 + q.y) * 4.2) + floor((q.x * 1.5 - q.y) * 4.2), 2.) : st == 20 ? step(.5, fract(q.y * 3.6)) : step(0., vR.x + vR.z * .002); vec3 d = vTin2.rgb * (.86 + .28 * g) * (.5 + .5 * AO); c = mix(c, d, m); if (dot(vU, vU) > 0.) c = mix(c, vec3(.62, .40, .10) * (.6 + .5 * AO), step(.482, abs(vU.y - .5)) + step(.485, abs(vU.x - .5))); }
   if (st == 9) { float qx = smoothstep(.4, .5, abs(fract((vR.x + vR.z * .5) * 15.) - .5) * 2.), qy = smoothstep(.4, .5, abs(fract(vR.y * 15.) - .5) * 2.); c = mix(c, vTin2.rgb, (qx + qy) * .5); }
   if (st == 2) { float mg = sin(vR.y * 700.) * .5 + .5; c *= .8 + .3 * mix(.5, mg * (.6 + .4 * sin((vR.x + vR.z) * 900.)), te); s.n = normalize(s.n + (vec3(n3(vR * 130.), n3(vR * 130. + 5.), n3(vR * 130. + 9.)) - .5) * .5 * vicino); }
   else if (st == 10) { float di = sin((vR.x + vR.y + vR.z) * 1900.); c *= .85 + .3 * n3(vR * vec3(70., 8., 70.)) + .12 * di * te; c = mix(c, c * 1.5 + .02, smoothstep(.55, .8, g) * .5); }
