@@ -1,4 +1,4 @@
-import { dado, mescola, pesca } from "../comune/puri.js?v=bee318ed";
+import { dado, mescola, pesca } from "../comune/puri.js?v=d304d30a";
 export const QUANTI = 12;
 export const scaletta = (G, visti, caso = dado) => pesca(G.length, QUANTI, visti, caso);
 /** Le quattro papere in ordine sparso: [[nome, è l'intruso], …]. */

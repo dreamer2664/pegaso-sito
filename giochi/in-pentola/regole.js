@@ -1,4 +1,4 @@
-import { pesca, mescola, dado } from "../comune/puri.js?v=bee318ed";
+import { pesca, mescola, dado } from "../comune/puri.js?v=d304d30a";
 export const QUANTI = 8, MASSIMO = QUANTI * 5;
 export const scaletta = (P, visti, caso = dado) => pesca(P.length, QUANTI, visti, caso);
 /** Il piatto e tre dello stesso gruppo, scelti fra quelli che hanno più ingredienti in comune. */
