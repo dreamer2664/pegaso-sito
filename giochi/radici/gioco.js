@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=1654be87";
-import { mat, molla, griglia, blocco, sfera, unisci, tornio, steso, superficie } from "../comune/lente.js?v=1654be87";
-import { QUANTI, scaletta, significati, voto } from "./regole.js?v=1654be87";
+import { html, testo, ricorda } from "../comune/sala.js?v=0ba00279";
+import { mat, molla, griglia, blocco, sfera, unisci, tornio, steso, superficie } from "../comune/lente.js?v=0ba00279";
+import { QUANTI, scaletta, significati, voto } from "./regole.js?v=0ba00279";
 /* Una lapide di marmo al sole. Sopra la parola di oggi; lo scalpello scopre quella di ieri e l'oro la riempie. */
 const LW = 30, LH = 34, TW = 1024, TH = 1160;
 /* tx: rosso = profondità dell'incisione (sfocata), verde = ordine di scalpello, blu = seconda riga. q = (scavo 0…1, oro 0…1, crepa, 0) */

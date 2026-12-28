@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=1654be87";
-import { mat, molla, griglia, tornio, sfera, tubo, unisci } from "../comune/lente.js?v=1654be87";
-import { LASTRE, VITE, scaletta, lati, voto } from "./regole.js?v=1654be87";
+import { html, testo, ricorda } from "../comune/sala.js?v=0ba00279";
+import { mat, molla, griglia, tornio, sfera, tubo, unisci } from "../comune/lente.js?v=0ba00279";
+import { LASTRE, VITE, scaletta, lati, voto } from "./regole.js?v=0ba00279";
 /* Un pinguino, un mare ghiacciato, l'aurora. Due lastre davanti: una regge. */
 const PASSO = 15, LX = 6.3, RHO = 4.9;
 /* q = (scatto dell'ala, —, —, —) */
