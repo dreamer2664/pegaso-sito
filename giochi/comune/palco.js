@@ -1,18 +1,18 @@
 /* Il palco: apre la tela, mette il cielo, fa entrare la compagnia, muove la macchina da presa e disegna ogni fotogramma.
    Un gioco scrive solo che cosa c'è in scena: P.scena = (dt, t, l) => { l.push(…); return { …vista } }. */
-import { mat, OMBRE } from "./lente.js?v=3095abe8";
-import { cielo, ORE } from "./cieli.js?v=3095abe8";
-import { compagnia } from "./compagnia.js?v=3095abe8";
-import { effetti } from "./effetti.js?v=3095abe8";
-import { macchina, atto } from "./regia.js?v=3095abe8";
-import { leggi } from "./storia.js?v=3095abe8";
+import { mat, OMBRE } from "./lente.js?v=6ab9cdaa";
+import { cielo, ORE } from "./cieli.js?v=6ab9cdaa";
+import { compagnia } from "./compagnia.js?v=6ab9cdaa";
+import { effetti } from "./effetti.js?v=6ab9cdaa";
+import { macchina, atto } from "./regia.js?v=6ab9cdaa";
+import { leggi } from "./storia.js?v=6ab9cdaa";
 export { mat, OMBRE, cielo, ORE };
 const unisciV = (a, b) => { const o = { ...a }; for (const k in b) o[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && o[k] && typeof o[k] === "object" && !Array.isArray(o[k]) ? { ...o[k], ...b[k] } : b[k]; return o; };
-/** ora: nome in ORE o descrizione per cielo(); cast: opzioni di compagnia(); luce: file .luce al posto del cielo; vista: luci, nebbia, pellicola di base; prepara(P): costruisce le maglie una volta sola. */
+/** ora: nome in ORE, descrizione per cielo() o un cielo già scritto { glsl, sole, q }; cast: opzioni di compagnia(); luce: file .luce al posto del cielo; vista: luci, nebbia, pellicola di base; prepara(P): costruisce le maglie una volta sola. */
 export async function palco(k, { ora = "mattino", luce, cast = null, vista = {}, ombre = 2048, particelle = 700, prepara } = {}) {
   let P = k.L?.palco;
   if (!P) {
-    const C = luce ? null : cielo(typeof ora === "string" ? ORE[ora] : ora), L = k.L || (await k.lente({ luce: C || luce, ombre })); P = L.palco = { L, C, visti: new Set(), vista };
+    const C = luce ? null : ora.glsl ? ora : cielo(typeof ora === "string" ? ORE[ora] : ora), L = k.L || (await k.lente({ luce: C || luce, ombre })); P = L.palco = { L, C, visti: new Set(), vista };
     [P.A] = await Promise.all([cast ? compagnia(k, cast) : null, prepara ? prepara(P, L) : null]); P.E = particelle ? effetti(L, particelle) : null;
   }
   const { L, A, E, C } = P; E?.svuota(); for (const p of P.gente || []) p.via(); P.gente = []; P.M = macchina({ da: [0, 2, 8], a: [0, 1, 0], fov: 40 }); P.scena = () => ({}); P.dt = 1; P.fermo = 0; P.dopo = null; P.vento = [0, 0, 0]; P.terra = undefined; P.spingi = 0; P.vista = vista;

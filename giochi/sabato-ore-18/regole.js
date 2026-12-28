@@ -1,8 +1,8 @@
 /* Regole di «Sabato, ore 18», senza schermo: le prova scripts/giochi/collaudo_barletta.mjs. */
 export const DURATA = 150, INIZIO = 18 * 60, FINE = 20 * 60, URTO = 4; /* secondi di volo; minuti del giornale; minuti persi in un urto */
 export const ora = (t) => { const m = Math.min(FINE, Math.floor(INIZIO + (Math.max(0, t) / DURATA) * (FINE - INIZIO))); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`; };
-/** 100 a copia, 10 a corrente, 2 per ogni minuto che avanza se le hai consegnate tutte. */
-export const punti = ({ copie, correnti, t, quante }) => copie * 100 + correnti * 10 + (copie === quante ? Math.max(0, Math.floor(FINE - INIZIO - (t / DURATA) * (FINE - INIZIO))) * 2 : 0);
+/** 100 a copia, 10 a corrente, 5 a passaggio radente, 2 per ogni minuto che avanza se le hai consegnate tutte. */
+export const punti = ({ copie, correnti, radenti = 0, t, quante }) => copie * 100 + correnti * 10 + radenti * 5 + (copie === quante ? Math.max(0, Math.floor(FINE - INIZIO - (t / DURATA) * (FINE - INIZIO))) * 2 : 0);
 const lim = (v, a, b) => Math.max(a, Math.min(b, v));
 /** Un passo di volo. s: { x, y, z, rotta, su, piega, v }. rotta 0 = nord (-z), positiva verso est. ix, iy: comando da -1 a 1. */
 export function vola(s, ix, iy, dt) {
@@ -12,5 +12,5 @@ export function vola(s, ix, iy, dt) {
 }
 /** La meta più vicina fra quelle senza giornale. */
 export const prossima = (mete, fatte, s) => mete.map((m, i) => [Math.hypot(m.x - s.x, m.z - s.z), i]).filter(([, i]) => !fatte.includes(i)).sort((a, b) => a[0] - b[0])[0] || null;
-export const consegnato = (m, a, b) => { /* fra due posizioni: così non si salta il fascio a tutta velocità */ const dx = b.x - a.x, dz = b.z - a.z, l = dx * dx + dz * dz, t = l ? lim(((m.x - a.x) * dx + (m.z - a.z) * dz) / l, 0, 1) : 0; return Math.hypot(a.x + dx * t - m.x, a.z + dz * t - m.z) < m.r && b.y < m.h + 62; };
-export const voto = (n, q) => n === q ? ["Edizione consegnata", "Tutta Barletta ha il giornale prima delle otto."] : n >= q * 0.7 ? ["Quasi tutta la città", "Qualcuno domenica verrà a chiederti la sua copia."] : n >= q * 0.4 ? ["Mezza Barletta legge", "L’altra metà aspetta. Passa basso fra i palazzi: le correnti ti spingono."] : ["Le copie sono rimaste sull’aereo", "Segui i fasci di luce e scendi: per consegnare devi passarci dentro."];
+export const consegnato = (m, a, b) => { /* fra due posizioni: così non si salta l'aquilone a tutta velocità */ const dx = b.x - a.x, dz = b.z - a.z, l = dx * dx + dz * dz, t = l ? lim(((m.x - a.x) * dx + (m.z - a.z) * dz) / l, 0, 1) : 0; return Math.hypot(a.x + dx * t - m.x, a.z + dz * t - m.z) < m.r && b.y < m.h + 62; };
+export const voto = (n, q) => n === q ? ["Edizione consegnata", "Tutta Barletta ha il giornale prima delle otto."] : n >= q * 0.7 ? ["Quasi tutta la città", "Qualcuno domenica verrà a chiederti la sua copia."] : n >= q * 0.4 ? ["Mezza Barletta legge", "L’altra metà guarda in su. Passa basso fra i palazzi: le correnti ti spingono."] : ["Le copie sono rimaste sull’aereo", "Segui gli aquiloni e passaci vicino: la copia scende da sola lungo il filo."];

@@ -1,15 +1,314 @@
 {
-"_nota": "Le dieci consegne: nome, posizione in metri dal Liceo (x verso est, z verso sud, da OpenStreetMap), raggio del fascio, altezza del luogo, che cosa si legge. Ogni notizia viene dalle voci di Wikipedia in italiano indicate in «fonte», lette il 24.12.2026.",
-"mete": [
-{ "n": "Cattedrale di Santa Maria Maggiore", "x": -24, "z": -337, "r": 30, "h": 24, "t": "Davanti è romanica, dietro è gotica: la costruirono dal 1126 al Trecento.", "fonte": "Duomo di Barletta" },
-{ "n": "Castello", "x": 174, "z": -412, "r": 48, "h": 17, "t": "Normanno, poi svevo, angioino e aragonese. I quattro bastioni a punta servivano contro i cannoni.", "fonte": "Castello di Barletta" },
-{ "n": "Eraclio, il Colosso", "x": -421, "z": -199, "r": 26, "h": 15, "t": "Bronzo tardoantico alto 4 metri e mezzo. Gambe e braccia le rifece Fabio Alfano nel 1491. In dialetto è Arè.", "fonte": "Colosso di Barletta" },
-{ "n": "Palazzo della Marra", "x": -396, "z": -463, "r": 26, "h": 15, "t": "Barocco leccese, lontano da Lecce. Dal 2007 ospita i quadri di Giuseppe De Nittis.", "fonte": "Palazzo della Marra" },
-{ "n": "Cantina della Sfida", "x": -221, "z": -385, "r": 26, "h": 13, "t": "Si ricorda qui la provocazione che portò alla Disfida del 13 febbraio 1503: tredici italiani contro tredici francesi.", "fonte": "Disfida di Barletta" },
-{ "n": "Porta Marina", "x": -162, "z": -603, "r": 26, "h": 14, "t": "L’unica porta rimasta delle vecchie mura. Fu ricostruita qui nel 1751.", "fonte": "Barletta" },
-{ "n": "Teatro Curci", "x": -596, "z": -243, "r": 28, "h": 14, "t": "Inaugurato nel 1872, porta il nome del compositore Giuseppe Curci.", "fonte": "Teatro Curci" },
-{ "n": "Faro Napoleonico", "x": -28, "z": -1243, "r": 34, "h": 26, "t": "Ricostruito nel 1807 per volere di Giuseppe Bonaparte. È spento dal 1959: stasera fa un’eccezione.", "fonte": "Faro di Barletta" },
-{ "n": "Stadio Puttilli", "x": -231, "z": 622, "r": 60, "h": 14, "t": "Su questa pista Pietro Mennea corse i 200 metri in 19″96, il 17 agosto 1980.", "fonte": "Stadio Cosimo Puttilli" },
-{ "n": "Stazione", "x": -663, "z": 214, "r": 32, "h": 12, "t": "Sulla linea Adriatica. Da qui parte anche il treno per Spinazzola.", "fonte": "Stazione di Barletta" }
-]
+ "_nota": "Le dieci consegne: il luogo, il punto in cui aspetta il lettore (metri dal Liceo: x verso est, z verso sud, da OpenStreetMap), quanto bisogna passare vicino, altezza del luogo, che cosa si legge. Ogni notizia viene dalle voci di Wikipedia in italiano indicate in «fonte», lette il 24.12.2026. I lettori e le loro frasi sono inventati. az, d, alto: da dove li inquadra la macchina.",
+ "mete": [
+  {
+   "n": "Cattedrale di Santa Maria Maggiore",
+   "x": -82.5,
+   "z": -350.5,
+   "r": 30,
+   "h": 24,
+   "t": "Davanti è romanica, dietro è gotica: la costruirono dal 1126 al Trecento.",
+   "fonte": "Duomo di Barletta",
+   "lettore": {
+    "chi": "Nunzio",
+    "ruolo": "nonno",
+    "seme": 14,
+    "p": [
+     -82.5,
+     10.2,
+     -350.5
+    ],
+    "az": 268,
+    "d": 4.6,
+    "alto": 0.5,
+    "colori": [
+     "#d8402c",
+     "#f6ead0"
+    ],
+    "tipo": 0,
+    "presto": "Lo leggo quassù, fra un rintocco e l’altro.",
+    "tardi": "Il campanile ha già suonato. Tu no, tu arrivi piano."
+   }
+  },
+  {
+   "n": "Castello",
+   "x": 116,
+   "z": -383,
+   "r": 48,
+   "h": 17,
+   "t": "Normanno, poi svevo, angioino e aragonese. I quattro bastioni a punta servivano contro i cannoni.",
+   "fonte": "Castello di Barletta",
+   "lettore": {
+    "chi": "Olga",
+    "ruolo": "signora",
+    "seme": 22,
+    "p": [
+     116,
+     14,
+     -383
+    ],
+    "az": 205,
+    "d": 4.8,
+    "alto": 0.4,
+    "colori": [
+     "#f2b431",
+     "#1f4e8c"
+    ],
+    "tipo": 1,
+    "presto": "Cannoniere aperte, ma solo per la carta.",
+    "tardi": "Ero l’ultima a chiudere. Adesso resto a leggere."
+   }
+  },
+  {
+   "n": "Eraclio, il Colosso",
+   "x": -416.6,
+   "z": -207.4,
+   "r": 26,
+   "h": 15,
+   "t": "Bronzo tardoantico alto 4 metri e mezzo. Gambe e braccia le rifece Fabio Alfano nel 1491. In dialetto è Arè.",
+   "fonte": "Colosso di Barletta",
+   "lettore": {
+    "chi": "Ivan",
+    "ruolo": "ragazzo",
+    "seme": 8,
+    "p": [
+     -416.6,
+     0.25,
+     -207.4
+    ],
+    "az": 52,
+    "d": 4.4,
+    "alto": -0.5,
+    "colori": [
+     "#1f9e8f",
+     "#fff2d6"
+    ],
+    "tipo": 2,
+    "presto": "Preso! Lui non lo legge: ha le mani occupate.",
+    "tardi": "Preso! Lui aspetta da secoli, io da un’ora."
+   }
+  },
+  {
+   "n": "Palazzo della Marra",
+   "x": -396.7,
+   "z": -467.3,
+   "r": 26,
+   "h": 15,
+   "t": "Barocco leccese, lontano da Lecce. Dal 2007 ospita i quadri di Giuseppe De Nittis.",
+   "fonte": "Palazzo della Marra",
+   "lettore": {
+    "chi": "Delia",
+    "ruolo": "signora",
+    "seme": 5,
+    "p": [
+     -396.7,
+     13.5,
+     -467.3
+    ],
+    "az": 180,
+    "d": 4.6,
+    "alto": 0.35,
+    "colori": [
+     "#7a3f9a",
+     "#ffd9a0"
+    ],
+    "tipo": 1,
+    "presto": "Carta e luce di sera. Qui sotto c’è chi ci ha fatto dei quadri.",
+    "tardi": "Lo metto via con cura. Fra cent’anni sarà storia."
+   }
+  },
+  {
+   "n": "Cantina della Sfida",
+   "x": -207.5,
+   "z": -403.5,
+   "r": 26,
+   "h": 13,
+   "t": "Si ricorda qui la provocazione che portò alla Disfida del 13 febbraio 1503: tredici italiani contro tredici francesi.",
+   "fonte": "Disfida di Barletta",
+   "lettore": {
+    "chi": "Oreste",
+    "ruolo": "barista",
+    "seme": 17,
+    "p": [
+     -207.5,
+     6.9,
+     -403.5
+    ],
+    "az": 250,
+    "d": 4.6,
+    "alto": 0.4,
+    "colori": [
+     "#b3202a",
+     "#f4c14a"
+    ],
+    "tipo": 3,
+    "presto": "Stasera chi vuole leggere per primo deve sfidarmi a braccio di ferro.",
+    "tardi": "È arrivato caldo come il pane. Forse di più."
+   }
+  },
+  {
+   "n": "Porta Marina",
+   "x": -160.6,
+   "z": -613.5,
+   "r": 26,
+   "h": 14,
+   "t": "L’unica porta rimasta delle vecchie mura. Fu ricostruita qui nel 1751.",
+   "fonte": "Barletta",
+   "lettore": {
+    "chi": "Ninetta",
+    "ruolo": "nonna",
+    "seme": 31,
+    "p": [
+     -160.6,
+     0.25,
+     -613.5
+    ],
+    "az": 190,
+    "d": 4.4,
+    "alto": 0.1,
+    "colori": [
+     "#2f7fd0",
+     "#ffffff"
+    ],
+    "tipo": 0,
+    "presto": "Il giornale è arrivato. Adesso mancano solo gli occhiali.",
+    "tardi": "Ho trovato gli occhiali. Hai fatto apposta ad aspettare?"
+   }
+  },
+  {
+   "n": "Teatro Curci",
+   "x": -597.5,
+   "z": -243,
+   "r": 28,
+   "h": 14,
+   "t": "Inaugurato nel 1872, porta il nome del compositore Giuseppe Curci.",
+   "fonte": "Teatro Curci",
+   "lettore": {
+    "chi": "Flavia",
+    "ruolo": "musicista_d",
+    "seme": 9,
+    "p": [
+     -597.5,
+     13.5,
+     -243
+    ],
+    "az": 120,
+    "d": 4.6,
+    "alto": 0.4,
+    "colori": [
+     "#e85d8a",
+     "#2a1a3a"
+    ],
+    "tipo": 2,
+    "presto": "Dieci minuti e tocca a me. Lo metto sul leggio, davanti alle note.",
+    "tardi": "Primo tempo finito. Il secondo lo passo a leggere."
+   }
+  },
+  {
+   "n": "Faro Napoleonico",
+   "x": -34.5,
+   "z": -1236.5,
+   "r": 34,
+   "h": 26,
+   "t": "Ricostruito nel 1807 per volere di Giuseppe Bonaparte. È spento dal 1959: stasera fa un’eccezione.",
+   "fonte": "Faro di Barletta",
+   "lettore": {
+    "chi": "Gaspare",
+    "ruolo": "pescatore",
+    "seme": 27,
+    "p": [
+     -34.5,
+     1.7,
+     -1236.5
+    ],
+    "az": 150,
+    "d": 4.6,
+    "alto": 0.1,
+    "colori": [
+     "#ff7a2a",
+     "#103a5c"
+    ],
+    "tipo": 3,
+    "presto": "Il faro è spento da un pezzo. Ma le notizie arrivano lo stesso.",
+    "tardi": "Con questo buio ci vorrebbe il faro. Leggo con la lampada."
+   }
+  },
+  {
+   "n": "Stadio Puttilli",
+   "x": -187.2,
+   "z": 548.5,
+   "r": 60,
+   "h": 14,
+   "t": "Su questa pista Pietro Mennea corse i 200 metri in 19″96, il 17 agosto 1980.",
+   "fonte": "Stadio Cosimo Puttilli",
+   "lettore": {
+    "chi": "Leo",
+    "ruolo": "estivo",
+    "seme": 33,
+    "p": [
+     -187.2,
+     0.17,
+     548.5
+    ],
+    "az": 118,
+    "d": 4.6,
+    "alto": 0.05,
+    "colori": [
+     "#36b24a",
+     "#f7f3e4"
+    ],
+    "tipo": 2,
+    "presto": "Tre giri di campo e poi leggo. Anzi: leggo e poi tre giri.",
+    "tardi": "Le gambe sono finite. Per fortuna si legge da seduti."
+   }
+  },
+  {
+   "n": "Stazione",
+   "x": -606.5,
+   "z": 261.6,
+   "r": 32,
+   "h": 12,
+   "t": "Sulla linea Adriatica. Da qui parte anche il treno per Spinazzola.",
+   "fonte": "Stazione di Barletta",
+   "lettore": {
+    "chi": "Samira",
+    "ruolo": "amica",
+    "seme": 12,
+    "p": [
+     -606.5,
+     0.75,
+     261.6
+    ],
+    "az": 28,
+    "d": 4.6,
+    "alto": 0.05,
+    "colori": [
+     "#ffe05a",
+     "#c43a5a"
+    ],
+    "tipo": 1,
+    "presto": "Il treno parte fra poco. Lo finisco prima di arrivare.",
+    "tardi": "Il treno è in ritardo. Per una volta, grazie treno."
+   }
+  }
+ ],
+ "voci": [
+  {
+   "t": 0.24,
+   "testo": "Si sono accesi i lampioni. Adesso le strade si vedono anche da lassù."
+  },
+  {
+   "t": 0.5,
+   "testo": "Sono le sette. Sei a metà del tempo."
+  },
+  {
+   "t": 0.82,
+   "testo": "Venti minuti alle otto. Punta l’aquilone più vicino."
+  }
+ ],
+ "ali": [
+  "Buona lettura",
+  "Torna a casa",
+  "Viva Barletta"
+ ]
 }

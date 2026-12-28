@@ -1,4 +1,4 @@
-import { pesca, mescola, dado } from "../comune/puri.js?v=3095abe8";
+import { pesca, mescola, dado } from "../comune/puri.js?v=6ab9cdaa";
 export const QUANTI = 8, MASSIMO = QUANTI * 10;
 export const scaletta = (A, visti, caso = dado) => pesca(A.length, QUANTI, visti, caso);
 /** Il giusto e tre dello stesso gruppo. */

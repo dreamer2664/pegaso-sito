@@ -1,11 +1,11 @@
-import { html } from "../comune/sala.js?v=3095abe8";
-import { mat, griglia, sfera, unisci, tubo, tornio, molla } from "../comune/lente.js?v=3095abe8";
-import { palco, titolo } from "../comune/palco.js?v=3095abe8";
-import { primo } from "../comune/regia.js?v=3095abe8";
-import { cantiere, RUMORI } from "../comune/case.js?v=3095abe8";
-import { ASSI } from "../comune/materie.js?v=3095abe8";
-import { SCENE, LARGO, STRETTO, posto, parla, nuova, comincia, passo, voto } from "./regole.js?v=3095abe8";
-import COPIONE from "./copione.js?v=3095abe8";
+import { html } from "../comune/sala.js?v=6ab9cdaa";
+import { mat, griglia, sfera, unisci, tubo, tornio, molla } from "../comune/lente.js?v=6ab9cdaa";
+import { palco, titolo } from "../comune/palco.js?v=6ab9cdaa";
+import { primo } from "../comune/regia.js?v=6ab9cdaa";
+import { cantiere, RUMORI } from "../comune/case.js?v=6ab9cdaa";
+import { ASSI } from "../comune/materie.js?v=6ab9cdaa";
+import { SCENE, LARGO, STRETTO, posto, parla, nuova, comincia, passo, voto } from "./regole.js?v=6ab9cdaa";
+import COPIONE from "./copione.js?v=6ab9cdaa";
 /* Un teatro all'italiana di velluto e oro, visto dal loggione. Quasi tutto è buio: la luce la porta chi gioca. */
 const LAMPADA = [0.6, 9.2, 15.5], caso = (k) => { const x = Math.sin(k * 57.3 + 7.7) * 43758.5453; return x - Math.floor(x); };
 /* Il fascio, uguale per tutte le materie della scena: uFila[0] = (punto, apertura), uFila[1] = (forza, luci di scena, tempo, tinta). */

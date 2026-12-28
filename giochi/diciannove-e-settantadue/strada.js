@@ -1,9 +1,9 @@
 /* Il lungomare di notte, davanti alla spiaggia di ponente: cinquanta metri di asfalto fra due righe di gesso, l'ultimo lampione in fondo, e poi il buio. */
-import { mat, tubo, unisci, blocco, tornio, griglia } from "../comune/lente.js?v=3095abe8";
-import { RUMORI, casa, quartiere } from "../comune/case.js?v=3095abe8";
-import { palma, TRONCO, CHIOMA } from "../comune/natura.js?v=3095abe8";
-import { berlina, BERLINA, CROMO, GOMMA, RUOTE_BERLINA } from "../comune/mezzi.js?v=3095abe8";
-import { mare, onde } from "../comune/acqua.js?v=3095abe8";
+import { mat, tubo, unisci, blocco, tornio, griglia } from "../comune/lente.js?v=6ab9cdaa";
+import { RUMORI, casa, quartiere } from "../comune/case.js?v=6ab9cdaa";
+import { palma, TRONCO, CHIOMA } from "../comune/natura.js?v=6ab9cdaa";
+import { berlina, BERLINA, CROMO, GOMMA, RUOTE_BERLINA } from "../comune/mezzi.js?v=6ab9cdaa";
+import { mare, onde } from "../comune/acqua.js?v=6ab9cdaa";
 export const FARI = [20.7, 3, -14.7, -32.3, -50], AUTO = 1.8, CORSIA = -1.55;
 const PROFILO = [[-90, -3.4], [-34, -1.75], [-24, -1.32], [-7.02, -0.72], [-7, 0.7], [-6.6, 0.72], [-6.58, 0.14], [-3.76, 0.14], [-3.7, 0.0], [3.7, 0.0], [3.76, 0.14], [6.9, 0.14], [7, 0.1], [60, 0.12]];
 const SUOLO = `${RUMORI} void pelle(inout Pelle s) { vec3 p = vP; float g = fb(p.xz * 1.3), m = va(p.xz * 60.), ax = abs(p.x); s.r = .9;

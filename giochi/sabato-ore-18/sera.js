@@ -1,0 +1,30 @@
+/* La sera dalle 18:00 alle 20:00: un cielo solo, che cambia con uQ.x (0 = il sole è sull'orizzonte, 1 = notte con la luna). Lo stesso cielo illumina la città. */
+import { tinta } from "../comune/lente.js?v=6ab9cdaa";
+import { verso } from "../comune/cieli.js?v=6ab9cdaa";
+const lim = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lis = (a, b, x) => { const t = lim((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+/* quattro ore: 18:00, 18:40, 19:15, 20:00 */
+const ORA = [0, 0.3, 0.62, 1], TAV = { alto: ["#2f66b4", "#21468c", "#0f2a64", "#08193a"], medio: ["#a9a0c4", "#6c6ba6", "#2a5498", "#12345e"], caldo: ["#ffb45a", "#ff7838", "#96587c", "#24486e"], freddo: ["#e2aca6", "#7f78a8", "#2a4e84", "#122a4e"], terra: ["#54504e", "#34323e", "#141e34", "#0a121e"], nube: ["#ffb488", "#e0607a", "#4a4a78", "#2c3e5c"], ombra: ["#77688c", "#4a3f6a", "#1a2646", "#0c1628"] };
+const passo = (e) => { let i = 0; while (i < 2 && e > ORA[i + 1]) i++; return [i, lim((e - ORA[i]) / (ORA[i + 1] - ORA[i]))]; };
+export const colore = (n, e) => { const [i, f] = passo(e), a = tinta(TAV[n][i]), b = tinta(TAV[n][i + 1]); return a.map((v, k) => v + (b[k] - v) * f); };
+/* il sole tramonta a ovest (az 270), la luna sale a est-sud-est */
+const AS = 270, SOLE = (e) => [AS + 14 * e, 6.5 - 24 * e], LUNA = (e) => [84 - 20 * e, 3 + 25 * e];
+const v3 = (c) => `vec3(${tinta(c).map((x) => x.toFixed(4)).join(",")})`, tav = (n) => `vec3[4](${TAV[n].map(v3).join(",")})`;
+const glsl = `float hc(vec2 p) { p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); } float vc(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(hc(i), hc(i + vec2(1, 0)), f.x), mix(hc(i + vec2(0, 1)), hc(i + 1.), f.x), f.y); } float fc(vec2 p) { float s = 0., a = .5; for (int i = 0; i < 5; i++) { s += a * vc(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= .5; } return s; }
+vec3 orario(vec3 t[4], float e) { return e < ${ORA[1]} ? mix(t[0], t[1], e / ${ORA[1]}) : e < ${ORA[2]} ? mix(t[1], t[2], (e - ${ORA[1]}) / ${(ORA[2] - ORA[1]).toFixed(3)}) : mix(t[2], t[3], min(1., (e - ${ORA[2]}) / ${(1 - ORA[2]).toFixed(3)})); } vec3 dirz(float az, float su) { az = radians(az); su = radians(su); return vec3(sin(az) * cos(su), sin(su), cos(az) * cos(su)); }
+vec3 cielo(vec3 d) { float e = uQ.x, h = max(d.y, 0.), k = pow(h, .5); vec3 S = dirz(${AS}. + 14. * e, 6.5 - 24. * e), U = dirz(84. - 20. * e, 3. + 25. * e); float sd = max(dot(d, S), 0.), ud = max(dot(d, U), 0.), w = dot(normalize(d.xz + 1e-5), normalize(S.xz)) * .5 + .5, giu = smoothstep(.02, -.22, S.y);
+ vec3 b = mix(orario(${tav("freddo")}, e), orario(${tav("caldo")}, e), pow(w, 1.6)), c = mix(b, orario(${tav("medio")}, e), smoothstep(.04, .44, k)); c = mix(c, orario(${tav("alto")}, e), smoothstep(.30, .95, k));
+ vec3 so = mix(vec3(1., .56, .24), vec3(1., .24, .10), smoothstep(.10, -.05, S.y)); c += so * (pow(sd, 5.) * .16 + pow(sd, 40.) * .42 * (1. - giu * .8) + pow(sd, 500.) * 1.1 * (1. - giu)) * (1. - giu * .72) * (1. + .8 * exp(-h * 7.));
+ vec2 p = d.xz / (h + .14); float st = smoothstep(.5, .95, e);
+ if (st > 0. && d.y > 0.) { vec2 q = vec2(atan(d.x, d.z) * 42., d.y * 64.); for (int i = 0; i < 2; i++) { vec2 g = floor(q), f = fract(q) - .5; float r = hc(g + float(i) * 17.); vec2 o = (vec2(hc(g + 3.1), hc(g + 7.7)) - .5) * .7; float m = smoothstep(.86, 1., r); c += vec3(.8, .9, 1.2) * m * m * smoothstep(.13, 0., length((f - o) * vec2(max(.25, sqrt(1. - d.y * d.y)), 1.))) * 2.4 * st * smoothstep(.04, .34, d.y) * (.7 + .3 * sin(uT * (1. + r * 3.) + r * 90.)); q *= 1.9; } }
+ c += vec3(1., .42, .16) * smoothstep(${Math.cos(1.5 * Math.PI / 180 + 0.004).toFixed(6)}, ${Math.cos(1.3 * Math.PI / 180).toFixed(6)}, sd) * 30. * smoothstep(-.005, .01, d.y);
+ float lu = smoothstep(.30, .62, e); c += vec3(.62, .74, 1.) * (pow(ud, 30.) * .10 + pow(ud, 600.) * .5) * lu; if (ud > ${Math.cos(2 * Math.PI / 180).toFixed(6)}) { vec3 a = normalize(cross(U, vec3(0, 1, 0))), v = cross(a, U); vec2 m = vec2(dot(d, a), dot(d, v)) / ${Math.sin(2 * Math.PI / 180).toFixed(5)}; float l = length(m); c = mix(c, mix(vec3(1.9, 1.25, .8), vec3(2.6, 2.7, 2.9), smoothstep(.3, .9, e)) * (.68 + .44 * fc(m * 2.1 + 3.)) * (1. - .25 * l * l), smoothstep(1., .93, l) * smoothstep(.12, .45, e) * smoothstep(-.01, .02, d.y)); }
+ if (d.y > .004) { vec2 q = p * vec2(.55, 1.15) + vec2(uT * .006, uT * .003); float n = fc(q + fc(q * 1.7) * .5), m = smoothstep(.50, .80, n) * smoothstep(.01, .14, d.y) * .85, r = clamp((n - fc(q + S.xz * .24 + fc(q * 1.7) * .5)) * 2.8 + .5, 0., 1.); c = mix(c, mix(orario(${tav("ombra")}, e), orario(${tav("nube")}, e) * (1. + 1.2 * pow(sd, 6.) * (1. - giu)), r), m); }
+ c = mix(c, orario(${tav("terra")}, e), smoothstep(0., -.05, d.y)); return max(c, vec3(0.)); }`;
+const QUANTE = 9, chiaro = (e) => { const a = colore("alto", e), b = colore("medio", e), c = colore("freddo", e); return a.map((v, i) => v * 0.5 + b[i] * 0.3 + c[i] * 0.2).reduce((s, v, i) => s + v * [0.21, 0.72, 0.07][i], 0); };
+/** I nove cieli già pronti per illuminare: si passa dall'uno all'altro, e la luce diffusa resta continua. */
+export const CIELI = Array.from({ length: QUANTE }, (_, i) => { const e = i / (QUANTE - 1); return { glsl, q: [e, 0, 0, 0], sole: verso(...SOLE(e)) }; });
+/** Tutto quello che dipende dall'ora: e da 0 a 1. */
+export function luceA(e) {
+  const i = Math.round(lim(e) * (QUANTE - 1)), sf = 1 - lis(0.02, 0.30, e), lf = lis(0.42, 0.80, e), S = SOLE(e), U = LUNA(e), sole = sf > 0.02 || e < 0.42, q = CIELI[i], c = colore("freddo", e), m = colore("medio", e);
+  return { probe: q, sera: lis(0.10, 0.66, e), cielo: { glsl, q: [e, 0, 0, 0] }, luce: { sole: sole ? verso(S[0], Math.max(5.5, S[1])) : verso(U[0], Math.max(9, U[1])), forza: sole ? 4.4 * sf + 0.02 : 0.02 + 1.25 * lf, colore: sole ? [1, 0.60 - 0.24 * lis(0, 0.3, e), 0.32 - 0.14 * lis(0, 0.3, e)] : [0.62, 0.76, 1.08], amb: (1.02 + 0.55 * lis(0.3, 0.9, e)) * chiaro(e) / chiaro(i / (QUANTE - 1)), larga: 0.0016, ao: 0.85 }, nebbia: { k: 0.00026, da: 160, alta: 0.0024, cielo: 0.55, c: c.map((v, j) => (v + m[j]) * 0.42) }, esp: 1 + 0.32 * lis(0.3, 0.85, e) };
+}

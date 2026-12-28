@@ -1,5 +1,5 @@
 /* Regole di «Tre ruote», senza schermo: la strada, i dossi, il carico che balla. Fisica in comune/fisica.js. Metri, chili, secondi. */
-import { mondo, quat, v3 } from "../comune/fisica.js?v=3095abe8";
+import { mondo, quat, v3 } from "../comune/fisica.js?v=6ab9cdaa";
 export const VIA = [[0, 0], [0, 80], [56, 80], [56, 192], [0, 192], [0, 272], [100, 272], [100, 342], [40, 342], [40, 424]], LARGO = 7.4;
 const TR = []; let S = 0; for (let i = 0; i < VIA.length - 1; i++) { const a = VIA[i], b = VIA[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]); TR.push({ a, b, l, s: S, d: [(b[0] - a[0]) / l, (b[1] - a[1]) / l] }); S += l; }
 export { TR }; export const LUNGA = S;
