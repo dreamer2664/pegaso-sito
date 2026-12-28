@@ -1,10 +1,6 @@
 /* Migliaia di soldati, ognuno con il suo passo. Le sagome (fanti.bin, da scripts/giochi/modelli/gente/fanti.py) sono i corpi e gli abiti veri degli attori,
    ridotti a poche centinaia di triangoli; gambe, braccia e zampe si muovono qui, nello shader, senza scheletro. */
-export async function sagome(url) {
-  const b = await (await fetch(url)).arrayBuffer(), n = new DataView(b).getUint32(0, true), T = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = {}; let k = 4 + n; const su = (x) => (x + 3) & ~3;
-  for (const [nome, v, f] of T) { const p = new Int16Array(b, k, v * 3); k = su(k + v * 6); const i = new Uint16Array(b, k, f * 3); k = su(k + f * 6); const m = new Int8Array(b, k, v * 3); k = su(k + v * 3); const c = new Uint8Array(b, k, v); k = su(k + v); const e = new Uint8Array(b, k, v); k = su(k + v); o[nome] = { p: Float32Array.from(p, (x) => x / 8192), n: Float32Array.from(m, (x) => x / 127), i, c, e, v }; }
-  return o;
-}
+export { sagome } from "../comune/sagome.js?v=3095abe8";
 /** Tante copie in una maglia sola: la parte intera di uv.x dice chi è, uv.y di che cosa è fatto il punto (e quanta ombra prende, dopo la virgola). */
 export function schiera(g, n) {
   const o = { p: new Float32Array(g.p.length * n), n: new Float32Array(g.n.length * n), u: new Float32Array(g.v * 2 * n), i: new Uint32Array(g.i.length * n) };

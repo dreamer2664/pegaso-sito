@@ -1,15 +1,15 @@
-import { html } from "../comune/sala.js?v=0ba00279";
-import { mat, molla, tornio, sfera, griglia, blocco } from "../comune/lente.js?v=0ba00279";
-import { palco, titolo, suolo } from "../comune/palco.js?v=0ba00279";
-import { primo, insieme } from "../comune/regia.js?v=0ba00279";
-import { CASA, CHIANCHE, RUMORI, tinge, casa, lanterna, panni, cantiere } from "../comune/case.js?v=0ba00279";
-import { cattedrale, campanile, castello } from "../comune/monumenti.js?v=0ba00279";
-import { CANTIERI, vernicia, legno } from "../comune/barche.js?v=0ba00279";
-import { normali } from "../comune/natura.js?v=0ba00279";
-import { treruote, CABINA, GOMMA } from "../comune/mezzi.js?v=0ba00279";
-import { onde, mare } from "../comune/acqua.js?v=0ba00279";
-import { VIA, TR, LARGO, FONDO, LUNGA, CONSEGNE, punto, presso, terra, monta, guida, volante, conto, voto } from "./regole.js?v=0ba00279";
-import COPIONE from "./copione.js?v=0ba00279";
+import { html } from "../comune/sala.js?v=3095abe8";
+import { mat, molla, tornio, sfera, griglia, blocco } from "../comune/lente.js?v=3095abe8";
+import { palco, titolo, suolo } from "../comune/palco.js?v=3095abe8";
+import { primo, insieme } from "../comune/regia.js?v=3095abe8";
+import { CASA, CHIANCHE, RUMORI, tinge, casa, lanterna, panni, cantiere } from "../comune/case.js?v=3095abe8";
+import { cattedrale, campanile, castello } from "../comune/monumenti.js?v=3095abe8";
+import { CANTIERI, vernicia, legno } from "../comune/barche.js?v=3095abe8";
+import { normali } from "../comune/natura.js?v=3095abe8";
+import { treruote, CABINA, GOMMA } from "../comune/mezzi.js?v=3095abe8";
+import { onde, mare } from "../comune/acqua.js?v=3095abe8";
+import { VIA, TR, LARGO, FONDO, LUNGA, CONSEGNE, punto, presso, terra, monta, guida, volante, conto, voto } from "./regole.js?v=3095abe8";
+import COPIONE from "./copione.js?v=3095abe8";
 /* Tarda mattina di festa: pietra bianca di sole, ombre corte e azzurre, bucato, luminarie spente contro il cielo. */
 const GIORNO = { alto: "#3d86cc", medio: "#a9cfe6", basso: "#f6ecd8", terra: "#e2c89a", curva: 0.62, astro: { az: 48, su: 60, colore: "#fff0d0", raggio: 1.1, forza: 46, alone: 0.45 }, nuvole: { quante: 0.24, colore: "#ffffff", ombra: "#b4c8da", passo: 1.2 } };
 const scritta = (L, t) => { const c = document.createElement("canvas"); c.width = 256; c.height = 64; const p = c.getContext("2d"); p.fillStyle = "#efe9d8"; p.fillRect(0, 0, 256, 64); p.strokeStyle = "#1c1a18"; p.lineWidth = 5; p.strokeRect(5, 5, 246, 54); p.fillStyle = "#1c1a18"; p.font = "700 44px sans-serif"; p.textAlign = "center"; p.textBaseline = "middle"; p.fillText(t, 128, 35); return L.trama(c); };

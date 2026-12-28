@@ -99,10 +99,10 @@ const S = {
   dopo(ms, fn) { const id = setTimeout(() => this.acceso && fn(), ms); this.fermi.push(() => clearTimeout(id)); },
 
   /* ---- sottofondo ---- */
-  /** Un letto di rumore continuo (mare, vento, stanza). onda: [ogni quanti secondi, quanto]. */
+  /** Un letto di rumore continuo (mare, vento, stanza). onda: [ogni quanti secondi, quanto]. → { vol(v) } per alzarlo o spegnerlo (senza onda). */
   letto({ vol = 0.1, taglio = 500, tipo = "lowpass", q = 0.4, onda = null, pan = 0 }) {
     const c = this.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.rumore; s.loop = true; s.loopEnd = this.rumoreFine; f.type = tipo; f.frequency.value = taglio; f.Q.value = q; g.gain.value = (vol *= 0.42); s.connect(f); f.connect(g); let u = g; if (pan && c.createStereoPanner) { u = c.createStereoPanner(); u.pan.value = pan; g.connect(u); } u.connect(this.sottofondo); s.start(0, caso(3)); const via = [s];
-    if (onda) { const l = c.createOscillator(), a = c.createGain(), b = c.createGain(); l.frequency.value = 1 / onda[0]; a.gain.value = vol * onda[1]; b.gain.value = taglio * onda[1] * 0.6; l.connect(a); a.connect(g.gain); l.connect(b); b.connect(f.frequency); l.start(); via.push(l); } this.fermi.push(() => via.forEach((n) => { try { n.stop(); } catch (e) { /* già fermo */ } }));
+    if (onda) { const l = c.createOscillator(), a = c.createGain(), b = c.createGain(); l.frequency.value = 1 / onda[0]; a.gain.value = vol * onda[1]; b.gain.value = taglio * onda[1] * 0.6; l.connect(a); a.connect(g.gain); l.connect(b); b.connect(f.frequency); l.start(); via.push(l); } this.fermi.push(() => via.forEach((n) => { try { n.stop(); } catch (e) { /* già fermo */ } })); return { vol: (v2) => g.gain.setTargetAtTime(v2 * 0.42, c.currentTime, 0.5) };
   },
   /** Una voce che non si ferma (motore, ronzio, corda sfregata): S.motore({ f, tipo, taglio }) → { gira(f, vol, taglio) }. Parte muta. */
   motore({ f = 60, tipo = "sawtooth", sotto = 0.5, taglio = 400, q = 0.8 } = {}) {

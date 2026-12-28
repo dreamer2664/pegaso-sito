@@ -1,13 +1,13 @@
-import { html, testo } from "../comune/sala.js?v=0ba00279";
-import { mat, molla, griglia, blocco, tornio, tubo, sfera, unisci, superficie, tinta } from "../comune/lente.js?v=0ba00279";
-import { palco } from "../comune/palco.js?v=0ba00279";
-import { primo } from "../comune/regia.js?v=0ba00279";
-import { cavalli, sella, insella, posaSella } from "../comune/cavalli.js?v=0ba00279";
-import { STOFFA } from "../comune/attori.js?v=0ba00279";
-import { ulivo, FOGLIE, cespo, VENTO, nuvola } from "../comune/natura.js?v=0ba00279";
-import { RUMORI } from "../comune/case.js?v=0ba00279";
-import { nuovo, carriera, colpo, finita, tremito, punti, voto, ESITI, POSTI, TANTI } from "./regole.js?v=0ba00279";
-import COPIONE from "./copione.js?v=0ba00279";
+import { html, testo } from "../comune/sala.js?v=3095abe8";
+import { mat, molla, griglia, blocco, tornio, tubo, sfera, unisci, superficie, tinta } from "../comune/lente.js?v=3095abe8";
+import { palco } from "../comune/palco.js?v=3095abe8";
+import { primo } from "../comune/regia.js?v=3095abe8";
+import { cavalli, sella, insella, posaSella } from "../comune/cavalli.js?v=3095abe8";
+import { STOFFA } from "../comune/attori.js?v=3095abe8";
+import { ulivo, FOGLIE, cespo, VENTO, nuvola } from "../comune/natura.js?v=3095abe8";
+import { RUMORI } from "../comune/case.js?v=3095abe8";
+import { nuovo, carriera, colpo, finita, tremito, punti, voto, ESITI, POSTI, TANTI } from "./regole.js?v=3095abe8";
+import COPIONE from "./copione.js?v=3095abe8";
 /* Tredici contro tredici, visti da dentro un elmo. Cavalli e cavalieri sono veri corpi con uno scheletro; il colpo si rivede di lato, al rallentatore. */
 const N2 = `float hr(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); } float nr(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(hr(i), hr(i + vec2(1, 0)), f.x), mix(hr(i + vec2(0, 1)), hr(i + 1.), f.x), f.y); }`;
 const PRATO = `${N2} void pelle(inout Pelle s) { vec2 p = vP.xz; float lon = length(fwidth(p)), n = nr(p * .09) * .6 + nr(p * .5) * .4, co = abs(fract((p.x + .46) / 4.6 + .5) - .5) * 4.6, cal = smoothstep(1.7, .5, co + (nr(p * .6) - .5) * 1.4) * smoothstep(50., 34., abs(p.y)) * smoothstep(-17., -14., p.x) * smoothstep(46., 42., p.x), pi = smoothstep(9., 2., length(vec2(max(0., abs(p.x + 2.) - 7.), abs(p.y) - 42.))); vec3 t = pow(texture(uDt, p / 2.7).rgb, vec3(2.2)); t = mix(vec3(dot(t, vec3(.3, .6, .1))), t, .5); vec3 b = texture(uBt, p / 2.7).rgb * 2. - 1.; float filo = nr(p * vec2(26., 7.)) * .5 + nr(p * vec2(9., 31.)) * .5; filo = mix(.5, filo, exp(-lon * 9.)); vec3 g = mix(vec3(.075,.13,.030), vec3(.22,.20,.060), nr(p * .17 + 5.)) * (.45 + 1.1 * filo); s.c = mix(g * 1.6, t * vec3(1.75, 1.3, .90), max(max(cal, pi * .8), smoothstep(.66, .78, n) * .5)); float zo = smoothstep(.55, .75, nr(p * 3.7)) * cal * exp(-lon * 5.); s.c *= 1. - .45 * zo; s.r = .95; s.n = normalize(s.n + vec3(b.x, 0., -b.y) * .8 + vec3(nr(p * 5.) - .5, 0., nr(p * 5. + 7.) - .5) * .5 * exp(-lon * 6.)); }`;

@@ -1,6 +1,6 @@
 /* Cose di natura fatte a mano: scogli, pioggia, spighe, canne, ulivi. Ogni forma nasce da un seme, così due uguali non ci sono. */
-import { mat, sfera, griglia } from "./lente.js?v=0ba00279";
-import { RUMORI } from "./case.js?v=0ba00279";
+import { mat, sfera, griglia } from "./lente.js?v=3095abe8";
+import { RUMORI } from "./case.js?v=3095abe8";
 const h1 = (x, y, z) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 2147483647) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
 export const nuvola = (x, y, z) => { const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), s = (t) => t * t * (3 - 2 * t), u = s(x - i), v = s(y - j), w = s(z - k), m = (a, b, t) => a + (b - a) * t; return m(m(m(h1(i, j, k), h1(i + 1, j, k), u), m(h1(i, j + 1, k), h1(i + 1, j + 1, k), u), v), m(m(h1(i, j, k + 1), h1(i + 1, j, k + 1), u), m(h1(i, j + 1, k + 1), h1(i + 1, j + 1, k + 1), u), v), w); };
 const strati = (x, y, z, n = 4) => { let a = 0.5, s = 0, f = 1; for (let i = 0; i < n; i++) { s += a * nuvola(x * f, y * f, z * f); f *= 2.1; a *= 0.5; } return s; };
@@ -29,3 +29,15 @@ void pelle(inout Pelle s) { vec2 q = vU * 2. - 1.; float a = 0.; vec3 c = vec3(0
 /** Un'asticella lunga uno, da stendere fra due punti con fra(a, b, r). */
 export const canna = (N = 6) => { const m = { p: [], n: [], u: [], i: [] }; for (const y of [0, 1]) for (let k = 0; k < N; k++) { const a = (k / N) * 6.28318; m.p.push(Math.cos(a), y, Math.sin(a)); m.n.push(Math.cos(a), 0, Math.sin(a)); m.u.push(k / N, y); } for (let k = 0; k < N; k++) { const b = (k + 1) % N; m.i.push(k, k + N, b + N, k, b + N, b); } return m; };
 export const fra = (a, b, r = 0.01) => { const d = b.map((v, i) => v - a[i]), l = Math.hypot(...d) || 1e-6, u = d.map((v) => v / l), k = Math.abs(u[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]; let e = [u[1] * k[2] - u[2] * k[1], u[2] * k[0] - u[0] * k[2], u[0] * k[1] - u[1] * k[0]]; const m = Math.hypot(...e); e = e.map((v) => v / m); const g = [e[1] * u[2] - e[2] * u[1], e[2] * u[0] - e[0] * u[2], e[0] * u[1] - e[1] * u[0]]; return [e[0] * r, e[1] * r, e[2] * r, 0, d[0], d[1], d[2], 0, g[0] * r, g[1] * r, g[2] * r, 0, ...a, 1]; };
+/** Una palma: { tronco, chioma }. Le foglie sono fatte di foglioline vere; uv della chioma = (lungo la foglia, 0 nervatura … 1 punta). */
+export function palma(seme = 1, { alto = 6.4, foglie = 26, lunga = 2.7 } = {}) {
+  const c = (k, q) => h1(k, seme, q), px = (c(1, 9) - 0.5) * 0.9, pz = (c(2, 9) - 0.5) * 0.9, T = { p: [], n: [], u: [], i: [] }, C = { p: [], n: [], u: [], i: [] }, S = 16, N = 12;
+  for (let s = 0; s <= S; s++) { const q = s / S, r = 0.2 - 0.07 * q + 0.1 * Math.exp(-q * 14) + (s === S ? 0.05 : 0); for (let k = 0; k <= N; k++) { const a = (k / N) * 6.28318; T.p.push(px * q * q + Math.cos(a) * r, alto * q, pz * q * q + Math.sin(a) * r); T.n.push(Math.cos(a), 0.1, Math.sin(a)); T.u.push((k / N) * 6, q * alto); } } for (let s = 0; s < S; s++) for (let k = 0; k < N; k++) { const o = s * (N + 1) + k; T.i.push(o, o + N + 1, o + 1, o + 1, o + N + 1, o + N + 2); }
+  const cima = [px, alto, pz], tri = (a, b, d, n, ua, ub, ud) => { const o = C.p.length / 3; C.p.push(...a, ...b, ...d); for (let k = 0; k < 3; k++) C.n.push(...n); C.u.push(...ua, ...ub, ...ud); C.i.push(o, o + 1, o + 2); };
+  for (let f = 0; f < foglie; f++) { const a = f * 2.39996 + c(f, 1) * 0.3, su = 1.25 - 1.75 * (f / foglie) + (c(f, 2) - 0.5) * 0.2, L = lunga * (0.82 + 0.3 * c(f, 3)), M = 22, h = [Math.sin(a), 0, Math.cos(a)], lat = [h[2], 0, -h[0]]; let P = [...cima], an = su; const passo = L / M;
+    for (let k = 0; k < M; k++) { const q = k / M, d = [h[0] * Math.cos(an), Math.sin(an), h[2] * Math.cos(an)], n = [-h[0] * Math.sin(an), Math.cos(an), -h[2] * Math.sin(an)], Q = P.map((v, i) => v + d[i] * passo), l = 0.62 * Math.sin(Math.PI * Math.min(1, 0.12 + q * 0.86)) ** 0.7; for (const g of [-1, 1]) { const e = [0, 1, 2].map((i) => P[i] + lat[i] * g * l * 0.78 + d[i] * l * 0.6 - n[i] * l * (0.1 + 0.32 * q) - (i === 1 ? l * 0.18 : 0)); tri(P, Q, e, [n[0] + lat[0] * g * 0.35, Math.abs(n[1]) + 0.25, n[2] + lat[2] * g * 0.35], [q, 0], [q + 1 / M, 0], [q, 1]); } P = Q; an -= (0.05 + 0.11 * q) * (1.1 - 0.25 * c(f, 4)); } }
+  return { tronco: T, chioma: C };
+}
+/** Pelle del tronco e della chioma. */
+export const TRONCO = `${RUMORI} void pelle(inout Pelle s) { float a = fract(vU.y * 5.5 + .25 * sin(vU.x * 1.05)), g = va(vec2(vU.x * 4., vU.y * 22.)); s.c = mix(vec3(.20, .15, .10), vec3(.34, .28, .20), a * a) * (.6 + .6 * g); s.n = normalize(s.n + vec3(0., (a - .5) * .8, 0.)); s.ao = .55 + .45 * a; s.r = .95; }`;
+export const CHIOMA = `void pelle(inout Pelle s) { s.c = mix(vec3(.10, .15, .05), vec3(.22, .30, .10), vU.y) * (.75 + .4 * vU.x); s.r = .55; s.ao = .5 + .5 * vU.y; }`;
