@@ -1,6 +1,6 @@
-import { html, testo, mescola, numero } from "../comune/sala.js?v=4a38c987";
-import { mat, piano, blocco, superficie, molla } from "../comune/lente.js?v=4a38c987";
-import { punti, bilancio } from "./regole.js?v=4a38c987";
+import { html, testo, mescola, numero } from "../comune/sala.js?v=3ea1cf7e";
+import { mat, piano, blocco, superficie, molla } from "../comune/lente.js?v=3ea1cf7e";
+import { punti, bilancio } from "./regole.js?v=3ea1cf7e";
 const N = 10, MAX = 0.98;
 /* la scala dipinta: falso a sinistra, vero a destra, «boh» in mezzo */
 function scala() {

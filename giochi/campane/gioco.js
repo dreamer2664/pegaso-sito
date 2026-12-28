@@ -1,13 +1,13 @@
-import { html } from "../comune/sala.js?v=4a38c987";
-import { mat, tornio, tubo, griglia } from "../comune/lente.js?v=4a38c987";
-import { palco, titolo } from "../comune/palco.js?v=4a38c987";
-import { primo } from "../comune/regia.js?v=4a38c987";
-import { onde, mare } from "../comune/acqua.js?v=4a38c987";
-import { faro, castello, cattedrale } from "../comune/monumenti.js?v=4a38c987";
-import { CASA, RUMORI, tinge, casa, quartiere, cantiere, vano } from "../comune/case.js?v=4a38c987";
-import { canna, fra } from "../comune/natura.js?v=4a38c987";
-import { CAMPANE, SUONATE, SUONA, omega, nuova, comincia, tira, passo, ampia, giusto, voto } from "./regole.js?v=4a38c987";
-import COPIONE from "./copione.js?v=4a38c987";
+import { html } from "../comune/sala.js?v=3ea1cf7e";
+import { mat, tornio, tubo, griglia } from "../comune/lente.js?v=3ea1cf7e";
+import { palco, titolo } from "../comune/palco.js?v=3ea1cf7e";
+import { primo } from "../comune/regia.js?v=3ea1cf7e";
+import { onde, mare } from "../comune/acqua.js?v=3ea1cf7e";
+import { faro, castello, cattedrale } from "../comune/monumenti.js?v=3ea1cf7e";
+import { CASA, RUMORI, tinge, casa, quartiere, cantiere, vano } from "../comune/case.js?v=3ea1cf7e";
+import { canna, fra } from "../comune/natura.js?v=3ea1cf7e";
+import { CAMPANE, SUONATE, SUONA, omega, nuova, comincia, tira, passo, ampia, giusto, voto } from "./regole.js?v=3ea1cf7e";
+import COPIONE from "./copione.js?v=3ea1cf7e";
 /* Dentro la cella campanaria, a trentacinque metri: pietra viola d'ombra, il sole che entra basso dagli archi e la città sotto. */
 const ALBA = { alto: "#46609f", medio: "#d98c80", basso: "#ffc27c", terra: "#d99f7c", astro: { az: 169, su: 9, colore: "#ffd08a", raggio: 1.7, forza: 30, alone: 0.8 }, nuvole: { quante: 0.42, colore: "#ffd9bd", ombra: "#9a7f9c", passo: 0.9 } };
 const H = 35, PERNO = 5.15, RUOTA = 0.46, CZ = -0.55, caso = (k) => { const x = Math.sin(k * 91.7 + 3.1) * 43758.5453; return x - Math.floor(x); };
