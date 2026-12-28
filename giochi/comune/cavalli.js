@@ -1,6 +1,6 @@
 /* Cavalli: una maglia vera (lyndon, OpenGameArt, CC0) con scheletro, barda e quattro andature nostre; e un cavaliere seduto in sella, che ne segue la schiena. */
-import { mat } from "./lente.js?v=6ab9cdaa";
-import { attori, veste } from "./attori.js?v=6ab9cdaa";
+import { mat } from "./lente.js?v=4a38c987";
+import { attori, veste } from "./attori.js?v=4a38c987";
 const asse = (x, y, z, a) => { const s = Math.sin(a / 2); return [x * s, y * s, z * s, Math.cos(a / 2)]; }, per = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
 /** Mantello e criniera. */
 export const MANTELLI = { baio: ["#6b3a1e", "#1c110a"], sauro: ["#8a4a22", "#c09050"], morello: ["#1c1512", "#0d0b0a"], grigio: ["#8d8a86", "#cfcac0"], scuro: ["#3a2418", "#15100c"], falbo: ["#a5793f", "#2a1a10"] };
