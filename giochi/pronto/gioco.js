@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=3a0f58d2";
-import { mat, molla, griglia, blocco, unisci, tornio, tubo } from "../comune/lente.js?v=3a0f58d2";
-import { QUANTE, MASSIMO, scaletta, punti, esiste, corsa, distanza, voto } from "./regole.js?v=3a0f58d2";
+import { html, testo, ricorda } from "../comune/sala.js?v=a3d17a91";
+import { mat, molla, griglia, blocco, unisci, tornio, tubo } from "../comune/lente.js?v=a3d17a91";
+import { QUANTE, MASSIMO, scaletta, punti, esiste, corsa, distanza, voto } from "./regole.js?v=a3d17a91";
 /* Si telefona. Il disco si gira col dito fino al fermo e torna indietro da solo; dalla finestra, nel palazzo di fronte, si accende chi chiama.
    La notte passa una telefonata alla volta. Misure in centimetri; la faccia del telefono è il piano z = 0, inclinato. */
 const PI = Math.PI, GR = PI / 180, INCL = 0.63, YC = 9, RD = 7.4, RB = 5.2, FORO = 1.2, RC = 3.55, FERMO = 118, TAN = 0.364, sF = Math.sin(INCL), cF = Math.cos(INCL);

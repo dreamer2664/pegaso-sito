@@ -1,11 +1,11 @@
-import { html } from "../comune/sala.js?v=3a0f58d2";
-import { mat, griglia, tornio, unisci, tubo } from "../comune/lente.js?v=3a0f58d2";
-import { palco, titolo } from "../comune/palco.js?v=3a0f58d2";
-import { primo } from "../comune/regia.js?v=3a0f58d2";
-import { RUMORI, CHIANCHE, casa, quartiere } from "../comune/case.js?v=3a0f58d2";
-import { castello } from "../comune/monumenti.js?v=3a0f58d2";
-import { LARGA, ATTESA, nuova, comincia, guida, passo, voto } from "./regole.js?v=3a0f58d2";
-import COPIONE from "./copione.js?v=3a0f58d2";
+import { html } from "../comune/sala.js?v=a3d17a91";
+import { mat, griglia, tornio, unisci, tubo } from "../comune/lente.js?v=a3d17a91";
+import { palco, titolo } from "../comune/palco.js?v=a3d17a91";
+import { primo } from "../comune/regia.js?v=a3d17a91";
+import { RUMORI, CHIANCHE, casa, quartiere } from "../comune/case.js?v=a3d17a91";
+import { castello } from "../comune/monumenti.js?v=a3d17a91";
+import { LARGA, ATTESA, nuova, comincia, guida, passo, voto } from "./regole.js?v=a3d17a91";
+import COPIONE from "./copione.js?v=a3d17a91";
 /* La seta è una rete di molle: tredici punti per dieci, appesi a un'asta che segue il dito. */
 const NX = 14, NY = 11, LARGO = 1.2, ALTO = 1.12, ASTA = 1.75, caso = (k) => { const x = Math.sin(k * 71.7 + 9.1) * 43758.5453; return x - Math.floor(x); }, nor = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); };
 const ORO = [0.95, 0.60, 0.08], BLU = [0.02, 0.16, 0.50], ROSSO = [0.62, 0.03, 0.04], LATTE = [0.92, 0.86, 0.72];

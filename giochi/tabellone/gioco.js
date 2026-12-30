@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=3a0f58d2";
-import { tornio, mat, blocco, piano, molla, tinta } from "../comune/lente.js?v=3a0f58d2";
-import { COL, RIGHE, VITE, ALFABETO, riga, testata, giusta, posto, prossimo, voto } from "./regole.js?v=3a0f58d2";
+import { html, testo, mescola } from "../comune/sala.js?v=a3d17a91";
+import { tornio, mat, blocco, piano, molla, tinta } from "../comune/lente.js?v=a3d17a91";
+import { COL, RIGHE, VITE, ALFABETO, riga, testata, giusta, posto, prossimo, voto } from "./regole.js?v=a3d17a91";
 const CW = 3.2, CH = 6.6, NR = RIGHE + 1, TINTE = ["#f4f1e6", "#ffc21a", "#6fe08a", "#ff6a55"], PW = 64, PH = 112, PER = 32;
 /** Tutte le palette in una trama sola: 4 tinte, una casella per segno. */
 function palette() {
