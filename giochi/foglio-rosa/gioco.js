@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=a3d17a91";
-import { mat, molla, griglia, blocco, unisci, tornio, tubo } from "../comune/lente.js?v=a3d17a91";
-import { QUANTI, ERRORI, scaletta, risposte, promosso, voto } from "./regole.js?v=a3d17a91";
+import { html, testo, ricorda } from "../comune/sala.js?v=89c256b4";
+import { mat, molla, griglia, blocco, unisci, tornio, tubo } from "../comune/lente.js?v=89c256b4";
+import { QUANTI, ERRORI, scaletta, risposte, promosso, voto } from "./regole.js?v=89c256b4";
 /* Si guida. Parabrezza, tergicristallo, pioggia; il portale porta il cartello e tre corsie, una per risposta: si sterza e ci si passa sotto.
    Un'unità è dieci centimetri. L'asfalto bagnato riflette davvero il portale. */
 const PI = Math.PI, CO = 26, PW = 25.4, PH = 23, TW = 508, TH = 460, OCCHIO = 12, YP = 33.2, YS = 61, RS = 14.5;

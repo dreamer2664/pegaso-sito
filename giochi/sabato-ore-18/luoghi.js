@@ -1,16 +1,18 @@
 /* I luoghi delle consegne, in metri veri: castello sulla pianta di OpenStreetMap, cattedrale, Porta Marina, teatro, stazione, stadio, molo col faro.
    Le piante e le posizioni vengono dalla mappa; alzati e dettagli sono semplificati. */
-import { mat, blocco, tubo, unisci } from "../comune/lente.js?v=a3d17a91";
-import { cantiere, vano, MURO as Z } from "../comune/case.js?v=a3d17a91";
-import { posa, cattedrale, faro } from "../comune/monumenti.js?v=a3d17a91";
-import { scocca } from "../comune/mezzi.js?v=a3d17a91";
-import { orecchie } from "./citta.js?v=a3d17a91";
+import { mat, blocco, tubo, unisci } from "../comune/lente.js?v=89c256b4";
+import { cantiere, vano, MURO as Z } from "../comune/case.js?v=89c256b4";
+import { posa, cattedrale, faro } from "../comune/monumenti.js?v=89c256b4";
+import { scocca } from "../comune/mezzi.js?v=89c256b4";
+import { orecchie } from "./citta.js?v=89c256b4";
 const PI = Math.PI;
 /** Il giro esterno del castello, bastioni compresi, e la corte. */
 export const CASTELLO = [[115.1, -405], [128.7, -399.9], [146.9, -449.6], [133.1, -455.1], [136.7, -495.5], [169.4, -471.4], [165, -459.3], [214.2, -439.5], [220.5, -451.1], [259.8, -445.7], [234.4, -415.2], [221.3, -420.9], [199.2, -372.5], [211.9, -367], [206.6, -326.7], [175.4, -351.3], [178.7, -363.8], [136.9, -379.7], [133, -367.2], [89.1, -368.1]];
 const CORTE = [[150.5, -403], [162, -438.5], [198, -425.5], [181, -385]], ALTO = 15;
 const DUOMO = { x: -55.4, z: -348.3, ry: Math.atan2(-0.984, -0.176) };
 /** Indici degli edifici della mappa sostituiti da un modello. */
+/* IL LICEO CASARDI: edificio 1026 della mappa, disegnato da solo (P.liceo in gioco.js). Per mettere il modello vero: togli P.liceo dalla lista di disegno, posa il modello qui e tieni TETTO alla quota del suo terrazzo. */
+export const LICEO = 1026;
 export const SENZA = new Set([371, 20, 1948, 2217, 1248, 112, 626, 631, 632]), /* tetti dove si recita: niente serbatoi fra i piedi */ LIBERI = new Set([1026, 1977, 180, 173, 756]);
 const su = (p, y) => [p[0], y, p[1]];
 function fortezza() {

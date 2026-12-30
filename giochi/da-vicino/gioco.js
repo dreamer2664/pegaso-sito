@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=a3d17a91";
-import { mat, piano, molla, tinta, griglia, tubo, tornio, unisci } from "../comune/lente.js?v=a3d17a91";
-import { DURATA, valore, misura, sguardo, alternative, voto } from "./regole.js?v=a3d17a91";
+import { html, testo, mescola } from "../comune/sala.js?v=89c256b4";
+import { mat, piano, molla, tinta, griglia, tubo, tornio, unisci } from "../comune/lente.js?v=89c256b4";
+import { DURATA, valore, misura, sguardo, alternative, voto } from "./regole.js?v=89c256b4";
 /* Il museo è chiuso e la luce è staccata: si guarda con la torcia, da pochi centimetri, e intanto si indietreggia. Le quattro risposte sono le voci del catalogo che si ha in mano: quella giusta si cerchia a matita, e la sala si accende.
    I quadri stanno tutti in fila sulla stessa parete; quelli riconosciuti restano accesi. */
 const N = 10, PASSO = 118, TG = Math.tan((12 * Math.PI) / 180), LX = 1024, LY = 660, INK = "#170b04", ROSSO = "#a3141f";
