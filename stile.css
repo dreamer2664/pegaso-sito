@@ -894,3 +894,77 @@ details[open] summary::after { rotate:225deg; margin-top:.2em; }
 .gioco-prima .copertina-gioco { display:block; overflow:hidden; border-radius:6px; } .gioco-prima .copertina-gioco img { width:100%; height:100%; object-fit:cover; }
 .corto { display:none; }
 @media (max-width:40rem) { .menu .lungo { display:none; } .menu .corto { display:inline; } }
+
+/* ---------- il piede è un cielo: la costellazione di Pegaso (D-2026-016) ---------- */
+.piede.notte, html.scuro .piede.notte { position:relative; background:linear-gradient(180deg, #06172A 0%, #0B2734 46%, #071B25 100%); color:#C9D3D1; overflow:clip; }
+.piede.notte::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.8;
+  background-image:radial-gradient(1.2px 1.2px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 31% 62%, #cfe6ea, transparent), radial-gradient(1.4px 1.4px at 47% 27%, #f3e3b5, transparent), radial-gradient(1px 1px at 63% 74%, #fff, transparent), radial-gradient(1.2px 1.2px at 78% 38%, #dfeef0, transparent), radial-gradient(1px 1px at 91% 81%, #f3e3b5, transparent), radial-gradient(.9px .9px at 22% 88%, #fff, transparent), radial-gradient(.9px .9px at 70% 8%, #fff, transparent);
+  background-size:311px 277px, 257px 331px, 389px 353px, 283px 239px, 421px 307px, 367px 401px, 229px 263px, 337px 293px; }
+.piede.notte .pagina { position:relative; padding-top:clamp(3rem, 8vw, 6rem); }
+.piede-cielo h2 { font-size:clamp(2.1rem, 6.4vw, 4rem); line-height:1.02; letter-spacing:-.015em; color:#F4F5F1; margin:0 0 .7rem; text-wrap:balance; font-variation-settings:"opsz" 40; }
+.piede-cielo p { max-width:34rem; font:400 1.125rem/1.55 var(--serif); color:#C9D3D1; }
+.volta { position:relative; }
+.costellazione { display:block; width:100%; height:auto; overflow:visible; }
+.costellazione .linee path { fill:none; stroke:#C9A04A; stroke-width:1.3; stroke-opacity:.6; }
+.costellazione circle { fill:#FFF6DC; stroke:#FFF6DC; stroke-width:0; filter:drop-shadow(0 0 7px rgba(255,214,130,.95)); }
+.piede.notte :is(a, .piede-nome, .piede-firma b, .avvertenza b) { color:#F4F5F1; }
+.piede.notte .avvertenza { color:#B4C0BF; }
+.piede.notte nav h2 { color:#E2C98C; }
+.piede.notte a:focus-visible { outline:2px solid #F3E3B5; outline-offset:4px; border-radius:2px; }
+@media (max-width:51.99rem) { .costellazione circle { stroke-width:7; } .costellazione .linee path { stroke-width:3.4; } .volta { margin-inline:calc(var(--gutter) * -.35); } .volta nav { margin:1rem calc(var(--gutter) * .35) 0; } }
+@media (min-width:52rem) {
+  .piede.notte .pagina { grid-template-columns:minmax(0,17rem) minmax(0,1fr) minmax(0,22rem); gap:2.5rem 3rem; align-items:start; }
+  .piede-cielo, .volta { grid-column:1 / -1; }
+  .volta { margin:0 0 3.5rem; }
+  .volta nav h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .volta nav ul { position:absolute; inset:0; columns:auto; }
+  .volta nav li { position:absolute; left:var(--x); top:var(--y); transform:translate(-50%, .55rem); padding:0; }
+  .volta nav a { display:inline-flex; align-items:center; min-height:44px; padding:0 .7rem; white-space:nowrap; font:400 clamp(1.1rem, 1.9vw, 1.5rem)/1 "Bodoni Moda", Georgia, serif; font-variation-settings:"opsz" 18; text-shadow:0 0 14px #06172A, 0 0 6px #06172A; }
+  .volta nav a[aria-current] { color:#F3E3B5; }
+  .piede.notte .avvertenza { max-width:none; }
+}
+html:not(.calmo) .costellazione .stelle circle { animation:tremola 3.4s ease-in-out calc(var(--i) * -.71s) infinite alternate; }
+@keyframes tremola { from { opacity:.72; } to { opacity:1; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) { html:not(.calmo) .costellazione .linee path { stroke-dasharray:1; animation:traccia linear both; animation-timeline:view(); animation-range:entry 20% cover 38%; } }
+}
+@keyframes traccia { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+
+/* ---------- il finale: il foglio si solleva e sotto c'è la notte ---------- */
+.finale { position:relative; background:#0B2230; color:#F4F5F1; }
+.finale h2 { font-size:clamp(1.9rem, 5.6vw, 3.6rem); line-height:1.04; letter-spacing:-.015em; margin:0 0 .6rem; color:#F4F5F1; text-wrap:balance; font-variation-settings:"opsz" 28; }
+.finale p { font:400 clamp(1.0625rem, 1.5vw, 1.3rem)/1.5 var(--serif); margin:0; max-width:27rem; color:#E3E8E4; }
+.finale .atto { display:grid; gap:1.25rem; padding:clamp(1.5rem, 5vw, 3.5rem) var(--gutter); max-width:72rem; margin:0 auto; }
+.finale .atto img { width:100%; height:auto; display:block; }
+.finale-salta { display:none; }
+@media (min-width:52rem) { .finale:not(.viva) .atto:not(.solo-testo) { grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:2.5rem; align-items:end; } .finale:not(.viva) h2 { font-size:clamp(1.9rem, 3vw, 2.7rem); } }
+.finale.viva { height:820vh; height:820svh; margin-top:-100vh; margin-top:-100svh; }
+.finale.viva .finale-scena { position:sticky; top:0; height:100vh; height:100svh; overflow:clip; background:#0B2230 url("finale/volo.webp") center / cover; }
+.finale.viva canvas { position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .5s; }
+.finale.viva.pronta canvas { opacity:1; }
+.finale.viva .finale-scena::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(4,16,26,.62) 0%, rgba(4,16,26,.28) 34%, transparent 56%); }
+.finale.viva .atto { position:absolute; z-index:2; left:max(var(--gutter), calc(50vw - 40rem)); bottom:clamp(6rem, 17svh, 11rem); max-width:min(34rem, 44vw); margin:0; padding:0; will-change:opacity, transform; opacity:0; pointer-events:none; }
+.finale.viva .atto:first-child { opacity:1; }
+.finale.viva .atto :is(h2, p) { text-shadow:0 1px 22px rgba(3,14,24,.75), 0 0 3px rgba(3,14,24,.5); }
+.finale.viva .atto img { display:none; }
+.finale.viva .finale-salta { position:absolute; z-index:3; right:max(var(--gutter), env(safe-area-inset-right)); bottom:max(1rem, env(safe-area-inset-bottom)); display:inline-flex; align-items:center; min-height:44px; padding:0 .25rem; font:500 .875rem/1 var(--ui); color:#E3E8E4; text-underline-offset:.25em; text-shadow:0 0 8px #04101A; }
+.finale.viva + .piede { margin-top:-1px; }
+.finale.viva + .piede::after { content:""; position:absolute; left:0; right:0; bottom:100%; height:34svh; pointer-events:none; background:linear-gradient(0deg, #06172A, transparent); }
+.finale.viva + .piede { overflow:visible; }
+@media (max-width:51.99rem), (max-aspect-ratio:4/5) {
+  .finale.viva { height:680vh; height:680svh; }
+  .finale.viva .finale-scena { background-position:42% center; }
+  .finale.viva .finale-scena::after { background:linear-gradient(0deg, rgba(4,16,26,.86) 0%, rgba(4,16,26,.55) 26%, transparent 46%); }
+  .finale.viva .atto { left:var(--gutter); right:var(--gutter); max-width:none; bottom:max(5rem, 10svh); }
+}
+/* il foglio: carta con il bordo sfrangiato e la sua ombra */
+.home:has(.finale.viva) main { position:relative; z-index:2; background:var(--carta); padding-bottom:clamp(2.5rem, 6vw, 5rem); }
+.home:has(.finale.viva) main::after { content:""; position:absolute; left:0; right:0; top:100%; height:clamp(16px, 2.6vw, 34px); background:var(--carta); -webkit-mask:var(--bordo) left top / 700px 100% repeat-x; mask:var(--bordo) left top / 700px 100% repeat-x; --bordo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 34' preserveAspectRatio='none'%3E%3Cpath d='M0 0H700V15L688 17 671 14 655 19 640 16 622 21 607 18 590 23 574 19 559 22 541 17 526 20 508 15 493 19 477 24 460 20 444 25 428 21 411 26 395 22 377 24 362 18 345 21 329 16 312 19 296 14 279 18 262 22 247 19 230 24 214 20 197 25 181 21 164 23 148 18 131 20 115 15 98 18 82 13 65 17 49 14 32 18 16 14 0 15Z'/%3E%3C/svg%3E"); }
+.home:has(.finale.viva) main::before { content:""; position:absolute; left:0; right:0; top:100%; height:110px; pointer-events:none; background:linear-gradient(180deg, rgba(2,10,18,.62), transparent); }
+/* sopra la notte la barra diventa notte */
+html.in-volo .barra, html.scuro.in-volo .barra { background:linear-gradient(180deg, rgba(4,16,26,.82), rgba(4,16,26,.42)); border-bottom-color:transparent; animation:none; }
+html.in-volo .barra :is(a, .marchio span) { color:#F4F5F1; }
+html.in-volo .barra a[aria-current] { border-color:transparent; text-decoration:underline; text-decoration-color:#E2C98C; text-underline-offset:.45em; text-decoration-thickness:2px; }
+html.in-volo .barra .marchio img { filter:brightness(0) invert(1); }
+@media (prefers-reduced-motion: reduce) { .finale .atto { transform:none !important; } }
+@media print { .finale { display:none !important; } }
