@@ -1,7 +1,7 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=89c256b4";
-import { mat, molla, tornio, blocco, piano, tinta } from "../comune/lente.js?v=89c256b4";
-import { scegli as pescaNuove, formula, aggiungi } from "./regole.js?v=89c256b4";
-import { vasca } from "./vasca.js?v=89c256b4";
+import { html, testo, ricorda } from "../comune/sala.js?v=ef5738df";
+import { mat, molla, tornio, blocco, piano, tinta } from "../comune/lente.js?v=ef5738df";
+import { scegli as pescaNuove, formula, aggiungi } from "./regole.js?v=ef5738df";
+import { vasca } from "./vasca.js?v=ef5738df";
 /* Il banco di un profumiere, di notte. Una vasca di vetro piena d'acqua, una lampada dietro, tre contagocce appesi: ognuno è una risposta.
    Si tiene premuto e l'essenza cade; trascinando si disegna, e col dito nell'acqua si mescola. Unità: lo schermo è alto 10. */
 const E = { agrume: "#ff9a0c", menta: "#0fb183", sale: "#1f78ea", pepe: "#e3122e", rosa: "#ff6fae", incenso: "#6a35c8" }, NOMI = Object.keys(E), LIN = Object.fromEntries(NOMI.map((e) => [e, tinta(E[e])]));

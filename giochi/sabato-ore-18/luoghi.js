@@ -1,10 +1,10 @@
 /* I luoghi delle consegne, in metri veri: castello sulla pianta di OpenStreetMap, cattedrale, Porta Marina, teatro, stazione, stadio, molo col faro.
    Le piante e le posizioni vengono dalla mappa; alzati e dettagli sono semplificati. */
-import { mat, blocco, tubo, unisci } from "../comune/lente.js?v=89c256b4";
-import { cantiere, vano, MURO as Z } from "../comune/case.js?v=89c256b4";
-import { posa, cattedrale, faro } from "../comune/monumenti.js?v=89c256b4";
-import { scocca } from "../comune/mezzi.js?v=89c256b4";
-import { orecchie } from "./citta.js?v=89c256b4";
+import { mat, blocco, tubo, unisci } from "../comune/lente.js?v=ef5738df";
+import { cantiere, vano, MURO as Z } from "../comune/case.js?v=ef5738df";
+import { posa, cattedrale, faro } from "../comune/monumenti.js?v=ef5738df";
+import { scocca } from "../comune/mezzi.js?v=ef5738df";
+import { orecchie } from "./citta.js?v=ef5738df";
 const PI = Math.PI;
 /** Il giro esterno del castello, bastioni compresi, e la corte. */
 export const CASTELLO = [[115.1, -405], [128.7, -399.9], [146.9, -449.6], [133.1, -455.1], [136.7, -495.5], [169.4, -471.4], [165, -459.3], [214.2, -439.5], [220.5, -451.1], [259.8, -445.7], [234.4, -415.2], [221.3, -420.9], [199.2, -372.5], [211.9, -367], [206.6, -326.7], [175.4, -351.3], [178.7, -363.8], [136.9, -379.7], [133, -367.2], [89.1, -368.1]];

@@ -14,3 +14,4 @@
 [data-gioco="faro"] .chiusa-sala .mosse { align-self:stretch; margin-top:auto; }
 @media (min-aspect-ratio:9/10) { .sala[data-gioco="faro"] .chiusa-sala { inset:0 auto 0 0; width:min(46vw, 36rem); justify-content:center; padding:4rem 2rem 2rem 4rem; background:linear-gradient(90deg, #ffe9cce6 40%, #ffdfb800); } [data-gioco="faro"] .chiusa-sala .mosse { margin-top:1.6rem; } }
 @media (prefers-reduced-motion:reduce) { .sala[data-gioco="faro"] :is(.nome-f.passa, .arrivo-f b) { -webkit-mask:none; mask:none; animation:ferma-f 2s step-end both; } @keyframes ferma-f { to { opacity:0; } } }
+[data-gioco="faro"] .chiusa-sala .record-sala { color:#14283a; font-weight:600; text-shadow:0 0 5px #ffe9cc, 0 0 5px #ffe9cc, 0 0 9px #ffe9cc, 0 0 14px #ffe9cc; }

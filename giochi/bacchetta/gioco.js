@@ -1,12 +1,12 @@
-import { html } from "../comune/sala.js?v=89c256b4";
-import { mat, griglia, sfera, tornio, blocco, unisci, tubo } from "../comune/lente.js?v=89c256b4";
-import { palco, titolo } from "../comune/palco.js?v=89c256b4";
-import { primo, testa } from "../comune/regia.js?v=89c256b4";
-import { RUMORI, quartiere } from "../comune/case.js?v=89c256b4";
-import { ulivo, FOGLIE } from "../comune/natura.js?v=89c256b4";
-import { castello } from "../comune/monumenti.js?v=89c256b4";
-import { SEZIONI, GIUSTO, nuova, comincia, parte, forza, prossima, cenno, alza, passo, voto, note } from "./regole.js?v=89c256b4";
-import COPIONE from "./copione.js?v=89c256b4";
+import { html } from "../comune/sala.js?v=ef5738df";
+import { mat, griglia, sfera, tornio, blocco, unisci, tubo } from "../comune/lente.js?v=ef5738df";
+import { palco, titolo } from "../comune/palco.js?v=ef5738df";
+import { primo, testa } from "../comune/regia.js?v=ef5738df";
+import { RUMORI, quartiere } from "../comune/case.js?v=ef5738df";
+import { ulivo, FOGLIE } from "../comune/natura.js?v=ef5738df";
+import { castello } from "../comune/monumenti.js?v=ef5738df";
+import { SEZIONI, GIUSTO, nuova, comincia, parte, forza, prossima, cenno, alza, passo, voto, note } from "./regole.js?v=ef5738df";
+import COPIONE from "./copione.js?v=ef5738df";
 const caso = (k) => { const x = Math.sin(k * 91.7 + 3.1) * 43758.5453; return x - Math.floor(x); }, nor = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); }, piu_ = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), hz = (m) => 440 * 2 ** ((m - 69) / 12);
 /* dove stanno le sezioni e dove si legge il loro cartello */
 const POSTI = [[-1.55, 0.12, -0.9], [1.35, 0.42, -2.7], [1.75, 0.12, -0.8], [-1.55, 0.42, -3.0], [0.1, 0.72, -4.5]];
