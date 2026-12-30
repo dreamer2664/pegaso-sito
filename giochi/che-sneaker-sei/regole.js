@@ -1,4 +1,4 @@
-import { pesca, conta } from "../comune/puri.js?v=34705105";
+import { pesca, conta } from "../comune/puri.js?v=3a0f58d2";
 export const QUANTE = 8;
 export const scaletta = (D, visti, caso) => pesca(D.length, QUANTE, visti, caso);
 export const PESO = { bianca: 0, corsa: 0, montagna: 0, leopardata: 0, neon: 0, psichedelica: 0, lunare: 0, scarabocchiata: 0 };

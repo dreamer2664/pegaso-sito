@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=34705105";
-import { mat, molla, griglia, tubo, steso, superficie } from "../comune/lente.js?v=34705105";
-import { QUANTE, scaletta, esito } from "./regole.js?v=34705105";
+import { html, testo, ricorda } from "../comune/sala.js?v=3a0f58d2";
+import { mat, molla, griglia, tubo, steso, superficie } from "../comune/lente.js?v=3a0f58d2";
+import { QUANTE, scaletta, esito } from "./regole.js?v=3a0f58d2";
 /* Una scarpa su un disco lucido: ogni risposta ne ridipinge una parte. La trama del modello dice quale zona è quale. */
 const E = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 /* tomaia, dettagli, suola, fodera, disegno 1, disegno 2, fondo della stanza; disegno; metallo; luce */

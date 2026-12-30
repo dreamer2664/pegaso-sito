@@ -1,5 +1,5 @@
 /* Venti frasi, sì o no, senza schermo. Una frase: [testo, sì forte, sì leggero, no]. */
-import { pesca, conta } from "../comune/puri.js?v=34705105";
+import { pesca, conta } from "../comune/puri.js?v=3a0f58d2";
 export const QUANTE = 20;
 export const scegli = (domande, visti, caso) => pesca(domande.length, QUANTE, visti, caso);
 /* Piccole correzioni, scelte con risposte simulate: ogni carta esce circa una volta su sei. */

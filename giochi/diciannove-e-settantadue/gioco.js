@@ -1,12 +1,12 @@
-import { html, testo } from "../comune/sala.js?v=34705105";
-import { palco, titolo, mat, cielo } from "../comune/palco.js?v=34705105";
-import { griglia, molla } from "../comune/lente.js?v=34705105";
-import { primo, insieme } from "../comune/regia.js?v=34705105";
-import COPIONE from "./copione.js?v=34705105";
-import { strada, AUTO, CORSIA } from "./strada.js?v=34705105";
-import { stadio, FIN } from "./stadio.js?v=34705105";
-import { blocchi, attenta, sciogli, cuoci, alPasso } from "./atleta.js?v=34705105";
-import { nuovo, corri, passi, giudica, spinta, scia, luogo, corsia, lungomare, berlina, scrivi, voto, BERLINA, CINQUANTA, TUTTO, CURVA, MENNEA, BUONO } from "./regole.js?v=34705105";
+import { html, testo } from "../comune/sala.js?v=3a0f58d2";
+import { palco, titolo, mat, cielo } from "../comune/palco.js?v=3a0f58d2";
+import { griglia, molla } from "../comune/lente.js?v=3a0f58d2";
+import { primo, insieme } from "../comune/regia.js?v=3a0f58d2";
+import COPIONE from "./copione.js?v=3a0f58d2";
+import { strada, AUTO, CORSIA } from "./strada.js?v=3a0f58d2";
+import { stadio, FIN } from "./stadio.js?v=3a0f58d2";
+import { blocchi, attenta, sciogli, cuoci, alPasso } from "./atleta.js?v=3a0f58d2";
+import { nuovo, corri, passi, giudica, spinta, scia, luogo, corsia, lungomare, berlina, scrivi, voto, BERLINA, CINQUANTA, TUTTO, CURVA, MENNEA, BUONO } from "./regole.js?v=3a0f58d2";
 /* Prima il lungomare di notte e una vecchia berlina, poi, a occhi chiusi, lo stadio. Marta corre in campo: il suo piede cade sulle impronte perché la falcata segue la strada fatta, non l'orologio. */
 const NOTTE = { alto: "#0a1734", medio: "#1b3a5e", basso: "#5b5f66", terra: "#0a0d12", curva: 0.55, foschia: 0.7, astro: { az: 224, su: 17, colore: "#fff0d2", raggio: 1.5, forza: 2.6, alone: 0.34, luna: true }, stelle: 0.5, nuvole: { quante: 0.3, colore: "#51617a", ombra: "#111b2d", passo: 0.9, densa: 0.8 } };
 const GIORNO = { alto: "#1a57ab", medio: "#5a9fda", basso: "#d3e2e8", terra: "#6f675a", astro: { az: 230, su: 47, colore: "#fff3dc", raggio: 1.1, forza: 40, alone: 0.4 }, nuvole: { quante: 0.46, colore: "#ffffff", ombra: "#93a8c0", passo: 0.85, corre: 0.008 } };
@@ -45,7 +45,7 @@ export default {
     const marta = P.entra("ragazza", { seme: 12, s: 0.94, meno: ["pantaloni", "c_lunghi"], piu: ["corti", "gambe", "c_coda"], colori: { capelli: ["#2a1a10", "capelli"], scarpe: ["#f2efe6", "vernice"], cinta: ["#e2a90c", "tela"] }, fattezze: { naso: -0.2, guance: -0.1, mento: 0.2, mascella: -0.2 } });
     const gino = P.entra("signore", { seme: 31, colori: { extra: ["#6b4a30", "lana"], sopra: ["#e8e0cc", "tela"], sotto: ["#3a3a40", "lana"], cinta: ["#7a2f26", "lana"], capelli: ["#c9c5bb", "capelli"] }, barba: 0.35, fattezze: { naso: 0.6, guance: 0.3, pancia: 0.7, mascella: 0.4, mento: 0.2 } });
     const oro = P.entra("estivo", { seme: 5, colori: DORATO, mossa: "scatto" }), rivali = RIVALI.map(([, , a, b], i) => P.entra("estivo", { seme: 40 + i * 3, folla: true, meno: ["gambe", ...(i % 2 ? ["c_ricci"] : [])], piu: ["stinchi", ...(i % 2 ? ["c_corti"] : [])], colori: { sopra: [a, "tela"], sotto: [b, "tela"] }, mossa: "scatto" }));
-    const KIT = { notte: { sopra: ["#ef6a3a", "tela"], sotto: ["#d9542a", "tela"] }, giorno: { sopra: ["#1c74d4", "tela"], sotto: ["#1c74d4", "tela"] } }, { veste } = await import("../comune/attori.js?v=34705105"), vesti = (q) => marta.colora(Object.fromEntries(Object.entries(KIT[q]).map(([z, c]) => [z, veste(...c)])));
+    const KIT = { notte: { sopra: ["#ef6a3a", "tela"], sotto: ["#d9542a", "tela"] }, giorno: { sopra: ["#1c74d4", "tela"], sotto: ["#1c74d4", "tela"] } }, { veste } = await import("../comune/attori.js?v=3a0f58d2"), vesti = (q) => marta.colora(Object.fromEntries(Object.entries(KIT[q]).map(([z, c]) => [z, veste(...c)])));
     const ui = html(`<div class="corsa-d" data-stato="storia"><p class="tempo-d" aria-hidden="true"></p><p class="scarto-d" aria-hidden="true"></p><p class="ordine-d" role="status"></p><p class="giudizio-d" aria-hidden="true"></p><span class="scia-d" aria-hidden="true">19″72</span><div class="piedi-d"><button type="button" data-p="0" aria-label="Piede sinistro"><b>Sinistro</b></button><button type="button" data-p="1" aria-label="Piede destro"><b>Destro</b></button></div><div class="via-d"></div><div class="foto-d" hidden><figure><canvas width="1100" height="440" role="img" aria-label="Il fotofinish dell’arrivo"></canvas><figcaption></figcaption></figure><button type="button">Avanti</button></div><div class="velo-d"></div></div>`); k.campo.append(ui); const $ = (q) => ui.querySelector(q);
     let scena = "strada", stato = "storia", tipo = "auto", G = GARE.auto, tt = 0, c = nuovo(), P_ = passi(G.fitto), i = 0, via = 0, reaz = null, fila = 0, meglio = 0, esito = [], tempo = null, dopo = 0, conta = false, aiutato = 0, corsaV = 0, vivo = 0, racconto = false, fari = 0, lampi = 0, bus = null, foto = null, posaB = 0; const urto = molla(0, 170, 13), lampo = [0, 0], piedi = [$("[data-p='0']"), $("[data-p='1']")];
     const metti = (s) => { stato = s; ui.dataset.stato = s; }, ordine = (t) => { const e = $(".ordine-d"); e.textContent = t; e.classList.remove("nuovo-d"); void e.offsetWidth; e.classList.add("nuovo-d"); }, dillo = (t, cl) => { const e = $(".giudizio-d"); e.textContent = t; e.className = `giudizio-d ${cl} nuovo-d`; void e.offsetWidth; };
