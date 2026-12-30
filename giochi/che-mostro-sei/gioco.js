@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=ef5738df";
-import { mat, molla, griglia, sfera, tubo, tornio, unisci, tinta, steso, superficie } from "../comune/lente.js?v=ef5738df";
-import { PARTI, scaletta, esito, nome } from "./regole.js?v=ef5738df";
+import { html, testo, ricorda } from "../comune/sala.js?v=6d496ad6";
+import { mat, molla, griglia, sfera, tubo, tornio, unisci, tinta, steso, superficie } from "../comune/lente.js?v=6d496ad6";
+import { PARTI, scaletta, esito, nome } from "./regole.js?v=6d496ad6";
 /* Un uovo nel bosco, di notte. Quattro foglie portano le risposte: la foglia scelta si piega e fionda una bacca sull'uovo, e dall'uovo esce un pezzo di mostro.
    Prima gli occhi dalla crepa, poi le zampe, la testa, la bocca; al colore il guscio salta via, infine pelo e disegno. Intanto si fa mattina. Unità libere: il mostro è largo 16. */
 const COL = { viola: ["#7a3cff", "#c7ff4a"], verde: ["#4fc51d", "#ff8ad0"], arancio: ["#ff6a13", "#49d9ff"], azzurro: ["#17b1f2", "#ffd23c"], rosa: ["#ff4fa0", "#7df0c2"], nero: ["#2b2838", "#ff5d73"], giallo: ["#ffc40c", "#8f7bff"] }, PELO = { corto: [1.0, 150, 0, 0.35], lungo: [3.2, 112, 0.1, 2.0], riccio: [1.8, 92, 1, 0.4], punte: [2.5, 46, 0, 0.1] }, STRATI = 22, RX = 8, RY = 9.4;

@@ -1,4 +1,4 @@
-import { dado, pesca } from "../comune/puri.js?v=ef5738df";
+import { dado, pesca } from "../comune/puri.js?v=6d496ad6";
 export const PAROLE = 3, PROVE = 6;
 /** Le tre file della tastiera: l'italiano non ha bisogno di J, K, W, X e Y. */
 export const FILE = ["qertuiop", "asdfghl", "<zcvbnm>"];

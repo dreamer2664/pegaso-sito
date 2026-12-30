@@ -1,14 +1,14 @@
-import { html } from "../comune/sala.js?v=ef5738df";
-import { mat, griglia, sfera, unisci, tubo, tornio } from "../comune/lente.js?v=ef5738df";
-import { palco, titolo } from "../comune/palco.js?v=ef5738df";
-import { primo } from "../comune/regia.js?v=ef5738df";
-import { cantiere, RUMORI } from "../comune/case.js?v=ef5738df";
-import { colline } from "../comune/terreno.js?v=ef5738df";
-import { scocca } from "../comune/mezzi.js?v=ef5738df";
-import { cespo, VENTO, ulivo, FOGLIE } from "../comune/natura.js?v=ef5738df";
-import { ASSI } from "../comune/materie.js?v=ef5738df";
-import { STAZIONI, LUNGA, TACCHE, VMAX, binario, avviso, limite, nuova, parti, fischia, passo, voto } from "./regole.js?v=ef5738df";
-import COPIONE from "./copione.js?v=ef5738df";
+import { html } from "../comune/sala.js?v=6d496ad6";
+import { mat, griglia, sfera, unisci, tubo, tornio } from "../comune/lente.js?v=6d496ad6";
+import { palco, titolo } from "../comune/palco.js?v=6d496ad6";
+import { primo } from "../comune/regia.js?v=6d496ad6";
+import { cantiere, RUMORI } from "../comune/case.js?v=6d496ad6";
+import { colline } from "../comune/terreno.js?v=6d496ad6";
+import { scocca } from "../comune/mezzi.js?v=6d496ad6";
+import { cespo, VENTO, ulivo, FOGLIE } from "../comune/natura.js?v=6d496ad6";
+import { ASSI } from "../comune/materie.js?v=6d496ad6";
+import { STAZIONI, LUNGA, TACCHE, VMAX, binario, avviso, limite, nuova, parti, fischia, passo, voto } from "./regole.js?v=6d496ad6";
+import COPIONE from "./copione.js?v=6d496ad6";
 /* Agosto, le quattro del pomeriggio: grano già tagliato a metà, polvere d'oro, un'automotrice marrone e crema. */
 const CIELO = { alto: "#2f7fc0", medio: "#8cc4dc", basso: "#ffdc98", terra: "#c99a4a", curva: 0.55, astro: { az: 235, su: 30, colore: "#ffe2ae", raggio: 1.3, forza: 42, alone: 0.8 }, nuvole: { quante: 0.26, colore: "#fff6e2", ombra: "#c8b898", passo: 1.2, corre: 0.01 } };
 const PEZZO = 134, QUANTI = 21, rum = colline(7), caso = (k) => { const x = Math.sin(k * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }, liscio = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };

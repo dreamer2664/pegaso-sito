@@ -1,6 +1,6 @@
-import { html, testo, pesca, ricorda, mescola, numero } from "../comune/sala.js?v=ef5738df";
-import { mat, molla, blocco, piano, griglia, tornio, sfera, tubo, unisci } from "../comune/lente.js?v=ef5738df";
-import { valore, alternative, righe, verdetto } from "./regole.js?v=ef5738df";
+import { html, testo, pesca, ricorda, mescola, numero } from "../comune/sala.js?v=6d496ad6";
+import { mat, molla, blocco, piano, griglia, tornio, sfera, tubo, unisci } from "../comune/lente.js?v=6d496ad6";
+import { valore, alternative, righe, verdetto } from "./regole.js?v=6d496ad6";
 /* La cabina del proiezionista. Dalla finestrella si vede la sala: schermo, teste, fascio di luce. Sul leggio quattro scatole di pellicola:
    una è quella giusta. Le altre, messe nel proiettore, si bruciano. La sala si riempie o si svuota di conseguenza. */
 const N = 10, TAU = Math.PI * 2, FOV = 50, T = Math.tan((FOV * Math.PI) / 360), AL = 13, GIU = mat.rx(Math.PI / 2), ZS = -100;

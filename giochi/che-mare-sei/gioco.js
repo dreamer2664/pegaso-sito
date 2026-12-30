@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=ef5738df";
-import { mat, molla, griglia, tubo, unisci } from "../comune/lente.js?v=ef5738df";
-import { scegli as pescaNuove, profilo, mare } from "./regole.js?v=ef5738df";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=6d496ad6";
+import { mat, molla, griglia, tubo, unisci } from "../comune/lente.js?v=6d496ad6";
+import { scegli as pescaNuove, profilo, mare } from "./regole.js?v=6d496ad6";
 /* Un viaggio per mare. Il sole (o la luna) è il cursore: si trascina lungo l'orizzonte fra due risposte, e luce, colore e onde cambiano mentre lo muovi.
    A ogni risposta un'onda passa sull'obiettivo. Si salpa all'alba, poi tropici, burrasca, ghiacci e una notte che luccica; alla fine resta il tuo mare. */
 const FOV = 38, FL = 2 * Math.tan((FOV * Math.PI) / 360), H0 = 2.6;

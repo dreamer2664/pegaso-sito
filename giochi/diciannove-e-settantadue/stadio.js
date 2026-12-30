@@ -1,8 +1,8 @@
 /* Lo stadio del sogno: una conca aperta di pietra vulcanica, i vulcani dietro, diecimila persone. È una ricostruzione libera, non il rilievo di quello vero.
    La pista, le righe, il prato e i cordoli li disegna lo shader dalla distanza vera: così restano nitidi a ogni velocità. */
-import { mat, griglia, blocco, unisci, tubo } from "../comune/lente.js?v=ef5738df";
-import { RETTO, ANG, corsia } from "./regole.js?v=ef5738df";
-import { sagome, figura } from "../comune/sagome.js?v=ef5738df";
+import { mat, griglia, blocco, unisci, tubo } from "../comune/lente.js?v=6d496ad6";
+import { RETTO, ANG, corsia } from "./regole.js?v=6d496ad6";
+import { sagome, figura } from "../comune/sagome.js?v=6d496ad6";
 const N2 = `float hr(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); } float nr(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(hr(i), hr(i + vec2(1, 0)), f.x), mix(hr(i + vec2(0, 1)), hr(i + 1.), f.x), f.y); }`;
 const PISTA = `${N2} float riga(float d, float w) { float a = fwidth(d) * .75; return 1. - smoothstep(w - a, w + a, abs(d)); }
 void pelle(inout Pelle s) { vec2 p = vP.xz; float cx = clamp(p.x, 0., ${RETTO}), r = length(p - vec2(cx, 0.)), l = (r - 36.5) / 1.22, lon = length(fwidth(p));

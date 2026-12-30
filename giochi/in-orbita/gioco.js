@@ -1,6 +1,6 @@
-import { html, testo, pescaGruppi, ricorda } from "../comune/sala.js?v=ef5738df";
-import { mat, molla, griglia, tubo, sfera, blocco, unisci } from "../comune/lente.js?v=ef5738df";
-import { MONDI, ORDINE, punti, giudizio } from "./regole.js?v=ef5738df";
+import { html, testo, pescaGruppi, ricorda } from "../comune/sala.js?v=6d496ad6";
+import { mat, molla, griglia, tubo, sfera, blocco, unisci } from "../comune/lente.js?v=6d496ad6";
+import { MONDI, ORDINE, punti, giudizio } from "./regole.js?v=6d496ad6";
 /* Si vola lungo la fila dei mondi, dal Sole a Nettuno, a pochi metri (di scena) dalla superficie. L’indizio è scritto in orbita, su archi intorno al mondo.
    Trascinare fa viaggiare; toccare il mondo fa atterrare: se è giusto si pianta una bandiera che resta lì, se è sbagliato si rimbalza via nel calore del rientro. */
 const N = 10, TAU = Math.PI * 2, FOV = 36, TG = Math.tan((FOV * Math.PI) / 360), Q = ORDINE.length;
