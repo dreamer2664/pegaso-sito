@@ -1,7 +1,7 @@
-import { html, testo } from "../comune/sala.js?v=07832f74";
-import { mat, molla, griglia, piano, sfera } from "../comune/lente.js?v=07832f74";
-import { esito, nome } from "./regole.js?v=07832f74";
-import { cuoci, TERRA, MONTI, ARIA, ANELLO, LUNA, SCOGLIO } from "./mondo.js?v=07832f74";
+import { html, testo } from "../comune/sala.js?v=0b009032";
+import { mat, molla, griglia, piano, sfera } from "../comune/lente.js?v=0b009032";
+import { esito, nome } from "./regole.js?v=0b009032";
+import { cuoci, TERRA, MONTI, ARIA, ANELLO, LUNA, SCOGLIO } from "./mondo.js?v=0b009032";
 /* Fabbricare un mondo in otto ere: ogni leva è un arco da girare con il dito, e ogni era ha la sua inquadratura. La parola dell'era sta dietro il pianeta, come un'insegna nello spazio. */
 const R = 9, FOV = 26, F = 1 / Math.tan((FOV * Math.PI) / 360), nor = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); }, me = (a, b, q) => a + (b - a) * q, dolce = (x) => x * x * (3 - 2 * x), esce = (x) => 1 - (1 - x) ** 4;
 /* raggio del pianeta (parti della larghezza), centro sullo schermo (x, y da 0 a 1), da dove viene il sole, inclinazione, giro */

@@ -1,7 +1,7 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=07832f74";
-import { mat, molla, griglia, piano } from "../comune/lente.js?v=07832f74";
-import { PIANI, scaletta, esito } from "./regole.js?v=07832f74";
-import { CASA, STANZA, GENTE, FUORI, persona, monta } from "./case.js?v=07832f74";
+import { html, testo, ricorda } from "../comune/sala.js?v=0b009032";
+import { mat, molla, griglia, piano } from "../comune/lente.js?v=0b009032";
+import { PIANI, scaletta, esito } from "./regole.js?v=0b009032";
+import { CASA, STANZA, GENTE, FUORI, persona, monta } from "./case.js?v=0b009032";
 /* Una casa impossibile su uno scoglio in mezzo alle nuvole: tre stanze accese ti passano davanti, quella che scegli vola al suo posto e qualcuno ci va ad abitare. Dal tramonto alla notte. */
 const POSTI = [[0, 0], [-2.3, 3.85], [3.5, 4.75], [-3.5, 7.7], [2.35, 8.6], [-0.75, 12.45]];
 const RUM = "float ha(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); } float no(vec3 p) { vec3 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); vec2 e = vec2(1, 0); return mix(mix(mix(ha(i), ha(i + e.xyy), f.x), mix(ha(i + e.yxy), ha(i + e.xxy), f.x), f.y), mix(mix(ha(i + e.yyx), ha(i + e.xyx), f.x), mix(ha(i + e.yxx), ha(i + 1.), f.x), f.y), f.z); }";

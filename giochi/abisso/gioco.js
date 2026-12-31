@@ -1,6 +1,6 @@
-import { html, testo, ricorda, casoDa } from "../comune/sala.js?v=07832f74";
-import { mat, molla, griglia, tornio, sfera, unisci, tubo, distanza } from "../comune/lente.js?v=07832f74";
-import { DOMANDE, ARIA, zona, fondo, bolle, rotta, rientro } from "./regole.js?v=07832f74";
+import { html, testo, ricorda, casoDa } from "../comune/sala.js?v=0b009032";
+import { mat, molla, griglia, tornio, sfera, unisci, tubo, distanza } from "../comune/lente.js?v=0b009032";
+import { DOMANDE, ARIA, zona, fondo, bolle, rotta, rientro } from "./regole.js?v=0b009032";
 /* Un batiscafo piccolo, un faro solo e undici chilometri di mare. Le risposte sono meduse: si puntano con il faro.
    Tutto l'ambiente sta negli ombreggiatori: l'acqua mangia prima il rosso, poi il verde, poi tutto. In uFila viaggia quello che illumina la scena:
    0 faro (posto, forza) · 1 faro (verso, apertura) · 2 colore dell'acqua e giorno che resta · 3-5 meduse (posto, luce) · 6-8 meduse (colore) · 9 chi porta un lume suo (posto, forza) */
