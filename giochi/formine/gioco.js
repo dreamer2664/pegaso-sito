@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=0b009032";
-import { mat, molla, griglia, blocco, tornio, tubo, sfera, steso, superficie } from "../comune/lente.js?v=0b009032";
-import { QUANTI, scaletta, nomi, punti, quanto, distanze, voto } from "./regole.js?v=0b009032";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=b491561f";
+import { mat, molla, griglia, blocco, tornio, tubo, sfera, steso, superficie } from "../comune/lente.js?v=b491561f";
+import { QUANTI, scaletta, nomi, punti, quanto, distanze, voto } from "./regole.js?v=b491561f";
 /* Un forno prima dell’alba. Arriva una comanda con il nome di un Paese: si preme la formina giusta sulla sfoglia.
    Il biscotto si cuoce, si glassa e va in teglia; le formine sbagliate tagliano il Paese sbagliato, e qualcuno se lo mangia. */
 const N = 256, LATO = 20, ALTO = 1.5, FOV = 34, TAN = Math.tan((FOV * Math.PI) / 360), GLASSE = [[0.93, 0.36, 0.46], [0.98, 0.72, 0.16], [0.22, 0.66, 0.62], [0.95, 0.9, 0.84], [0.36, 0.5, 0.86]], METALLI = [[0.93, 0.52, 0.34], [0.82, 0.84, 0.88], [0.95, 0.74, 0.36], [0.7, 0.78, 0.86]];

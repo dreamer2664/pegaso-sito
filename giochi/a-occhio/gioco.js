@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=0b009032";
-import { mat, molla, piano, blocco, tornio, griglia } from "../comune/lente.js?v=0b009032";
-import { campo, leggi, dove, punti, scarto, voto } from "./regole.js?v=0b009032";
+import { html, testo, mescola } from "../comune/sala.js?v=b491561f";
+import { mat, molla, piano, blocco, tornio, griglia } from "../comune/lente.js?v=b491561f";
+import { campo, leggi, dove, punti, scarto, voto } from "./regole.js?v=b491561f";
 /* Un teatrino di compensato. Il metro sale dalla sua scatola e il mondo si rimpicciolisce: accanto, in proporzione vera, le cose che conosci. 1 = 1 centimetro. */
 const N = 10, PI2 = Math.PI / 2, NW = 192, NH = 1344, AN = 42;
 const cifre = (v) => (v >= 10000 ? Math.round(v).toLocaleString("it-IT") : v >= 1000 ? Math.round(v).toLocaleString("it-IT", { useGrouping: "always" }) : String(v).replace(".", ","));

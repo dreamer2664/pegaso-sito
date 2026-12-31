@@ -1,10 +1,10 @@
-import { html } from "../comune/sala.js?v=0b009032";
-import { mat, griglia, tornio } from "../comune/lente.js?v=0b009032";
-import { palco } from "../comune/palco.js?v=0b009032";
-import { RUMORI, cantiere } from "../comune/case.js?v=0b009032";
-import { cono } from "../comune/effetti.js?v=0b009032";
-import { M, PEZZI, SOTTILE, nuovo, premi, alza, passo, parete, somiglia, voto } from "./regole.js?v=0b009032";
-import COPIONE from "./copione.js?v=0b009032";
+import { html } from "../comune/sala.js?v=b491561f";
+import { mat, griglia, tornio } from "../comune/lente.js?v=b491561f";
+import { palco } from "../comune/palco.js?v=b491561f";
+import { RUMORI, cantiere } from "../comune/case.js?v=b491561f";
+import { cono } from "../comune/effetti.js?v=b491561f";
+import { M, PEZZI, SOTTILE, nuovo, premi, alza, passo, parete, somiglia, voto } from "./regole.js?v=b491561f";
+import COPIONE from "./copione.js?v=b491561f";
 /* Una stanza scura, una finestra, la creta bagnata. Un centimetro del gioco è un centimetro vero. */
 const TAV = [0, 0.86, 0], cm = 0.01, INTONACO = `${RUMORI} void pelle(inout Pelle s) { vec2 p = abs(s.n.z) > .5 ? vP.xy : abs(s.n.x) > .5 ? vP.zy : vP.xz; float m = fb(p * 1.6), g = fb(p * 13.), c = smoothstep(.66, .78, fb(p * 2.3 + 7.)), z = smoothstep(.985, .975, vP.y + (g - .5) * .01) * step(abs(s.n.y), .5), pa = step(.5, s.n.y); s.c = mix(vec3(.74, .72, .66), vec3(.60, .58, .53), m) * (.86 + .22 * g); s.c *= 1. - .22 * z; s.c = mix(s.c, vec3(.52, .40, .28) * (.7 + .5 * g), c * .7 * (1. - pa)); s.c = mix(s.c, vec3(.36, .27, .19) * (.7 + .6 * g), pa); s.n = normalize(s.n + (vec3(va(p * 40.), va(p * 40. + 9.), .5) - .5) * .14); s.r = .95; }`;
 const TAVOLE = `${RUMORI} void pelle(inout Pelle s) { vec3 q = vP; float a = abs(s.n.y) > .5 ? q.z : q.y, f = fb(vec2(a * 60., (q.x + q.z) * 2.2)), k = floor(a * 7.); s.c = mix(vec3(.20, .12, .07), vec3(.34, .21, .12), f) * (.75 + .35 * ha(vec2(k, 3.))); s.c = mix(s.c, vec3(.58, .47, .38), smoothstep(.55, .8, fb(q.xz * 5. + q.y)) * .4); s.r = .72; }`;

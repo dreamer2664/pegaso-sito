@@ -1,15 +1,15 @@
-import { html, testo } from "../comune/sala.js?v=0b009032";
-import { mat, molla, griglia, blocco, tornio, tubo, unisci, sfera, superficie } from "../comune/lente.js?v=0b009032";
-import { palco, titolo } from "../comune/palco.js?v=0b009032";
-import { primo } from "../comune/regia.js?v=0b009032";
-import { RUOLI } from "../comune/compagnia.js?v=0b009032";
-import { cavalli, posaSella, insella } from "../comune/cavalli.js?v=0b009032";
-import { colline, zolla } from "../comune/terreno.js?v=0b009032";
-import { cespo, VENTO, ulivo, FOGLIE, fra } from "../comune/natura.js?v=0b009032";
-import { RUMORI } from "../comune/case.js?v=0b009032";
-import { sagome, schiera, FANTI, CAVALLI, ROMANI, ALLEATI, GALLI, IBERI, AFRICANI, NUMIDI, ISPANI } from "./schiere.js?v=0b009032";
-import { nuova, spinta, passo, ordina, accerchiati, voto, FASCIA, TEMPI } from "./regole.js?v=0b009032";
-import COPIONE from "./copione.js?v=0b009032";
+import { html, testo } from "../comune/sala.js?v=b491561f";
+import { mat, molla, griglia, blocco, tornio, tubo, unisci, sfera, superficie } from "../comune/lente.js?v=b491561f";
+import { palco, titolo } from "../comune/palco.js?v=b491561f";
+import { primo } from "../comune/regia.js?v=b491561f";
+import { RUOLI } from "../comune/compagnia.js?v=b491561f";
+import { cavalli, posaSella, insella } from "../comune/cavalli.js?v=b491561f";
+import { colline, zolla } from "../comune/terreno.js?v=b491561f";
+import { cespo, VENTO, ulivo, FOGLIE, fra } from "../comune/natura.js?v=b491561f";
+import { RUMORI } from "../comune/case.js?v=b491561f";
+import { sagome, schiera, FANTI, CAVALLI, ROMANI, ALLEATI, GALLI, IBERI, AFRICANI, NUMIDI, ISPANI } from "./schiere.js?v=b491561f";
+import { nuova, spinta, passo, ordina, accerchiati, voto, FASCIA, TEMPI } from "./regole.js?v=b491561f";
+import COPIONE from "./copione.js?v=b491561f";
 /* La stessa piana due volte: oggi, dalla collina, con i taralli sul muretto; e il 2 agosto 216 a.C., con quattromila soldati e ognuno il suo passo. Un'unità vale circa 65 centimetri: per questo uomini e cavalli in battaglia sono ingranditi di S. */
 const S = 1.55, HY = 40, HZ = 300, L1 = (a, b, t) => a + (b - a) * t, lim = (x) => Math.max(0, Math.min(1, x)), sm = (x) => { x = lim(x); return x * x * (3 - 2 * x); }, fase = (a, b, x) => sm((x - a) / (b - a)), caso = (k) => { const x = Math.sin(k * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }, rum = colline(5);
 const CIELO = { alto: "#3f86bd", medio: "#a9cbd2", basso: "#f3dcae", terra: "#b08d58", curva: 0.6, astro: { az: 38, su: 40, colore: "#ffe9c4", raggio: 1.4, forza: 40, alone: 0.7 }, nuvole: { quante: 0.22, colore: "#fff4e0", ombra: "#cbb999", passo: 1.5, corre: 0.008 } };

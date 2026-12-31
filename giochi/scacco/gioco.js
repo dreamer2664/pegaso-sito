@@ -1,7 +1,7 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=0b009032";
-import { mat, molla, griglia, blocco, tornio, tubo, sfera, unisci, distanza, superficie } from "../comune/lente.js?v=0b009032";
-import { attori, veste, qua } from "../comune/attori.js?v=0b009032";
-import { QUANTI, NOMI, casa, daCasa, leggi, muovi, mosse, giudica, scaletta, voto } from "./regole.js?v=0b009032";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=b491561f";
+import { mat, molla, griglia, blocco, tornio, tubo, sfera, unisci, distanza, superficie } from "../comune/lente.js?v=b491561f";
+import { attori, veste, qua } from "../comune/attori.js?v=b491561f";
+import { QUANTI, NOMI, casa, daCasa, leggi, muovi, mosse, giudica, scaletta, voto } from "./regole.js?v=b491561f";
 /* La simultanea: un tavolo lungo, sei scacchiere, sei lampade, sei avversari in penombra. Tu cammini e giochi una mossa a testa.
    Sul bordo del tavolo sei lettere d'ottone, S C A C C O: si accendono quando il re di quella scacchiera cade. */
 const L0 = 5.7888, SU = 1.74, PASSO = 64, PEZZI = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" }, TIPI = "pnbrqkPNBRQK", PAROLA = "SCACCO", GIU = -58;

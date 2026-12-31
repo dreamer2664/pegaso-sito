@@ -1,6 +1,6 @@
-import { html, testo, pesca, ricorda, casoDa } from "../comune/sala.js?v=0b009032";
-import { mat, molla, blocco, griglia, tornio, tinta, piano, sfera, tubo, unisci } from "../comune/lente.js?v=0b009032";
-import { turni, compila, correzione, grado } from "./regole.js?v=0b009032";
+import { html, testo, pesca, ricorda, casoDa } from "../comune/sala.js?v=b491561f";
+import { mat, molla, blocco, griglia, tornio, tinta, piano, sfera, tubo, unisci } from "../comune/lente.js?v=b491561f";
+import { turni, compila, correzione, grado } from "./regole.js?v=b491561f";
 /* La garitta, di notte. Dal vetro si vedono la sbarra, la pioggia e chi aspetta; sul banco, sotto la lampada, un passaporto e due timbri.
    Quello verde fa passare, quello rosso va battuto sulla riga falsa. A ogni passaporto è un po’ più vicina l’alba. */
 const N = 10, PW = 92, PH = 81, CW = 1024, CH = 900, NOMI = ["Capitale", "Moneta", "Lingua principale"], RY = [0.47, 0.653, 0.836], RH = 0.18, INC = 0.62, FOV = 30, TG = Math.tan((FOV * Math.PI) / 360);

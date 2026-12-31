@@ -1,12 +1,12 @@
-import { html } from "../comune/sala.js?v=0b009032";
-import { mat, tornio, tubo, griglia, sfera, unisci } from "../comune/lente.js?v=0b009032";
-import { palco, titolo } from "../comune/palco.js?v=0b009032";
-import { primo } from "../comune/regia.js?v=0b009032";
-import { cantiere, RUMORI } from "../comune/case.js?v=0b009032";
-import { cono } from "../comune/effetti.js?v=0b009032";
-import { ASSI } from "../comune/materie.js?v=0b009032";
-import { FILE, VASCHE, DURA, PRONTA, TARDI, NOMI, GIORNI, nuova, comincia, stato, apri, passo, punti, voto } from "./regole.js?v=0b009032";
-import COPIONE from "./copione.js?v=0b009032";
+import { html } from "../comune/sala.js?v=b491561f";
+import { mat, tornio, tubo, griglia, sfera, unisci } from "../comune/lente.js?v=b491561f";
+import { palco, titolo } from "../comune/palco.js?v=b491561f";
+import { primo } from "../comune/regia.js?v=b491561f";
+import { cantiere, RUMORI } from "../comune/case.js?v=b491561f";
+import { cono } from "../comune/effetti.js?v=b491561f";
+import { ASSI } from "../comune/materie.js?v=b491561f";
+import { FILE, VASCHE, DURA, PRONTA, TARDI, NOMI, GIORNI, nuova, comincia, stato, apri, passo, punti, voto } from "./regole.js?v=b491561f";
+import COPIONE from "./copione.js?v=b491561f";
 /* La salina vista da un gabbiano: vasche come acquerelli, dal turchese al rosa al bianco. */
 const CIELO = { alto: "#7d8fd0", medio: "#d8a9cf", basso: "#ffd2c0", terra: "#c98fa6", curva: 0.6, astro: { az: 235, su: 34, colore: "#ffe4c4", raggio: 1.3, forza: 34, alone: 0.7 }, nuvole: { quante: 0.35, colore: "#fff0ee", ombra: "#b99cc8", passo: 0.9 } };
 const LX = 7.1, LZ = 5.0, X = (f) => (f ? 4.05 : -4.05), Z = (v) => -8.7 + v * 5.75, caso = (k) => { const x = Math.sin(k * 91.7 + 3.1) * 43758.5453; return x - Math.floor(x); }, VELOCE = (a, b, q) => a + (b - a) * q;

@@ -1,11 +1,11 @@
-import { html } from "../comune/sala.js?v=0b009032";
-import { mat, griglia, sfera, tornio, unisci, tubo, molla } from "../comune/lente.js?v=0b009032";
-import { palco } from "../comune/palco.js?v=0b009032";
-import { primo } from "../comune/regia.js?v=0b009032";
-import { RUMORI } from "../comune/case.js?v=0b009032";
-import { COLLA, PRESSA, LACCI, CONTROLLO, NODI, BUONA, nuova, comincia, a as qui, colla, premi, annoda, giudica, passo, voto, aPosto } from "./regole.js?v=0b009032";
-import { aloni } from "../comune/effetti.js?v=0b009032";
-import COPIONE from "./copione.js?v=0b009032";
+import { html } from "../comune/sala.js?v=b491561f";
+import { mat, griglia, sfera, tornio, unisci, tubo, molla } from "../comune/lente.js?v=b491561f";
+import { palco } from "../comune/palco.js?v=b491561f";
+import { primo } from "../comune/regia.js?v=b491561f";
+import { RUMORI } from "../comune/case.js?v=b491561f";
+import { COLLA, PRESSA, LACCI, CONTROLLO, NODI, BUONA, nuova, comincia, a as qui, colla, premi, annoda, giudica, passo, voto, aPosto } from "./regole.js?v=b491561f";
+import { aloni } from "../comune/effetti.js?v=b491561f";
+import COPIONE from "./copione.js?v=b491561f";
 /* Un capannone degli anni Ottanta: la catena corre lungo x, le scarpe arrivano da sinistra (o dal fondo, sul telefono). */
 const H = 0.86, D = 0.62, X = (slot) => (slot - 2.5) * D, caso = (k) => { const x = Math.sin(k * 57.1 + 4.7) * 43758.5453; return x - Math.floor(x); }, liscio = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
 const SC = 1.52, YN = 3.62;

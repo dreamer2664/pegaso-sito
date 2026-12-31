@@ -1,6 +1,6 @@
-import { html, testo, mescola, numero } from "../comune/sala.js?v=0b009032";
-import { mat, sfera, tubo, tornio, molla, piano } from "../comune/lente.js?v=0b009032";
-import { km, sulGlobo, inGradi, coordinate, giudizio, grado } from "./regole.js?v=0b009032";
+import { html, testo, mescola, numero } from "../comune/sala.js?v=b491561f";
+import { mat, sfera, tubo, tornio, molla, piano } from "../comune/lente.js?v=b491561f";
+import { km, sulGlobo, inGradi, coordinate, giudizio, grado } from "./regole.js?v=b491561f";
 /* In orbita bassa. La Terra scorre sotto, il posto cercato va messo dentro l'anello, poi si scende. A ogni luogo il sole è più basso: si comincia di giorno e si finisce di notte, con le città accese. */
 const N = 8, R = 10, G = Math.PI / 180, FOV = 40, TG = Math.tan(FOV * G / 2), SOLI = [[46, 60], [34, 50], [20, 42], [9, 26], [1, 14], [-7, 12], [-13, 10], [-20, 8]];
 /* Le luci della notte: le grandi aree urbane del mondo, [latitudine, longitudine, grandezza]. */

@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=0b009032";
-import { mat, molla, griglia, tornio, blocco } from "../comune/lente.js?v=0b009032";
-import { QUANTE, scaletta, esito } from "./regole.js?v=0b009032";
+import { html, testo, ricorda } from "../comune/sala.js?v=b491561f";
+import { mat, molla, griglia, tornio, blocco } from "../comune/lente.js?v=b491561f";
+import { QUANTE, scaletta, esito } from "./regole.js?v=b491561f";
 /* Uno studio con tre rotoli di carta colorata: le risposte sono stampate sui fondali. Quello che scegli si srotola sotto la scarpa e le presta colore, materiale e disegno. */
 const E = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), lin = (h) => E(h).map((v) => (v / 255) ** 2.2), lum = (h) => { const [r, g, b] = lin(h); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }, penna = (h) => (lum(h) > 0.19 ? "#0e0d12" : "#ffffff"), morbido = (x) => x * x * (3 - 2 * x);
 /* tomaia, dettagli, suola, fodera, disegno 1, disegno 2, fondale; disegno; metallo; luce */

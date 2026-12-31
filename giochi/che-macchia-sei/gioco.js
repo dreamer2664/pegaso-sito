@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=0b009032";
-import { mat, molla, griglia, sfera, tornio, superficie, steso } from "../comune/lente.js?v=0b009032";
-import { QUANTE, GOCCE, scaletta, spandi, esito } from "./regole.js?v=0b009032";
+import { html, testo, ricorda } from "../comune/sala.js?v=b491561f";
+import { mat, molla, griglia, sfera, tornio, superficie, steso } from "../comune/lente.js?v=b491561f";
+import { QUANTE, GOCCE, scaletta, spandi, esito } from "./regole.js?v=b491561f";
 /* Inchiostro su carta bagnata, da vicino: tieni premuto e la goccia si gonfia, lascia e cade; poi il foglio si piega con il dito e si riapre. Le risposte sono appunti a penna attorno alla macchia. */
 const LX = 8.4, LZ = 17.6, BX = 25, BZ = 48, CHINE = [["#07070f", "#a30f24"], ["#0d1a6b", "#07070f"], ["#0d0b0a", "#c75a00"], ["#06403d", "#0d0b0a"], ["#3c0b55", "#c01658"], ["#07070f", "#1450c8"]];
 const FINALI = { farfalla: ["#12206e", "#e2571e"], due: ["#111019", "#8f1d2c"], albero: ["#123a24", "#5a8f1a"], pipistrello: ["#120d1d", "#4a1b6d"], maschera: ["#7a0f2e", "#d59a12"], gatto: ["#17120f", "#c65a12"], razzo: ["#b01c1c", "#ef8a00"], corona: ["#9a6200", "#b3122a"] };

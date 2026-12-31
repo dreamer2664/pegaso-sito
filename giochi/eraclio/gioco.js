@@ -1,17 +1,17 @@
-import { html, testo } from "../comune/sala.js?v=0b009032";
-import { mat, molla, sfera } from "../comune/lente.js?v=0b009032";
-import { palco } from "../comune/palco.js?v=0b009032";
-import { cielo } from "../comune/cieli.js?v=0b009032";
-import { veste } from "../comune/attori.js?v=0b009032";
-import { primo, insieme, testa } from "../comune/regia.js?v=0b009032";
-import { onde, mare } from "../comune/acqua.js?v=0b009032";
-import { CANTIERI, vernicia, legno, galleggia } from "../comune/barche.js?v=0b009032";
-import { mura, cattedrale } from "../comune/monumenti.js?v=0b009032";
-import { CASA, CHIANCHE, tinge, casa, lanterna, quartiere, cantiere } from "../comune/case.js?v=0b009032";
-import { cono, aloni } from "../comune/effetti.js?v=0b009032";
-import { suolo } from "../comune/palco.js?v=0b009032";
-import { NAVI, NOTTI, nuova, comincia, colpisci, passo, voto, LARGO, GIGANTE, resta } from "./regole.js?v=0b009032";
-import COPIONE from "./copione.js?v=0b009032";
+import { html, testo } from "../comune/sala.js?v=b491561f";
+import { mat, molla, sfera } from "../comune/lente.js?v=b491561f";
+import { palco } from "../comune/palco.js?v=b491561f";
+import { cielo } from "../comune/cieli.js?v=b491561f";
+import { veste } from "../comune/attori.js?v=b491561f";
+import { primo, insieme, testa } from "../comune/regia.js?v=b491561f";
+import { onde, mare } from "../comune/acqua.js?v=b491561f";
+import { CANTIERI, vernicia, legno, galleggia } from "../comune/barche.js?v=b491561f";
+import { mura, cattedrale } from "../comune/monumenti.js?v=b491561f";
+import { CASA, CHIANCHE, tinge, casa, lanterna, quartiere, cantiere } from "../comune/case.js?v=b491561f";
+import { cono, aloni } from "../comune/effetti.js?v=b491561f";
+import { suolo } from "../comune/palco.js?v=b491561f";
+import { NAVI, NOTTI, nuova, comincia, colpisci, passo, voto, LARGO, GIGANTE, resta } from "./regole.js?v=b491561f";
+import COPIONE from "./copione.js?v=b491561f";
 /* Il colosso di bronzo cammina nel mare di notte. La stessa persona recita due parti: statua in piazza, gigante nell'acqua. */
 const NOTTE = { alto: "#071430", medio: "#123a5c", basso: "#3a7286", terra: "#0a1c28", curva: 0.45, astro: { az: 158, su: 21, colore: "#e4f0ff", raggio: 2.6, forza: 3.4, alone: 0.62, luna: true }, stelle: 1, nuvole: { quante: 0.4, colore: "#6f93ab", ombra: "#122a44", passo: 0.8, corre: 0.008 } };
 /* la terza notte finisce col cielo che si accende; la piazza alla fine è già mattina */
