@@ -1,12 +1,12 @@
-import { html } from "../comune/sala.js?v=a25258f2";
-import { mat, tornio, tubo, griglia, sfera, unisci } from "../comune/lente.js?v=a25258f2";
-import { palco } from "../comune/palco.js?v=a25258f2";
-import { primo } from "../comune/regia.js?v=a25258f2";
-import { cantiere, RUMORI } from "../comune/case.js?v=a25258f2";
-import { cono } from "../comune/effetti.js?v=a25258f2";
-import { ASSI } from "../comune/materie.js?v=a25258f2";
-import { FILE, VASCHE, DURA, PRONTA, TARDI, NOMI, GIORNI, nuova, comincia, stato, apri, passo, punti, voto } from "./regole.js?v=a25258f2";
-import COPIONE from "./copione.js?v=a25258f2";
+import { html } from "../comune/sala.js?v=bdfd9cee";
+import { mat, tornio, tubo, griglia, sfera, unisci } from "../comune/lente.js?v=bdfd9cee";
+import { palco } from "../comune/palco.js?v=bdfd9cee";
+import { primo } from "../comune/regia.js?v=bdfd9cee";
+import { cantiere, RUMORI } from "../comune/case.js?v=bdfd9cee";
+import { cono } from "../comune/effetti.js?v=bdfd9cee";
+import { ASSI } from "../comune/materie.js?v=bdfd9cee";
+import { FILE, VASCHE, DURA, PRONTA, TARDI, NOMI, GIORNI, nuova, comincia, stato, apri, passo, punti, voto } from "./regole.js?v=bdfd9cee";
+import COPIONE from "./copione.js?v=bdfd9cee";
 /* La salina a mezzogiorno, vista da un gabbiano: lastre di colore puro fra argini bianchi. Il cerchio che dice quando aprire è disegnato sull’acqua, il punteggio è il mucchio di sale, le ombre dicono l’ora. */
 const CIELO = { alto: "#2f86c9", medio: "#a9dbea", basso: "#f3fbf6", terra: "#e9d6d2", curva: 0.7, astro: { az: 235, su: 52, colore: "#fff6e6", raggio: 1.2, forza: 38, alone: 0.35 }, nuvole: { quante: 0.22, colore: "#ffffff", ombra: "#b8cfdf", passo: 0.8 } };
 /* ogni giorno la sua luce: sole [forza, colore], ambiente, esposizione */

@@ -1,13 +1,13 @@
-import { html } from "../comune/sala.js?v=a25258f2";
-import { mat, griglia, sfera, tornio, unisci, tubo, molla } from "../comune/lente.js?v=a25258f2";
-import { palco } from "../comune/palco.js?v=a25258f2";
-import { primo } from "../comune/regia.js?v=a25258f2";
-import { RUMORI } from "../comune/case.js?v=a25258f2";
-import { ASSI, CALCE } from "../comune/materie.js?v=a25258f2";
-import { canna } from "../comune/natura.js?v=a25258f2";
-import { cono } from "../comune/effetti.js?v=a25258f2";
-import { PROVE, RAGGIO, APERTO, SCALE, fortezza, bocca, lungo, nuova, comincia, metti, mira, togli, copri, assalto, passo, consiglio, voto } from "./regole.js?v=a25258f2";
-import COPIONE from "./copione.js?v=a25258f2";
+import { html } from "../comune/sala.js?v=bdfd9cee";
+import { mat, griglia, sfera, tornio, unisci, tubo, molla } from "../comune/lente.js?v=bdfd9cee";
+import { palco } from "../comune/palco.js?v=bdfd9cee";
+import { primo } from "../comune/regia.js?v=bdfd9cee";
+import { RUMORI } from "../comune/case.js?v=bdfd9cee";
+import { ASSI, CALCE } from "../comune/materie.js?v=bdfd9cee";
+import { canna } from "../comune/natura.js?v=bdfd9cee";
+import { cono } from "../comune/effetti.js?v=bdfd9cee";
+import { PROVE, RAGGIO, APERTO, SCALE, fortezza, bocca, lungo, nuova, comincia, metti, mira, togli, copri, assalto, passo, consiglio, voto } from "./regole.js?v=bdfd9cee";
+import COPIONE from "./copione.js?v=bdfd9cee";
 /* Un modello di legno grande come un vassoio, una candela, le carte. Tutto a misura vera: un modulo è sette centimetri. */
 const U = 0.07, Y = 0.82, ALTO = 0.95, KY = 1.55, caso = (k) => { const x = Math.sin(k * 83.7 + 5.3) * 43758.5453; return x - Math.floor(x); };
 const LEGNO = (a, b, o = "") => `${RUMORI} void pelle(inout Pelle s) { vec3 n0 = abs(s.n); vec2 p = n0.y > .6 ? vL.xz : n0.x > n0.z ? vL.zy : vL.xy; float f = fb(vec2(p.x * 1.3, p.y * 11.)), g = va(p * vec2(3., 40.)); s.c = mix(${a}, ${b}, f) * (.78 + .34 * g); s.n = normalize(s.n + (vec3(g, .5, f) - .5) * .22); s.r = .62; ${o} }`;

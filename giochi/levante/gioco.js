@@ -1,15 +1,15 @@
-import { html } from "../comune/sala.js?v=a25258f2";
-import { mat, molla, tornio, sfera, griglia } from "../comune/lente.js?v=a25258f2";
-import { palco, suolo } from "../comune/palco.js?v=a25258f2";
-import { onde, mare } from "../comune/acqua.js?v=a25258f2";
-import { CANTIERI, vernicia, legno, galleggia } from "../comune/barche.js?v=a25258f2";
-import { faro, cattedrale, castello } from "../comune/monumenti.js?v=a25258f2";
-import { CASA, tinge, casa, quartiere, cantiere, RUMORI } from "../comune/case.js?v=a25258f2";
-import { canna, fra, scoglio, ROCCIA } from "../comune/natura.js?v=a25258f2";
-import { cono } from "../comune/effetti.js?v=a25258f2";
-import { ROTTA, FINE, APRE, nuova, passo, salta, gira, voto } from "./regole.js?v=a25258f2";
-import { delfino, PELLE_DELFINO } from "./delfino.js?v=a25258f2";
-import COPIONE from "./copione.js?v=a25258f2";
+import { html } from "../comune/sala.js?v=bdfd9cee";
+import { mat, molla, tornio, sfera, griglia } from "../comune/lente.js?v=bdfd9cee";
+import { palco, suolo } from "../comune/palco.js?v=bdfd9cee";
+import { onde, mare } from "../comune/acqua.js?v=bdfd9cee";
+import { CANTIERI, vernicia, legno, galleggia } from "../comune/barche.js?v=bdfd9cee";
+import { faro, cattedrale, castello } from "../comune/monumenti.js?v=bdfd9cee";
+import { CASA, tinge, casa, quartiere, cantiere, RUMORI } from "../comune/case.js?v=bdfd9cee";
+import { canna, fra, scoglio, ROCCIA } from "../comune/natura.js?v=bdfd9cee";
+import { cono } from "../comune/effetti.js?v=bdfd9cee";
+import { ROTTA, FINE, APRE, nuova, passo, salta, gira, voto } from "./regole.js?v=bdfd9cee";
+import { delfino, PELLE_DELFINO } from "./delfino.js?v=bdfd9cee";
+import COPIONE from "./copione.js?v=bdfd9cee";
 /* Mezzogiorno pieno, colori da manifesto di viaggio: turchese, arancio, bianco. Tutto corre verso il faro. */
 const GIORNO = { alto: "#1466c0", medio: "#5bb6ea", basso: "#d8f0f2", terra: "#c9b58a", curva: 0.55, astro: { az: 118, su: 48, colore: "#fff3d6", raggio: 1.2, forza: 44, alone: 0.55 }, nuvole: { quante: 0.36, colore: "#ffffff", ombra: "#a9c6dc", passo: 1.3, corre: 0.02 } };
 const RIVA = -34, tondo = (r, y, n = 9) => Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + (i / (n - 1)) * Math.PI; return [Math.max(0.001, Math.cos(a) * r), y + Math.sin(a) * r]; });

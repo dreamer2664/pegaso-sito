@@ -1,5 +1,5 @@
 /* La soffitta dell'orologio: forme e ombreggiatori. Misure in metri; il quadrante sta in z = 0 con il centro nell'origine, chi guarda è dentro (z > 0), la città è fuori (z < 0). */
-import { mat, blocco, griglia, tubo, tornio, unisci, piano } from "../comune/lente.js?v=a25258f2";
+import { mat, blocco, griglia, tubo, tornio, unisci, piano } from "../comune/lente.js?v=bdfd9cee";
 const PI = Math.PI, G = PI / 180;
 /** Il cielo di una certa ora: colori per la luce, per la città e per la stanza. */
 export function clima(h) { h = ((h % 24) + 24) % 24; const t = ((h - 6) / 12) * PI, a = Math.sin(t), liscio = (x, y, v) => { const q = Math.min(1, Math.max(0, (v - x) / (y - x))); return q * q * (3 - 2 * q); }, giorno = liscio(-0.12, 0.42, a), rosso = Math.exp(-(((a - 0.06) * 4.6) ** 2)), sera = h > 12 ? 1 : 0, notte = 1 - liscio(-0.28, 0.02, a), m = (x, y, q) => x.map((v, i) => v + (y[i] - v) * q);

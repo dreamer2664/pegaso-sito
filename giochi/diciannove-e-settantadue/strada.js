@@ -1,9 +1,9 @@
 /* Il lungomare di notte, davanti alla spiaggia di ponente: cinquanta metri di asfalto fra due righe di gesso, l'ultimo lampione in fondo, e poi il buio. */
-import { mat, tubo, unisci, blocco, tornio, griglia } from "../comune/lente.js?v=a25258f2";
-import { RUMORI, casa, quartiere } from "../comune/case.js?v=a25258f2";
-import { palma, TRONCO, CHIOMA } from "../comune/natura.js?v=a25258f2";
-import { berlina, BERLINA, CROMO, GOMMA, RUOTE_BERLINA } from "../comune/mezzi.js?v=a25258f2";
-import { mare, onde } from "../comune/acqua.js?v=a25258f2";
+import { mat, tubo, unisci, blocco, tornio, griglia } from "../comune/lente.js?v=bdfd9cee";
+import { RUMORI, casa, quartiere } from "../comune/case.js?v=bdfd9cee";
+import { palma, TRONCO, CHIOMA } from "../comune/natura.js?v=bdfd9cee";
+import { berlina, BERLINA, CROMO, GOMMA, RUOTE_BERLINA } from "../comune/mezzi.js?v=bdfd9cee";
+import { mare, onde } from "../comune/acqua.js?v=bdfd9cee";
 export const FARI = [20.7, 3, -14.7, -32.3, -50], AUTO = 1.8, CORSIA = -1.55;
 const PROFILO = [[-90, -3.4], [-34, -1.75], [-24, -1.32], [-7.02, -0.72], [-7, 0.7], [-6.6, 0.72], [-6.58, 0.14], [-3.76, 0.14], [-3.7, 0.0], [3.7, 0.0], [3.76, 0.14], [6.9, 0.14], [7, 0.1], [60, 0.12]];
 const SUOLO = `${RUMORI} void pelle(inout Pelle s) { vec3 p = vP; float g = fb(p.xz * 1.3), m = va(p.xz * 60.), ax = abs(p.x); s.r = .9;
@@ -22,7 +22,7 @@ export function strada(L, trama) {
   const suolo = { maglia: M(g), mat: { pelle: SUOLO, q: [0, 0, 0, 0], c: [1, 1, 1], unlato: false } };
   /* i lampioni: palo, sbraccio curvo, lampada al sodio */
   const palo = M(unisci([[tornio([[0.12, 0], [0.12, 0.5], [0.085, 0.6], [0.05, 6.2]], 12), mat.id()], [tubo([[0, 6.1, 0], [0.08, 6.7, 0], [0.42, 7.12, 0], [1.0, 7.26, 0], [1.75, 7.28, 0]], () => 0.038, 8), mat.id()], [blocco(0.62, 0.1, 0.24, 0.04, 2), mat.va(1.98, 7.26, 0)]])), lampada = M(blocco(0.5, 0.05, 0.18, 0.02, 2)), base = (z) => mat.va(-4.25, 0.14, z);
-  const pali = L.istanze(palo, FARI.map((z) => [base(z)])).voce({ c: [0.2, 0.22, 0.22], k: 0.6, r: 0.5 }), accese = L.istanze(lampada, FARI.map((z) => [mat.per(base(z), mat.va(1.98, 7.2, 0))])).voce({ c: [0, 0, 0], em: [11, 6.4, 2.6], r: 1, senzaOmbra: true }), lumi = FARI.map((z) => ({ p: [-2.3, 7.1, z], c: [34, 19.5, 8], r: 15, m: 0.3 }));
+  const pali = L.istanze(palo, FARI.map((z) => [base(z)])).voce({ c: [0.2, 0.22, 0.22], k: 0.6, r: 0.5 }), accese = L.istanze(lampada, FARI.map((z) => [mat.per(base(z), mat.va(1.98, 7.2, 0))])).voce({ c: [0, 0, 0], em: [11, 6.4, 2.6], r: 1, senzaOmbra: true }), lumi = FARI.map((z) => ({ p: [-2.3, 7.1, z], c: [66, 36, 14], r: 17, m: 0.3 }));
   /* le palme sul lato delle case */
   const pa = [palma(1), palma(2, { alto: 5.6 })].map((t) => [M(t.tronco), M(t.chioma)]), dove = [16, 7, -4, -13, -23.5, -31, -41, -52, -61, -72], qui = [0, 1].map((k) => dove.map((z, i) => [z, i]).filter(([, i]) => i % 2 === k).map(([z, i]) => [mat.per(mat.va(5.7, 0.1, z), mat.ry(i * 2.1), mat.sc(0.92 + (i % 3) * 0.08))])), palme = pa.flatMap(([t, c], k) => [L.istanze(t, qui[k]).voce({ pelle: TRONCO, senzaOmbra: true }), L.istanze(c, qui[k]).voce({ pelle: CHIOMA, unlato: false, senzaOmbra: true, viva: true, piega: "void piega(inout vec3 p, inout vec3 n, vec2 uv) { float d = length(p.xz); p.x += sin(uT * 1.1 + p.z * .6) * .035 * d; p.y += sin(uT * 1.7 + p.x) * .03 * d; }" })]);
   const tipi = [casa({ campate: 3, passo: 3, piani: [3.8, 3.4], terra: ["finestra", "portone", "finestra"], sopra: ["balcone", "finestra", "balcone"], stile: "povera", seme: 4 }), casa({ campate: 4, passo: 3, piani: [3.9, 3.4, 3.3, 3.3], terra: ["bottega", "portone", "finestra", "bottega"], sopra: ["balcone", "balcone", "finestra", "balcone"], pancia: 0, seme: 9 }), casa({ campate: 2, passo: 3.2, piani: [3.8, 3.3, 3.2], terra: ["bottega", "finestra"], sopra: ["balcone", "finestra"], pancia: 0, seme: 6 })], posti = []; let z = 26; for (let i = 0; i < 9 && z > -110; i++) { const a = [1, 0, 2][i % 3], w = tipi[a].largo; posti.push([a, 13.5, z - w / 2, -Math.PI / 2, i * 5 + 2]); z -= w + [0.02, 4.5, 0.02, 2.5][i % 4]; }

@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita, casoDa } from "../comune/sala.js?v=a25258f2";
-import { mat, molla, griglia, blocco, tornio, tubo, sfera, unisci, tinta } from "../comune/lente.js?v=a25258f2";
-import { QUANTI, scaletta, cubi, voto } from "./regole.js?v=a25258f2";
+import { html, testo, ricorda, limita, casoDa } from "../comune/sala.js?v=bdfd9cee";
+import { mat, molla, griglia, blocco, tornio, tubo, sfera, unisci, tinta } from "../comune/lente.js?v=bdfd9cee";
+import { QUANTI, scaletta, cubi, voto } from "./regole.js?v=bdfd9cee";
 /* Un laboratorio di notte. La parete è la tavola periodica: le caselle che hai acceso la illuminano davvero.
    Davanti, una ruota inclinata porta sei campane di vetro: la si gira, si guarda come si comporta ogni elemento, si manda su quello giusto. */
 const CELLA = 2, FOV = 36, TAN = Math.tan((FOV * Math.PI) / 360), R = 10.4, ZM = -20, N6 = Math.PI / 3, TIPI = { m: 0, n: 1, g: 2, l: 3, r: 4 };

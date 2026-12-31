@@ -1,7 +1,7 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=a25258f2";
-import { midi } from "../comune/suono.js?v=a25258f2";
-import { mat, molla, piano, blocco } from "../comune/lente.js?v=a25258f2";
-import { QUANTE, RITMI, STRATI, ACCORDI, colpo, scaletta, esito } from "./regole.js?v=a25258f2";
+import { html, testo, ricorda } from "../comune/sala.js?v=bdfd9cee";
+import { midi } from "../comune/suono.js?v=bdfd9cee";
+import { mat, molla, piano, blocco } from "../comune/lente.js?v=bdfd9cee";
+import { QUANTE, RITMI, STRATI, ACCORDI, colpo, scaletta, esito } from "./regole.js?v=bdfd9cee";
 /* Dalla console del DJ: tre tasti di gomma sono le risposte, davanti c'è la sala. Ogni strato che parte accende un disegno sul muro di luci e fa arrivare altra gente. Misure in punti CSS, camera ferma. */
 const TINTE = { techno: "#19d3ff", hiphop: "#ffc814", valzer: "#ff9ec4", reggae: "#2fd36b", samba: "#ff7a1a", rock: "#ff3350", pizzica: "#f3e6c8", disco: "#dd4dff" }, NERO = "#0b0812";
 /* come balla la sala: quanto salta, quanto dondola, quante braccia in alto, battiti per ogni giro */

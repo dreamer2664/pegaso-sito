@@ -1,12 +1,12 @@
-import { html } from "../comune/sala.js?v=a25258f2";
-import { mat, tornio, tubo, griglia } from "../comune/lente.js?v=a25258f2";
-import { palco } from "../comune/palco.js?v=a25258f2";
-import { onde, mare } from "../comune/acqua.js?v=a25258f2";
-import { faro, castello } from "../comune/monumenti.js?v=a25258f2";
-import { CASA, RUMORI, tinge, casa, quartiere, cantiere, vano } from "../comune/case.js?v=a25258f2";
-import { canna, fra } from "../comune/natura.js?v=a25258f2";
-import { CAMPANE, SUONATE, SUONA, omega, nuova, comincia, tira, passo, ampia, giusto, voto } from "./regole.js?v=a25258f2";
-import COPIONE from "./copione.js?v=a25258f2";
+import { html } from "../comune/sala.js?v=bdfd9cee";
+import { mat, tornio, tubo, griglia } from "../comune/lente.js?v=bdfd9cee";
+import { palco } from "../comune/palco.js?v=bdfd9cee";
+import { onde, mare } from "../comune/acqua.js?v=bdfd9cee";
+import { faro, castello } from "../comune/monumenti.js?v=bdfd9cee";
+import { CASA, RUMORI, tinge, casa, quartiere, cantiere, vano } from "../comune/case.js?v=bdfd9cee";
+import { canna, fra } from "../comune/natura.js?v=bdfd9cee";
+import { CAMPANE, SUONATE, SUONA, omega, nuova, comincia, tira, passo, ampia, giusto, voto } from "./regole.js?v=bdfd9cee";
+import COPIONE from "./copione.js?v=bdfd9cee";
 /* Dentro la cella campanaria, a trentacinque metri: calce e pietra chiara, il cielo di mattina negli archi, le campane di bronzo in pieno sole. */
 const MATTINO = { alto: "#2f78c8", medio: "#8cc4e6", basso: "#e4f1ef", terra: "#c9b893", curva: 0.7, astro: { az: 20, su: 40, colore: "#fff3da", raggio: 1.1, forza: 40, alone: 0.3 }, nuvole: { quante: 0.36, colore: "#ffffff", ombra: "#a9c0d6", passo: 0.8 } };
 /* le tre suonate: luce bassa e fresca, sole pieno, sole di festa */

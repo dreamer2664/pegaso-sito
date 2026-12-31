@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=a25258f2";
-import { molla } from "../comune/lente.js?v=a25258f2";
-import { QUANTI, MASSIMO, FW, FH, scaletta, sotto, centro, voto } from "./regole.js?v=a25258f2";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=bdfd9cee";
+import { molla } from "../comune/lente.js?v=bdfd9cee";
+import { QUANTI, MASSIMO, FW, FH, scaletta, sotto, centro, voto } from "./regole.js?v=bdfd9cee";
 /* Sala raggi al buio. Il corpo è un'ombra sul lettino; il collimatore è l'unica luce: dove passa si vede dentro.
    Ogni osso trovato resta sviluppato, e alla fine lo scheletro è acceso tutto. Uno shader solo, a tutto schermo. */
 const VS = `#version 300 es

@@ -1,6 +1,6 @@
-import { html, testo, mescola, numero } from "../comune/sala.js?v=a25258f2";
-import { mat, piano, blocco, tornio, griglia, molla, tinta } from "../comune/lente.js?v=a25258f2";
-import { punti, bilancio } from "./regole.js?v=a25258f2";
+import { html, testo, mescola, numero } from "../comune/sala.js?v=bdfd9cee";
+import { mat, piano, blocco, tornio, griglia, molla, tinta } from "../comune/lente.js?v=bdfd9cee";
+import { punti, bilancio } from "./regole.js?v=bdfd9cee";
 /* La macchina della verità, vista da chi ci è seduto davanti. Si appoggia il dito su Falso o su Vero e si tiene premuto: più a lungo premi, più giuri. 1 = 1 centimetro. */
 const N = 10, PIENO = 2.3, EL = 1.16, DIST = 80, PI2 = Math.PI / 2, CAMP = 256;
 const tela = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d")]; };

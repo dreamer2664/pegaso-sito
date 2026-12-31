@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=a25258f2";
-import { molla } from "../comune/lente.js?v=a25258f2";
-import { QUANTI, scaletta, scelte, stazione, segnale, occhio, voto } from "./regole.js?v=a25258f2";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=bdfd9cee";
+import { molla } from "../comune/lente.js?v=bdfd9cee";
+import { QUANTI, scaletta, scelte, stazione, segnale, occhio, voto } from "./regole.js?v=bdfd9cee";
 /* Una radio militare in una stanza buia: la mappa traforata, la scala di vetro che scorre, la manopola vera.
    Dal fruscio esce una voce; ogni lingua riconosciuta accende un filo di luce fino a casa. Il frontale è un rendering. */
 const PIANI = {

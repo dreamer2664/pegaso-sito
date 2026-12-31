@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=a25258f2";
-import { mat, molla, tinta, piano, blocco, sfera } from "../comune/lente.js?v=a25258f2";
-import { scegli as pescaNuove, fila, classifica } from "./regole.js?v=a25258f2"; import { lettera } from "./lettere.js?v=a25258f2";
+import { html, testo, ricorda } from "../comune/sala.js?v=bdfd9cee";
+import { mat, molla, tinta, piano, blocco, sfera } from "../comune/lente.js?v=bdfd9cee";
+import { scegli as pescaNuove, fila, classifica } from "./regole.js?v=bdfd9cee"; import { lettera } from "./lettere.js?v=bdfd9cee";
 /* Una pressa da stampa. In mezzo c'è la barra con la domanda: la si spinge contro la lettera che non ti somiglia e la schiaccia.
    Chi resta riempie lo schermo e poi finisce nel compositoio, sulla barra: quindici lettere, quindici scelte. */
 const RUMORE = `float hp(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); } float np(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(hp(i), hp(i + vec2(1, 0)), f.x), mix(hp(i + vec2(0, 1)), hp(i + 1.), f.x), f.y); }`;

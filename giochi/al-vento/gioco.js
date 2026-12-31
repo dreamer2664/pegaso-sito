@@ -1,11 +1,11 @@
-import { html, testo, mescola, limita } from "../comune/sala.js?v=a25258f2";
-import { mat, molla, griglia, blocco, sfera, tubo, tornio, unisci, tinta } from "../comune/lente.js?v=a25258f2";
-import { cielo } from "../comune/cieli.js?v=a25258f2";
-import { onde, mare } from "../comune/acqua.js?v=a25258f2";
-import { CANTIERI, vernicia, legno, galleggia } from "../comune/barche.js?v=a25258f2";
-import { CASA, tinge, cantiere } from "../comune/case.js?v=a25258f2";
-import { faro } from "../comune/monumenti.js?v=a25258f2";
-import { TINTE, GIRO, minuta, dipingi, traccia, scegli, sbagliate, valore, voto } from "./regole.js?v=a25258f2";
+import { html, testo, mescola, limita } from "../comune/sala.js?v=bdfd9cee";
+import { mat, molla, griglia, blocco, sfera, tubo, tornio, unisci, tinta } from "../comune/lente.js?v=bdfd9cee";
+import { cielo } from "../comune/cieli.js?v=bdfd9cee";
+import { onde, mare } from "../comune/acqua.js?v=bdfd9cee";
+import { CANTIERI, vernicia, legno, galleggia } from "../comune/barche.js?v=bdfd9cee";
+import { CASA, tinge, cantiere } from "../comune/case.js?v=bdfd9cee";
+import { faro } from "../comune/monumenti.js?v=bdfd9cee";
+import { TINTE, GIRO, minuta, dipingi, traccia, scegli, sbagliate, valore, voto } from "./regole.js?v=bdfd9cee";
 /* Un molo, un pennone, il mare. La bandiera si cuce tesa davanti a te con otto rotoli di stoffa, poi si tira la drizza:
    sale, il vento la prende, e i colori sbagliati si strappano. Quelle giuste restano sulla fila, dall'alba al tramonto. */
 const HEX = Object.fromEntries(TINTE.map(([a, , c]) => [a, c])), NOMI = Object.fromEntries(TINTE.map(([a, n]) => [a, n])), MX = -1.44, NX = 26, NY = 16, FOV = 40, TAN = Math.tan((FOV * Math.PI) / 360), OCC = 3.8, CIMA = 14.4, ALTA = 12.6, GRADI = Math.PI / 180, PENDE = 6.5 * GRADI;
