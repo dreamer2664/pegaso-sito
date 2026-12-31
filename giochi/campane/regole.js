@@ -1,5 +1,5 @@
 /* Quattro campane vere, cioè quattro pendoli: ognuna ha il suo tempo e una sola spinta non basta mai. */
-export const CAMPANE = [{ nome: "La grande", T: 2.7, x: -1.42, r: 0.62, f: 164.8 }, { nome: "La seconda", T: 2.15, x: -0.36, r: 0.5, f: 220 }, { nome: "La terza", T: 1.75, x: 0.54, r: 0.41, f: 277.2 }, { nome: "La piccola", T: 1.45, x: 1.32, r: 0.34, f: 329.6 }];
+export const CAMPANE = [{ nome: "La grande", T: 2.7, x: -1.39, r: 0.54, f: 164.8 }, { nome: "La seconda", T: 2.15, x: -0.23, r: 0.44, f: 220 }, { nome: "La terza", T: 1.75, x: 0.75, r: 0.36, f: 277.2 }, { nome: "La piccola", T: 1.45, x: 1.58, r: 0.29, f: 329.6 }];
 export const SUONA = 0.42, MASSIMO = 0.92, SPINTA = 0.17, FRENO = 0.15;
 export const SUONATE = [{ nome: "L’alba", quali: [0], tempo: 34, meta: 15 }, { nome: "Mezzogiorno", quali: [1, 3], tempo: 36, meta: 42 }, { nome: "La festa", quali: [0, 1, 2, 3], tempo: 50, meta: 120 }];
 export const omega = (i) => (2 * Math.PI) / CAMPANE[i].T;

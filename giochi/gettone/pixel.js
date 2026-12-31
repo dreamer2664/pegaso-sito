@@ -1,0 +1,30 @@
+/* I disegni sullo schermo del cabinato: 208 × 272 punti, tutto a mano, tutto nostro. Ogni sagoma è metà: l'altra metà è lo specchio.
+   a colore pieno · b chiaro · c scuro · w bianco · k nero. Due pose per far camminare gli invasori. */
+export const SW = 208, SH = 272;
+const M = (corpo, a, b) => [corpo.concat(a), corpo.concat(b)];
+/* tre branchi, uno per settore: meduse dello spazio, robot della città, insetti della nave madre */
+export const BRANCHI = [
+  [M([".....aa", "...aaab", "..aabbb", ".aaabbb", ".awwaaa", ".awkaaa", ".aaaaaa", "..caccc"], ["..a.a.a", ".a..a.a", ".a.a..."], ["..a.a.a", "..a.a.a", "...a..a"]),
+    M(["......b", "a....aa", "aa..aab", ".aaaaaa", "..aawwa", "..aawka", ".aaaaaa", "aac.aaa"], ["a...c.a", ".....c.", "......."], [".a..c.a", "a....c.", "......."]),
+    M(["..aa...", ".abba.a", ".abbaaa", "..aaaaa", "...aaaa", ".aawwaa", "aaawkaa", "a.aaaaa"], ["a..cccc", "..a..a.", ".a...a."], ["..acccc", ".a..a..", "....a.."])],
+  [M(["......b", "......a", "..aaaaa", ".abbbbb", ".abwwkb", ".abwwkb", ".abbbbb", "..ccccc"], ["aa.aaaa", "a..aa..", "..aaa.."], [".aaaaaa", "..aa...", ".aaa..."]),
+    M(["a......", "ab.aaaa", ".aaabbb", "...awkw", "...abbb", "aaaaaaa", "abacccc", "ab.aaaa"], ["a..a.a.", "...a.a.", "..aa.aa"], ["a..a.a.", "..a..a.", ".aa..aa"]),
+    M(["...aaaa", "..abbbb", ".abbbbb", "aaaaaaa", "awkawka", "aaaaaaa", ".ccaccc", "..aaaaa"], ["..b..b.", ".b...b.", "......."], ["...b..b", "..b...b", "......."])],
+  [M(["a.....a", ".a...aa", "..a.aaa", "..aaawk", ".aaaaww", "aaabbaa", "a.abbba", "a.aabba"], ["a..aaaa", "..a..ca", ".a....a"], [".a.aaaa", "a.a..ca", "..a...a"]),
+    M(["aa....a", "abaa.aa", "abbaaaa", "abbaawk", ".abaaww", "..aaaaa", "...accc", "...aaaa"], ["....a.a", "...a..a", "..a...."], ["....a.a", "....a.a", "...a..."]),
+    M([".....bb", "...aabb", "..aaaaa", ".aaawww", ".aawwkk", ".aawwkk", ".aaawww", "..aaaaa"], ["a.caaca", ".a..a..", "a..a..."], [".acaaca", "a...a..", ".a.a..."])]];
+export const NAVE = ["......w", "......b", ".....ab", ".....ab", ".c..aab", ".b..aww", ".a.aaaa", "aaaaaaa", "aaccaaa", "a...c.c"];
+export const CUPOLA = ["....bbbb", "..bbaaaa", ".baaaaaa", ".baawaaw", "baaaaaaa", "caacaaca", "cccccccc"];
+export const GETT = ["..aaa", ".abba", "ab.cc", "ab.cb", "ab.cb", "ab.cc", ".abba", "..aaa"];
+const scala = (h, f) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); return "#" + v.map((x) => Math.round(f < 1 ? x * f : x + (255 - x) * (f - 1)).toString(16).padStart(2, "0")).join(""); };
+export const colori = (c) => ({ a: c, b: scala(c, 1.45), c: scala(c, 0.45), w: "#ffffff", k: "#0a0618" });
+/** Da metà sagoma a una tela pronta da copiare (più svelto che ridisegnare i punti a ogni quadro). */
+export function sagoma(righe, tinte, s = 1) { const r = righe.map((x) => x + [...x.slice(0, -1)].reverse().join("")), c = document.createElement("canvas"); c.width = r[0].length * s; c.height = r.length * s; const g = c.getContext("2d"); c.punti = []; r.forEach((l, y) => { for (let x = 0; x < l.length; x++) if (l[x] !== ".") { g.fillStyle = tinte[l[x]]; g.fillRect(x * s, y * s, s, s); c.punti.push([x * s, y * s, tinte[l[x]]]); } }); return c; }
+/* ---- i tre settori: orbita, città, nave madre ---- */
+const tela = (f) => { const c = document.createElement("canvas"); c.width = SW; c.height = SH; f(c.getContext("2d")); return c; };
+const retino = (g, x, y, w, h, c, p) => { g.fillStyle = c; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if ((((i * 5 + j * 3) % 8) + ((i + j) % 2) * 4) / 12 < p(i / w, j / h)) g.fillRect(x + i, y + j, 1, 1); };
+export const fondali = (caso) => [
+  tela((g) => { g.fillStyle = "#04040f"; g.fillRect(0, 0, SW, SH); retino(g, 0, 90, SW, 130, "#1b1250", (u, v) => 0.5 * Math.max(0, Math.sin(v * 3.1)) * Math.max(0, Math.sin(u * 3 + v * 2))); const cx = 168, cy = 214, R = 62; for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) { const d = Math.hypot(x, y); if (d > R) continue; const l = (-x * 0.62 - y * 0.6) / R + 0.18, b = Math.sin(y * 0.22 + Math.sin(x * 0.06) * 1.6), n = l + b * 0.16 + (((x * 7 + y * 13) & 7) - 3.5) * 0.045; g.fillStyle = n > 0.55 ? "#b0567f" : n > 0.28 ? "#743a78" : n > 0 ? "#3f2263" : "#170f36"; g.fillRect(cx + x, cy + y, 1, 1); } g.fillStyle = "#8a4f86"; for (let a = 0; a < 900; a++) { const t = (a / 900) * 6.283, x = Math.cos(t) * 96, y = Math.sin(t) * 15; if (Math.sin(t) < 0 && Math.abs(x) < 60) continue; g.fillRect((cx + x * 0.95 - y * 0.5) | 0, (cy + y + x * 0.22) | 0, 1, 1); if (a % 3) g.fillRect((cx + x * 0.84 - y * 0.5) | 0, (cy + y * 0.84 + x * 0.19) | 0, 1, 1); } }),
+  tela((g) => { for (let y = 0; y < SH; y++) { const v = y / SH; g.fillStyle = v < 0.42 ? "#08041c" : v < 0.56 ? "#150a36" : v < 0.68 ? "#2a1050" : v < 0.76 ? "#4a145e" : "#6a1a62"; g.fillRect(0, y, SW, 1); } retino(g, 0, 100, SW, 110, "#4a145e", (u, v) => v * 0.7); for (const [f, base, c, lu] of [[7, 196, "#1d0d3f", "#5a2a7a"], [11, 214, "#0d0626", "#ffb02e"]]) for (let x = -4; x < SW;) { const w = f + ((caso() * 14) | 0), h = 16 + caso() * 46; g.fillStyle = c; g.fillRect(x, base - h, w, SH); if (caso() < 0.35) g.fillRect(x + (w >> 1), base - h - 9, 1, 9); g.fillStyle = lu; for (let j = 4; j < h + 20; j += 5) for (let i = 2; i < w - 2; i += 4) if (caso() < 0.3) g.fillRect(x + i, base - h + j, 2, 2); x += w + ((caso() * 3) | 0); } }),
+  tela((g) => { g.fillStyle = "#0c0208"; g.fillRect(0, 0, SW, SH); for (let y = 0; y < SH; y += 16) for (let x = (y / 16) % 2 ? -14 : 0; x < SW; x += 28) { g.fillStyle = caso() < 0.12 ? "#2c0716" : "#17040c"; g.fillRect(x + 1, y + 1, 26, 14); g.fillStyle = "#2a0815"; g.fillRect(x + 1, y + 1, 26, 1); g.fillStyle = "#3d0f1c"; g.fillRect(x + 3, y + 3, 1, 1); g.fillRect(x + 24, y + 12, 1, 1); } for (const x of [0, SW - 15]) { g.fillStyle = "#3a0c1a"; g.fillRect(x, 0, 15, SH); g.fillStyle = "#6b1830"; g.fillRect(x + 3, 0, 3, SH); g.fillStyle = "#1a050c"; g.fillRect(x + 11, 0, 4, SH); g.fillStyle = "#8f2440"; for (let y = 6; y < SH; y += 38) { g.fillRect(x, y, 15, 5); g.fillStyle = "#c93a54"; g.fillRect(x, y, 15, 1); g.fillStyle = "#8f2440"; } } }),
+];

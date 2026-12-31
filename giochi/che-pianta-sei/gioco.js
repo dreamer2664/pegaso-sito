@@ -1,7 +1,7 @@
-import { html, testo, ricorda, limita, casoDa } from "../comune/sala.js?v=f94f90c1";
-import { mat, molla, griglia, tubo, unisci, blocco, distanza, tornio } from "../comune/lente.js?v=f94f90c1";
-import { QUANTE, scegli, esito } from "./regole.js?v=f94f90c1";
-import { erbario } from "./erbario.js?v=f94f90c1";
+import { html, testo, ricorda, limita, casoDa } from "../comune/sala.js?v=a896a52e";
+import { mat, molla, griglia, tubo, unisci, blocco, distanza, tornio } from "../comune/lente.js?v=a896a52e";
+import { QUANTE, scegli, esito } from "./regole.js?v=a896a52e";
+import { erbario } from "./erbario.js?v=a896a52e";
 /* Una pianta sola che sale verso il tetto della serra. A ogni domanda ha tre gemme, ognuna con il suo cartellino: se ne apre una, e quella decide la forma.
    In basso, dietro il vetro del cassone, si vedono le radici. La notte diventa mattina mentre si cresce. */
 const PI2 = Math.PI * 2, morbido = (x) => { x = limita(x, 0, 1); return x * x * (3 - 2 * x); };

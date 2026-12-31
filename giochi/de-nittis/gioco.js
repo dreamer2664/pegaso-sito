@@ -1,10 +1,10 @@
-import { html, testo } from "../comune/sala.js?v=f94f90c1";
-import { mat, molla } from "../comune/lente.js?v=f94f90c1";
-import { palco } from "../comune/palco.js?v=f94f90c1";
-import { primo, insieme } from "../comune/regia.js?v=f94f90c1";
-import { D, QUADRI, SOGLIA, SCHEGGE, FONDO, schegge, verso, scarto, punti, DOMANDA, MASSIMO, voto, mira } from "./regole.js?v=f94f90c1";
-import { sala, cornice, parete, faccia, angolo, LATI, QUOTA, CIELI, LUNA, ORO } from "./rotonda.js?v=f94f90c1";
-import COPIONE from "./copione.js?v=f94f90c1";
+import { html, testo } from "../comune/sala.js?v=a896a52e";
+import { mat, molla } from "../comune/lente.js?v=a896a52e";
+import { palco } from "../comune/palco.js?v=a896a52e";
+import { primo, insieme } from "../comune/regia.js?v=a896a52e";
+import { D, QUADRI, SOGLIA, SCHEGGE, FONDO, schegge, verso, scarto, punti, DOMANDA, MASSIMO, voto, mira } from "./regole.js?v=a896a52e";
+import { sala, cornice, parete, faccia, angolo, LATI, QUOTA, CIELI, LUNA, ORO } from "./rotonda.js?v=a896a52e";
+import COPIONE from "./copione.js?v=a896a52e";
 /* Le schegge stanno sui raggi che escono dall'occhio giusto: la pittura si proietta da lì, quindi da lì (e solo da lì) combacia. Un'unità delle regole vale K metri. */
 const K = 0.45, RAG = D * K, C = [0, QUOTA, 0], PI = Math.PI, dolce = (t) => t * t * (3 - 2 * t), tra = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const VOLA = `void piega(inout vec3 p, inout vec3 n, vec2 uv) { vec3 E = vec3(0., 0., ${D.toFixed(1)}); float h = fract(sin(floor(uv.y) * 91.7) * 437.5), a = clamp(uQ.x * 1.5 - h * .5, 0., 1.); a = a * a * (3. - 2. * a); p = E + (p - E) * mix(1., ${D.toFixed(1)} / (${D.toFixed(1)} - p.z), a); if (uQ.x > .999) n = uv.x < .5 ? vec3(0., 0., 1.) : n; }`;

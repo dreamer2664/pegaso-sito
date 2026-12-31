@@ -5,7 +5,7 @@
 <script>(function(){var h=document.documentElement,t='auto',f='si';h.classList.add('js');try{t=localStorage.getItem('pegaso-tema')||'auto';f=localStorage.getItem('pegaso-effetti')||'si'}catch(e){}if(t==='scuro'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))h.classList.add('scuro');if(f==='no')h.classList.add('calmo')})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formine – Giochi del Pegaso</title>
-<meta name="description" content="Un biscotto, un Paese. Ogni errore è un morso: riconoscilo finché è intero.">
+<meta name="description" content="Dieci ordini, dieci Paesi. Scegli la formina giusta, prima che qualcuno si mangi lo sbaglio.">
 <meta name="creator" content="Carlo Rella">
 <meta name="theme-color" content="#F4F5F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1517" media="(prefers-color-scheme: dark)">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="it_IT">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Formine – Giochi del Pegaso">
-<meta property="og:description" content="Un biscotto, un Paese. Ogni errore è un morso: riconoscilo finché è intero.">
+<meta property="og:description" content="Dieci ordini, dieci Paesi. Scegli la formina giusta, prima che qualcuno si mangi lo sbaglio.">
 <meta property="og:url" content="https://dreamer2664.github.io/pegaso-sito/giochi/formine.html">
 <meta property="og:image" content="https://dreamer2664.github.io/pegaso-sito/img/anteprima-sito.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <script>try{if(!sessionStorage.getItem('pegaso-volo')&&!document.documentElement.classList.contains('calmo')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('volo-on');sessionStorage.setItem('pegaso-volo','1')}}catch(e){}</script>
 <script src="../vanilla-tilt.min.js?v=a704ede1" defer></script>
 <script src="../effetti.js?v=a704ede1" defer></script>
-<link rel="stylesheet" href="../giochi/comune/giochi.css?v=f94f90c1"><link rel="stylesheet" href="formine/tema.css?v=f94f90c1">
+<link rel="stylesheet" href="../giochi/comune/giochi.css?v=a896a52e"><link rel="stylesheet" href="formine/tema.css?v=a896a52e">
 </head>
 <body>
 <div class="volo" aria-hidden="true">
@@ -50,15 +50,15 @@
 <main id="contenuto">
 <div class="pagina pagina-gioco" data-gioco="formine">
 <header class="gioco-testa"><div class="copertina-gioco"><img src="../giochi/formine/copertina.webp" alt="" width="900" height="600" decoding="async"></div>
-<div><h1>Formine</h1><p>Un biscotto, un Paese. Ogni errore è un morso: riconoscilo finché è intero.</p><p class="piccolo">Ideazione e creazione: Carlo Rella</p><button type="button" class="bottone" data-gioca disabled>Gioca</button>
+<div><h1>Formine</h1><p>Dieci ordini, dieci Paesi. Scegli la formina giusta, prima che qualcuno si mangi lo sbaglio.</p><p class="piccolo">Ideazione e creazione: Carlo Rella</p><button type="button" class="bottone" data-gioca disabled>Gioca</button>
 <noscript><p>Per giocare serve JavaScript.</p></noscript></div></header>
-<div class="gioco-sotto"><section aria-labelledby="t-come"><h2 id="t-come">Come si gioca</h2><ul><li>Guarda la forma del biscotto e scegli il Paese. Il nord è sempre in alto.</li><li>Al primo colpo vale tre punti. Ogni errore toglie un morso e un punto.</li><li>Da tastiera: i numeri da 1 a 4.</li><li>Il tasto «Tè» (o ?) si usa una volta a partita: scioglie due nomi sbagliati.</li></ul><p class="piccolo gioco-crediti">Confini: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, pubblico dominio. Superfici: Wikipedia. Luogo e superficie: <a href="https://polyhaven.com/a/studio_garden">Studio Garden</a> (Sergej Majboroda), <a href="https://polyhaven.com/a/wood_table_worn">Wood Table Worn</a> (Dimitrios Savva, Rico Cilliers), Poly Haven, CC0.</p></section>
+<div class="gioco-sotto"><section aria-labelledby="t-come"><h2 id="t-come">Come si gioca</h2><ul><li>Leggi l’ordine e premi la formina di quel Paese. Il nord è sempre in alto.</li><li>Al primo colpo vale tre punti. Ogni errore toglie un punto, e il biscotto sbagliato lo mangia qualcuno.</li><li>Da tastiera: i numeri da 1 a 4, oppure frecce e Invio.</li><li>Il tasto «Tè» (o ?) si usa una volta a partita: toglie due formine sbagliate.</li></ul><p class="piccolo gioco-crediti">Confini: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, pubblico dominio. Dimensioni dei Paesi: Wikipedia. Superficie: <a href="https://polyhaven.com/a/wood_table_worn">Wood Table Worn</a> (Dimitrios Savva, Rico Cilliers), Poly Haven, CC0. Luce: Poly Haven, CC0.</p></section>
 <div><section class="gioco-record" aria-labelledby="t-record" hidden><h2 id="t-record">Le tue partite</h2><dl data-record></dl></section>
 <section class="gioco-record gioco-mete" hidden><h2>Traguardi</h2><ul data-mete></ul></section>
 <a class="continua" href="../giochi.html">Tutti i giochi</a></div></div><section class="scaffale altri-giochi" aria-labelledby="t-altri"><h2 id="t-altri">Prova anche</h2><ul><li class="voce-gioco inclina" data-slug="ghiaccio-sottile"><span class="copertina-gioco"><img src="../giochi/ghiaccio-sottile/copertina.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></span><h3><a href="../giochi/ghiaccio-sottile.html">Ghiaccio sottile</a></h3><p>Due lastre davanti, una sola regge. Porta il pinguino dall’altra parte.</p><p class="piccolo">3 vite</p></li><li class="voce-gioco inclina" data-slug="intruso"><span class="copertina-gioco"><img src="../giochi/intruso/copertina.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></span><h3><a href="../giochi/intruso.html">L’intruso</a></h3><p>Quattro papere nella vasca. Tre hanno qualcosa in comune, una no: quella va tirata fuori.</p><p class="piccolo">12 gruppi</p></li><li class="voce-gioco inclina" data-slug="diciannove-e-settantadue"><span class="copertina-gioco"><img src="../giochi/diciannove-e-settantadue/copertina.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></span><h3><a href="../giochi/diciannove-e-settantadue.html">19″72</a></h3><p>Una ragazza perde l’autobus, un signore con una vecchia berlina le lancia una sfida: cinquanta metri sul lungomare. Poi chiude gli occhi e corre i duecento di Pietro Mennea.</p><p class="piccolo">5 minuti, 20 secondi per ogni finale</p></li></ul></section><script>for (const v of document.querySelectorAll("[data-slug]")) try { if (localStorage.getItem("pegaso-gioco-" + v.dataset.slug)) { const s = document.createElement("span"); s.className = "giocato"; s.textContent = "Già giocato"; v.querySelector(".piccolo").append(" ", s); } } catch (e) { /* memoria chiusa */ }
 { const b = document.querySelector("[data-caso]"); if (b) { b.hidden = false; b.addEventListener("click", () => { const t = [...document.querySelectorAll(".voce-gioco[data-slug]")], n = t.filter((v) => !v.querySelector(".giocato")), l = n.length ? n : t; location.href = l[Math.floor(Math.random() * l.length)].querySelector("a").href; }); } }</script><script>for (const c of document.querySelectorAll(".inclina")) { const f = c.querySelector(".copertina-gioco"), m = (x, y, s) => { c.style.setProperty("--ix", x); c.style.setProperty("--iy", y); c.style.setProperty("--su", s); };
 c.addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; const r = f.getBoundingClientRect(), l = (v) => Math.max(-1, Math.min(1, v)); m(l((e.clientX - r.left) / r.width * 2 - 1), l((e.clientY - r.top) / r.height * 2 - 1), 1); }); c.addEventListener("pointerleave", () => m(0, 0, 0)); }</script></div>
-<script type="module">import { prepara } from "./comune/sala.js?v=f94f90c1"; prepara("formine", "Formine", "../formine/gioco.js?v=f94f90c1", "formine/dati.json?v=f94f90c1");</script>
+<script type="module">import { prepara } from "./comune/sala.js?v=a896a52e"; prepara("formine", "Formine", "../formine/gioco.js?v=a896a52e", "formine/dati.json?v=a896a52e");</script>
 </main>
 
 <footer class="piede notte" id="piede"><div class="pagina">
