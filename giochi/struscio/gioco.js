@@ -1,11 +1,11 @@
-import { html } from "../comune/sala.js?v=6d496ad6";
-import { mat, griglia, sfera, unisci, tubo, molla } from "../comune/lente.js?v=6d496ad6";
-import { palco, titolo, suolo } from "../comune/palco.js?v=6d496ad6";
-import { primo } from "../comune/regia.js?v=6d496ad6";
-import { CHIANCHE, RUMORI, casa, quartiere, cantiere, lanterna, tinge, CASA } from "../comune/case.js?v=6d496ad6";
-import { cespo } from "../comune/natura.js?v=6d496ad6";
-import { SERE, OSTACOLI, LUNGO, VMAX, nuova, comincia, passo, voto } from "./regole.js?v=6d496ad6";
-import COPIONE from "./copione.js?v=6d496ad6";
+import { html } from "../comune/sala.js?v=f94f90c1";
+import { mat, griglia, sfera, unisci, tubo, molla } from "../comune/lente.js?v=f94f90c1";
+import { palco, titolo, suolo } from "../comune/palco.js?v=f94f90c1";
+import { primo } from "../comune/regia.js?v=f94f90c1";
+import { CHIANCHE, RUMORI, casa, quartiere, cantiere, lanterna, tinge, CASA } from "../comune/case.js?v=f94f90c1";
+import { cespo } from "../comune/natura.js?v=f94f90c1";
+import { SERE, OSTACOLI, LUNGO, VMAX, nuova, comincia, passo, voto } from "./regole.js?v=f94f90c1";
+import COPIONE from "./copione.js?v=f94f90c1";
 /* Sabato sera, luminarie accese. In primo piano, enorme, il gelato: è lui il quadro di bordo. */
 const CIELO = { alto: "#1d2350", medio: "#6a4a86", basso: "#f29a6a", terra: "#3a2a3a", curva: 0.5, astro: { az: 180, su: 4, colore: "#ffb070", raggio: 0.1, forza: 1.2, alone: 0.7 }, stelle: 0.35, nuvole: { quante: 0.35, colore: "#f7a888", ombra: "#6a4a7a", passo: 0.7, corre: 0.004 } };
 const GUSTI = { pistacchio: ["#9db45a", "#6b7f33"], limone: ["#f6e9a0", "#e8d468"], amarena: ["#f3e4dc", "#8c1c38"], cioccolato: ["#5a3322", "#2e160e"], mandorla: ["#ecd9b8", "#b98f5c"], fragola: ["#ee7f8e", "#c23a52"], cannella: ["#c98f5a", "#8a5226"], fiordilatte: ["#fbf6ea", "#e6dcc4"], gelso: ["#7a2a52", "#3c1028"] }, caso = (k) => { const x = Math.sin(k * 91.7 + 3.1) * 43758.5453; return x - Math.floor(x); };

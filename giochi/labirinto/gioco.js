@@ -1,6 +1,6 @@
-import { html, testo, pesca, ricorda } from "../comune/sala.js?v=6d496ad6";
-import { mat, molla, griglia, piano, sfera, tornio, tubo, blocco, unisci } from "../comune/lente.js?v=6d496ad6";
-import { BIVI, VITE, porte, passi, finale } from "./regole.js?v=6d496ad6";
+import { html, testo, pesca, ricorda } from "../comune/sala.js?v=f94f90c1";
+import { mat, molla, griglia, piano, sfera, tornio, tubo, blocco, unisci } from "../comune/lente.js?v=f94f90c1";
+import { BIVI, VITE, porte, passi, finale } from "./regole.js?v=f94f90c1";
 /* Un bivio di pietra fra colonne cretesi: la domanda è incisa sull’architrave, le risposte sono tre lastre che salgono e diventano corridoi.
    Dietro quella giusta corre il filo rosso; dietro le altre c’è lui, e a ogni errore la sua ombra sul muro è più grande. Centimetri. */
 const TAU = Math.PI * 2, X = [-186, 0, 186], HA = 430, TOR = [[-93, 268, 62], [93, 268, 62], [-430, 300, 20], [430, 300, 20]];

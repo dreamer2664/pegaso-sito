@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=6d496ad6";
-import { mat, sfera, griglia } from "../comune/lente.js?v=6d496ad6";
-import { QUANTE, scegli, esito } from "./regole.js?v=6d496ad6";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=f94f90c1";
+import { mat, sfera, griglia } from "../comune/lente.js?v=f94f90c1";
+import { QUANTE, scegli, esito } from "./regole.js?v=f94f90c1";
 /* Il cielo vero: 2.557 stelle al loro posto, con il loro colore. Le risposte sono stelle; chi gioca tira una linea di luce da una all'altra, da un colle con un ulivo e un cannocchiale.
    Alla fine sulla costellazione compare la sua figura, dalle tavole incise da Sidney Hall per «Urania's Mirror» (1824), messa a registro sulle stelle vere. */
 const G = Math.PI / 180, dir = (a, d) => [Math.cos(d * G) * Math.cos(a * G), Math.sin(d * G), -Math.cos(d * G) * Math.sin(a * G)], sca = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], vet = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], nor = (a) => { const n = Math.hypot(...a) || 1; return a.map((x) => x / n); };

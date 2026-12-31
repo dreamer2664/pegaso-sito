@@ -1,12 +1,12 @@
-import { html } from "../comune/sala.js?v=6d496ad6";
-import { mat, griglia, sfera, unisci, tubo, molla } from "../comune/lente.js?v=6d496ad6";
-import { palco, titolo } from "../comune/palco.js?v=6d496ad6";
-import { primo } from "../comune/regia.js?v=6d496ad6";
-import { RUMORI, cantiere } from "../comune/case.js?v=6d496ad6";
-import { cespo, VENTO, scoglio, canna, fra } from "../comune/natura.js?v=6d496ad6";
-import { cono } from "../comune/effetti.js?v=6d496ad6";
-import { NOTTI, SPECIE, TANA, LUNGO, fondo, nuova, comincia, passo, voto } from "./regole.js?v=6d496ad6";
-import COPIONE from "./copione.js?v=6d496ad6";
+import { html } from "../comune/sala.js?v=f94f90c1";
+import { mat, griglia, sfera, unisci, tubo, molla } from "../comune/lente.js?v=f94f90c1";
+import { palco, titolo } from "../comune/palco.js?v=f94f90c1";
+import { primo } from "../comune/regia.js?v=f94f90c1";
+import { RUMORI, cantiere } from "../comune/case.js?v=f94f90c1";
+import { cespo, VENTO, scoglio, canna, fra } from "../comune/natura.js?v=f94f90c1";
+import { cono } from "../comune/effetti.js?v=f94f90c1";
+import { NOTTI, SPECIE, TANA, LUNGO, fondo, nuova, comincia, passo, voto } from "./regole.js?v=f94f90c1";
+import COPIONE from "./copione.js?v=f94f90c1";
 /* Il fiume tagliato a metà come una torta: sopra le canne e la luna, sotto l'acqua verde. */
 const caso = (k) => { const x = Math.sin(k * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }, NP = 9;
 /* uQ di tutte le materie del fiume: (tempo, alba 0…1, -, -) */

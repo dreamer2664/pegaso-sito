@@ -1,6 +1,6 @@
-import { html, testo, ricorda, casoDa } from "../comune/sala.js?v=6d496ad6";
-import { mat, molla, blocco, griglia, tornio, unisci } from "../comune/lente.js?v=6d496ad6";
-import { RIGORI, angoli, tuffo, continua, scaletta, pagella } from "./regole.js?v=6d496ad6";
+import { html, testo, ricorda, casoDa } from "../comune/sala.js?v=f94f90c1";
+import { mat, molla, blocco, griglia, tornio, unisci } from "../comune/lente.js?v=f94f90c1";
+import { RIGORI, angoli, tuffo, continua, scaletta, pagella } from "./regole.js?v=f94f90c1";
 /* Il rigore visto da chi lo tira: il pallone ai tuoi piedi, la porta in fondo, la curva in piedi. Le risposte sono quattro teli legati negli angoli; la domanda sta sul maxischermo.
    Quello che è scritto sul prato è dipinto in prospettiva, come le pubblicità vere: si legge dritto solo da qui. Misure in decimetri. */
 const GP = 1.12, POSE = { attesa: 0, spinta: 1, tuffo: 2, sconforto: 3, esulta: 4 };

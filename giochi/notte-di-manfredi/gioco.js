@@ -1,10 +1,10 @@
-import { html } from "../comune/sala.js?v=6d496ad6";
-import { mat, griglia, sfera, tornio, blocco, unisci, tubo } from "../comune/lente.js?v=6d496ad6";
-import { palco, titolo } from "../comune/palco.js?v=6d496ad6";
-import { primo } from "../comune/regia.js?v=6d496ad6";
-import { RUMORI, CONCI, CHIANCHE } from "../comune/case.js?v=6d496ad6";
-import { NOTTI, UDITO, LUCE, BUIO, CONO, SOGLIA, nuova, comincia, vai, passo, libera, ombra, voto } from "./regole.js?v=6d496ad6";
-import COPIONE from "./copione.js?v=6d496ad6";
+import { html } from "../comune/sala.js?v=f94f90c1";
+import { mat, griglia, sfera, tornio, blocco, unisci, tubo } from "../comune/lente.js?v=f94f90c1";
+import { palco, titolo } from "../comune/palco.js?v=f94f90c1";
+import { primo } from "../comune/regia.js?v=f94f90c1";
+import { RUMORI, CONCI, CHIANCHE } from "../comune/case.js?v=f94f90c1";
+import { NOTTI, UDITO, LUCE, BUIO, CONO, SOGLIA, nuova, comincia, vai, passo, libera, ombra, voto } from "./regole.js?v=f94f90c1";
+import COPIONE from "./copione.js?v=f94f90c1";
 /* La città è un modellino: una casella è larga 2.4 metri, le case sono basse perché la strada dietro si veda sempre. */
 const K = 2.4, X = (x) => (x - 6) * K, Z = (y) => (y - 7.5) * K, caso = (k) => { const x = Math.sin(k * 67.3 + 5.7) * 43758.5453; return x - Math.floor(x); }, nor = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); }, RAGGI = 30;
 const asse = (p, y, z) => { y = nor(y); const x = nor([y[1] * z[2] - y[2] * z[1], y[2] * z[0] - y[0] * z[2], y[0] * z[1] - y[1] * z[0]]), w = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]; return [...x, 0, ...y, 0, ...w, 0, ...p, 1]; };

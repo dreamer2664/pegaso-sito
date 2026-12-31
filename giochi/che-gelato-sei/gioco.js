@@ -1,7 +1,7 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=6d496ad6";
-import { mat, molla, griglia, tubo, unisci, blocco, tornio } from "../comune/lente.js?v=6d496ad6";
-import { casoDa } from "../comune/puri.js?v=6d496ad6";
-import { QUANTE, scegli, esito } from "./regole.js?v=6d496ad6";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=f94f90c1";
+import { mat, molla, griglia, tubo, unisci, blocco, tornio } from "../comune/lente.js?v=f94f90c1";
+import { casoDa } from "../comune/puri.js?v=f94f90c1";
+import { QUANTE, scegli, esito } from "./regole.js?v=f94f90c1";
 /* Il banco di una gelateria, la sera, con l'insegna al neon. Ogni risposta è una vaschetta: la spatola scava, il cono gira
    e il gelato si stende a petali. Dopo sette risposte c'è una rosa che ha i colori delle scelte fatte, una corona per ognuna. */
 const RUM = `float h3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5); } float ru(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + 1.), f.x), f.y), f.z); }`;

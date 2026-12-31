@@ -1,6 +1,6 @@
 /* La luminaria della festa: un arco di legno bianco con le sue lampadine, costruito sulla misura dello schermo. Le lampadine si accendono dal basso verso la chiave man mano che i fiori si aprono. */
-import { tinta } from "../comune/lente.js?v=6d496ad6";
-import { cantiere } from "../comune/case.js?v=6d496ad6";
+import { tinta } from "../comune/lente.js?v=f94f90c1";
+import { cantiere } from "../comune/case.js?v=f94f90c1";
 const PI = Math.PI, CALDA = tinta("#ffc77a"), COL = [tinta("#ff4a3a"), tinta("#4fe07a"), tinta("#5aa8ff"), tinta("#ffd05a")];
 /** Punti a distanza uguale lungo una spezzata. */
 const lungo = (P, d) => { const o = []; let r = 0; for (let i = 1; i < P.length; i++) { const [ax, ay] = P[i - 1], [bx, by] = P[i], l = Math.hypot(bx - ax, by - ay); for (; r < l; r += d) o.push([ax + ((bx - ax) * r) / l, ay + ((by - ay) * r) / l]); r -= l; } return o; };

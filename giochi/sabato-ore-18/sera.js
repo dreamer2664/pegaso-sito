@@ -1,6 +1,6 @@
 /* La sera dalle 18:00 alle 20:00: un cielo solo, che cambia con uQ.x (0 = il sole è sull'orizzonte, 1 = notte con la luna). Lo stesso cielo illumina la città. */
-import { tinta } from "../comune/lente.js?v=6d496ad6";
-import { verso } from "../comune/cieli.js?v=6d496ad6";
+import { tinta } from "../comune/lente.js?v=f94f90c1";
+import { verso } from "../comune/cieli.js?v=f94f90c1";
 const lim = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lis = (a, b, x) => { const t = lim((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 /* quattro ore: 18:00, 18:40, 19:15, 20:00 */
 const ORA = [0, 0.3, 0.62, 1], TAV = { alto: ["#2f66b4", "#21468c", "#0f2a64", "#08193a"], medio: ["#a9a0c4", "#6c6ba6", "#2a5498", "#12345e"], caldo: ["#ffb45a", "#ff7838", "#96587c", "#24486e"], freddo: ["#e2aca6", "#7f78a8", "#2a4e84", "#122a4e"], terra: ["#54504e", "#34323e", "#141e34", "#0a121e"], nube: ["#ffb488", "#e0607a", "#4a4a78", "#2c3e5c"], ombra: ["#77688c", "#4a3f6a", "#1a2646", "#0c1628"] };

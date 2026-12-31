@@ -1,6 +1,6 @@
-import { html, testo, pesca, numero } from "../comune/sala.js?v=6d496ad6";
-import { mat, molla, tornio, tubo, blocco, piano, griglia, unisci } from "../comune/lente.js?v=6d496ad6";
-import { PROVE, punti, aiuto, segna, lingotti, verdetto } from "./regole.js?v=6d496ad6";
+import { html, testo, pesca, numero } from "../comune/sala.js?v=f94f90c1";
+import { mat, molla, tornio, tubo, blocco, piano, griglia, unisci } from "../comune/lente.js?v=f94f90c1";
+import { PROVE, punti, aiuto, segna, lingotti, verdetto } from "./regole.js?v=f94f90c1";
 /* Un colpo di notte. La porta è grande più di due metri: se ne vede il pezzo che serve, alla luce di una torcia.
    In alto sei catenacci, in mezzo l’appunto con la domanda, sotto il quadrante. L’asse della porta è z, misure in centimetri. */
 const N = 6, TAU = Math.PI * 2, GIU = mat.rx(Math.PI / 2), R = 53, ANG = [-20.5, -12.3, -4.1, 4.1, 12.3, 20.5].map((g) => (g * Math.PI) / 180);

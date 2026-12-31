@@ -1,7 +1,7 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=6d496ad6";
-import { mat, molla } from "../comune/lente.js?v=6d496ad6";
-import { scegli as pescaNuove, assi, ora, orario, quando, OROLOGI } from "./regole.js?v=6d496ad6";
-import { torre, clima, FINESTRE, CIELO, PIETRA, ASSI, TRAVE, ORO, OTTONE, VETRO, CITTA } from "./torre.js?v=6d496ad6";
+import { html, testo, ricorda } from "../comune/sala.js?v=f94f90c1";
+import { mat, molla } from "../comune/lente.js?v=f94f90c1";
+import { scegli as pescaNuove, assi, ora, orario, quando, OROLOGI } from "./regole.js?v=f94f90c1";
+import { torre, clima, FINESTRE, CIELO, PIETRA, ASSI, TRAVE, ORO, OTTONE, VETRO, CITTA } from "./torre.js?v=f94f90c1";
 /* La soffitta di un orologio da torre, vista da dentro. Girando le lancette gira il giorno: il sole attraversa il vetro, le ombre dei numeri strisciano sul pavimento, la città si accende.
    Ogni ora fermata lascia uno spillo d'ottone sul quadrante; ogni due domande cambia la stagione. */
 const PI = Math.PI, G = PI / 180;

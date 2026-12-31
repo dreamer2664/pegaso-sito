@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=6d496ad6";
-import { mat, molla, griglia, tornio, tubo, unisci, blocco } from "../comune/lente.js?v=6d496ad6";
-import { QUANTE, FORME, scegli, profilo, vaso, argilla, forma } from "./regole.js?v=6d496ad6";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=f94f90c1";
+import { mat, molla, griglia, tornio, tubo, unisci, blocco } from "../comune/lente.js?v=f94f90c1";
+import { QUANTE, FORME, scegli, profilo, vaso, argilla, forma } from "./regole.js?v=f94f90c1";
 /* Il tornio: a ogni domanda la parete sale di una fascia e due stecche di legno portano le risposte. Si tira l'argilla con il dito: in dentro o in fuori.
    Poi il forno, la pittura e una vetrina da museo. La bottega è una lastra con due luci separate, finestra e forno, che si mescolano qui. */
 const N = 72, R = 92, H0 = 25, SALE = (q) => 0.5 + 0.5 * (q / (QUANTE - 1)), FASCIA = (q) => 0.06 + (q / (QUANTE - 1)) * 0.88;
