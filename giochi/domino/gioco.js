@@ -1,6 +1,6 @@
-import { html, testo, pescaGruppi, mescola, ricorda } from "../comune/sala.js?v=bdfd9cee";
-import { mat, molla, blocco, griglia, sfera, tornio, unisci } from "../comune/lente.js?v=bdfd9cee";
-import { TESSERE, mano, spinte, fila, commento } from "./regole.js?v=bdfd9cee";
+import { html, testo, pescaGruppi, mescola, ricorda } from "../comune/sala.js?v=5f6f2d25";
+import { mat, molla, blocco, griglia, sfera, tornio, unisci } from "../comune/lente.js?v=5f6f2d25";
+import { TESSERE, mano, spinte, fila, commento } from "./regole.js?v=5f6f2d25";
 /* Una tessera ha due metà: su una c'è l'indizio, l'altra manca. Le quattro risposte sono le mezze tessere sparse sul tavolo: quella giusta entra nell'incastro.
    Ogni risposta giusta allunga la fila di cinque tessere, ogni errore lascia un vuoto. Alla fine si spinge, e cade quello che può cadere. */
 const TW = 26, TH = 40, TD = 5, PW = 20, PH = 34, PASSO = 13, TRATTO = PASSO * 6, FM = 0.66, ALTO = 0.72, LATO = 0.3;

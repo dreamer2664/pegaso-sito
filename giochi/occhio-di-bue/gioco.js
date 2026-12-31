@@ -1,11 +1,11 @@
-import { html } from "../comune/sala.js?v=bdfd9cee";
-import { mat, griglia, sfera, unisci, tubo, tornio, blocco, molla } from "../comune/lente.js?v=bdfd9cee";
-import { palco } from "../comune/palco.js?v=bdfd9cee";
-import { primo } from "../comune/regia.js?v=bdfd9cee";
-import { cantiere, RUMORI } from "../comune/case.js?v=bdfd9cee";
-import { ASSI } from "../comune/materie.js?v=bdfd9cee";
-import { SCENE, LARGO, STRETTO, posto, parla, nuova, comincia, passo, voto } from "./regole.js?v=bdfd9cee";
-import COPIONE from "./copione.js?v=bdfd9cee";
+import { html } from "../comune/sala.js?v=5f6f2d25";
+import { mat, griglia, sfera, unisci, tubo, tornio, blocco, molla } from "../comune/lente.js?v=5f6f2d25";
+import { palco } from "../comune/palco.js?v=5f6f2d25";
+import { primo } from "../comune/regia.js?v=5f6f2d25";
+import { cantiere, RUMORI } from "../comune/case.js?v=5f6f2d25";
+import { ASSI } from "../comune/materie.js?v=5f6f2d25";
+import { SCENE, LARGO, STRETTO, posto, parla, nuova, comincia, passo, voto } from "./regole.js?v=5f6f2d25";
+import COPIONE from "./copione.js?v=5f6f2d25";
 /* Un teatro all'italiana di velluto e oro, visto dal loggione, da dietro la lampada. Quasi tutto è buio: la luce la porta chi gioca. L’applauso accende la ribalta e fa piovere rose. */
 const LAMPADA = [0.2, 5.62, 14.35], caso = (k) => { const x = Math.sin(k * 57.3 + 7.7) * 43758.5453; return x - Math.floor(x); };
 /* Il fascio, uguale per tutte le materie della scena: uFila[0] = (punto, apertura), uFila[1] = (forza, luci di scena, tempo, tinta). */

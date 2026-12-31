@@ -1,7 +1,7 @@
 /* La rotonda: una sala d'invenzione a dieci lati, con la cupola a cassettoni, l'occhio aperto sulla notte e otto cornici.
    Tutto in metri; ogni parete ha il suo sistema: x a destra di chi la guarda, y in alto, z verso il centro. */
-import { mat, griglia, tornio, tubo, blocco, unisci, sfera } from "../comune/lente.js?v=bdfd9cee";
-import { cantiere, RUMORI } from "../comune/case.js?v=bdfd9cee";
+import { mat, griglia, tornio, tubo, blocco, unisci, sfera } from "../comune/lente.js?v=5f6f2d25";
+import { cantiere, RUMORI } from "../comune/case.js?v=5f6f2d25";
 export const N = 10, R = 6.2, LATI = [9, 1, 8, 2, 7, 3, 6, 4], PORTE = [0, 5], QUOTA = 2.16, ALTA = 4.7;
 const PI = Math.PI, T = Math.tan(PI / N), LW = 2 * R * T, CO = Math.cos(PI / N);
 export const angolo = (i) => i * 2 * PI / N;

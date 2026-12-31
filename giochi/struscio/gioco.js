@@ -1,11 +1,11 @@
-import { html } from "../comune/sala.js?v=bdfd9cee";
-import { mat, griglia, sfera, unisci, tubo, tornio, molla } from "../comune/lente.js?v=bdfd9cee";
-import { palco, suolo } from "../comune/palco.js?v=bdfd9cee";
-import { primo } from "../comune/regia.js?v=bdfd9cee";
-import { CHIANCHE, RUMORI, casa, quartiere, cantiere, lanterna, tinge, CASA } from "../comune/case.js?v=bdfd9cee";
-import { cespo } from "../comune/natura.js?v=bdfd9cee";
-import { SERE, OSTACOLI, LUNGO, VMAX, nuova, comincia, passo, voto } from "./regole.js?v=bdfd9cee";
-import COPIONE from "./copione.js?v=bdfd9cee";
+import { html } from "../comune/sala.js?v=5f6f2d25";
+import { mat, griglia, sfera, unisci, tubo, tornio, molla } from "../comune/lente.js?v=5f6f2d25";
+import { palco, suolo } from "../comune/palco.js?v=5f6f2d25";
+import { primo } from "../comune/regia.js?v=5f6f2d25";
+import { CHIANCHE, RUMORI, casa, quartiere, cantiere, lanterna, tinge, CASA } from "../comune/case.js?v=5f6f2d25";
+import { cespo } from "../comune/natura.js?v=5f6f2d25";
+import { SERE, OSTACOLI, LUNGO, VMAX, nuova, comincia, passo, voto } from "./regole.js?v=5f6f2d25";
+import COPIONE from "./copione.js?v=5f6f2d25";
 /* Sabato sera: notte blu, pietra lucida e luminarie. Il gelato sta in mano, davanti agli occhi: è lui il quadro di bordo, si vede quanto pende e quanto si scioglie. */
 const CIELO = { alto: "#040818", medio: "#0b1640", basso: "#1d2f66", terra: "#0a0d1c", curva: 0.6, astro: { az: 150, su: 34, colore: "#dfe8ff", raggio: 0.9, forza: 5, alone: 0.25 }, stelle: 0.7, nuvole: { quante: 0.18, colore: "#2a3a70", ombra: "#0a1230", passo: 0.7, corre: 0.004 } };
 const GUSTI = { pistacchio: ["#9db45a", "#6b7f33"], limone: ["#f6e9a0", "#e8d468"], amarena: ["#f3e4dc", "#8c1c38"], cioccolato: ["#5a3322", "#2e160e"], mandorla: ["#ecd9b8", "#b98f5c"], fragola: ["#ee7f8e", "#c23a52"], cannella: ["#c98f5a", "#8a5226"], fiordilatte: ["#fbf6ea", "#e6dcc4"], gelso: ["#7a2a52", "#3c1028"] }, caso = (k) => { const x = Math.sin(k * 91.7 + 3.1) * 43758.5453; return x - Math.floor(x); };

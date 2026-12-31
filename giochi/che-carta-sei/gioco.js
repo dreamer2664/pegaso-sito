@@ -1,7 +1,7 @@
-import { html, testo, ricorda, limita, casoDa } from "../comune/sala.js?v=bdfd9cee";
-import { mat, molla, griglia, tornio, tubo } from "../comune/lente.js?v=bdfd9cee";
-import { QUANTE, scegli, esito } from "./regole.js?v=bdfd9cee";
-import { FIGURE } from "./figure.js?v=bdfd9cee";
+import { html, testo, ricorda, limita, casoDa } from "../comune/sala.js?v=5f6f2d25";
+import { mat, molla, griglia, tornio, tubo } from "../comune/lente.js?v=5f6f2d25";
+import { QUANTE, scegli, esito } from "./regole.js?v=5f6f2d25";
+import { FIGURE } from "./figure.js?v=5f6f2d25";
 /* Un tavolo da gioco, di notte, a lume di candela. «No» e «Sì» sono ricamati nel panno; le carte si lanciano là sopra.
    A ogni carta le candele si accorciano e dalla finestra entra un po' di mattina. L'ultima carta è una lamina che cambia colore se la inclini. */
 const CW = 25, CH = 36, TX = 700, TY = 1008, KS = 0.8, ZP = -36;

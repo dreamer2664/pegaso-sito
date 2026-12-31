@@ -1,6 +1,6 @@
-import { html, ricorda } from "../comune/sala.js?v=bdfd9cee";
-import { mat, molla, griglia, sfera, tornio, unisci, blocco } from "../comune/lente.js?v=bdfd9cee";
-import { QUANTI, scaletta, significati, voto } from "./regole.js?v=bdfd9cee";
+import { html, ricorda } from "../comune/sala.js?v=5f6f2d25";
+import { mat, molla, griglia, sfera, tornio, unisci, blocco } from "../comune/lente.js?v=5f6f2d25";
+import { QUANTI, scaletta, significati, voto } from "./regole.js?v=5f6f2d25";
 /* Uno spaccato di terra: sopra l'olivo, a filo d'erba un architrave con la parola, sotto tre reperti con tre significati.
    Si fa scendere una radice fino al reperto giusto: la linfa d'oro risale e riempie le lettere. A ogni parola l'albero cresce. */
 const PI = Math.PI, LW = 1100, LH = 220, RW = 700, RH = 200, AW = 37, AH = 7.4, AY = -3.4, FW = 25, FH = 7.3;

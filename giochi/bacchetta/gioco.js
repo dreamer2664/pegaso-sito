@@ -1,13 +1,13 @@
-import { html } from "../comune/sala.js?v=bdfd9cee";
-import { mat, tinta, molla, griglia, sfera, tornio, blocco, unisci, tubo } from "../comune/lente.js?v=bdfd9cee";
-import { palco } from "../comune/palco.js?v=bdfd9cee";
-import { primo, testa } from "../comune/regia.js?v=bdfd9cee";
-import { sfera_ } from "../comune/effetti.js?v=bdfd9cee";
-import { RUMORI, CASA, quartiere } from "../comune/case.js?v=bdfd9cee";
-import { ulivo, FOGLIE } from "../comune/natura.js?v=bdfd9cee";
-import { castello } from "../comune/monumenti.js?v=bdfd9cee";
-import { SEZIONI, GIUSTO, nuova, comincia, parte, forza, prossima, cenno, alza, passo, voto, note } from "./regole.js?v=bdfd9cee";
-import COPIONE from "./copione.js?v=bdfd9cee";
+import { html } from "../comune/sala.js?v=5f6f2d25";
+import { mat, tinta, molla, griglia, sfera, tornio, blocco, unisci, tubo } from "../comune/lente.js?v=5f6f2d25";
+import { palco } from "../comune/palco.js?v=5f6f2d25";
+import { primo, testa } from "../comune/regia.js?v=5f6f2d25";
+import { sfera_ } from "../comune/effetti.js?v=5f6f2d25";
+import { RUMORI, CASA, quartiere } from "../comune/case.js?v=5f6f2d25";
+import { ulivo, FOGLIE } from "../comune/natura.js?v=5f6f2d25";
+import { castello } from "../comune/monumenti.js?v=5f6f2d25";
+import { SEZIONI, GIUSTO, nuova, comincia, parte, forza, prossima, cenno, alza, passo, voto, note } from "./regole.js?v=5f6f2d25";
+import COPIONE from "./copione.js?v=5f6f2d25";
 const COL = ["#ffb95a", "#7fe6dc", "#ff7a55", "#e0d2ff", "#ff86b4"];
 const caso = (k) => { const x = Math.sin(k * 91.7 + 3.1) * 43758.5453; return x - Math.floor(x); }, nor = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); }, piu_ = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), hz = (m) => 440 * 2 ** ((m - 69) / 12);
 /* dove stanno le sezioni e dove si legge il loro cartello */

@@ -1,14 +1,14 @@
-import { html } from "../comune/sala.js?v=bdfd9cee";
-import { mat, griglia, sfera, unisci, tubo, tornio, blocco, piano, molla } from "../comune/lente.js?v=bdfd9cee";
-import { palco } from "../comune/palco.js?v=bdfd9cee";
-import { primo } from "../comune/regia.js?v=bdfd9cee";
-import { cantiere, RUMORI } from "../comune/case.js?v=bdfd9cee";
-import { colline } from "../comune/terreno.js?v=bdfd9cee";
-import { scocca } from "../comune/mezzi.js?v=bdfd9cee";
-import { cespo, VENTO, ulivo, FOGLIE } from "../comune/natura.js?v=bdfd9cee";
-import { ASSI } from "../comune/materie.js?v=bdfd9cee";
-import { STAZIONI, LUNGA, TACCHE, VMAX, binario, avviso, limite, nuova, parti, fischia, passo, voto } from "./regole.js?v=bdfd9cee";
-import COPIONE from "./copione.js?v=bdfd9cee";
+import { html } from "../comune/sala.js?v=5f6f2d25";
+import { mat, griglia, sfera, unisci, tubo, tornio, blocco, piano, molla } from "../comune/lente.js?v=5f6f2d25";
+import { palco } from "../comune/palco.js?v=5f6f2d25";
+import { primo } from "../comune/regia.js?v=5f6f2d25";
+import { cantiere, RUMORI } from "../comune/case.js?v=5f6f2d25";
+import { colline } from "../comune/terreno.js?v=5f6f2d25";
+import { scocca } from "../comune/mezzi.js?v=5f6f2d25";
+import { cespo, VENTO, ulivo, FOGLIE } from "../comune/natura.js?v=5f6f2d25";
+import { ASSI } from "../comune/materie.js?v=5f6f2d25";
+import { STAZIONI, LUNGA, TACCHE, VMAX, binario, avviso, limite, nuova, parti, fischia, passo, voto } from "./regole.js?v=5f6f2d25";
+import COPIONE from "./copione.js?v=5f6f2d25";
 /* Agosto. Si guida da dentro: il parabrezza, il cruscotto verde, la leva, il caffè di Carmine. Fuori passa la campagna, dall'Ofanto alla Murgia, e il pomeriggio cala. */
 const CIELO = { alto: "#1767b8", medio: "#5fb0e2", basso: "#d9edf0", terra: "#c99a4a", curva: 0.5, astro: { az: 235, su: 62, colore: "#fff6de", raggio: 1.1, forza: 42, alone: 0.5 }, nuvole: { quante: 0.34, colore: "#ffffff", ombra: "#b9cbd8", passo: 1.1, corre: 0.012 } };
 /* il sole di ogni tratta: [direzione, forza, colore] */

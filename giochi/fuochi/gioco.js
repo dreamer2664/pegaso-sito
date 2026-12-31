@@ -1,14 +1,14 @@
-import { html } from "../comune/sala.js?v=bdfd9cee";
-import { mat, tinta } from "../comune/lente.js?v=bdfd9cee";
-import { palco, suolo } from "../comune/palco.js?v=bdfd9cee";
-import { onde, mare } from "../comune/acqua.js?v=bdfd9cee";
-import { CANTIERI, vernicia, legno, galleggia } from "../comune/barche.js?v=bdfd9cee";
-import { faro, castello, cattedrale, posa } from "../comune/monumenti.js?v=bdfd9cee";
-import { CASA, CHIANCHE, tinge, cantiere } from "../comune/case.js?v=bdfd9cee";
-import { sfera_, aloni } from "../comune/effetti.js?v=bdfd9cee";
-import { COLORI, NOMI, QUADRI, LANCI, CALDA, nuova, comincia, passo, posto, cerchio, giusta, accendi, matura, vicine, voto, SALE } from "./regole.js?v=bdfd9cee";
-import { luminaria, scritta } from "./luminaria.js?v=bdfd9cee";
-import COPIONE from "./copione.js?v=bdfd9cee";
+import { html } from "../comune/sala.js?v=5f6f2d25";
+import { mat, tinta } from "../comune/lente.js?v=5f6f2d25";
+import { palco, suolo } from "../comune/palco.js?v=5f6f2d25";
+import { onde, mare } from "../comune/acqua.js?v=5f6f2d25";
+import { CANTIERI, vernicia, legno, galleggia } from "../comune/barche.js?v=5f6f2d25";
+import { faro, castello, cattedrale, posa } from "../comune/monumenti.js?v=5f6f2d25";
+import { CASA, CHIANCHE, tinge, cantiere } from "../comune/case.js?v=5f6f2d25";
+import { sfera_, aloni } from "../comune/effetti.js?v=5f6f2d25";
+import { COLORI, NOMI, QUADRI, LANCI, CALDA, nuova, comincia, passo, posto, cerchio, giusta, accendi, matura, vicine, voto, SALE } from "./regole.js?v=5f6f2d25";
+import { luminaria, scritta } from "./luminaria.js?v=5f6f2d25";
+import COPIONE from "./copione.js?v=5f6f2d25";
 /* Il cielo è il palcoscenico. Davanti la luminaria e la gente di spalle, in fondo Barletta con il castello e la Cattedrale: ogni fiore li accende. */
 const SERA = { alto: "#050818", medio: "#0f1740", basso: "#4a2f5e", terra: "#080a16", curva: 0.42, astro: null, stelle: 0.3, nuvole: { quante: 0.22, colore: "#2c2a52", ombra: "#0c0f26", passo: 0.8, corre: 0.006 } };
 const Z = -46, BASE = [0, 1.2, Z], ZL = -6.1, CHIARO = { oro: "#fff0c0", rosso: "#ffd0b8", verde: "#e0ffe8", viola: "#eadcff" }, CIFRE = ["Primo quadro", "Secondo quadro", "Il finale"];

@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=bdfd9cee";
-import { molla } from "../comune/lente.js?v=bdfd9cee";
-import { COPPIE, scaletta, stendi, voto } from "./regole.js?v=bdfd9cee";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=5f6f2d25";
+import { molla } from "../comune/lente.js?v=5f6f2d25";
+import { COPPIE, scaletta, stendi, voto } from "./regole.js?v=5f6f2d25";
 /* Un vicolo pugliese, quattro fili da un muro all'altro, sedici calzini a rovescio. Girati, hanno un motivo e un'etichetta col nome.
    Il vicolo è un rendering (mattina e sera); la maglia dei calzini è tinta punto per punto, come un vero intarsio. */
 const LW = 256, LH = 384, PUNTO = [6.4, 5.2];
