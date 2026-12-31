@@ -1,6 +1,6 @@
-import { html, ricorda } from "../comune/sala.js?v=8e2da1b1";
-import { mat, molla, griglia, sfera, tubo, blocco, unisci, tornio } from "../comune/lente.js?v=8e2da1b1";
-import { QUANTI, scaletta, papere, voto } from "./regole.js?v=8e2da1b1";
+import { html, ricorda } from "../comune/sala.js?v=07832f74";
+import { mat, molla, griglia, sfera, tubo, blocco, unisci, tornio } from "../comune/lente.js?v=07832f74";
+import { QUANTI, scaletta, papere, voto } from "./regole.js?v=07832f74";
 /* Una vasca vista dall'alto, piastrelle ciliegia, acqua turchese. Quattro papere, ognuna con la sua tavoletta: l'intrusa si prende e si tira fuori.
    Le papere trovate finiscono in fila sul bordo; alla fine si toglie il tappo e il risultato è scritto col dito sul vapore. */
 const PI = Math.PI, TW = 480, TH = 190, MW = 700, MH = 900;

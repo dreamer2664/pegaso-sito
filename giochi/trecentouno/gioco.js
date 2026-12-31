@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=8e2da1b1";
-import { mat, piano, tornio, blocco, molla } from "../comune/lente.js?v=8e2da1b1";
-import { mira, valore, nome, punto, prova, resto, libero, ANELLI } from "./regole.js?v=8e2da1b1";
+import { html, testo, mescola } from "../comune/sala.js?v=07832f74";
+import { mat, piano, tornio, blocco, molla } from "../comune/lente.js?v=07832f74";
+import { mira, valore, nome, punto, prova, resto, libero, ANELLI } from "./regole.js?v=07832f74";
 /* Un angolo buio, una lampada sul bersaglio, la lavagna dietro, il bancone sotto le mani. 1 = 1 centimetro. Le posizioni si ragionano in punti dello schermo. */
 const DI = 114, CAR = [[0.62, 0.025, 0.03], [0.85, 0.52, 0.06], [0.05, 0.32, 0.36], [0.75, 0.72, 0.64]], PI2 = Math.PI / 2;
 const tela = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d")]; };

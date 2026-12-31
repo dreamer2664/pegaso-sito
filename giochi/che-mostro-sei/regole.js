@@ -1,4 +1,4 @@
-import { dado, mescola, conta } from "../comune/puri.js?v=8e2da1b1";
+import { dado, mescola, conta } from "../comune/puri.js?v=07832f74";
 export const PARTI = ["occhi", "zampe", "testa", "bocca", "colore", "pelo", "disegno"];
 /** Una domanda per ogni parte del mostro, prima quelle non ancora uscite. */
 export const scaletta = (D, visti, caso = dado) => PARTI.map((p) => { const l = mescola(D.map((_, i) => i).filter((i) => D[i][0] === p), caso); return l.find((i) => !visti.includes(i)) ?? l[0]; });
