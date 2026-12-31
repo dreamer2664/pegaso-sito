@@ -1,6 +1,6 @@
-import { html, testo, mescola, dado } from "../comune/sala.js?v=b491561f";
-import { tornio, mat, blocco, piano, griglia, molla, tinta } from "../comune/lente.js?v=b491561f";
-import { COL, RIGHE, VITE, ALFABETO, riga, testata, giusta, posto, prossimo, voto } from "./regole.js?v=b491561f";
+import { html, testo, mescola, dado } from "../comune/sala.js?v=a25258f2";
+import { tornio, mat, blocco, piano, griglia, molla, tinta } from "../comune/lente.js?v=a25258f2";
+import { COL, RIGHE, VITE, ALFABETO, riga, testata, giusta, posto, prossimo, voto } from "./regole.js?v=a25258f2";
 /* Misure: 1 = 7 centimetri. La stazione è un fondale dipinto con la luce vera (due luci: il cielo e i lampioni); tabellone, treni e paletta sono vivi. */
 const CW = 3.2, CH = 7, NR = RIGHE + 1, BW = COL * CW + 4, STR = 15.4, BH = NR * CH + STR + 5, OCCHIO = 130, SUOLO = -23, YAW = 0.075, TINTE = ["#f6f2e4", "#ffc21a", "#74e88f", "#ff6a55"];
 const PW = 56, PH = 119, PER = 36, AT = 2048, ARTE = 8 * PH;

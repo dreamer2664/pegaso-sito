@@ -1,6 +1,6 @@
-import { html, testo, mescola, limita } from "../comune/sala.js?v=b491561f";
-import { mat, molla, griglia } from "../comune/lente.js?v=b491561f";
-import { GIRI, richieste, scegli, voto } from "./regole.js?v=b491561f";
+import { html, testo, mescola, limita } from "../comune/sala.js?v=a25258f2";
+import { mat, molla, griglia } from "../comune/lente.js?v=a25258f2";
+import { GIRI, richieste, scegli, voto } from "./regole.js?v=a25258f2";
 /* Il magazzino dell’ufficio oggetti smarriti, dalla parte di chi cerca. In mano una lanterna, davanti lo scaffale;
    dietro, controluce sul vetro smerigliato dello sportello, chi aspetta. */
 /* Pezzi che ingombrano senza dire niente: cavi, catene, fiamme piatte. */

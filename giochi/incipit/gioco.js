@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=b491561f";
-import { molla } from "../comune/lente.js?v=b491561f";
-import { QUANTI, MASSIMO, scaletta, scelte, righe, vale, voto } from "./regole.js?v=b491561f";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=a25258f2";
+import { molla } from "../comune/lente.js?v=a25258f2";
+import { QUANTI, MASSIMO, scaletta, scelte, righe, vale, voto } from "./regole.js?v=a25258f2";
 /* Notte, una lampada, una macchina a pallina che scrive da sola. In primo piano, quattro libri: si sfila quello giusto.
    La stanza è un rendering (due luci: lampada e alba); carta, pallina e libri sono vivi. */
 const RIGA = 20, CASELLE = RIGA + 2, CELLA = 47, ALTA = 90, TW = CASELLE * CELLA, TH = 936;

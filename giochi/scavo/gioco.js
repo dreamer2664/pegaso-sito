@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=b491561f";
-import { molla } from "../comune/lente.js?v=b491561f";
-import { QUANTI, MASSIMO, scaletta, nomi, vale, voto } from "./regole.js?v=b491561f";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=a25258f2";
+import { molla } from "../comune/lente.js?v=a25258f2";
+import { QUANTI, MASSIMO, scaletta, nomi, vale, voto } from "./regole.js?v=a25258f2";
 /* Una trincea vera, vista dall'alto: pareti a strati, corde tese, sabbia che si sposta sotto il pennello.
    Il rilievo è calcolato punto per punto con un sole radente; ogni strato scende di un colore, e alla fine le lastre vanno al museo. */
 const LX = 18, LZ = 18.6, MX = 144, MZ = 148, FOV = 38, ALTO = 5.6;

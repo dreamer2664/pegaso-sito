@@ -1,11 +1,11 @@
 /* Il palco: apre la tela, mette il cielo, fa entrare la compagnia, muove la macchina da presa e disegna ogni fotogramma.
    Un gioco scrive solo che cosa c'è in scena: P.scena = (dt, t, l) => { l.push(…); return { …vista } }. */
-import { mat, OMBRE } from "./lente.js?v=b491561f";
-import { cielo, ORE } from "./cieli.js?v=b491561f";
-import { compagnia } from "./compagnia.js?v=b491561f";
-import { effetti } from "./effetti.js?v=b491561f";
-import { macchina, atto, testa } from "./regia.js?v=b491561f";
-import { leggi } from "./storia.js?v=b491561f";
+import { mat, OMBRE } from "./lente.js?v=a25258f2";
+import { cielo, ORE } from "./cieli.js?v=a25258f2";
+import { compagnia } from "./compagnia.js?v=a25258f2";
+import { effetti } from "./effetti.js?v=a25258f2";
+import { macchina, atto, testa } from "./regia.js?v=a25258f2";
+import { leggi } from "./storia.js?v=a25258f2";
 export { mat, OMBRE, cielo, ORE };
 const unisciV = (a, b) => { const o = { ...a }; for (const k in b) o[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && o[k] && typeof o[k] === "object" && !Array.isArray(o[k]) ? { ...o[k], ...b[k] } : b[k]; return o; };
 /* Che cosa c'è fra due punti: si rileggono i triangoli già sulla scheda grafica, una volta sola per forma. Torna 1 se la strada è libera, altrimenti a che punto si interrompe. */

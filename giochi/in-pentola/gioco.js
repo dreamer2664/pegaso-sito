@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=b491561f";
-import { mat, molla, blocco, tornio, tubo, sfera, griglia, unisci } from "../comune/lente.js?v=b491561f";
-import { QUANTI, MASSIMO, scaletta, scelte, vale, voto } from "./regole.js?v=b491561f";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=a25258f2";
+import { mat, molla, blocco, tornio, tubo, sfera, griglia, unisci } from "../comune/lente.js?v=a25258f2";
+import { QUANTI, MASSIMO, scaletta, scelte, vale, voto } from "./regole.js?v=a25258f2";
 /* Servizio serale. La pentola di rame riempie lo schermo, le comande pendono dal binario, le ciotole aspettano coperte.
    Si stacca una comanda; poi la camera va alla tavola, dove i piatti serviti si accumulano fino all'ultimo. */
 const RUM = `float rg(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } float gn(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(rg(i), rg(i + vec2(1, 0)), f.x), mix(rg(i + vec2(0, 1)), rg(i + 1.), f.x), f.y); }`;

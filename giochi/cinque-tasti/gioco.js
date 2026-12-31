@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=b491561f";
-import { mat, molla, griglia, blocco, unisci, tornio, tubo } from "../comune/lente.js?v=b491561f";
-import { PAROLE, PROVE, FILE, scaletta, valida, colora, punti, voto } from "./regole.js?v=b491561f";
+import { html, testo, ricorda } from "../comune/sala.js?v=a25258f2";
+import { mat, molla, griglia, blocco, unisci, tornio, tubo } from "../comune/lente.js?v=a25258f2";
+import { PAROLE, PROVE, FILE, scaletta, valida, colora, punti, voto } from "./regole.js?v=a25258f2";
 /* Una macchina per scrivere parole, di notte. Cinque tasti grandi sono interruttori: la lettera giusta resta giù, accesa, e al giro dopo si battono solo quelle che mancano.
    Sei fusibili: ogni tentativo ne brucia uno. Il vetro in alto tiene il conto. */
 const ALF = "abcdefghilmnopqrstuvz<>", PX = 11.9, KX = 7.6, KZ = 10.2, K0 = 21.5, GZ = 2.5, LW = 60, LH = 44, INC = 0.42, CW = 1024, CH = 752, PI = Math.PI;

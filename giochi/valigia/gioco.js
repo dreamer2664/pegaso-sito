@@ -1,8 +1,8 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=b491561f";
-import { mat, molla, piano, blocco, griglia, tubo } from "../comune/lente.js?v=b491561f";
-import { mondo, quat } from "../comune/fisica.js?v=b491561f";
-import { scegli as pescaNuove, viaggio } from "./regole.js?v=b491561f";
-import { fodera, cartellino, adesivo } from "./adesivi.js?v=b491561f";
+import { html, testo, ricorda } from "../comune/sala.js?v=a25258f2";
+import { mat, molla, piano, blocco, griglia, tubo } from "../comune/lente.js?v=a25258f2";
+import { mondo, quat } from "../comune/fisica.js?v=a25258f2";
+import { scegli as pescaNuove, viaggio } from "./regole.js?v=a25258f2";
+import { fodera, cartellino, adesivo } from "./adesivi.js?v=a25258f2";
 /* Una valigia aperta sul letto. La domanda è cucita nella fodera del coperchio, tre cose aspettano sulla coperta: si trascinano, si lanciano o si toccano, e cadono davvero una sull'altra.
    Unità: 1 = dieci centimetri. Il fondo della valigia sta in x ±3.3, z −2.4…2.8, y 0…1.3; il coperchio è incernierato dietro. */
 const PI = Math.PI, G = PI / 180, Z0 = -2.55, Y0 = 1.29, PX = 45.85, FOV = 27, limita = (x, a, b) => Math.min(b, Math.max(a, x));

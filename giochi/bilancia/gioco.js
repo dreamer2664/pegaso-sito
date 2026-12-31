@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=b491561f";
-import { mat, molla, blocco, griglia, tornio, tubo, sfera, piano, unisci } from "../comune/lente.js?v=b491561f";
-import { ERRORI, coppia, sentenza } from "./regole.js?v=b491561f";
+import { html, testo, ricorda } from "../comune/sala.js?v=a25258f2";
+import { mat, molla, blocco, griglia, tornio, tubo, sfera, piano, unisci } from "../comune/lente.js?v=a25258f2";
+import { ERRORI, coppia, sentenza } from "./regole.js?v=a25258f2";
 /* Un muro giallo, il sole a picco e una bilancia da mercato rossa. Le due cose da confrontare sono pesi di ghisa col nome fuso sopra:
    si spinge giù il piatto che secondo te pesa di più, poi si molla e risponde la bilancia. Tre errori, tre rivetti: poi cede. */
 const TAU = Math.PI * 2, FOV = 24, TG = Math.tan((FOV * Math.PI) / 360), CAT = 54, PIATTI = [-1, 1], LARGO = 41, ALTO = 33, MAX = 0.3;

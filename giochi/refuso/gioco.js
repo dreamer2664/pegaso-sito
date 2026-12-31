@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=b491561f";
-import { mat, molla, piano, blocco, tornio, griglia } from "../comune/lente.js?v=b491561f";
-import { apri, righe, scegli, orologio, voto, PENA } from "./regole.js?v=b491561f";
+import { html, testo, mescola } from "../comune/sala.js?v=a25258f2";
+import { mat, molla, piano, blocco, tornio, griglia } from "../comune/lente.js?v=a25258f2";
+import { apri, righe, scegli, orologio, voto, PENA } from "./regole.js?v=a25258f2";
 /* Il torchio visto dall'alto: la forma di caratteri di legno, il rullo inchiostrato, la maniglia, il filo con i fogli stampati. Le posizioni si ragionano in punti dello schermo. */
 const EM = 4, ALTO = 4.9, PASSO = 5.45, SEGNI = "abcdefghijklmnopqrstuvwxyzàèéìòùABCDEFGHIJKLMNOPQRSTUVWXYZÈÀ’,.:;?!", CW = 128, CH = 160, PER = 16;
 /** L'alfabeto inciso: nel rosso la lettera netta, nel verde la stessa sfumata, che serve per il rilievo. */

@@ -1,6 +1,6 @@
-import { html, testo, ricorda, limita } from "../comune/sala.js?v=b491561f";
-import { molla } from "../comune/lente.js?v=b491561f";
-import { QUANTI, MASSIMO, scaletta, scelte, voto } from "./regole.js?v=b491561f";
+import { html, testo, ricorda, limita } from "../comune/sala.js?v=a25258f2";
+import { molla } from "../comune/lente.js?v=a25258f2";
+import { QUANTI, MASSIMO, scaletta, scelte, voto } from "./regole.js?v=a25258f2";
 /* L'ufficio postale: un casellario di rovere, quattro caselle con il cartiglio d'ottone. La cartolina si prende e si smista.
    Il mobile è un rendering in due luci, mattina e sera; cartoline, cartigli, timbri e posta smistata sono vivi. */
 const TELA = 1024;
