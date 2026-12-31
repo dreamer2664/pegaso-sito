@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=a896a52e";
-import { mat, molla, griglia, sfera, tornio, unisci, piano } from "../comune/lente.js?v=a896a52e";
-import { QUANTE, TAGLI, grezza, scaletta, esito } from "./regole.js?v=a896a52e";
+import { html, testo, ricorda } from "../comune/sala.js?v=8e2da1b1";
+import { mat, molla, griglia, sfera, tornio, unisci, piano } from "../comune/lente.js?v=8e2da1b1";
+import { QUANTE, TAGLI, grezza, scaletta, esito } from "./regole.js?v=8e2da1b1";
 /* Una grotta con l'acqua sul fondo e un grande cristallo ancora nella roccia. Tre fili di luce lo attraversano: ogni risposta segue un filo e stacca una fetta di roccia.
    Dove la roccia è caduta si vede dentro la gemma, e la gemma illumina la grotta: a ogni taglio di più. La luce dentro è calcolata raggio per raggio. */
 const R = 9.5, PIETRE = { /* quanto assorbe ogni colore, indice di rifrazione, colore delle ombre, fuoco (dispersione), opaca */

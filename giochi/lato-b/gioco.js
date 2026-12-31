@@ -1,6 +1,6 @@
-import { html, testo, mescola } from "../comune/sala.js?v=a896a52e";
-import { mat, piano, blocco, superficie, tornio, tubo, unisci, tinta, molla, steso } from "../comune/lente.js?v=a896a52e";
-import { valore, voto } from "./nastro.js?v=a896a52e";
+import { html, testo, mescola } from "../comune/sala.js?v=8e2da1b1";
+import { mat, piano, blocco, superficie, tornio, tubo, unisci, tinta, molla, steso } from "../comune/lente.js?v=8e2da1b1";
+import { valore, voto } from "./nastro.js?v=8e2da1b1";
 /* Un tetto di città, dal tramonto all’alba. Un registratore, un nastro senza nome, quattro custodie: rimetti il nastro nella sua. 1 = 1 centimetro. */
 const N = 10, PI2 = Math.PI / 2, KD = 1.2, FW = 22, FH = 17, INCL = -0.74, TAPE = [-3.3, 5.7, 0.2];
 const CARTE = [["#d8402a", "#f4e9d2", "#f2b43a"], ["#167d86", "#f4e9d2", "#f0762e"], ["#f0b323", "#f7efdd", "#23356e"], ["#2f3f8f", "#f3ead6", "#ee6a7b"]];

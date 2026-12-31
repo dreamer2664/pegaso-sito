@@ -1,6 +1,6 @@
 /* Migliaia di soldati, ognuno con il suo passo. Le sagome (fanti.bin, da scripts/giochi/modelli/gente/fanti.py) sono i corpi e gli abiti veri degli attori,
    ridotti a poche centinaia di triangoli; gambe, braccia e zampe si muovono qui, nello shader, senza scheletro. */
-export { sagome } from "../comune/sagome.js?v=a896a52e";
+export { sagome } from "../comune/sagome.js?v=8e2da1b1";
 /** Tante copie in una maglia sola: la parte intera di uv.x dice chi è, uv.y di che cosa è fatto il punto (e quanta ombra prende, dopo la virgola). */
 export function schiera(g, n) {
   const o = { p: new Float32Array(g.p.length * n), n: new Float32Array(g.n.length * n), u: new Float32Array(g.v * 2 * n), i: new Uint32Array(g.i.length * n) };

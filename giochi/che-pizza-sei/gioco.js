@@ -1,6 +1,6 @@
-import { html, testo, ricorda } from "../comune/sala.js?v=a896a52e";
-import { mat, molla, piano } from "../comune/lente.js?v=a896a52e";
-import { QUANTE, LANCIO, scaletta, esito } from "./regole.js?v=a896a52e";
+import { html, testo, ricorda } from "../comune/sala.js?v=8e2da1b1";
+import { mat, molla, piano } from "../comune/lente.js?v=8e2da1b1";
+import { QUANTE, LANCIO, scaletta, esito } from "./regole.js?v=8e2da1b1";
 /* Una pizza vera, sul banco davanti al forno: a ogni risposta prendi una manciata e la butti dove vuoi. Le immagini sono rese nostre, tutte dalla stessa camera e con le stesse due luci (fuoco e finestra), e qui si montano a strati. Misure: 1 = un punto CSS; UN = punti dell'immagine per decimetro sul piano del banco. */
 const UN = 193.8, GIU = 0.707, RAGGIO = 1.6, FILE = ["basilico", "aglio", "salame", "funghi", "gorgonzola", "peperoni", "patatine", "ananas", "mozzarella"], PEZZI = { basilico: [9, 1.05], aglio: [14, 1.15], salame: [9, 1], funghi: [10, 1], gorgonzola: [11, 1], peperoni: [9, 0.95], patatine: [11, 1], ananas: [9, 0.95], mozzarella: [10, 1.1] };
 const LIN = "vec3 li(vec3 c) { return pow(c, vec3(2.2)); } float hz(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); } float nz(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(hz(i), hz(i + vec2(1, 0)), f.x), mix(hz(i + vec2(0, 1)), hz(i + 1.), f.x), f.y); } float fz(vec2 p) { return nz(p) * .5 + nz(p * 2.03 + 7.) * .27 + nz(p * 4.1 + 3.) * .15 + nz(p * 8.3) * .08; }", PIATTO = "s.c = vec3(0.); s.k = 1.; s.r = 1.; s.lacca = 0.;";

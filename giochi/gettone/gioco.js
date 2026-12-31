@@ -1,7 +1,7 @@
-import { html, testo, ricorda, limita, casoDa } from "../comune/sala.js?v=a896a52e";
-import { mat, molla, griglia, blocco, tornio, tubo, unisci, sfera } from "../comune/lente.js?v=a896a52e";
-import { VITE, ONDATE, TEMPO, scaletta, alieni, premio, righe, voto } from "./regole.js?v=a896a52e";
-import { SW, SH, BRANCHI, NAVE, CUPOLA, colori, sagoma, fondali } from "./pixel.js?v=a896a52e";
+import { html, testo, ricorda, limita, casoDa } from "../comune/sala.js?v=8e2da1b1";
+import { mat, molla, griglia, blocco, tornio, tubo, unisci, sfera } from "../comune/lente.js?v=8e2da1b1";
+import { VITE, ONDATE, TEMPO, scaletta, alieni, premio, righe, voto } from "./regole.js?v=8e2da1b1";
+import { SW, SH, BRANCHI, NAVE, CUPOLA, colori, sagoma, fondali } from "./pixel.js?v=8e2da1b1";
 /* Una sala giochi di notte, un cabinato, un gettone. Si gioca sul tubo catodico: 208 × 272 punti, in piedi come nei cabinati veri. */
 const TINTE = ["#ff4d6a", "#ffd02e", "#35d6ff"], SETTORI = ["ORBITA", "CITTÀ", "NAVE MADRE"], VW = 54, VH = (54 * SH) / SW, PAV = -122, YN = 232, VB = 330;
 const ABC = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", "<", "OK"];

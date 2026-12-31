@@ -1,11 +1,11 @@
 /* Il palco: apre la tela, mette il cielo, fa entrare la compagnia, muove la macchina da presa e disegna ogni fotogramma.
    Un gioco scrive solo che cosa c'è in scena: P.scena = (dt, t, l) => { l.push(…); return { …vista } }. */
-import { mat, OMBRE } from "./lente.js?v=a896a52e";
-import { cielo, ORE } from "./cieli.js?v=a896a52e";
-import { compagnia } from "./compagnia.js?v=a896a52e";
-import { effetti } from "./effetti.js?v=a896a52e";
-import { macchina, atto, testa } from "./regia.js?v=a896a52e";
-import { leggi } from "./storia.js?v=a896a52e";
+import { mat, OMBRE } from "./lente.js?v=8e2da1b1";
+import { cielo, ORE } from "./cieli.js?v=8e2da1b1";
+import { compagnia } from "./compagnia.js?v=8e2da1b1";
+import { effetti } from "./effetti.js?v=8e2da1b1";
+import { macchina, atto, testa } from "./regia.js?v=8e2da1b1";
+import { leggi } from "./storia.js?v=8e2da1b1";
 export { mat, OMBRE, cielo, ORE };
 const unisciV = (a, b) => { const o = { ...a }; for (const k in b) o[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && o[k] && typeof o[k] === "object" && !Array.isArray(o[k]) ? { ...o[k], ...b[k] } : b[k]; return o; };
 /* Che cosa c'è fra due punti: si rileggono i triangoli già sulla scheda grafica, una volta sola per forma. Torna 1 se la strada è libera, altrimenti a che punto si interrompe. */

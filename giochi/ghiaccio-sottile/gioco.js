@@ -1,6 +1,6 @@
-import { html, ricorda } from "../comune/sala.js?v=a896a52e";
-import { mat, molla, griglia, tornio, sfera, unisci } from "../comune/lente.js?v=a896a52e";
-import { LASTRE, VITE, scaletta, lati, voto } from "./regole.js?v=a896a52e";
+import { html, ricorda } from "../comune/sala.js?v=8e2da1b1";
+import { mat, molla, griglia, tornio, sfera, unisci } from "../comune/lente.js?v=8e2da1b1";
+import { LASTRE, VITE, scaletta, lati, voto } from "./regole.js?v=8e2da1b1";
 /* Un pinguino visto da dietro, un mare nero, due lastre davanti. La domanda la scrive l'aurora in cielo e l'acqua la rimanda; le risposte sono incise nella neve.
    Il cielo è una funzione sola: la usano lo sfondo e i riflessi dell'acqua, così costano poco e combaciano. */
 let LX = 6.75;
